@@ -3,13 +3,9 @@ import {
   getApplicationBase,
 } from "@/content/applications/catalog";
 import {
-  APPLICATIONS_LOCALE_EN,
+  APPLICATIONS_LOCALE_ZH,
   type ApplicationLocaleBundle,
-} from "@/content/applications/locales/en";
-import { APPLICATIONS_LOCALE_TH } from "@/content/applications/locales/th";
-import { APPLICATIONS_LOCALE_VI } from "@/content/applications/locales/vi";
-import { APPLICATIONS_LOCALE_ZH } from "@/content/applications/locales/zh";
-import { APPLICATIONS_LOCALE_ZH_TW } from "@/content/applications/locales/zh-tw";
+} from "@/content/applications/locales/zh";
 import { loadGuidesIndex } from "@/content/guides/loader";
 import { loadProductSummary } from "@/content/products/loader";
 import type { Locale } from "@/i18n/config";
@@ -22,11 +18,7 @@ import type {
 import type { GuideCoverSide, ResolvedGuideCoverQuad } from "@/types/guide";
 
 const APPLICATIONS_BY_LOCALE: Record<Locale, ApplicationLocaleBundle> = {
-  en: APPLICATIONS_LOCALE_EN,
   zh: APPLICATIONS_LOCALE_ZH,
-  "zh-tw": APPLICATIONS_LOCALE_ZH_TW,
-  vi: APPLICATIONS_LOCALE_VI,
-  th: APPLICATIONS_LOCALE_TH,
 };
 
 function toCoverSide(
@@ -69,7 +61,7 @@ function toApplicationSummary(
   locale: Locale,
 ): LocalizedApplicationSummary | undefined {
   const detail =
-    bundle[base.slug] ?? APPLICATIONS_LOCALE_EN[base.slug];
+    bundle[base.slug] ?? APPLICATIONS_LOCALE_ZH[base.slug];
   if (!detail) return undefined;
   const coverQuad = resolveCoverQuad(base, locale);
   return {
@@ -105,7 +97,7 @@ export function loadApplicationPageData(
   if (!base) return undefined;
 
   const bundle = APPLICATIONS_BY_LOCALE[locale];
-  const detail = bundle[slug] ?? APPLICATIONS_LOCALE_EN[slug];
+  const detail = bundle[slug] ?? APPLICATIONS_LOCALE_ZH[slug];
   if (!detail) return undefined;
 
   const coverQuad = resolveCoverQuad(base, locale);

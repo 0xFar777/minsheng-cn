@@ -72,72 +72,6 @@ const modalCopyByLocale: Record<Locale, ContactModalCopy> = {
     contactTab: "联系方式",
     termsTab: "交易条件",
   },
-  "zh-tw": {
-    eyebrow: "直接對接源頭工廠",
-    title: "聯絡我們",
-    subtitle: "提供尺寸、厚度或舊樣照片，快速為您報價。",
-    subjectLabel: "目前諮詢",
-    copy: "複製",
-    copied: "已複製",
-    openWhatsapp: "開啟",
-    wechatHint: "也支援加入微信傳圖或提供尺寸",
-    phoneHint: "點擊號碼可直接撥打（中國大陸 / 香港）",
-    emailHint: "適合寄送 CAD / PDF 圖檔與大量詢價單",
-    whatsappHint: "推薦 · 點擊開啟 WhatsApp 直接傳圖或提供尺寸，回覆最快",
-    contactTab: "聯絡方式",
-    termsTab: "交易條件",
-  },
-  en: {
-    eyebrow: "Direct Factory Desk",
-    title: "Contact us",
-    subtitle:
-      "Send dimensions, thickness, or a sample photo for a quick quote.",
-    subjectLabel: "Product",
-    copy: "Copy",
-    copied: "Copied",
-    openWhatsapp: "Chat",
-    wechatHint: "Alternative for buyers already using WeChat",
-    phoneHint: "Tap either number to call (Mainland China / Hong Kong)",
-    emailHint: "Best for CAD / PDF drawings and RFQ lists",
-    whatsappHint:
-      "Fastest · Chat or send drawings and photos directly on WhatsApp",
-    contactTab: "Contact",
-    termsTab: "Terms",
-  },
-  vi: {
-    eyebrow: "Làm việc trực tiếp với xưởng",
-    title: "Liên hệ với chúng tôi",
-    subtitle:
-      "Gửi kích thước, độ dày hoặc ảnh mẫu thực tế để nhận báo giá nhanh.",
-    subjectLabel: "Sản phẩm quan tâm",
-    copy: "Sao chép",
-    copied: "Đã chép",
-    openWhatsapp: "Nhắn ngay",
-    wechatHint: "Tùy chọn bổ sung nếu Quý khách đang dùng WeChat",
-    phoneHint: "Nhấn số để gọi trực tiếp (Trung Quốc đại lục / Hồng Kông)",
-    emailHint: "Phù hợp gửi bản vẽ CAD / PDF và yêu cầu báo giá (RFQ)",
-    whatsappHint:
-      "Nhanh nhất · Nhắn trực tiếp và gửi bản vẽ, ảnh mẫu qua WhatsApp",
-    contactTab: "Liên hệ",
-    termsTab: "Điều kiện",
-  },
-  th: {
-    eyebrow: "ติดต่อโรงงานผลิตโดยตรง",
-    title: "ติดต่อเรา",
-    subtitle:
-      "ส่งขนาด ความหนา หรือรูปถ่ายชิ้นงานตัวอย่าง เพื่อรับใบเสนอราคาอย่างรวดเร็ว",
-    subjectLabel: "สินค้าที่สอบถาม",
-    copy: "คัดลอก",
-    copied: "คัดลอกแล้ว",
-    openWhatsapp: "แชทเลย",
-    wechatHint: "ช่องทางเสริมสำหรับลูกค้าที่ใช้งาน WeChat อยู่แล้ว",
-    phoneHint: "แตะหมายเลขเพื่อโทรออกได้ทันที (จีนแผ่นดินใหญ่ / ฮ่องกง)",
-    emailHint: "เหมาะสำหรับส่งไฟล์แบบ CAD / PDF และรายการขอใบเสนอราคา (RFQ)",
-    whatsappHint:
-      "ตอบเร็วที่สุด · แชทและส่งแบบหรือรูปชิ้นงานผ่าน WhatsApp ได้ทันที",
-    contactTab: "ช่องทางติดต่อ",
-    termsTab: "เงื่อนไขการค้า",
-  },
 };
 
 export function ContactModal({ subject, onClose }: ContactModalProps) {
@@ -386,8 +320,7 @@ export function ContactModal({ subject, onClose }: ContactModalProps) {
               {subject ? (
                 <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent-soft/80 px-2.5 py-0.5 text-xs font-medium text-ink">
                   <span className="text-secondary">
-                    {copy.subjectLabel}
-                    {locale === "zh" || locale === "zh-tw" ? "：" : ":"}
+                    {copy.subjectLabel}：
                   </span>
                   <span>{subject}</span>
                 </p>

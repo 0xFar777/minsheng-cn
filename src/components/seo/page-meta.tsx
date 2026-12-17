@@ -8,10 +8,8 @@ import {
 } from "@/content/site/company";
 import { env } from "@/env.mjs";
 import {
-  defaultLocale,
   localeHtmlLang,
   localeOpenGraph,
-  locales,
   localizeHref,
   unlocalizedPath,
   type Locale,
@@ -51,27 +49,21 @@ function configuredOrigin(): string | undefined {
   return normalizeOrigin(env.NEXT_PUBLIC_SITE_URL);
 }
 
-function descriptionLimit(locale: Locale): number {
-  return locale === "zh" || locale === "zh-tw" ? 110 : 155;
+function descriptionLimit(): number {
+  return 110;
 }
 
 function trimTrailingPunctuation(text: string): string {
   return text.replace(/[\s,.;:、，。；：-]+$/, "");
 }
 
-function clip(text: string, locale: Locale): string {
+function clip(text: string): string {
   const flat = text.replace(/\s+/g, " ").trim();
-  const max = descriptionLimit(locale);
+  const max = descriptionLimit();
   if (flat.length <= max) {
     return flat;
   }
   const sliced = flat.slice(0, max - 1);
-  if (locale === "en" || locale === "vi" || locale === "th") {
-    const lastSpace = sliced.lastIndexOf(" ");
-    if (lastSpace > Math.floor((max - 1) * 0.7)) {
-      return `${trimTrailingPunctuation(sliced.slice(0, lastSpace))}…`;
-    }
-  }
   return `${trimTrailingPunctuation(sliced)}…`;
 }
 
@@ -87,8 +79,7 @@ function absoluteMediaUrl(path: string, origin?: string): string | undefined {
 }
 
 export function pageTitle(label: string, locale: Locale): string {
-  const sep = locale === "zh" || locale === "zh-tw" ? " - " : " | ";
-  return `${label}${sep}${shortBrandByLocale[locale]}`;
+  return `${label} - ${shortBrandByLocale[locale]}`;
 }
 
 export function organizationJsonLd(
@@ -96,12 +87,10 @@ export function organizationJsonLd(
   locale?: Locale,
 ): JsonLdBlock {
   const origin = configuredOrigin();
-  const resolvedLocale: Locale = locale ?? "en";
+  const resolvedLocale: Locale = locale ?? "zh";
   const localizedName = getCompanyName(resolvedLocale);
   const localizedAddress = getCompanyAddress(resolvedLocale);
   const registeredName = site.companyNames.zh;
-  const usesEnglishLegalName =
-    resolvedLocale !== "zh" && resolvedLocale !== "zh-tw";
   const address: Record<string, string> = {
     "@type": "PostalAddress",
     addressLocality: "Shenzhen",
@@ -116,8 +105,7 @@ export function organizationJsonLd(
     "@context": "https://schema.org",
     "@type": ["Organization", "LocalBusiness"],
     name: localizedName,
-    legalName: usesEnglishLegalName ? localizedName : registeredName,
-    alternateName: usesEnglishLegalName ? registeredName : site.companyNames.en,
+    legalName: registeredName,
     address,
     geo: {
       "@type": "GeoCoordinates",
@@ -152,7 +140,7 @@ export function organizationJsonLd(
       "@type": "ContactPoint",
       telephone,
       contactType: "sales",
-      availableLanguage: ["zh-CN", "zh-TW", "en", "vi", "th"],
+      availableLanguage: ["zh-CN"],
     }));
   }
   return data;
@@ -585,31 +573,6 @@ export function videoObjectJsonLd({
   return data;
 }
 
-type AlternateLink = {
-  locale: Locale;
-  hrefLang: string;
-  href: string;
-};
-
-function buildAlternateLinks(
-  barePath: string,
-  origin: string,
-): { alternates: AlternateLink[]; xDefault?: string } {
-  const cleanPath = unlocalizedPath(barePath);
-
-  return {
-    alternates: locales.map((item) => {
-      const href = localizeHref(item, cleanPath);
-      return {
-        locale: item,
-        hrefLang: localeHtmlLang(item),
-        href: `${origin}${href}`,
-      };
-    }),
-    xDefault: `${origin}${localizeHref(defaultLocale(), cleanPath)}`,
-  };
-}
-
 export function PageMeta({
   title,
   description,
@@ -622,7 +585,7 @@ export function PageMeta({
   index = true,
 }: PageMetaProps) {
   const locale = useLocale();
-  const summary = description ? clip(description, locale) : undefined;
+  const summary = description ? clip(description) : undefined;
   const origin = configuredOrigin();
   const barePath = unlocalizedPath(path.split("#")[0] || "/");
   const canonicalPath = localizeHref(locale, barePath);
@@ -643,10 +606,6 @@ export function PageMeta({
       : !image || image === DEFAULT_OG_IMAGE
         ? DEFAULT_OG_IMAGE_HEIGHT
         : undefined;
-  const { alternates, xDefault } =
-    index && origin
-      ? buildAlternateLinks(barePath, origin)
-      : { alternates: [] };
   const jsonBlocks = (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
     .filter((block): block is JsonLdBlock => Boolean(block))
     .map((block) => JSON.stringify(block).replace(/</g, "\\u003c"));
@@ -669,15 +628,6 @@ export function PageMeta({
         </>
       ) : null}
       {ogImageUrl ? <meta property="og:image:alt" content={title} /> : null}
-      {alternates
-        .filter((item) => item.locale !== locale)
-        .map((item) => (
-          <meta
-            key={`og-locale-alt-${item.locale}`}
-            property="og:locale:alternate"
-            content={localeOpenGraph(item.locale)}
-          />
-        ))}
       {index && canonicalUrl ? (
         <meta property="og:url" content={canonicalUrl} />
       ) : null}
@@ -693,17 +643,6 @@ export function PageMeta({
         <link rel="canonical" href={canonicalUrl} />
       ) : null}
       {index ? null : <meta name="robots" content="noindex" />}
-      {alternates.map((item) => (
-        <link
-          key={`hreflang-${item.locale}`}
-          rel="alternate"
-          hrefLang={item.hrefLang}
-          href={item.href}
-        />
-      ))}
-      {xDefault ? (
-        <link rel="alternate" hrefLang="x-default" href={xDefault} />
-      ) : null}
       {jsonBlocks.map((json, idx) => (
         <script
           key={idx}

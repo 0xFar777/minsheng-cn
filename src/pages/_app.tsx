@@ -4,7 +4,7 @@ import { SiteLayout } from "@/components/layout/site-layout";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { I18nProvider } from "@/i18n";
 import type { Messages } from "@/i18n/messages";
-import { inter, interVietnamese } from "@/styles/fonts";
+import { inter } from "@/styles/fonts";
 import "@/styles/globals.css";
 
 type PageProps = {
@@ -19,9 +19,7 @@ export default function App({ Component, pageProps }: AppProps<PageProps>) {
       : defaultLocale();
 
   const content = (
-    <div
-      className={`${inter.variable} ${interVietnamese.variable} font-sans`}
-    >
+    <div className={`${inter.variable} font-sans`}>
       <ClarityAnalytics />
       {pageProps.messages ? (
         <SiteLayout>

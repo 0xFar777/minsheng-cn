@@ -1,12 +1,8 @@
 import { getGuideBase, GUIDE_BASES } from "@/content/guides/catalog";
 import {
-  GUIDES_LOCALE_EN,
+  GUIDES_LOCALE_ZH,
   type GuideLocaleBundle,
-} from "@/content/guides/locales/en";
-import { GUIDES_LOCALE_TH } from "@/content/guides/locales/th";
-import { GUIDES_LOCALE_VI } from "@/content/guides/locales/vi";
-import { GUIDES_LOCALE_ZH } from "@/content/guides/locales/zh";
-import { GUIDES_LOCALE_ZH_TW } from "@/content/guides/locales/zh-tw";
+} from "@/content/guides/locales/zh";
 import { loadProductSummary } from "@/content/products/loader";
 import type { Locale } from "@/i18n/config";
 import type {
@@ -20,11 +16,7 @@ import type {
 } from "@/types/guide";
 
 const GUIDES_BY_LOCALE: Record<Locale, GuideLocaleBundle> = {
-  en: GUIDES_LOCALE_EN,
   zh: GUIDES_LOCALE_ZH,
-  "zh-tw": GUIDES_LOCALE_ZH_TW,
-  vi: GUIDES_LOCALE_VI,
-  th: GUIDES_LOCALE_TH,
 };
 
 function toCoverSide(
@@ -84,7 +76,7 @@ function toGuideSummary(
   locale: Locale,
 ): LocalizedGuideSummary | undefined {
   const detail =
-    bundle.guides[base.slug] ?? GUIDES_LOCALE_EN.guides[base.slug];
+    bundle.guides[base.slug] ?? GUIDES_LOCALE_ZH.guides[base.slug];
   if (!detail) return undefined;
   const coverPair = resolveCoverPair(base, locale);
   const coverQuad = resolveCoverQuad(base, locale);
@@ -124,7 +116,7 @@ export function loadGuidePageData(
 
   const bundle = GUIDES_BY_LOCALE[locale];
   const detail =
-    bundle.guides[slug] ?? GUIDES_LOCALE_EN.guides[slug];
+    bundle.guides[slug] ?? GUIDES_LOCALE_ZH.guides[slug];
   if (!detail) return undefined;
 
   const coverPair = resolveCoverPair(base, locale);

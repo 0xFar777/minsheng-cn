@@ -6,23 +6,7 @@ import {
   PRODUCT_BASES,
   PRODUCT_GROUP_BASES,
 } from "@/content/products/catalog";
-import { CATEGORY_EDITORIAL_EN } from "@/content/products/categories/en";
-import { CATEGORY_EDITORIAL_TH } from "@/content/products/categories/th";
-import { CATEGORY_EDITORIAL_VI } from "@/content/products/categories/vi";
 import { CATEGORY_EDITORIAL_ZH } from "@/content/products/categories/zh";
-import { CATEGORY_EDITORIAL_ZH_TW } from "@/content/products/categories/zh-tw";
-import { CATALOG_LOCALE_EN } from "@/content/products/locales/en/catalog";
-import { PRODUCT_DETAILS_EN } from "@/content/products/locales/en/details";
-import { MATRIX_LOCALE_EN } from "@/content/products/locales/en/matrix";
-import { PRODUCT_SEO_EN } from "@/content/products/locales/en/seo";
-import { CATALOG_LOCALE_TH } from "@/content/products/locales/th/catalog";
-import { PRODUCT_DETAILS_TH } from "@/content/products/locales/th/details";
-import { MATRIX_LOCALE_TH } from "@/content/products/locales/th/matrix";
-import { PRODUCT_SEO_TH } from "@/content/products/locales/th/seo";
-import { CATALOG_LOCALE_VI } from "@/content/products/locales/vi/catalog";
-import { PRODUCT_DETAILS_VI } from "@/content/products/locales/vi/details";
-import { MATRIX_LOCALE_VI } from "@/content/products/locales/vi/matrix";
-import { PRODUCT_SEO_VI } from "@/content/products/locales/vi/seo";
 import {
   CATALOG_LOCALE_ZH,
   type ProductCatalogLocale,
@@ -33,10 +17,6 @@ import {
   type MatrixLocaleCopy,
 } from "@/content/products/locales/zh/matrix";
 import { PRODUCT_SEO_ZH } from "@/content/products/locales/zh/seo";
-import { CATALOG_LOCALE_ZH_TW } from "@/content/products/locales/zh-tw/catalog";
-import { PRODUCT_DETAILS_ZH_TW } from "@/content/products/locales/zh-tw/details";
-import { MATRIX_LOCALE_ZH_TW } from "@/content/products/locales/zh-tw/matrix";
-import { PRODUCT_SEO_ZH_TW } from "@/content/products/locales/zh-tw/seo";
 import {
   COMPATIBILITY_MATRIX_RELATIONS,
   type MatrixRelationCell,
@@ -65,34 +45,18 @@ import {
 
 const CATALOG_BY_LOCALE: Record<Locale, ProductCatalogLocale> = {
   zh: CATALOG_LOCALE_ZH,
-  en: CATALOG_LOCALE_EN,
-  "zh-tw": CATALOG_LOCALE_ZH_TW,
-  vi: CATALOG_LOCALE_VI,
-  th: CATALOG_LOCALE_TH,
 };
 
 const MATRIX_BY_LOCALE: Record<Locale, MatrixLocaleCopy> = {
   zh: MATRIX_LOCALE_ZH,
-  en: MATRIX_LOCALE_EN,
-  "zh-tw": MATRIX_LOCALE_ZH_TW,
-  vi: MATRIX_LOCALE_VI,
-  th: MATRIX_LOCALE_TH,
 };
 
 const DETAILS_BY_LOCALE: Record<Locale, Record<string, ProductDetail>> = {
   zh: PRODUCT_DETAILS_ZH,
-  en: PRODUCT_DETAILS_EN,
-  "zh-tw": PRODUCT_DETAILS_ZH_TW,
-  vi: PRODUCT_DETAILS_VI,
-  th: PRODUCT_DETAILS_TH,
 };
 
 const SEO_BY_LOCALE: Record<Locale, Record<string, ProductSeoCopy>> = {
   zh: PRODUCT_SEO_ZH,
-  en: PRODUCT_SEO_EN,
-  "zh-tw": PRODUCT_SEO_ZH_TW,
-  vi: PRODUCT_SEO_VI,
-  th: PRODUCT_SEO_TH,
 };
 
 const CATEGORY_EDITORIAL_BY_LOCALE: Record<
@@ -100,10 +64,6 @@ const CATEGORY_EDITORIAL_BY_LOCALE: Record<
   Record<ProductGroupId, ProductCategoryEditorial>
 > = {
   zh: CATEGORY_EDITORIAL_ZH,
-  en: CATEGORY_EDITORIAL_EN,
-  "zh-tw": CATEGORY_EDITORIAL_ZH_TW,
-  vi: CATEGORY_EDITORIAL_VI,
-  th: CATEGORY_EDITORIAL_TH,
 };
 
 function resolveGroup(
@@ -337,7 +297,7 @@ export function loadCategoryPageData(
   const group = resolveGroup(groupId, locale);
   const editorial =
     CATEGORY_EDITORIAL_BY_LOCALE[locale]?.[groupId] ??
-    CATEGORY_EDITORIAL_EN[groupId];
+    CATEGORY_EDITORIAL_ZH[groupId];
 
   const groupBases = PRODUCT_BASES.filter((p) => p.group === groupId);
   const products = groupBases.map((p) => resolveProduct(p, locale));

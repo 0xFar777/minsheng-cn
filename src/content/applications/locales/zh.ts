@@ -1,4 +1,6 @@
-import type { ApplicationLocaleBundle } from "@/content/applications/locales/en";
+import type { ApplicationDetail } from "@/types/application";
+
+export type ApplicationLocaleBundle = Record<string, ApplicationDetail>;
 
 export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
   "battery-pack-insulation": {

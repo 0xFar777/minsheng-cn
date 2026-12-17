@@ -20,13 +20,7 @@ import {
   footerGuidesByLocale,
   footerPopularProductsByLocale,
 } from "@/content/site/footer-links";
-import {
-  localeHtmlLang,
-  localeNativeName,
-  locales,
-  localizeHref,
-  unlocalizedPath,
-} from "@/i18n/config";
+import { localizeHref } from "@/i18n/config";
 import { useLocale } from "@/i18n";
 import { cn } from "@/utils/cn";
 
@@ -119,8 +113,6 @@ export function Footer() {
     },
   );
 
-  const asPath = (router.asPath || "/").split("#")[0].split("?")[0] || "/";
-  const barePath = router.pathname === "/404" ? "/" : unlocalizedPath(asPath);
   const isProductDetail =
     router.pathname === "/products/[slug]" ||
     router.pathname === "/[locale]/products/[slug]";
@@ -267,7 +259,7 @@ export function Footer() {
           />
         </div>
 
-        {/* Bottom Copyright + Privacy + Language Switcher */}
+        {/* Bottom Copyright + Privacy */}
         <div className="flex flex-col items-center gap-3 pt-5 text-center text-xs text-secondary md:flex-row md:items-center md:justify-between md:pt-6 md:text-left">
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 md:justify-start">
             <p>
@@ -281,28 +273,6 @@ export function Footer() {
               {t("footer.privacy")}
             </Link>
           </div>
-          <nav
-            aria-label={t("language.label")}
-            className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 md:justify-end"
-          >
-            {locales.map((item) => {
-              const active = item === locale;
-              return (
-                <Link
-                  key={item}
-                  href={localizeHref(item, barePath)}
-                  hrefLang={localeHtmlLang(item)}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "transition-colors duration-ui hover:text-ink",
-                    active && "font-medium text-ink",
-                  )}
-                >
-                  {localeNativeName[item]}
-                </Link>
-              );
-            })}
-          </nav>
         </div>
       </Container>
     </footer>

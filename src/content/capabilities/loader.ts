@@ -1,17 +1,9 @@
-import { CAPABILITIES_EN } from "@/content/capabilities/locales/en";
-import { CAPABILITIES_TH } from "@/content/capabilities/locales/th";
-import { CAPABILITIES_VI } from "@/content/capabilities/locales/vi";
 import { CAPABILITIES_ZH } from "@/content/capabilities/locales/zh";
-import { CAPABILITIES_ZH_TW } from "@/content/capabilities/locales/zh-tw";
 import type { Locale } from "@/i18n/config";
 import type { CapabilitiesPageContent } from "@/types/site-pages";
 
 const CAPABILITIES_BY_LOCALE: Record<Locale, CapabilitiesPageContent> = {
-  en: CAPABILITIES_EN,
   zh: CAPABILITIES_ZH,
-  "zh-tw": CAPABILITIES_ZH_TW,
-  vi: CAPABILITIES_VI,
-  th: CAPABILITIES_TH,
 };
 
 const PROCESS_MEDIA_BY_ID: Record<
@@ -47,7 +39,7 @@ const PROCESS_MEDIA_BY_ID: Record<
 export function loadCapabilitiesContent(
   locale: Locale,
 ): CapabilitiesPageContent {
-  const base = CAPABILITIES_BY_LOCALE[locale] ?? CAPABILITIES_EN;
+  const base = CAPABILITIES_BY_LOCALE[locale] ?? CAPABILITIES_ZH;
   return {
     ...base,
     processes: base.processes.map((proc) => {

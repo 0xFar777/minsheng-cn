@@ -1,5 +1,10 @@
 import { GUIDES_BATCH2_ZH } from "@/content/guides/locales/zh/batch2";
-import type { GuideLocaleBundle } from "@/content/guides/locales/en";
+import type { GuideDetail, GuideTopic } from "@/types/guide";
+
+export type GuideLocaleBundle = {
+  topicLabels: Record<GuideTopic, string>;
+  guides: Record<string, GuideDetail>;
+};
 
 export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
   topicLabels: {

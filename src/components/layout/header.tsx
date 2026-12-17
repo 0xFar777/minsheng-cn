@@ -13,7 +13,6 @@ import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { LanguageSwitch } from "@/components/layout/language-switch";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { getCompanyName } from "@/content/site/company";
@@ -105,10 +104,8 @@ export function Header() {
             <Icon icon={Phone} className="h-3.5 w-3.5" />
             {t("nav.contact")}
           </Button>
-          <LanguageSwitch />
         </nav>
         <div className="flex items-center gap-2 md:hidden">
-          <LanguageSwitch boxed />
           <button
             type="button"
             ref={menuButtonRef}

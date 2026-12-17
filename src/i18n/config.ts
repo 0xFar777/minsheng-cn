@@ -1,37 +1,21 @@
 import i18NConfig from "../../next-i18next.config.mjs";
 
 export const locales = i18NConfig.i18n.locales as unknown as readonly [
-  "en",
-  "vi",
-  "th",
   "zh",
-  "zh-tw",
 ];
 
 export type Locale = (typeof locales)[number];
 
 const htmlLang: Record<Locale, string> = {
-  en: "en",
-  vi: "vi",
-  th: "th",
   zh: "zh-CN",
-  "zh-tw": "zh-TW",
 };
 
 const openGraphLocale: Record<Locale, string> = {
-  en: "en_US",
-  vi: "vi_VN",
-  th: "th_TH",
   zh: "zh_CN",
-  "zh-tw": "zh_TW",
 };
 
 export const localeNativeName: Record<Locale, string> = {
-  en: "English",
-  vi: "Tiếng Việt",
-  th: "ภาษาไทย",
   zh: "简体中文",
-  "zh-tw": "繁體中文",
 };
 
 export function isLocale(value: string): value is Locale {
@@ -40,11 +24,7 @@ export function isLocale(value: string): value is Locale {
 
 export function defaultLocale(): Locale {
   const configured = i18NConfig.i18n.defaultLocale;
-  return isLocale(configured) ? configured : "en";
-}
-
-export function translatedLocales(): Locale[] {
-  return locales.filter((locale) => locale !== defaultLocale());
+  return isLocale(configured) ? configured : "zh";
 }
 
 export function localeHtmlLang(locale: Locale): string {
