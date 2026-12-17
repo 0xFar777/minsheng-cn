@@ -1,0 +1,409 @@
+{
+  "site": {
+    "slogan": "模切定制 · 厂家直销",
+    "heroTitle": "专业模切\n各类电子辅料"
+  },
+  "nav": {
+    "home": "首页",
+    "products": "产品",
+    "guides": "选型指南",
+    "manufacturing": "工厂实力",
+    "applications": "行业应用",
+    "contact": "联系我们",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "main": "主导航",
+    "mobile": "移动导航",
+    "skip": "跳到主要内容"
+  },
+  "hero": {
+    "location": "15年深圳源头工厂 · 大湾区电子供应链直供",
+    "mobileHighlights": [
+      "深圳宝安源头厂",
+      "厂内全工序闭环",
+      "样品免费"
+    ],
+    "expandIntro": "展开完整公司介绍",
+    "collapseIntro": "收起介绍",
+    "introLead": "深圳市闽盛科技有限公司深耕电子辅料精密模切 15 年，立足深圳宝安电子制造核心区，主营 EVA 背胶泡棉、PE-1600T 泡棉胶、硅胶脚垫、3M VHB 与 9448A 双面胶、导热双面胶、纳米圆点胶、磁铁胶贴、彩盒胶贴、美纹胶贴、PET 高温胶带与保护膜、青稞纸绝缘垫片及吸油棉等全系列模切件，并支持来图来样异形定制，广泛应用于电子、PCB、电池、磁铁、铭板标牌及周边配件的粘接固定、缓冲减震、导热绝缘、防滑与表面保护。",
+    "introDetail": "依托深圳原厂胶材与珠三角成熟供应链，从母卷直采到厂内分条、贴合、模切、裁切与质检全程自主闭环，省去中间贸易与外发周转，把真正的源头价格优势与快速交期直接让利给客户。10 台精密设备、5 条自动化产线、日产 80 万件，来图来样即可评估。",
+    "explore": "查看全部产品",
+    "sampleCta": "发规格免费打样",
+    "capability": "工厂实力",
+    "metrics": [
+      {
+        "value": "10台",
+        "label": "精密加工设备"
+      },
+      {
+        "value": "5条",
+        "label": "自动化生产线"
+      },
+      {
+        "value": "80万件",
+        "label": "日产能 · 工厂直供"
+      }
+    ],
+    "factoryBadge": "公司厂房",
+    "factoryTitle": "深圳市闽盛科技有限公司",
+    "factoryAlt": "深圳市闽盛科技有限公司前台与车间入口实景",
+    "hotBadge": "热卖",
+    "gridNote": "自有厂房 + 5 款热卖模切实拍 · 点击查看详情",
+    "gridAll": "全部 {{count}} 款产品"
+  },
+  "productsSection": {
+    "eyebrow": "01 / 产品",
+    "kicker": "主推产品",
+    "heading": "精选模切产品实拍",
+    "intro": "16 款现货实拍主推模切产品，点击卡片查看参数与详情。",
+    "viewAll": "查看全部 {{count}} 款产品",
+    "photo": "第 {{n}} 张",
+    "prev": "上一张",
+    "next": "下一张",
+    "pages": "图片分页",
+    "close": "关闭"
+  },
+  "productsPage": {
+    "heading": "全部模切产品目录",
+    "intro": "按大类完整列出全系列胶带与模切材料，点击任意产品卡片即可查看技术参数、适用基材与定制方案。",
+    "summary": "共 {{groups}} 大类 · {{total}} 款产品"
+  },
+  "workshop": {
+    "eyebrow": "02 / 工厂",
+    "kicker": "工厂实力",
+    "heading": "把制造现场，变成看得见的交付能力",
+    "intro": "自有模切车间、自动化机台与原厂大卷库存，从打样到批量出货全程直供。",
+    "stats": [
+      {
+        "value": "10",
+        "unit": "台",
+        "label": "设备"
+      },
+      {
+        "value": "5",
+        "unit": "条",
+        "label": "生产线"
+      },
+      {
+        "value": "80万",
+        "unit": "件",
+        "label": "日产能",
+        "note": "高度自动化"
+      }
+    ],
+    "viewCapabilities": "查看完整模切工艺与交付能力",
+    "photos": "现场实拍",
+    "groups": {
+      "overview": "厂区与车间",
+      "line": "产线与机台",
+      "pack": "质检包装与出货",
+      "warehouse": "原材与仓储库存"
+    },
+    "groupDescs": {
+      "overview": "实景厂区、洁净模切车间与定制刀模库",
+      "line": "全自动模切、多轴贴合与精密收放卷设备",
+      "pack": "逐批抽检点数、热缩塑封与贴标装箱发货",
+      "warehouse": "3M 等品牌原装大卷母料与规格化常备库存"
+    },
+    "captions": {
+      "overview1": "厂区大门实景",
+      "overview2": "厂房 A 洁净模切车间",
+      "overview3": "厂房 B 多机台生产区",
+      "overview4": "定制刀模存放区",
+      "line1": "泡棉卷料全自动模切线",
+      "line2": "双工位贴合模切产线",
+      "line3": "高精度自动化模切机台",
+      "line4": "多轴贴合收放卷机台",
+      "pack1": "质检点数与包装作业台",
+      "pack2": "模切排废片材整理台",
+      "pack3": "3M VHB 模切成品塑封",
+      "pack4": "贴标装箱待发出货区",
+      "warehouse1": "3M 原装大卷原材料",
+      "warehouse2": "成托背胶母卷备料区",
+      "warehouse3": "按规格分类成品货架",
+      "warehouse4": "整托原箱规范仓储区"
+    }
+  },
+  "contact": {
+    "eyebrow": "03 / 联系",
+    "heading": "联系我们，按规格定制",
+    "intro": "说明材料、尺寸和数量。",
+    "viewFullContact": "进入完整联系与免费打样政策页",
+    "wechat": "微信",
+    "phone": "手机号",
+    "email": "邮箱",
+    "whatsapp": "WhatsApp",
+    "address": "地址",
+    "map": "工厂位置",
+    "openMap": "在 OpenStreetMap 中打开",
+    "copy": "复制",
+    "copied": "已复制",
+    "process": "定制流程",
+    "steps": [
+      {
+        "title": "联系咨询",
+        "detail": "说明材料、尺寸和数量。"
+      },
+      {
+        "title": "来图来样",
+        "detail": "提供图纸或实物样品。"
+      },
+      {
+        "title": "厂家报价",
+        "detail": "按规格和数量报价。"
+      },
+      {
+        "title": "免费打样",
+        "detail": "样品本身不收费，国际运费由您承担。"
+      },
+      {
+        "title": "寄样确认",
+        "detail": "样品寄出，核对尺寸和效果。"
+      },
+      {
+        "title": "正式下单",
+        "detail": "样品认可后下单。"
+      },
+      {
+        "title": "批量生产",
+        "detail": "按确认稿安排生产。"
+      },
+      {
+        "title": "发货验收",
+        "detail": "完成后发货，到货验收。"
+      }
+    ]
+  },
+  "footer": {
+    "privacy": "隐私政策",
+    "categoriesHeading": "8 大产品品类",
+    "popularHeading": "热门选型型号",
+    "guidesHeading": "工程选型指南",
+    "allProducts": "全部 {{count}} 款产品目录",
+    "allGuides": "全部选型与对比指南",
+    "factory": "工厂实景与产线",
+    "allApplications": "行业应用方案",
+    "contact": "免费打样与联系"
+  },
+  "privacy": {
+    "heading": "隐私政策",
+    "updated": "最后更新：2026年12月11日",
+    "intro": "{{company}}（下称“我们”）高度重视您的隐私与商业信息安全。本政策旨在说明您访问本网站及与我们进行业务沟通时，我们如何收集、使用和保护相关信息。",
+    "contactHeading": "联系我们",
+    "companyLabel": "公司名称",
+    "sections": [
+      {
+        "title": "信息收集范围",
+        "paragraphs": [
+          "本网站为企业展示站点，不提供账号注册，不设在线表单，也不使用广告 Cookie。在您浏览本网站期间，托管服务器或网络服务商可能会自动记录基础技术日志（包括 IP 地址、浏览器类型、访问时间及访问页面），此类日志仅用于保障网站安全与稳定运行。",
+          "当您通过电子邮件、电话、微信或 WhatsApp 与我们联系时，我们仅接收您主动提供的商务联系信息（如姓名、公司名称、联系方式及收样地址）以及您发送的产品规格、图纸或样品资料。"
+        ]
+      },
+      {
+        "title": "信息使用与图纸保密",
+        "paragraphs": [
+          "您提供的信息仅用于回复业务咨询、开展工艺评估、提供报价、安排免费打样（国际运费由买家承担）与寄送、履行订单及提供售后服务。我们绝不出售、出租您的信息，也不会向您发送无关的营销推广内容。",
+          "您提交的 CAD/PDF 图纸、尺寸参数及实物样品仅限厂内工程评估、打样与生产使用，我们将严格保密，绝不向无关第三方披露。"
+        ]
+      },
+      {
+        "title": "第三方服务说明",
+        "paragraphs": [
+          "本网站“联系我们”页面使用 OpenFreeMap 展示工厂位置，地图数据来自 OpenStreetMap。加载地图时，浏览器会向 OpenFreeMap 请求地图图块（不支持 WebGL2 的浏览器会改向 OpenStreetMap 请求平面图块）；在 OpenStreetMap 中打开该位置时，会打开 openstreetmap.org。上述图块请求均不使用 Cookie。您通过微信、WhatsApp 或电子邮件与我们沟通时，通讯数据同样适用对应服务平台的隐私规则。",
+          "国际站 https://minsheng.io 使用 Microsoft Clarity 了解访客如何浏览页面，包括访问了哪些页面、点击和滚动。Clarity 可能在浏览器中保存一个第一方分析 Cookie。输入框中的文字会被遮盖，我们不会把姓名、邮箱或电话发给 Clarity。该服务适用微软的隐私条款。"
+        ]
+      },
+      {
+        "title": "信息存储与安全保护",
+        "paragraphs": [
+          "我们仅在完成商务沟通、打样与订单履约所必需的期限内，以及法律法规规定的期限内保留您的联系资料和项目文件，并采取合理的技术与管理措施防止信息遭受未经授权的访问、泄露或损毁。超出上述期限后，我们将及时删除或作匿名化处理。"
+        ]
+      },
+      {
+        "title": "您的权利",
+        "paragraphs": [
+          "您可随时通过下方联系方式联系我们，要求查阅、更正或删除您提供的个人联系信息与项目图纸，或要求我们停止后续商务联系。我们将在核实身份后，于 15 个工作日内为您处理完毕。"
+        ]
+      },
+      {
+        "title": "适用对象与政策更新",
+        "paragraphs": [
+          "本网站仅面向企业客户（B2B），不向未成年人提供服务。如因业务调整或法律法规变化需要修订本政策，我们将直接在本页发布更新版本，并同步更新顶部日期。"
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "heading": "页面不存在"
+  },
+  "language": {
+    "label": "语言",
+    "title": "选择语言",
+    "confirm": "确认"
+  },
+  "productDetail": {
+    "productCenter": "产品中心",
+    "breadcrumbAria": "面包屑导航",
+    "photoPending": "产品实拍图待补充 · 支持免费寄送实物样片查看外观与试贴",
+    "photoAltLead": "{{name}}（{{keySpec}}）精密模切定制实拍",
+    "photoAlt": "{{name}} {{group}} 模切定制实拍 {{n}}",
+    "prevPhoto": "上一张",
+    "nextPhoto": "下一张",
+    "switchPhoto": "切换到图 {{n}}",
+    "supplyModesLabel": "供应形态：",
+    "quickSpecsTitle": "核心参数速览",
+    "compatibleSubstratesLabel": "适用背胶基材（7 类基材中适用 {{count}} 类）",
+    "incompatibleSubstratesLabel": "不适用直贴基材（{{count}} 类 · 点击查看替代方案）",
+    "primerSubstratesLabel": "经硅胶处理剂预处理后推荐搭配（{{count}} 款 · 丙烯酸不可直贴）",
+    "applicableTapesLabel": "适用薄双面胶搭配（{{count}} 款，点击查看下方明细）",
+    "allCountLink": "全部 {{count}} 款 ↓",
+    "heroCtaButton": "发规格免费打样",
+    "quickNavAria": "详情页快捷导航",
+    "navHighlights": "工艺",
+    "navPitfalls": "避坑",
+    "navSubstrates": "适配基材",
+    "navAdhesives": "可选背胶",
+    "navCompare": "同系列",
+    "navCta": "打样",
+    "highlightsSectionLabel": "工艺与细节",
+    "surfaceEnergyTitle": "表面能与背胶 / 模切工程要点",
+    "dieCutFormsLabel": "模切与交付形态：",
+    "viewCapabilitiesLink": "查看厂内模切与复胶工艺",
+    "pitfallsSectionLabel": "选型避坑与对照",
+    "viewAltFallback": "查看推荐替代型号",
+    "matrixSectionLabel": "7 类基材适配对照",
+    "matrixHeading": "{{name}} 适用与不适用模切基材一览",
+    "matrixLead": "按表面能与基材耐油/耐温特性划分，第一行为适用复胶基材，第二行为不建议直贴基材及替代方案。",
+    "photoPendingShort": "实拍图待补充",
+    "badgeCompatible": "适用",
+    "badgeIncompatible": "不适用直贴",
+    "badgePrimerOk": "预处理后可配",
+    "compatibleGroupBadge": "适用 · {{count}} 类",
+    "compatibleGroupTitle": "可与 {{name}} 稳定复胶的基材",
+    "compatibleGroupHint": "点击卡片直达对应基材页查看无胶 / 单双面背胶规格",
+    "commonPlacementLabel": "常见应用：",
+    "viewSubstrateDetail": "查看 {{name}} 详情",
+    "incompatibleGroupBadge": "不适用直贴 · {{count}} 类",
+    "incompatibleGroupTitle": "不建议直接复配 {{name}} 的基材",
+    "incompatibleGroupHint": "因低表面能、渗胶或析油工况差异，建议按基材切换对应胶系",
+    "recommendedAltsLabel": "建议改配：",
+    "viewAllTapesForSubstrate": "查看 {{name}} 全部适用胶系",
+    "adhesivesSectionLabel": "可选背胶搭配",
+    "adhesivesTitlePrimer": "{{name}}经硅胶处理剂预处理后推荐背胶（{{count}} 款）",
+    "adhesivesTitleDirect": "{{name}}适用薄双面胶清单（{{count}} 款）",
+    "adhesivesLeadPrimer": "以下 {{count}} 款均须先对硅胶底面涂布硅胶专用处理剂再复胶；同时支持按需定制免底涂有机硅 AB 双面胶。",
+    "adhesivesLeadDirect": "以下为适用复胶的薄双面胶清单，点击任意卡片查看对应技术参数。",
+    "brandFilterAria": "按品牌筛选适用胶带",
+    "brandAll": "全部 ({{count}})",
+    "siliconeWarningTitle": "重要提醒：{{count}} 款常规丙烯酸薄双面胶均不可直贴未处理硅胶",
+    "siliconeWarningBodyPrefix": "硫化硅胶表面能仅 20–24 mN/m 且缓慢析出低分子硅氧烷，任何纯丙烯酸胶直贴极易成片掉落；此外 ",
+    "siliconeWarningBodyBold": "3M Primer 94 / K520 为塑胶与 EPDM 底涂，对硅胶无效",
+    "siliconeWarningBodySuffix": "，必须使用硅胶专用处理剂预处理或直接定制硅胶 AB 胶。",
+    "badgeNeedsSiliconePrimer": "需配硅胶处理剂",
+    "viewTapeTds": "查看 {{name}} 参数",
+    "paginationAria": "背胶列表分页",
+    "paginationSummary": "第 {{page}} / {{totalPages}} 页 · 共 {{total}} 款",
+    "paginationPage": "第 {{page}} 页",
+    "prevPage": "上一页",
+    "nextPage": "下一页",
+    "substratePaginationAria": "基材列表分页",
+    "substratePaginationSummary": "第 {{page}} / {{totalPages}} 页 · 共 {{total}} 类",
+    "copyWechat": "复制",
+    "copied": "已复制",
+    "tableScrollHint": "左右滑动查看完整参数",
+    "siblingsPaginationAria": "同系列型号分页",
+    "compareSectionLabel": "同系列对照与相近型号",
+    "compareFallbackTitle": "{{groupName}}相近型号切换",
+    "siblingsHeading": "同大类其他型号快速切换",
+    "ctaSectionLabel": "免费打样与工程咨询",
+    "ctaDefaultHeading": "获取 {{name}} 免费样品与模切报价",
+    "ctaDefaultSubtitle": "15 年深圳源头模切厂直供，发来图纸或目标粘接材质，工程师协助选型并安排免费打样。",
+    "ctaDefaultSteps": [
+      {
+        "title": "发送图纸或规格",
+        "detail": "CAD / DXF / PDF 图纸，或直接告知长宽厚、基材与温度工况。"
+      },
+      {
+        "title": "选胶确认与免费打样",
+        "detail": "按表面能与耐温边界核对方案，常规 1–3 天免费寄出实物样片。"
+      },
+      {
+        "title": "试贴通过后批量排产",
+        "detail": "支持整版半断排废、卷装与散片出货，提供出口报关及原产地证。"
+      }
+    ],
+    "ctaDirectFactory": "直连工厂工程与业务",
+    "ctaOpenContact": "打开联系方式 / 扫码加微信",
+    "ctaWechatLabel": "微信号",
+    "ctaPhoneLabel": "电话",
+    "ctaEmailLabel": "邮箱",
+    "ctaEmailSubject": "{{name}} 打样与报价咨询"
+  },
+  "guides": {
+    "eyebrow": "工程选型与对比指南",
+    "heading": "电子辅料与模切选型指南",
+    "intro": "由深圳市闽盛科技工程团队整理，涵盖热门双面胶型号对比、低表面能/硅胶粘接方案与模切防溢胶实务。",
+    "summary": "共 {{count}} 篇指南",
+    "readGuide": "阅读指南",
+    "readingTime": "约 {{minutes}} 分钟",
+    "updatedLabel": "更新于 {{date}}",
+    "verdictLabel": "01 / 快速结论",
+    "compareLabel": "02 / 核心参数对比",
+    "analysisLabel": "03 / 工程深度拆解",
+    "faqLabel": "04 / 选型常见问答",
+    "relatedProductsLabel": "05 / 涉及型号与基材",
+    "relatedProductsHeading": "本指南涉及的模切产品",
+    "moreGuidesHeading": "更多选型指南",
+    "ctaLabel": "免费对照试样",
+    "ctaButton": "申请对照试样与报价",
+    "backToGuides": "全部选型指南",
+    "productDetailSectionLabel": "相关工程选型指南",
+    "productDetailHeading": "涉及 {{name}} 的对比与工艺指南"
+  },
+  "applications": {
+    "eyebrow": "行业工况选型方案",
+    "heading": "核心电子与工业模切应用场景",
+    "intro": "按耐温边界、表面能特性、电气绝缘与户外耐候需求整理，直通各行业高频部位用胶与模切件规格。",
+    "summary": "共 {{count}} 大行业",
+    "exploreIndustry": "查看选型矩阵",
+    "productCount": "关联 {{count}} 款产品",
+    "backToApplications": "全部行业应用",
+    "boundariesLabel": "01 / 核心工况边界",
+    "matrixLabel": "02 / 部位与用材对照矩阵",
+    "pitfallsLabel": "03 / 选型常见踩坑",
+    "relatedProductsLabel": "04 / 涉及型号与材料",
+    "relatedProductsHeading": "本行业高频模切产品",
+    "relatedGuidesLabel": "05 / 相关选型对比指南",
+    "relatedGuidesHeading": "延伸工程对照与粘接工艺指南",
+    "faqLabel": "06 / 行业常见问答",
+    "otherApplicationsHeading": "浏览其他行业应用方案",
+    "ctaLabel": "免费对照打样",
+    "ctaButton": "申请行业样品与报价",
+    "ctaCapabilities": "查看厂内模切工艺",
+    "indexCtaLabel": "非标复合与定制",
+    "indexCtaHeading": "未找到您的细分工位？发来图纸直接配胶打样",
+    "indexCtaSubtitle": "告知耐温、绝缘耐压及两端贴合基材，工程师免费协助选胶并在 3–5 天内寄样。",
+    "productDetailSectionLabel": "行业应用场景",
+    "productDetailHeading": "{{name}} 适用的核心行业方案"
+  },
+  "categoryPage": {
+    "backToProducts": "全部产品中心",
+    "modelCount": "共 {{count}} 款",
+    "viewCategory": "品类选型与参数",
+    "highlightsHeading": "品类核心选型要点",
+    "modelsHeading": "该品类全部模切型号与材料",
+    "compareHeading": "关键工程参数速览对比",
+    "compareModel": "型号",
+    "compareBrand": "品牌 / 类别",
+    "compareKeySpec": "核心规格",
+    "compareDetails": "关键参数与典型用途",
+    "faqHeading": "品类选型与模切常见问题",
+    "relatedGuidesHeading": "相关工程选型对比指南",
+    "relatedAppsHeading": "相关行业应用方案",
+    "otherCategoriesHeading": "浏览其他产品品类",
+    "ctaTitle": "需要该品类的异形模切定制或窄幅分条？",
+    "ctaSubtitle": "发送 CAD/PDF 图纸或告知贴合基材，工程师免费选胶并在 3–5 天内安排免费试样。",
+    "ctaWhatsapp": "WhatsApp 联系工程",
+    "ctaContact": "申请免费样品与报价"
+  }
+}

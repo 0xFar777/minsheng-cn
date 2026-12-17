@@ -1,0 +1,310 @@
+import {
+  BookOpen,
+  ChevronDown,
+  Cpu,
+  Factory,
+  LayoutGrid,
+  Phone,
+  Shield,
+} from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Container } from "@/components/ui/container";
+import { Icon } from "@/components/ui/icon";
+import { getProductIds } from "@/content/products/catalog";
+import { getCompanyName, site } from "@/content/site/company";
+import {
+  footerCategoriesByLocale,
+  footerGuidesByLocale,
+  footerPopularProductsByLocale,
+} from "@/content/site/footer-links";
+import {
+  localeHtmlLang,
+  localeNativeName,
+  locales,
+  localizeHref,
+  unlocalizedPath,
+} from "@/i18n/config";
+import { useLocale } from "@/i18n";
+import { cn } from "@/utils/cn";
+
+const TOTAL_PRODUCTS = getProductIds().length;
+
+type FooterGroupKey = "categories" | "popular" | "guides";
+
+type FooterLinkSectionProps = {
+  groupKey: FooterGroupKey;
+  heading: string;
+  items: ReadonlyArray<{ href: string; label: string }>;
+  isOpen: boolean;
+  onToggle: (key: FooterGroupKey) => void;
+  twoColumnsMobile?: boolean;
+};
+
+function FooterLinkSection({
+  groupKey,
+  heading,
+  items,
+  isOpen,
+  onToggle,
+  twoColumnsMobile = false,
+}: FooterLinkSectionProps) {
+  const listId = `footer-group-${groupKey}`;
+
+  return (
+    <div className="border-b border-border md:border-b-0">
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={listId}
+        onClick={() => onToggle(groupKey)}
+        className="flex w-full items-center justify-between py-3 text-left text-xs font-semibold tracking-tight text-ink md:hidden"
+      >
+        <span className="inline-flex items-baseline gap-1.5">
+          <span>{heading}</span>
+          <span className="font-mono text-[11px] font-normal text-secondary">
+            ({items.length})
+          </span>
+        </span>
+        <Icon
+          icon={ChevronDown}
+          className={cn(
+            "h-4 w-4 text-secondary transition-transform duration-ui",
+            isOpen && "rotate-180 text-ink",
+          )}
+        />
+      </button>
+
+      <p className="hidden text-xs font-semibold tracking-tight text-ink md:block">
+        {heading}
+      </p>
+
+      <ul
+        id={listId}
+        className={cn(
+          "text-xs text-secondary md:mt-3 md:block md:space-y-1.5 md:pb-0",
+          isOpen
+            ? twoColumnsMobile
+              ? "grid grid-cols-2 gap-x-4 gap-y-2 pb-3.5"
+              : "space-y-2 pb-3.5"
+            : "hidden",
+        )}
+      >
+        {items.map((item) => (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              className="inline-block py-0.5 leading-5 transition-colors duration-ui hover:text-ink"
+            >
+              {item.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function Footer() {
+  const { t } = useTranslation("common");
+  const locale = useLocale();
+  const router = useRouter();
+  const [openGroups, setOpenGroups] = useState<Record<FooterGroupKey, boolean>>(
+    {
+      categories: false,
+      popular: false,
+      guides: false,
+    },
+  );
+
+  const asPath = (router.asPath || "/").split("#")[0].split("?")[0] || "/";
+  const barePath = router.pathname === "/404" ? "/" : unlocalizedPath(asPath);
+  const isProductDetail =
+    router.pathname === "/products/[slug]" ||
+    router.pathname === "/[locale]/products/[slug]";
+
+  const toggleGroup = (key: FooterGroupKey) => {
+    setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const categoryItems = footerCategoriesByLocale[locale].map((cat) => ({
+    href: localizeHref(locale, `/products/category/${cat.id}`),
+    label: cat.label,
+  }));
+  const popularItems = footerPopularProductsByLocale[locale].map((item) => ({
+    href: localizeHref(locale, `/products/${item.id}`),
+    label: item.label,
+  }));
+  const guideItems = footerGuidesByLocale[locale].map((guide) => ({
+    href: localizeHref(locale, `/guides/${guide.slug}`),
+    label: guide.label,
+  }));
+
+  return (
+    <footer className="mt-auto border-t border-border bg-muted">
+      <Container
+        wide
+        className={cn(
+          isProductDetail
+            ? "pt-6 pb-[calc(5.25rem+env(safe-area-inset-bottom))] sm:pt-8 lg:py-10"
+            : "py-6 sm:py-8 lg:py-10",
+        )}
+      >
+        <div className="flex flex-col md:grid md:grid-cols-2 md:gap-8 md:border-b md:border-border md:pb-8 lg:grid-cols-[1.2fr_1fr_1fr_1.15fr]">
+          {/* Column 1: Brand + Quick Navigation */}
+          <div className="space-y-2.5 border-b border-border pb-4 md:space-y-3 md:border-b-0 md:pb-0">
+            <Link
+              href={localizeHref(locale, "/")}
+              className="inline-flex items-center gap-2.5 text-ink hover:text-accent"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/mark.png"
+                alt=""
+                width={256}
+                height={256}
+                className="h-8 w-8 shrink-0 object-contain"
+              />
+              <span className="text-sm font-semibold tracking-tight">
+                {getCompanyName(locale)}
+              </span>
+            </Link>
+            <p className="text-xs leading-5 text-secondary">
+              {t("site.slogan")}
+            </p>
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-2 pt-1 text-xs text-secondary lg:grid-cols-1 lg:gap-y-1.5">
+              <li>
+                <Link
+                  href={localizeHref(locale, "/products")}
+                  className="inline-flex items-center gap-1.5 hover:text-ink"
+                >
+                  <Icon
+                    icon={LayoutGrid}
+                    className="h-3.5 w-3.5 shrink-0 text-accent"
+                  />
+                  <span>
+                    {t("footer.allProducts", { count: TOTAL_PRODUCTS })}
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={localizeHref(locale, "/guides")}
+                  className="inline-flex items-center gap-1.5 hover:text-ink"
+                >
+                  <Icon
+                    icon={BookOpen}
+                    className="h-3.5 w-3.5 shrink-0 text-accent"
+                  />
+                  <span>{t("footer.allGuides")}</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={localizeHref(locale, "/capabilities")}
+                  className="inline-flex items-center gap-1.5 hover:text-ink"
+                >
+                  <Icon
+                    icon={Factory}
+                    className="h-3.5 w-3.5 shrink-0 text-accent"
+                  />
+                  <span>{t("footer.factory")}</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={localizeHref(locale, "/applications")}
+                  className="inline-flex items-center gap-1.5 hover:text-ink"
+                >
+                  <Icon
+                    icon={Cpu}
+                    className="h-3.5 w-3.5 shrink-0 text-accent"
+                  />
+                  <span>{t("footer.allApplications")}</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={localizeHref(locale, "/contact")}
+                  className="inline-flex items-center gap-1.5 hover:text-ink"
+                >
+                  <Icon
+                    icon={Phone}
+                    className="h-3.5 w-3.5 shrink-0 text-accent"
+                  />
+                  <span>{t("footer.contact")}</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <FooterLinkSection
+            groupKey="categories"
+            heading={t("footer.categoriesHeading")}
+            items={categoryItems}
+            isOpen={openGroups.categories}
+            onToggle={toggleGroup}
+            twoColumnsMobile
+          />
+
+          <FooterLinkSection
+            groupKey="popular"
+            heading={t("footer.popularHeading")}
+            items={popularItems}
+            isOpen={openGroups.popular}
+            onToggle={toggleGroup}
+            twoColumnsMobile
+          />
+
+          <FooterLinkSection
+            groupKey="guides"
+            heading={t("footer.guidesHeading")}
+            items={guideItems}
+            isOpen={openGroups.guides}
+            onToggle={toggleGroup}
+          />
+        </div>
+
+        {/* Bottom Copyright + Privacy + Language Switcher */}
+        <div className="flex flex-col items-center gap-3 pt-5 text-center text-xs text-secondary md:flex-row md:items-center md:justify-between md:pt-6 md:text-left">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 md:justify-start">
+            <p>
+              © {site.copyrightYear} {getCompanyName(locale)}
+            </p>
+            <Link
+              href={localizeHref(locale, "/privacy")}
+              className="inline-flex items-center gap-1.5 hover:text-ink"
+            >
+              <Icon icon={Shield} className="h-3.5 w-3.5" />
+              {t("footer.privacy")}
+            </Link>
+          </div>
+          <nav
+            aria-label={t("language.label")}
+            className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 md:justify-end"
+          >
+            {locales.map((item) => {
+              const active = item === locale;
+              return (
+                <Link
+                  key={item}
+                  href={localizeHref(item, barePath)}
+                  hrefLang={localeHtmlLang(item)}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "transition-colors duration-ui hover:text-ink",
+                    active && "font-medium text-ink",
+                  )}
+                >
+                  {localeNativeName[item]}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      </Container>
+    </footer>
+  );
+}

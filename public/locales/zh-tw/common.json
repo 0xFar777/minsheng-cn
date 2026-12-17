@@ -1,0 +1,409 @@
+{
+  "site": {
+    "slogan": "模切客製 · 工廠直營",
+    "heroTitle": "專業模切\n各類電子輔料"
+  },
+  "nav": {
+    "home": "首頁",
+    "products": "產品",
+    "guides": "選型指南",
+    "manufacturing": "工廠實力",
+    "applications": "行業應用",
+    "contact": "聯絡我們",
+    "openMenu": "開啟選單",
+    "closeMenu": "關閉選單",
+    "main": "主導覽",
+    "mobile": "行動導覽",
+    "skip": "跳至主要內容"
+  },
+  "hero": {
+    "location": "15年深圳源頭工廠 · 大灣區電子供應鏈直供",
+    "mobileHighlights": [
+      "深圳寶安源頭廠",
+      "廠內全工序閉環",
+      "樣品免費"
+    ],
+    "expandIntro": "展開完整公司介紹",
+    "collapseIntro": "收起介紹",
+    "introLead": "深圳市閩盛科技有限公司深耕電子輔料精密模切 15 年，立足深圳寶安電子製造核心區，主營 EVA 背膠泡棉、PE-1600T 泡棉膠、矽膠腳墊、3M VHB 與 9448A 雙面膠、導熱雙面膠、奈米圓點膠、磁鐵膠貼、彩盒膠貼、美紋膠貼、PET 高溫膠帶與保護膜、青稞紙絕緣墊片及吸油棉等全系列模切件，並支援來圖來樣異形客製，廣泛應用於電子、PCB、電池、磁鐵、銘板標牌及周邊配件的黏接固定、緩衝減震、導熱絕緣、防滑與表面保護。",
+    "introDetail": "依託深圳原廠膠材與珠三角成熟供應鏈，從母捲直採到廠內分條、貼合、模切、裁切與品檢全程自主完成，省去中間貿易與外發周轉，把真正的源頭價格優勢與快速交期直接回饋給客戶。10 台精密設備、5 條自動化產線、日產 80 萬件，提供圖面或樣品即可評估。",
+    "explore": "查看全部產品",
+    "sampleCta": "提供規格免費打樣",
+    "capability": "工廠實力",
+    "metrics": [
+      {
+        "value": "10台",
+        "label": "精密加工設備"
+      },
+      {
+        "value": "5條",
+        "label": "自動化生產線"
+      },
+      {
+        "value": "80萬件",
+        "label": "日產能 · 工廠直供"
+      }
+    ],
+    "factoryBadge": "公司廠房",
+    "factoryTitle": "深圳市閩盛科技有限公司",
+    "factoryAlt": "深圳市閩盛科技有限公司接待處與廠房入口實景",
+    "hotBadge": "熱賣",
+    "gridNote": "自有廠房 + 5 款熱賣模切實拍 · 點擊查看詳情",
+    "gridAll": "全部 {{count}} 款產品"
+  },
+  "productsSection": {
+    "eyebrow": "01 / 產品",
+    "kicker": "主推產品",
+    "heading": "精選模切產品實拍",
+    "intro": "16 款現貨實拍主推模切產品，點擊卡片查看參數與詳情。",
+    "viewAll": "查看全部 {{count}} 款產品",
+    "photo": "第 {{n}} 張",
+    "prev": "上一張",
+    "next": "下一張",
+    "pages": "圖片分頁",
+    "close": "關閉"
+  },
+  "productsPage": {
+    "heading": "全部模切產品目錄",
+    "intro": "依大類完整列出全系列膠帶與模切材料，點擊任意產品卡片即可查看技術參數、適用基材與客製方案。",
+    "summary": "共 {{groups}} 大類 · {{total}} 款產品"
+  },
+  "workshop": {
+    "eyebrow": "02 / 工廠",
+    "kicker": "工廠實力",
+    "heading": "把製造現場，變成看得見的交付能力",
+    "intro": "自有模切車間、自動化機台與原廠大捲庫存，從打樣到量產出貨全程直供。",
+    "stats": [
+      {
+        "value": "10",
+        "unit": "台",
+        "label": "設備"
+      },
+      {
+        "value": "5",
+        "unit": "條",
+        "label": "生產線"
+      },
+      {
+        "value": "80萬",
+        "unit": "件",
+        "label": "日產能",
+        "note": "高度自動化"
+      }
+    ],
+    "viewCapabilities": "檢視完整模切工藝與交付能力",
+    "photos": "現場實拍",
+    "groups": {
+      "overview": "廠區與車間",
+      "line": "產線與機台",
+      "pack": "品檢包裝與出貨",
+      "warehouse": "原材與倉儲庫存"
+    },
+    "groupDescs": {
+      "overview": "實景廠區、潔淨模切車間與客製刀模庫",
+      "line": "全自動模切、多軸貼合與精密收放捲設備",
+      "pack": "逐批抽檢點數、熱縮膜封裝與貼標裝箱出貨",
+      "warehouse": "3M 等品牌原裝大捲母料與規格化常備庫存"
+    },
+    "captions": {
+      "overview1": "廠區大門實景",
+      "overview2": "廠房 A 潔淨模切車間",
+      "overview3": "廠房 B 多機台生產區",
+      "overview4": "客製刀模存放區",
+      "line1": "泡棉捲料全自動模切線",
+      "line2": "雙工位貼合模切產線",
+      "line3": "高精度自動化模切機台",
+      "line4": "多軸貼合收放捲機台",
+      "pack1": "品檢點數與包裝作業台",
+      "pack2": "模切排廢片材整理台",
+      "pack3": "3M VHB 模切成品熱縮封裝",
+      "pack4": "貼標裝箱待出貨區",
+      "warehouse1": "3M 原裝大捲原材料",
+      "warehouse2": "整棧背膠母捲備料區",
+      "warehouse3": "按規格分類成品貨架",
+      "warehouse4": "棧板原箱規範倉儲區"
+    }
+  },
+  "contact": {
+    "eyebrow": "03 / 聯絡",
+    "heading": "聯絡我們，按規格客製",
+    "intro": "說明材料、尺寸與數量，快速為您報價。",
+    "viewFullContact": "前往完整聯絡與免費打樣政策頁",
+    "wechat": "微信",
+    "phone": "手機",
+    "email": "電子信箱",
+    "whatsapp": "WhatsApp",
+    "address": "地址",
+    "map": "工廠位置",
+    "openMap": "在 OpenStreetMap 中開啟",
+    "copy": "複製",
+    "copied": "已複製",
+    "process": "客製流程",
+    "steps": [
+      {
+        "title": "聯絡諮詢",
+        "detail": "說明材料、尺寸與數量。"
+      },
+      {
+        "title": "來圖來樣",
+        "detail": "提供圖檔或實物樣品。"
+      },
+      {
+        "title": "工廠報價",
+        "detail": "依規格與數量報價。"
+      },
+      {
+        "title": "免費打樣",
+        "detail": "樣品本身不收費，國際運費由貴司負擔。"
+      },
+      {
+        "title": "寄樣確認",
+        "detail": "寄出樣品，核對尺寸與黏貼效果。"
+      },
+      {
+        "title": "正式下單",
+        "detail": "樣品確認無誤後下單。"
+      },
+      {
+        "title": "量產製造",
+        "detail": "依確認樣品安排生產。"
+      },
+      {
+        "title": "出貨驗收",
+        "detail": "完工出貨，到貨驗收。"
+      }
+    ]
+  },
+  "footer": {
+    "privacy": "隱私政策",
+    "categoriesHeading": "8 大產品品類",
+    "popularHeading": "熱門選型型號",
+    "guidesHeading": "工程選型指南",
+    "allProducts": "全部 {{count}} 款產品目錄",
+    "allGuides": "全部選型與對比指南",
+    "factory": "工廠實景與產線",
+    "allApplications": "行業應用方案",
+    "contact": "免費打樣與聯絡"
+  },
+  "privacy": {
+    "heading": "隱私政策",
+    "updated": "最後更新：2026年12月11日",
+    "intro": "{{company}}（下稱「我們」）高度重視您的隱私與商業資訊安全。本政策旨在說明您造訪本網站及與我們進行業務溝通時，我們如何收集、使用及保護相關資訊。",
+    "contactHeading": "聯絡我們",
+    "companyLabel": "公司名稱",
+    "sections": [
+      {
+        "title": "資訊收集範圍",
+        "paragraphs": [
+          "本網站為企業展示網站，不提供帳號註冊，不設線上表單，亦不使用廣告 Cookie。在您瀏覽本網站期間，託管伺服器或網路服務商可能會自動記錄基礎技術日誌（包括 IP 位址、瀏覽器類型、存取時間及瀏覽頁面），此類日誌僅用於保障網站安全與穩定運作。",
+          "當您透過電子郵件、電話、微信或 WhatsApp 與我們聯絡時，我們僅接收您主動提供的商務聯絡資訊（如姓名、公司名稱、聯絡方式及收樣地址）以及您提供的產品規格、圖檔或樣品資料。"
+        ]
+      },
+      {
+        "title": "資訊使用與圖檔保密",
+        "paragraphs": [
+          "您提供的資訊僅用於回覆業務諮詢、進行工藝評估、提供報價、安排免費打樣（國際運費由買方負擔）與寄送、履行訂單及提供售後服務。我們絕不出售、出租您的資訊，亦不會向您發送無關的行銷推廣內容。",
+          "您提交的 CAD/PDF 圖檔、尺寸參數及實物樣品僅限廠內工程評估、打樣與生產使用，我們將嚴格保密，絕不向無關第三方揭露。"
+        ]
+      },
+      {
+        "title": "第三方服務說明",
+        "paragraphs": [
+          "本網站「聯絡我們」頁面使用 OpenFreeMap 展示工廠位置，地圖資料來自 OpenStreetMap；繁體中文頁面的標註標題與地址以繁體中文顯示。載入地圖時，瀏覽器會向 OpenFreeMap 請求地圖圖塊（不支援 WebGL2 的瀏覽器會改向 OpenStreetMap 請求平面圖塊）；在 OpenStreetMap 中開啟該位置時，會開啟 openstreetmap.org。上述圖塊請求均不使用 Cookie。您透過微信、WhatsApp 或電子郵件與我們溝通時，通訊資料同樣適用對應服務平台的隱私規則。",
+          "國際站 https://minsheng.io 使用 Microsoft Clarity 了解訪客如何瀏覽頁面，包括造訪了哪些頁面、點擊與捲動。Clarity 可能在瀏覽器中保存一個第一方分析 Cookie。輸入框中的文字會被遮蓋，我們不會把姓名、電子郵件或電話發給 Clarity。該服務適用微軟的隱私條款。"
+        ]
+      },
+      {
+        "title": "資訊儲存與安全保護",
+        "paragraphs": [
+          "我們僅在完成商務溝通、打樣與訂單履約所必需的期限內，以及法律法規規定的期限內保留您的聯絡資料與專案檔案，並採取合理的技術與管理措施防止資訊遭受未經授權的存取、洩漏或毀損。超出上述期限後，我們將及時刪除或作匿名化處理。"
+        ]
+      },
+      {
+        "title": "您的權利",
+        "paragraphs": [
+          "您可隨時透過下方聯絡方式與我們聯絡，要求查閱、更正或刪除您提供的個人聯絡資訊與專案圖檔，或要求我們停止後續商務聯絡。我們將在核實身分後，於 15 個工作日內為您處理完畢。"
+        ]
+      },
+      {
+        "title": "適用對象與政策更新",
+        "paragraphs": [
+          "本網站僅面向企業客戶（B2B），不向未成年人提供服務。如因業務調整或法律法規變化需要修訂本政策，我們將直接在本頁發布更新版本，並同步更新頂部日期。"
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "heading": "找不到頁面"
+  },
+  "language": {
+    "label": "語言",
+    "title": "選擇語言",
+    "confirm": "確認"
+  },
+  "productDetail": {
+    "productCenter": "產品中心",
+    "breadcrumbAria": "導覽路徑",
+    "photoPending": "產品實拍圖待補充 · 支援免費寄送實體樣片檢視外觀與試貼",
+    "photoAltLead": "{{name}}（{{keySpec}}）精密模切客製實拍",
+    "photoAlt": "{{name}} {{group}} 模切客製實拍 {{n}}",
+    "prevPhoto": "上一張",
+    "nextPhoto": "下一張",
+    "switchPhoto": "切換到圖 {{n}}",
+    "supplyModesLabel": "供應型態：",
+    "quickSpecsTitle": "核心參數速覽",
+    "compatibleSubstratesLabel": "適用背膠基材（7 類基材中適用 {{count}} 類）",
+    "incompatibleSubstratesLabel": "不適用直貼基材（{{count}} 類 · 點擊查看替代方案）",
+    "primerSubstratesLabel": "經矽膠處理劑預處理後推薦搭配（{{count}} 款 · 壓克力不可直貼）",
+    "applicableTapesLabel": "適用薄雙面膠搭配（{{count}} 款，點擊查看下方明細）",
+    "allCountLink": "全部 {{count}} 款 ↓",
+    "heroCtaButton": "發規格免費打樣",
+    "quickNavAria": "詳情頁快速導覽",
+    "navHighlights": "製程",
+    "navPitfalls": "避坑",
+    "navSubstrates": "適配基材",
+    "navAdhesives": "可選背膠",
+    "navCompare": "同系列",
+    "navCta": "打樣",
+    "highlightsSectionLabel": "製程與細節",
+    "surfaceEnergyTitle": "表面能與背膠 / 模切工程要點",
+    "dieCutFormsLabel": "模切與交付型態：",
+    "viewCapabilitiesLink": "檢視廠內模切與背膠工藝",
+    "pitfallsSectionLabel": "選型避坑與對照",
+    "viewAltFallback": "查看推薦替代型號",
+    "matrixSectionLabel": "7 類基材適配對照",
+    "matrixHeading": "{{name}} 適用與不適用模切基材一覽",
+    "matrixLead": "依表面能與基材耐油/耐溫特性劃分，第一行為適用背膠基材，第二行為不建議直貼基材及替代方案。",
+    "photoPendingShort": "實拍圖待補充",
+    "badgeCompatible": "適用",
+    "badgeIncompatible": "不適用直貼",
+    "badgePrimerOk": "預處理後可配",
+    "compatibleGroupBadge": "適用 · {{count}} 類",
+    "compatibleGroupTitle": "可與 {{name}} 穩定貼合背膠的基材",
+    "compatibleGroupHint": "點擊卡片直達對應基材頁查看無膠 / 單雙面背膠規格",
+    "commonPlacementLabel": "常見應用：",
+    "viewSubstrateDetail": "查看 {{name}} 詳情",
+    "incompatibleGroupBadge": "不適用直貼 · {{count}} 類",
+    "incompatibleGroupTitle": "不建議直接複配 {{name}} 的基材",
+    "incompatibleGroupHint": "因低表面能、滲膠或析油工況差異，建議按基材切換對應膠系",
+    "recommendedAltsLabel": "建議改配：",
+    "viewAllTapesForSubstrate": "查看 {{name}} 全部適用膠系",
+    "adhesivesSectionLabel": "可選背膠搭配",
+    "adhesivesTitlePrimer": "{{name}}經矽膠處理劑預處理後推薦背膠（{{count}} 款）",
+    "adhesivesTitleDirect": "{{name}}適用薄雙面膠清單（{{count}} 款）",
+    "adhesivesLeadPrimer": "以下 {{count}} 款均須先對矽膠底面塗佈矽膠專用處理劑再貼合背膠；同時支援按需客製免底塗矽膠 AB 雙面膠。",
+    "adhesivesLeadDirect": "以下為適用背膠的薄雙面膠清單，點擊任意卡片查看對應技術參數。",
+    "brandFilterAria": "按品牌篩選適用膠帶",
+    "brandAll": "全部 ({{count}})",
+    "siliconeWarningTitle": "重要提醒：{{count}} 款常規壓克力薄雙面膠均不可直貼未處理矽膠",
+    "siliconeWarningBodyPrefix": "硫化矽膠表面能僅 20–24 mN/m 且緩慢析出低分子矽氧烷，任何純壓克力膠直貼極易整片脫落；此外 ",
+    "siliconeWarningBodyBold": "3M Primer 94 / K520 為塑膠與 EPDM 底塗劑，對矽膠無效",
+    "siliconeWarningBodySuffix": "，必須使用矽膠專用處理劑預處理或直接客製矽膠 AB 膠。",
+    "badgeNeedsSiliconePrimer": "需配矽膠處理劑",
+    "viewTapeTds": "查看 {{name}} 參數",
+    "paginationAria": "背膠清單分頁",
+    "paginationSummary": "第 {{page}} / {{totalPages}} 頁 · 共 {{total}} 款",
+    "paginationPage": "第 {{page}} 頁",
+    "prevPage": "上一頁",
+    "nextPage": "下一頁",
+    "substratePaginationAria": "基材清單分頁",
+    "substratePaginationSummary": "第 {{page}} / {{totalPages}} 頁 · 共 {{total}} 類",
+    "copyWechat": "複製",
+    "copied": "已複製",
+    "tableScrollHint": "左右滑動查看完整參數",
+    "siblingsPaginationAria": "同系列型號分頁",
+    "compareSectionLabel": "同系列對照與相近型號",
+    "compareFallbackTitle": "{{groupName}}相近型號切換",
+    "siblingsHeading": "同大類其他型號快速切換",
+    "ctaSectionLabel": "免費打樣與工程諮詢",
+    "ctaDefaultHeading": "索取 {{name}} 免費樣品與模切報價",
+    "ctaDefaultSubtitle": "15 年深圳源頭模切廠直供，提供圖面或目標貼合材質，工程師協助選型並安排免費打樣。",
+    "ctaDefaultSteps": [
+      {
+        "title": "提供圖面或規格",
+        "detail": "支援 CAD / DXF / PDF 圖檔，或直接告知長寬厚、基材與耐溫工況。"
+      },
+      {
+        "title": "選膠確認與免費打樣",
+        "detail": "依表面能與耐溫邊界核對方案，常規 1–3 天免費寄出實體樣片。"
+      },
+      {
+        "title": "試貼通過後批量排產",
+        "detail": "支援整版半斷排廢、捲裝與散片出貨，提供出口報關及產地證明。"
+      }
+    ],
+    "ctaDirectFactory": "直連工廠工程與業務",
+    "ctaOpenContact": "開啟聯絡方式 / 掃碼加微信",
+    "ctaWechatLabel": "微信號",
+    "ctaPhoneLabel": "電話",
+    "ctaEmailLabel": "信箱",
+    "ctaEmailSubject": "{{name}} 打樣與報價諮詢"
+  },
+  "guides": {
+    "eyebrow": "工程選型與對比指南",
+    "heading": "電子輔料與模切選型指南",
+    "intro": "由深圳市閩盛科技工程團隊整理，涵蓋熱門雙面膠型號比較、低表面能/矽膠黏著方案與模切防溢膠實務。",
+    "summary": "共 {{count}} 篇指南",
+    "readGuide": "閱讀指南",
+    "readingTime": "約 {{minutes}} 分鐘",
+    "updatedLabel": "更新於 {{date}}",
+    "verdictLabel": "01 / 快速結論",
+    "compareLabel": "02 / 核心參數比較",
+    "analysisLabel": "03 / 工程深度拆解",
+    "faqLabel": "04 / 選型常見問答",
+    "relatedProductsLabel": "05 / 涉及型號與基材",
+    "relatedProductsHeading": "本指南涉及的模切產品",
+    "moreGuidesHeading": "更多選型指南",
+    "ctaLabel": "免費對照試樣",
+    "ctaButton": "申請對照試樣與報價",
+    "backToGuides": "全部選型指南",
+    "productDetailSectionLabel": "相關工程選型指南",
+    "productDetailHeading": "涉及 {{name}} 的比較與工藝指南"
+  },
+  "applications": {
+    "eyebrow": "行業工況選型方案",
+    "heading": "核心電子與工業模切應用場景",
+    "intro": "依耐溫邊界、表面能特性、電氣絕緣與戶外耐候需求整理，直通各行業高頻工位用膠與模切件規格。",
+    "summary": "共 {{count}} 大行業",
+    "exploreIndustry": "查看選型矩陣",
+    "productCount": "關聯 {{count}} 款產品",
+    "backToApplications": "全部行業應用",
+    "boundariesLabel": "01 / 核心工況邊界",
+    "matrixLabel": "02 / 部位與用材對照矩陣",
+    "pitfallsLabel": "03 / 選型常見踩坑",
+    "relatedProductsLabel": "04 / 涉及型號與材料",
+    "relatedProductsHeading": "本行業高頻模切產品",
+    "relatedGuidesLabel": "05 / 相關選型比較指南",
+    "relatedGuidesHeading": "延伸工程對照與黏著工藝指南",
+    "faqLabel": "06 / 行業常見問答",
+    "otherApplicationsHeading": "瀏覽其他行業應用方案",
+    "ctaLabel": "免費對照打樣",
+    "ctaButton": "申請行業樣品與報價",
+    "ctaCapabilities": "查看廠內模切工藝",
+    "indexCtaLabel": "非標複合與客製",
+    "indexCtaHeading": "未找到您的細分工位？傳送圖檔直接配膠打樣",
+    "indexCtaSubtitle": "告知耐溫、絕緣耐壓及兩端貼合基材，工程師免費協助選膠並於 3–5 天內寄樣。",
+    "productDetailSectionLabel": "行業應用場景",
+    "productDetailHeading": "{{name}} 適用的核心行業方案"
+  },
+  "categoryPage": {
+    "backToProducts": "全部產品中心",
+    "modelCount": "共 {{count}} 款",
+    "viewCategory": "品類選型與參數",
+    "highlightsHeading": "品類核心選型要點",
+    "modelsHeading": "該品類全部模切型號與材料",
+    "compareHeading": "關鍵工程參數速覽比較",
+    "compareModel": "型號",
+    "compareBrand": "品牌 / 類別",
+    "compareKeySpec": "核心規格",
+    "compareDetails": "關鍵參數與典型用途",
+    "faqHeading": "品類選型與模切常見問題",
+    "relatedGuidesHeading": "相關工程選型比較指南",
+    "relatedAppsHeading": "相關行業應用方案",
+    "otherCategoriesHeading": "瀏覽其他產品品類",
+    "ctaTitle": "需要該品類的異形模切客製或窄幅分條？",
+    "ctaSubtitle": "傳送 CAD/PDF 圖檔或告知貼合基材，工程師免費配膠並於 3–5 天內安排免費試樣。",
+    "ctaWhatsapp": "WhatsApp 聯絡工程",
+    "ctaContact": "申請免費樣品與報價"
+  }
+}

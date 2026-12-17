@@ -1,0 +1,10 @@
+node_modules
+.next
+public/maplibre-gl-worker.mjs
+out
+.DS_Store
+*.tsbuildinfo
+.env
+.env.*
+public/media/**/*.webm
+public/media/**/*.mov

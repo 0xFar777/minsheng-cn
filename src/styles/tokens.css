@@ -1,0 +1,26 @@
+:root {
+  --color-bg-rgb: 255 255 255;
+  --color-bg-muted-rgb: 246 247 249;
+  --color-bg-elevated-rgb: 251 251 252;
+  --color-text-rgb: 42 49 64;
+  --color-text-secondary-rgb: 107 114 128;
+  --color-accent-rgb: 94 106 210;
+  --color-accent-hover-rgb: 79 91 196;
+  --color-accent-soft-rgb: 238 240 255;
+
+  --color-bg: rgb(var(--color-bg-rgb));
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-hover: rgba(0, 0, 0, 0.14);
+  --color-text: rgb(var(--color-text-rgb));
+  --color-accent: rgb(var(--color-accent-rgb));
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-card:
+    0 1px 2px rgba(15, 20, 25, 0.04), 0 12px 32px rgba(15, 20, 25, 0.07);
+  --shadow-float: 0 24px 80px rgba(61, 66, 92, 0.14);
+  --header-blur: 12px;
+  --section-y: clamp(4rem, 8vw, 7rem);
+  --container: 70rem;
+  --matrix: 80rem;
+}

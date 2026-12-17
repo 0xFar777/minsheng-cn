@@ -1,0 +1,716 @@
+import Head from "next/head";
+import { brandNameByLocale, shortBrandByLocale } from "@/content/site/seo";
+import {
+  factoryMapUrl,
+  getCompanyAddress,
+  getCompanyName,
+  site,
+} from "@/content/site/company";
+import { env } from "@/env.mjs";
+import {
+  defaultLocale,
+  localeHtmlLang,
+  localeOpenGraph,
+  locales,
+  localizeHref,
+  unlocalizedPath,
+  type Locale,
+} from "@/i18n/config";
+import { useLocale } from "@/i18n";
+import type {
+  LocalizedProduct,
+  LocalizedProductGroup,
+  ProductDetail,
+} from "@/types/product";
+import { mediaUrl } from "@/utils/media-url";
+
+const DEFAULT_OG_IMAGE = "/media/og-default.jpg";
+const DEFAULT_OG_IMAGE_WIDTH = 1200;
+const DEFAULT_OG_IMAGE_HEIGHT = 630;
+
+type JsonLdBlock = Record<string, unknown>;
+
+type PageMetaProps = {
+  title: string;
+  description?: string;
+  path?: string;
+  image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  ogType?: "website" | "article";
+  jsonLd?: JsonLdBlock | Array<JsonLdBlock | undefined>;
+  index?: boolean;
+};
+
+function normalizeOrigin(value?: string): string | undefined {
+  const origin = value?.replace(/\/+$/, "");
+  return origin || undefined;
+}
+
+function configuredOrigin(): string | undefined {
+  return normalizeOrigin(env.NEXT_PUBLIC_SITE_URL);
+}
+
+function descriptionLimit(locale: Locale): number {
+  return locale === "zh" || locale === "zh-tw" ? 110 : 155;
+}
+
+function trimTrailingPunctuation(text: string): string {
+  return text.replace(/[\s,.;:、，。；：-]+$/, "");
+}
+
+function clip(text: string, locale: Locale): string {
+  const flat = text.replace(/\s+/g, " ").trim();
+  const max = descriptionLimit(locale);
+  if (flat.length <= max) {
+    return flat;
+  }
+  const sliced = flat.slice(0, max - 1);
+  if (locale === "en" || locale === "vi" || locale === "th") {
+    const lastSpace = sliced.lastIndexOf(" ");
+    if (lastSpace > Math.floor((max - 1) * 0.7)) {
+      return `${trimTrailingPunctuation(sliced.slice(0, lastSpace))}…`;
+    }
+  }
+  return `${trimTrailingPunctuation(sliced)}…`;
+}
+
+function absoluteMediaUrl(path: string, origin?: string): string | undefined {
+  const resolved = mediaUrl(path);
+  if (/^https?:\/\//i.test(resolved)) {
+    return resolved;
+  }
+  if (!origin) {
+    return undefined;
+  }
+  return `${origin}${resolved.startsWith("/") ? resolved : `/${resolved}`}`;
+}
+
+export function pageTitle(label: string, locale: Locale): string {
+  const sep = locale === "zh" || locale === "zh-tw" ? " - " : " | ";
+  return `${label}${sep}${shortBrandByLocale[locale]}`;
+}
+
+export function organizationJsonLd(
+  description?: string,
+  locale?: Locale,
+): JsonLdBlock {
+  const origin = configuredOrigin();
+  const resolvedLocale: Locale = locale ?? "en";
+  const localizedName = getCompanyName(resolvedLocale);
+  const localizedAddress = getCompanyAddress(resolvedLocale);
+  const registeredName = site.companyNames.zh;
+  const usesEnglishLegalName =
+    resolvedLocale !== "zh" && resolvedLocale !== "zh-tw";
+  const address: Record<string, string> = {
+    "@type": "PostalAddress",
+    addressLocality: "Shenzhen",
+    addressRegion: "Guangdong",
+    addressCountry: "CN",
+  };
+  if (localizedAddress) {
+    address.streetAddress = localizedAddress;
+  }
+
+  const data: JsonLdBlock = {
+    "@context": "https://schema.org",
+    "@type": ["Organization", "LocalBusiness"],
+    name: localizedName,
+    legalName: usesEnglishLegalName ? localizedName : registeredName,
+    alternateName: usesEnglishLegalName ? registeredName : site.companyNames.en,
+    address,
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: site.geo.latitude,
+      longitude: site.geo.longitude,
+    },
+    hasMap: factoryMapUrl(),
+  };
+  if (origin) {
+    data["@id"] = `${origin}/#organization`;
+    data.url = `${origin}/`;
+    data.logo = `${origin}/mark.png`;
+    data.image = absoluteMediaUrl(DEFAULT_OG_IMAGE, origin);
+  }
+  const sameAs = site.sameAs
+    .map((url) => url.trim())
+    .filter((url) => /^https?:\/\//i.test(url));
+  if (sameAs.length > 0) {
+    data.sameAs = sameAs;
+  }
+  if (description) {
+    data.description = description;
+  }
+  if (site.contact.phones[0]) {
+    data.telephone = site.contact.phones[0];
+  }
+  if (site.contact.email) {
+    data.email = site.contact.email;
+  }
+  if (site.contact.phones.length > 0) {
+    data.contactPoint = site.contact.phones.map((telephone) => ({
+      "@type": "ContactPoint",
+      telephone,
+      contactType: "sales",
+      availableLanguage: ["zh-CN", "zh-TW", "en", "vi", "th"],
+    }));
+  }
+  return data;
+}
+
+export function websiteJsonLd(
+  name: string,
+  description?: string,
+  inLanguage?: string,
+  path = "/",
+): JsonLdBlock | undefined {
+  const origin = configuredOrigin();
+  if (!origin) {
+    return undefined;
+  }
+  const data: JsonLdBlock = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name,
+    url: `${origin}${path}`,
+  };
+  if (description) {
+    data.description = description;
+  }
+  if (inLanguage) {
+    data.inLanguage = inLanguage;
+  }
+  return data;
+}
+
+export function breadcrumbJsonLd(
+  items: ReadonlyArray<{ name: string; path: string }>,
+): JsonLdBlock | undefined {
+  const origin = configuredOrigin();
+  if (!origin || items.length === 0) {
+    return undefined;
+  }
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: `${origin}${item.path}`,
+    })),
+  };
+}
+
+export function itemListJsonLd(
+  name: string,
+  items: ReadonlyArray<{ name: string; path: string; image?: string }>,
+): JsonLdBlock | undefined {
+  const origin = configuredOrigin();
+  if (!origin || items.length === 0) {
+    return undefined;
+  }
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, idx) => {
+      const entry: JsonLdBlock = {
+        "@type": "ListItem",
+        position: idx + 1,
+        name: item.name,
+        url: `${origin}${item.path}`,
+      };
+      const imageUrl = item.image
+        ? absoluteMediaUrl(item.image, origin)
+        : undefined;
+      if (imageUrl) {
+        entry.image = imageUrl;
+      }
+      return entry;
+    }),
+  };
+}
+
+export function faqJsonLd(
+  items: ReadonlyArray<{ question: string; answer: string }>,
+): JsonLdBlock | undefined {
+  if (items.length === 0) {
+    return undefined;
+  }
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function collectionPageJsonLd({
+  name,
+  description,
+  path,
+  locale,
+  items,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  locale: Locale;
+  items: ReadonlyArray<{ name: string; path: string; image?: string }>;
+}): JsonLdBlock | undefined {
+  const origin = configuredOrigin();
+  if (!origin) {
+    return undefined;
+  }
+  const canonicalPath = localizeHref(
+    locale,
+    unlocalizedPath(path.split("#")[0] || "/"),
+  );
+  const canonicalUrl = `${origin}${canonicalPath}`;
+
+  const data: JsonLdBlock = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${canonicalUrl}#collection`,
+    name,
+    description,
+    url: canonicalUrl,
+    inLanguage: localeHtmlLang(locale),
+  };
+
+  if (items.length > 0) {
+    data.mainEntity = {
+      "@type": "ItemList",
+      numberOfItems: items.length,
+      itemListElement: items.map((item, idx) => {
+        const entry: JsonLdBlock = {
+          "@type": "ListItem",
+          position: idx + 1,
+          name: item.name,
+          url: `${origin}${item.path}`,
+        };
+        const imageUrl = item.image
+          ? absoluteMediaUrl(item.image, origin)
+          : undefined;
+        if (imageUrl) {
+          entry.image = imageUrl;
+        }
+        return entry;
+      }),
+    };
+  }
+
+  return data;
+}
+
+function deriveProductMpn(product: LocalizedProduct): string {
+  const upperId = product.id.toUpperCase();
+  if (product.brand === "die-cut" || product.id.startsWith("3m-vhb-")) {
+    return upperId;
+  }
+  const brandPrefix = `${product.brand.toLowerCase()}-`;
+  if (product.id.toLowerCase().startsWith(brandPrefix)) {
+    return product.id.slice(brandPrefix.length).toUpperCase();
+  }
+  return upperId;
+}
+
+export function productJsonLd({
+  product,
+  group,
+  detail,
+  locale,
+  path,
+}: {
+  product: LocalizedProduct;
+  group: LocalizedProductGroup;
+  detail: ProductDetail;
+  locale: Locale;
+  path: string;
+}): JsonLdBlock {
+  const origin = configuredOrigin();
+  const canonicalPath = localizeHref(
+    locale,
+    unlocalizedPath(path.split("#")[0] || "/"),
+  );
+  const canonicalUrl = origin ? `${origin}${canonicalPath}` : undefined;
+  const images = product.images
+    .map((src) => absoluteMediaUrl(src, origin))
+    .filter((url): url is string => Boolean(url));
+  const additionalProperty = detail.quickSpecs.map((spec) => ({
+    "@type": "PropertyValue",
+    name: spec.label,
+    value: spec.sub ? `${spec.value} (${spec.sub})` : spec.value,
+  }));
+
+  const data: JsonLdBlock = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: detail.title,
+    description: detail.lead || product.shortDesc || product.name,
+    sku: product.id.toUpperCase(),
+    mpn: deriveProductMpn(product),
+    category: group.name,
+    brand: {
+      "@type": "Brand",
+      name:
+        product.brand === "die-cut"
+          ? brandNameByLocale[locale]
+          : product.brandLabel,
+    },
+    manufacturer: {
+      "@type": "Organization",
+      name: getCompanyName(locale),
+      ...(origin ? { "@id": `${origin}/#organization`, url: `${origin}/` } : {}),
+    },
+  };
+
+  if (canonicalUrl) {
+    data["@id"] = `${canonicalUrl}#product`;
+    data.url = canonicalUrl;
+  }
+  if (detail.officialName && detail.officialName !== detail.title) {
+    data.alternateName = detail.officialName;
+  }
+  if (images.length > 0) {
+    data.image = images;
+  }
+  if (additionalProperty.length > 0) {
+    data.additionalProperty = additionalProperty;
+  }
+
+  return data;
+}
+
+export function articleJsonLd({
+  headline,
+  description,
+  path,
+  image,
+  datePublished,
+  dateModified,
+  locale,
+}: {
+  headline: string;
+  description: string;
+  path: string;
+  image?: string;
+  datePublished: string;
+  dateModified: string;
+  locale: Locale;
+}): JsonLdBlock {
+  const origin = configuredOrigin();
+  const canonicalPath = localizeHref(
+    locale,
+    unlocalizedPath(path.split("#")[0] || "/"),
+  );
+  const canonicalUrl = origin ? `${origin}${canonicalPath}` : undefined;
+  const imageUrl = absoluteMediaUrl(image ?? DEFAULT_OG_IMAGE, origin);
+  const orgRef: JsonLdBlock = {
+    "@type": "Organization",
+    name: getCompanyName(locale),
+    ...(origin
+      ? {
+          "@id": `${origin}/#organization`,
+          url: `${origin}/`,
+          logo: {
+            "@type": "ImageObject",
+            url: `${origin}/mark.png`,
+          },
+        }
+      : {}),
+  };
+
+  const data: JsonLdBlock = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline,
+    description,
+    inLanguage: localeHtmlLang(locale),
+    datePublished,
+    dateModified,
+    author: orgRef,
+    publisher: orgRef,
+  };
+
+  if (canonicalUrl) {
+    data["@id"] = `${canonicalUrl}#article`;
+    data.url = canonicalUrl;
+    data.mainEntityOfPage = {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
+    };
+  }
+  if (imageUrl) {
+    data.image = imageUrl;
+  }
+
+  return data;
+}
+
+export function serviceJsonLd({
+  name,
+  description,
+  path,
+  locale,
+  serviceTypes,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  locale: Locale;
+  serviceTypes: readonly string[];
+}): JsonLdBlock | undefined {
+  const origin = configuredOrigin();
+  if (!origin) {
+    return undefined;
+  }
+  const canonicalPath = localizeHref(
+    locale,
+    unlocalizedPath(path.split("#")[0] || "/"),
+  );
+  const canonicalUrl = `${origin}${canonicalPath}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${canonicalUrl}#service`,
+    name,
+    description,
+    url: canonicalUrl,
+    serviceType: [...serviceTypes],
+    areaServed: "Worldwide",
+    provider: {
+      "@type": "Organization",
+      "@id": `${origin}/#organization`,
+      name: getCompanyName(locale),
+      url: `${origin}/`,
+    },
+  };
+}
+
+export function contactPageJsonLd({
+  name,
+  description,
+  path,
+  locale,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  locale: Locale;
+}): JsonLdBlock | undefined {
+  const origin = configuredOrigin();
+  if (!origin) {
+    return undefined;
+  }
+  const canonicalPath = localizeHref(
+    locale,
+    unlocalizedPath(path.split("#")[0] || "/"),
+  );
+  const canonicalUrl = `${origin}${canonicalPath}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": `${canonicalUrl}#webpage`,
+    name,
+    description,
+    url: canonicalUrl,
+    inLanguage: localeHtmlLang(locale),
+    mainEntity: organizationJsonLd(description, locale),
+  };
+}
+
+export function videoObjectJsonLd({
+  id,
+  name,
+  description,
+  contentUrl,
+  thumbnailUrl,
+  uploadDate,
+  duration,
+  inLanguage,
+  pagePath,
+}: {
+  id: string;
+  name: string;
+  description: string;
+  contentUrl: string;
+  thumbnailUrl: string;
+  uploadDate: string;
+  duration?: string;
+  inLanguage: string;
+  pagePath: string;
+}): JsonLdBlock | undefined {
+  const origin = configuredOrigin();
+  const absContent = absoluteMediaUrl(contentUrl, origin);
+  const absThumb = absoluteMediaUrl(thumbnailUrl, origin);
+  if (!origin || !absContent || !absThumb) {
+    return undefined;
+  }
+  const canonicalPath = pagePath.split("#")[0] || "/";
+  const canonicalUrl = `${origin}${canonicalPath}`;
+  const data: JsonLdBlock = {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": `${canonicalUrl}#video-${id}`,
+    name,
+    description,
+    contentUrl: absContent,
+    thumbnailUrl: [absThumb],
+    uploadDate,
+    inLanguage,
+    embedUrl: `${canonicalUrl}#${id}`,
+    isPartOf: {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${origin}/#organization`,
+    },
+  };
+  if (duration) {
+    data.duration = duration;
+  }
+  return data;
+}
+
+type AlternateLink = {
+  locale: Locale;
+  hrefLang: string;
+  href: string;
+};
+
+function buildAlternateLinks(
+  barePath: string,
+  origin: string,
+): { alternates: AlternateLink[]; xDefault?: string } {
+  const cleanPath = unlocalizedPath(barePath);
+
+  return {
+    alternates: locales.map((item) => {
+      const href = localizeHref(item, cleanPath);
+      return {
+        locale: item,
+        hrefLang: localeHtmlLang(item),
+        href: `${origin}${href}`,
+      };
+    }),
+    xDefault: `${origin}${localizeHref(defaultLocale(), cleanPath)}`,
+  };
+}
+
+export function PageMeta({
+  title,
+  description,
+  path = "/",
+  image,
+  imageWidth,
+  imageHeight,
+  ogType = "website",
+  jsonLd,
+  index = true,
+}: PageMetaProps) {
+  const locale = useLocale();
+  const summary = description ? clip(description, locale) : undefined;
+  const origin = configuredOrigin();
+  const barePath = unlocalizedPath(path.split("#")[0] || "/");
+  const canonicalPath = localizeHref(locale, barePath);
+  const canonicalUrl = origin ? `${origin}${canonicalPath}` : undefined;
+  const siteName = brandNameByLocale[locale];
+  const ogImageUrl = index
+    ? absoluteMediaUrl(image ?? DEFAULT_OG_IMAGE, origin)
+    : undefined;
+  const resolvedOgWidth =
+    imageWidth && imageHeight
+      ? imageWidth
+      : !image || image === DEFAULT_OG_IMAGE
+        ? DEFAULT_OG_IMAGE_WIDTH
+        : undefined;
+  const resolvedOgHeight =
+    imageWidth && imageHeight
+      ? imageHeight
+      : !image || image === DEFAULT_OG_IMAGE
+        ? DEFAULT_OG_IMAGE_HEIGHT
+        : undefined;
+  const { alternates, xDefault } =
+    index && origin
+      ? buildAlternateLinks(barePath, origin)
+      : { alternates: [] };
+  const jsonBlocks = (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
+    .filter((block): block is JsonLdBlock => Boolean(block))
+    .map((block) => JSON.stringify(block).replace(/</g, "\\u003c"));
+
+  return (
+    <Head>
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>{title}</title>
+      {summary ? <meta name="description" content={summary} /> : null}
+      <meta property="og:site_name" content={siteName} />
+      <meta property="og:title" content={title} />
+      {summary ? <meta property="og:description" content={summary} /> : null}
+      <meta property="og:type" content={ogType} />
+      <meta property="og:locale" content={localeOpenGraph(locale)} />
+      {ogImageUrl ? <meta property="og:image" content={ogImageUrl} /> : null}
+      {ogImageUrl && resolvedOgWidth && resolvedOgHeight ? (
+        <>
+          <meta property="og:image:width" content={String(resolvedOgWidth)} />
+          <meta property="og:image:height" content={String(resolvedOgHeight)} />
+        </>
+      ) : null}
+      {ogImageUrl ? <meta property="og:image:alt" content={title} /> : null}
+      {alternates
+        .filter((item) => item.locale !== locale)
+        .map((item) => (
+          <meta
+            key={`og-locale-alt-${item.locale}`}
+            property="og:locale:alternate"
+            content={localeOpenGraph(item.locale)}
+          />
+        ))}
+      {index && canonicalUrl ? (
+        <meta property="og:url" content={canonicalUrl} />
+      ) : null}
+      <meta
+        name="twitter:card"
+        content={ogImageUrl ? "summary_large_image" : "summary"}
+      />
+      <meta name="twitter:title" content={title} />
+      {summary ? <meta name="twitter:description" content={summary} /> : null}
+      {ogImageUrl ? <meta name="twitter:image" content={ogImageUrl} /> : null}
+      {ogImageUrl ? <meta name="twitter:image:alt" content={title} /> : null}
+      {index && canonicalUrl ? (
+        <link rel="canonical" href={canonicalUrl} />
+      ) : null}
+      {index ? null : <meta name="robots" content="noindex" />}
+      {alternates.map((item) => (
+        <link
+          key={`hreflang-${item.locale}`}
+          rel="alternate"
+          hrefLang={item.hrefLang}
+          href={item.href}
+        />
+      ))}
+      {xDefault ? (
+        <link rel="alternate" hrefLang="x-default" href={xDefault} />
+      ) : null}
+      {jsonBlocks.map((json, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: json }}
+        />
+      ))}
+    </Head>
+  );
+}
