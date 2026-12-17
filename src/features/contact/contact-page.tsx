@@ -175,6 +175,7 @@ export function ContactPage({ content }: { content: ContactPageContent }) {
       <PageMeta
         title={seo.title}
         description={seo.description}
+        keywords={seo.keywords}
         path={pagePath}
         jsonLd={[
           contactPageJsonLd({

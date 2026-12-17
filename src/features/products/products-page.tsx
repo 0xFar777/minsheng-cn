@@ -51,6 +51,7 @@ export function ProductsPage({ catalog }: ProductsPageProps) {
       <PageMeta
         title={pageTitle(seo.title, locale)}
         description={seo.description}
+        keywords={seo.keywords}
         path={pagePath}
         jsonLd={[
           breadcrumbJsonLd([

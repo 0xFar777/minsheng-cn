@@ -58,6 +58,7 @@ export function ProductCategoryPage({ pageData }: ProductCategoryPageProps) {
       <PageMeta
         title={editorial.seoTitle}
         description={editorial.seoDescription}
+        keywords={`${group.name},${group.shortName}模切定制,电子辅料模切,深圳模切厂`}
         path={pagePath}
         jsonLd={[
           collectionPageJsonLd({

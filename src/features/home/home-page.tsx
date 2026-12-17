@@ -36,6 +36,7 @@ export function HomePage({ catalog }: { catalog: HomeCatalogData }) {
       <PageMeta
         title={title}
         description={about}
+        keywords={seo.keywords}
         path={localizeHref(locale, "/")}
         jsonLd={[
           organizationJsonLd(about, locale),

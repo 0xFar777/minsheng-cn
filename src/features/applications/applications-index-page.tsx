@@ -42,6 +42,7 @@ export function ApplicationsIndexPage({
       <PageMeta
         title={seo.title}
         description={seo.description}
+        keywords={seo.keywords}
         path={pagePath}
         jsonLd={[
           collectionPageJsonLd({

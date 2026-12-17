@@ -35,6 +35,7 @@ export function GuidesIndexPage({ indexData }: GuidesIndexPageProps) {
       <PageMeta
         title={seo.title}
         description={seo.description}
+        keywords={seo.keywords}
         path={pagePath}
         jsonLd={[
           breadcrumbJsonLd([

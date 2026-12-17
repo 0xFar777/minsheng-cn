@@ -26,6 +26,7 @@ export function ProductDetailPage({ pageData }: { pageData: ProductPageData }) {
       <PageMeta
         title={detail.seoTitle ?? pageTitle(detail.title, locale)}
         description={detail.seoDescription ?? (detail.lead || product.name)}
+        keywords={`${product.name},${group.name},${product.brandLabel}模切定制,深圳模切厂`}
         path={pagePath}
         image={product.images[0]}
         jsonLd={[

@@ -8,14 +8,6 @@ const ROOT_POSIX = ROOT.replace(/\\/g, "/");
 const OUT_DIR = path.join(ROOT, "out");
 const MAX_IMAGES_PER_URL = 1000;
 
-const HTML_LANG = {
-  en: "en",
-  vi: "vi",
-  th: "th",
-  zh: "zh-CN",
-  "zh-tw": "zh-TW",
-};
-
 function loadEnvFiles() {
   const merged = {};
   for (const name of [
@@ -161,21 +153,6 @@ function escapeXml(value) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-}
-
-function buildAlternates(barePath, { origin, locales, defaultLocale }) {
-  const clean = ensureTrailingSlash(barePath);
-
-  const links = locales.map((item) => {
-    const href = localizePath(item, defaultLocale, clean);
-    return {
-      hreflang: HTML_LANG[item],
-      href: `${origin}${href}`,
-    };
-  });
-  const defaultHref = localizePath(defaultLocale, defaultLocale, clean);
-  links.push({ hreflang: "x-default", href: `${origin}${defaultHref}` });
-  return links;
 }
 
 function readSrcProductIds() {
@@ -715,11 +692,6 @@ function main() {
   const entries = [];
 
   for (const barePath of barePaths) {
-    const alternates = buildAlternates(barePath, {
-      origin,
-      locales,
-      defaultLocale,
-    });
     for (const locale of locales) {
       const routePath = localizePath(locale, defaultLocale, barePath);
       const loc = `${origin}${routePath}`;
@@ -746,11 +718,6 @@ function main() {
         `    <changefreq>${changefreq}</changefreq>`,
         `    <priority>${priority}</priority>`,
       );
-      for (const alt of alternates) {
-        lines.push(
-          `    <xhtml:link rel="alternate" hreflang="${escapeXml(alt.hreflang)}" href="${escapeXml(alt.href)}" />`,
-        );
-      }
       for (const imgUrl of images) {
         lines.push(
           "    <image:image>",
@@ -765,7 +732,6 @@ function main() {
 
   const xmlns = [
     'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-    'xmlns:xhtml="http://www.w3.org/1999/xhtml"',
     'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
   ].join(" ");
 

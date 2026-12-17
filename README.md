@@ -1,18 +1,22 @@
-# Shenzhen Minsheng Technology Co., Ltd. · 国际站 (`main-intl`)
+# 深圳市闽盛科技有限公司 · 中国大陆官网 (`minsheng-cn`)
 
-深圳市闽盛科技有限公司（Shenzhen Minsheng Technology Co., Ltd.）海外企业官网源码。采用 Next.js 14 Pages Router 静态导出（`output: "export"`），无服务端常驻进程与 API 路由，构建产物 `out/` 可直接部署至静态托管或对象存储 + CDN。
+深圳市闽盛科技有限公司中国大陆官方企业网站（`https://minsheng.tech`）。采用 Next.js 14 Pages Router 静态导出（`output: "export"`），纯简体中文（`zh-CN`）单语站点，无服务端常驻进程与境外第三方依赖，构建产物 `out/` 可直接托管于腾讯云 CloudBase 静态网站托管或国内对象存储 + CDN。
 
 ---
 
-## 技术栈与架构
+## 技术栈与页面规模
 
 - **框架**：Next.js 14（Pages Router，`output: "export"`）+ React 18 + TypeScript + Tailwind CSS 3
-- **多语言**：`en`（默认根路径 `/`）、`vi`（`/vi`）、`th`（`/th`）、`zh`（`/zh`）、`zh-tw`（`/zh-tw`），配置位于 `next-i18next.config.mjs` 与 `src/i18n/`
-- **静态页面（87 页）**：
-  - 5 套语言的首页、隐私政策页 `/privacy`、以及 15 个独立产品详情页 `/products/[category]`（共 85 个可索引页）
-  - 自定义 `404` 页与错误页
-- **字体**：`next/font/local` 本地自托管 Inter（`src/fonts/`），搭配中泰系统无衬线回退栈，不依赖外部 Google Fonts
-- **SEO**：`src/components/seo/page-meta.tsx` 输出各语言 `canonical`、`hreflang`（含 `x-default`）、Open Graph、Twitter Card 与 JSON-LD（`Organization`、`WebSite`、`ItemList`、`BreadcrumbList`、`FAQPage`）；构建后由 `scripts/generate-seo.mjs` 自动生成 `out/robots.txt` 与 `out/sitemap.xml`（85 URL）
+- **语言**：简体中文（`zh-CN`），配置位于 `next-i18next.config.mjs` 与 `src/i18n/`
+- **静态页面（共 69 页，含 67 个可索引页面）**：
+  - 首页 `/`
+  - 全部产品目录 `/products/`、8 大产品品类页 `/products/category/[group]/`、38 款产品详情页 `/products/[slug]/`
+  - 工程选型指南总览 `/guides/`、10 篇选型对比指南 `/guides/[slug]/`
+  - 行业应用方案总览 `/applications/`、4 套行业应用方案 `/applications/[slug]/`
+  - 工厂实力与工艺页 `/capabilities/`、联系与免费打样页 `/contact/`、隐私政策页 `/privacy/`
+  - 自定义 `404` 页与根目录 `out/404.html`
+- **字体**：`next/font/local` 本地自托管 Inter（`src/fonts/`），搭配 `PingFang SC` / `Microsoft YaHei` 中文无衬线回退栈，不加载外部字体
+- **SEO 与结构化数据**：`src/components/seo/page-meta.tsx` 输出 `canonical`、中文 `keywords`、百度/必应站长验证码标签、Open Graph（`1200×630` 中文 OG 图）、Twitter Card 与 JSON-LD；构建后由 `scripts/generate-seo.mjs` 自动生成 `out/robots.txt`、`out/sitemap.xml`（67 URL + 图片 sitemap）与 `out/404.html`
 
 ---
 
@@ -20,47 +24,89 @@
 
 ```text
 public/
-  locales/{en,vi,th,zh,zh-tw}/common.json   全站界面与隐私政策文案
-  media/manufacturing/photos/               16 张工厂实拍 + 前台入口图
-  media/products/<category>/{1..4}.jpg      15 类产品，每类 4 张实物图
+  locales/zh/common.json                    全站中文界面与隐私政策文案
+  media/manufacturing/{photos,videos}/      16 张工厂实拍 + 4 条产线实况视频及封面图
+  media/products/<slug>/{1..4}.{jpg,webp}   38 款产品实拍图（含 WebP 展示图）
+  media/og-default.{jpg,webp}               1200×630 中文官网分享图
 scripts/
-  generate-seo.mjs                          构建后生成 out/robots.txt 与 out/sitemap.xml
+  generate-seo.mjs                          构建后校验目录同步并生成 robots.txt / sitemap.xml / 404.html
+  generate-webp.py                          生成与校验产品/工厂图片 800px WebP 伴生图
 src/
-  components/layout/                        SiteLayout、Header、Footer、LanguageSwitch
+  components/layout/                        SiteLayout、Header、Footer（含 ICP/公安备案槽位）
   components/seo/                           PageMeta 与 JSON-LD 生成器
   components/ui/                            Button、Container、Icon、MediaGrid、Reveal、ProductModal、ContactModal、TradeTerms
-  content/                                  site.ts、products.ts、manufacturing.ts、sample-policy.ts、trade-terms.ts、seo-intl.ts、product-details*.ts
-  features/home/                            Hero、HomePage、Contact、OpenFreeMap
-  features/manufacturing/                   WorkshopSection、PhotoLightbox
-  features/products/                        CategoryNav、CategoryPage、CategoryDetail、category-icons.ts
-  features/legal/                           PrivacyPage
+  content/
+    site/                                   company.ts、footer-links.ts、manufacturing.ts、seo.ts、trade.ts
+    products/                               catalog.ts、matrix.ts、categories/zh.ts、locales/zh/、loader.ts
+    guides/                                 catalog.ts、locales/zh/、loader.ts
+    applications/                           catalog.ts、locales/zh.ts、loader.ts
+    capabilities/                           locales/zh.ts、loader.ts
+    contact/                                locales/zh.ts、loader.ts
+  features/                                 home、products、guides、applications、capabilities、contact、legal、manufacturing
   i18n/                                     config.ts、index.tsx、messages.ts、static.ts
-  pages/                                    默认英文路由及 /[locale] 多语言静态路由
+  pages/                                    静态导出路由与 _app.tsx / _document.tsx / 404.tsx
   styles/                                   fonts.ts、tokens.css、globals.css
-  types/                                    site.ts、product.ts、manufacturing.ts
-  utils/                                    cn.ts、contact.ts、media-url.ts、nav-active.ts
+  types/                                    site.ts、product.ts、guide.ts、application.ts、manufacturing.ts、site-pages.ts
+  utils/                                    cn.ts、contact.ts、media-url.ts、nav-active.ts、step-label.ts
   env.mjs                                   环境变量校验
 ```
 
 ---
 
-## 本地开发与构建
+## 本地开发与构建校验
 
 ```bash
 pnpm install
-pnpm dev      # 启动本地开发服务
-pnpm lint     # ESLint 检查
-pnpm build    # Next.js 静态导出到 out/，并生成 robots.txt 与 sitemap.xml
+pnpm dev               # 启动本地开发服务
+pnpm lint              # ESLint 检查
+npx tsc --noEmit       # TypeScript 类型检查
+pnpm media:webp:check  # 校验全站 .jpg 与 .webp 伴生图同步
+pnpm build             # Next.js 静态导出到 out/，并生成 robots.txt / sitemap.xml / 404.html
 ```
 
 ---
 
-## 环境变量
+## 环境变量与备案配置
 
 复制根目录 `.example.env` 为 `.env`（`.env` 已被 `.gitignore` 忽略，不提交到 Git），变量定义与校验位于 `src/env.mjs`：
 
-| 变量名                           | 说明                                                                                                                                                        |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`           | 正式站点域名（不含末尾斜杠，海外站为 `https://minsheng.io`）。设置后输出 `canonical`、`hreflang`、`og:url` 及 `out/sitemap.xml`；留空则跳过 `sitemap.xml`。 |
-| `NEXT_PUBLIC_MEDIA_CDN_BASE`     | 媒体 CDN 根地址（不含末尾斜杠）。留空时直接读取站内 `/media/...`。                                                                                          |
-| `NEXT_PUBLIC_CLARITY_PROJECT_ID` | Microsoft Clarity 项目编号。生产构建里，只有访客打开的地址正好是 `https://minsheng.io` 才加载；留空或格式不对则不加载。                                     |
+| 变量名                           | 说明                                                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`           | 正式站点域名（不含末尾斜杠，填 `https://minsheng.tech`）。设置后输出 `canonical`、`og:url` 与 `sitemap.xml`；留空则跳过 `sitemap.xml`。 |
+| `NEXT_PUBLIC_MEDIA_CDN_BASE`     | 媒体 CDN 根地址（不含末尾斜杠）。留空时直接读取站内 `/media/...`。                                |
+| `NEXT_PUBLIC_BAIDU_VERIFICATION` | 百度搜索资源平台 HTML 标签验证码（可选，在构建环境填入）。                                        |
+| `NEXT_PUBLIC_BING_VERIFICATION`  | Bing Webmaster Tools HTML 标签验证码（可选，在构建环境填入）。                                    |
+
+- **ICP 备案号与公安备案号**：在 `src/content/site/company.ts` 中填入 `icpBeian` 和 `gonganBeian`，页脚会自动渲染链接至 `https://beian.miit.gov.cn/` 的备案信息。
+
+---
+
+## 腾讯云 CloudBase 静态网站托管部署要点
+
+1. **构建命令**：注入 `NEXT_PUBLIC_SITE_URL=https://minsheng.tech` 后执行 `pnpm build`。
+2. **托管目录**：将构建生成的 `out/` 目录内全部文件上传/部署至 CloudBase **静态网站托管** 根目录（默认首页 `index.html`，错误页 `404.html`）。
+3. **自定义域名路由**：在 CloudBase 控制台「域名管理 → 路由管理」中，确保 `minsheng.tech` 的 `/` 路径关联资源类型为 **「静态网站托管」**（切勿关联为「云存储」）。
+
+---
+
+## 旧版 15 款产品 URL → 新版 38 款产品 301 重定向对照表
+
+如旧版国内站（15 款产品）曾被百度收录，建议在网关 / CDN 层配置以下 301 跳转规则，避免历史收录出现 404：
+
+| 旧版路由 | 新版路由 | 状态 |
+| --- | --- | --- |
+| `/products/eva-foam/` | `/products/eva-foam/` | 保持不变 |
+| `/products/pe-foam-1600t/` | `/products/3m-1600t/` | 301 重定向 |
+| `/products/tape-9448/` | `/products/3m-9448a/` | 301 重定向 |
+| `/products/pet-brown-tape/` | `/products/pet-amber-high-temp-tape/` | 301 重定向 |
+| `/products/vhb-4930/` | `/products/3m-vhb-white/` | 301 重定向 |
+| `/products/thermal-tape/` | `/products/thermal-tape/` | 保持不变 |
+| `/products/crown-613/` | `/products/crown-ds613/` | 301 重定向 |
+| `/products/silicone-feet/` | `/products/silicone-pad/` | 301 重定向 |
+| `/products/green-silicone-film/` | `/products/pet-green-high-temp-tape/` | 301 重定向 |
+| `/products/barley-paper/` | `/products/fish-paper/` | 301 重定向 |
+| `/products/nano-tape/` | `/products/nano-gel-tape/` | 301 重定向 |
+| `/products/pet-film/` | `/products/pet-protective-film/` | 301 重定向 |
+| `/products/masking-tape/` | `/products/masking-tape/` | 保持不变 |
+| `/products/magnet-tape/` | `/products/category/tissue-nonwoven-tapes/` | 301 重定向 |
+| `/products/oil-cotton/` | `/products/oil-absorbing-felt/` | 301 重定向 |

@@ -82,6 +82,7 @@ export function PrivacyPage() {
       <PageMeta
         title={intlSeo.title}
         description={intlSeo.description}
+        keywords={intlSeo.keywords}
         path={pagePath}
         jsonLd={breadcrumbJsonLd([
           { name: t("nav.home"), path: localizeHref(locale, "/") },

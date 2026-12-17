@@ -48,6 +48,7 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
       <PageMeta
         title={detail.seoTitle}
         description={detail.seoDescription}
+        keywords={`${guide.topicLabel},${detail.badges.slice(0, 3).join(",")},电子辅料选型,深圳模切厂`}
         path={pagePath}
         image={guide.coverImage}
         ogType="article"

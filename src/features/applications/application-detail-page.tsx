@@ -65,6 +65,7 @@ export function ApplicationDetailPage({
       <PageMeta
         title={detail.seoTitle}
         description={detail.seoDescription}
+        keywords={`${application.shortLabel}模切方案,${detail.badges.slice(0, 3).join(",")},深圳模切厂`}
         path={pagePath}
         image={application.coverImage}
         jsonLd={[

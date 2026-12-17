@@ -31,6 +31,7 @@ type JsonLdBlock = Record<string, unknown>;
 type PageMetaProps = {
   title: string;
   description?: string;
+  keywords?: string;
   path?: string;
   image?: string;
   imageWidth?: number;
@@ -576,6 +577,7 @@ export function videoObjectJsonLd({
 export function PageMeta({
   title,
   description,
+  keywords,
   path = "/",
   image,
   imageWidth,
@@ -615,6 +617,16 @@ export function PageMeta({
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <title>{title}</title>
       {summary ? <meta name="description" content={summary} /> : null}
+      {keywords ? <meta name="keywords" content={keywords} /> : null}
+      {env.NEXT_PUBLIC_BAIDU_VERIFICATION ? (
+        <meta
+          name="baidu-site-verification"
+          content={env.NEXT_PUBLIC_BAIDU_VERIFICATION}
+        />
+      ) : null}
+      {env.NEXT_PUBLIC_BING_VERIFICATION ? (
+        <meta name="msvalidate.01" content={env.NEXT_PUBLIC_BING_VERIFICATION} />
+      ) : null}
       <meta property="og:site_name" content={siteName} />
       <meta property="og:title" content={title} />
       {summary ? <meta property="og:description" content={summary} /> : null}
