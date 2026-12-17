@@ -25,6 +25,7 @@ import { mediaUrl } from "@/utils/media-url";
 const DEFAULT_OG_IMAGE = "/media/og-default.jpg";
 const DEFAULT_OG_IMAGE_WIDTH = 1200;
 const DEFAULT_OG_IMAGE_HEIGHT = 630;
+const DEFAULT_BAIDU_VERIFICATION = "codeva-KI6oMIChSW";
 
 type JsonLdBlock = Record<string, unknown>;
 
@@ -587,6 +588,8 @@ export function PageMeta({
   index = true,
 }: PageMetaProps) {
   const locale = useLocale();
+  const baiduVerification =
+    env.NEXT_PUBLIC_BAIDU_VERIFICATION ?? DEFAULT_BAIDU_VERIFICATION;
   const summary = description ? clip(description) : undefined;
   const origin = configuredOrigin();
   const barePath = unlocalizedPath(path.split("#")[0] || "/");
@@ -618,11 +621,8 @@ export function PageMeta({
       <title>{title}</title>
       {summary ? <meta name="description" content={summary} /> : null}
       {keywords ? <meta name="keywords" content={keywords} /> : null}
-      {env.NEXT_PUBLIC_BAIDU_VERIFICATION ? (
-        <meta
-          name="baidu-site-verification"
-          content={env.NEXT_PUBLIC_BAIDU_VERIFICATION}
-        />
+      {baiduVerification ? (
+        <meta name="baidu-site-verification" content={baiduVerification} />
       ) : null}
       {env.NEXT_PUBLIC_BING_VERIFICATION ? (
         <meta name="msvalidate.01" content={env.NEXT_PUBLIC_BING_VERIFICATION} />
