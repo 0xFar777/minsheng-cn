@@ -134,6 +134,8 @@ export function Footer() {
     label: guide.label,
   }));
 
+  const gonganRecordCode = site.gonganBeian.replace(/\D/g, "");
+
   return (
     <footer className="mt-auto border-t border-border bg-muted">
       <Container
@@ -260,8 +262,8 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright + Privacy */}
-        <div className="flex flex-col items-center gap-3 pt-5 text-center text-xs text-secondary md:flex-row md:items-center md:justify-between md:pt-6 md:text-left">
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 md:justify-start">
+        <div className="flex flex-col items-center gap-3 pt-5 text-center text-xs text-secondary md:pt-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
             <p>
               © {site.copyrightYear} {getCompanyName(locale)}
             </p>
@@ -282,7 +284,20 @@ export function Footer() {
                 {site.icpBeian}
               </a>
             ) : null}
-            {site.gonganBeian ? <span>{site.gonganBeian}</span> : null}
+            {site.gonganBeian ? (
+              <a
+                href={
+                  gonganRecordCode
+                    ? `https://beian.mps.gov.cn/#/query/webSearch?code=${gonganRecordCode}`
+                    : "https://beian.mps.gov.cn/"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-ink"
+              >
+                {site.gonganBeian}
+              </a>
+            ) : null}
           </div>
         </div>
       </Container>
