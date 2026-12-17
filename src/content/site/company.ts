@@ -20,7 +20,7 @@ export const site: SiteContent = {
   },
   // 外部权威档案链接（如 1688、百度商家档案等）；填写有效 https:// 地址后将自动写入 Organization JSON-LD 的 sameAs
   sameAs: [],
-  icpBeian: "",
+  icpBeian: "粤ICP备2026208176号",
   gonganBeian: "",
   copyrightYear: 2026,
 };

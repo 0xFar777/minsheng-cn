@@ -1,6 +1,6 @@
 # 深圳市闽盛科技有限公司 · 中国大陆官网 (`minsheng-cn`)
 
-深圳市闽盛科技有限公司中国大陆官方企业网站（`https://minsheng.tech`）。采用 Next.js 14 Pages Router 静态导出（`output: "export"`），纯简体中文（`zh-CN`）单语站点，无服务端常驻进程与境外第三方依赖，构建产物 `out/` 可直接托管于腾讯云 CloudBase 静态网站托管或国内对象存储 + CDN。
+深圳市闽盛科技有限公司中国大陆官方企业网站（`https://www.minsheng.tech`）。采用 Next.js 14 Pages Router 静态导出（`output: "export"`），纯简体中文（`zh-CN`）单语站点，无服务端常驻进程与境外第三方依赖，构建产物 `out/` 可直接托管于腾讯云 CloudBase 静态网站托管或国内对象存储 + CDN。
 
 ---
 
@@ -72,7 +72,7 @@ pnpm build             # Next.js 静态导出到 out/，并生成 robots.txt / s
 
 | 变量名                           | 说明                                                                                              |
 | -------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`           | 正式站点域名（不含末尾斜杠，填 `https://minsheng.tech`）。设置后输出 `canonical`、`og:url` 与 `sitemap.xml`；留空则跳过 `sitemap.xml`。 |
+| `NEXT_PUBLIC_SITE_URL`           | 正式站点域名（不含末尾斜杠，填 `https://www.minsheng.tech`）。设置后输出 `canonical`、`og:url` 与 `sitemap.xml`；留空则跳过 `sitemap.xml`。 |
 | `NEXT_PUBLIC_MEDIA_CDN_BASE`     | 媒体 CDN 根地址（不含末尾斜杠）。留空时直接读取站内 `/media/...`。                                |
 | `NEXT_PUBLIC_BAIDU_VERIFICATION` | 百度搜索资源平台 HTML 标签验证码（可选，在构建环境填入）。                                        |
 | `NEXT_PUBLIC_BING_VERIFICATION`  | Bing Webmaster Tools HTML 标签验证码（可选，在构建环境填入）。                                    |
@@ -83,9 +83,9 @@ pnpm build             # Next.js 静态导出到 out/，并生成 robots.txt / s
 
 ## 腾讯云 CloudBase 静态网站托管部署要点
 
-1. **构建命令**：注入 `NEXT_PUBLIC_SITE_URL=https://minsheng.tech` 后执行 `pnpm build`。
+1. **构建命令**：注入 `NEXT_PUBLIC_SITE_URL=https://www.minsheng.tech` 后执行 `pnpm build`。
 2. **托管目录**：将构建生成的 `out/` 目录内全部文件上传/部署至 CloudBase **静态网站托管** 根目录（默认首页 `index.html`，错误页 `404.html`）。
-3. **自定义域名路由**：在 CloudBase 控制台「域名管理 → 路由管理」中，确保 `minsheng.tech` 的 `/` 路径关联资源类型为 **「静态网站托管」**（切勿关联为「云存储」）。
+3. **自定义域名路由**：在 CloudBase 控制台「域名管理 → 路由管理」中，确保 `www.minsheng.tech` 的 `/` 路径关联资源类型为 **「静态网站托管」**（切勿关联为「云存储」）。
 
 ---
 
