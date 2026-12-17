@@ -1,12 +1,11 @@
 import {
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   ImageOff,
   Layers,
-  MessageCircle,
+  Phone,
   ZoomIn,
 } from "lucide-react";
 import { useState } from "react";
@@ -23,7 +22,7 @@ import type {
   ProductPageData,
 } from "@/types/product";
 import { cn } from "@/utils/cn";
-import { buildWhatsappPrefill, whatsappHref } from "@/utils/contact";
+import { telHref } from "@/utils/contact";
 import { webpMediaUrl } from "@/utils/media-url";
 
 type ProductHeroProps = {
@@ -211,10 +210,7 @@ export function ProductHero({
   const locale = useLocale();
   const hasPhotos = product.images.length > 0;
   const trustItems = trustItemsByLocale[locale] ?? trustItemsByLocale.zh;
-  const waLink = whatsappHref(
-    site.contact.whatsapp,
-    buildWhatsappPrefill(locale, product.name),
-  );
+  const phoneHref = telHref(site.contact.phones[0]);
 
   return (
     <section
@@ -441,17 +437,11 @@ export function ProductHero({
                 <Icon icon={ArrowRight} className="h-4 w-4" />
               </button>
               <a
-                href={waLink}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={phoneHref}
                 className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-sm border border-border bg-bg px-3.5 text-sm font-medium text-ink transition-colors duration-ui hover:border-border-hover hover:bg-elevated sm:flex-none"
               >
-                <Icon icon={MessageCircle} className="h-4 w-4 text-accent" />
-                <span>WhatsApp</span>
-                <Icon
-                  icon={ArrowUpRight}
-                  className="h-3.5 w-3.5 text-secondary"
-                />
+                <Icon icon={Phone} className="h-4 w-4 text-accent" />
+                <span>电话咨询</span>
               </a>
             </div>
             <ul className="flex flex-wrap gap-x-3.5 gap-y-1.5 text-xs text-secondary lg:mt-3 lg:gap-x-4">

@@ -6,7 +6,6 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  MessageSquare,
   Phone,
   X,
 } from "lucide-react";
@@ -25,20 +24,14 @@ import { sampleFreightNote } from "@/content/site/trade";
 import { useDialog } from "@/hooks/use-dialog";
 import { useLocale } from "@/i18n";
 import { type Locale } from "@/i18n/config";
-import {
-  buildWhatsappPrefill,
-  copyText,
-  mailtoHref,
-  telHref,
-  whatsappHref,
-} from "@/utils/contact";
+import { copyText, mailtoHref, telHref } from "@/utils/contact";
 
 type ContactModalProps = {
   subject?: string;
   onClose: () => void;
 };
 
-type CopyField = "wechat" | "phone" | "email" | "whatsapp";
+type CopyField = "wechat" | "phone" | "email";
 
 type ContactModalCopy = {
   eyebrow: string;
@@ -47,11 +40,9 @@ type ContactModalCopy = {
   subjectLabel: string;
   copy: string;
   copied: string;
-  openWhatsapp: string;
   wechatHint: string;
   phoneHint: string;
   emailHint: string;
-  whatsappHint: string;
   contactTab: string;
   termsTab: string;
 };
@@ -64,13 +55,11 @@ const modalCopyByLocale: Record<Locale, ContactModalCopy> = {
     subjectLabel: "当前咨询",
     copy: "复制",
     copied: "已复制",
-    openWhatsapp: "打开",
-    wechatHint: "也支持添加微信发图或报尺寸",
-    phoneHint: "点击号码可直接拨打（内地 / 香港）",
+    wechatHint: "推荐 · 复制微信号添加微信发图或报尺寸，响应最快",
+    phoneHint: "点击号码可直接拨打深圳工厂热线",
     emailHint: "适合发送 CAD / PDF 图纸与批量询价单",
-    whatsappHint: "推荐 · 点击打开 WhatsApp 直接发图或报尺寸，响应最快",
     contactTab: "联系方式",
-    termsTab: "交易条件",
+    termsTab: "合作与交付",
   },
 };
 
@@ -113,16 +102,15 @@ export function ContactModal({ subject, onClose }: ContactModalProps) {
     return null;
   }
 
-  const { wechat, phones, email, whatsapp } = site.contact;
+  const { wechat, phones, email } = site.contact;
   const address = getCompanyAddress(locale);
   const phonesText = phones.join(" / ");
   const mailHref = mailtoHref(email, subject);
-  const waHref = whatsappHref(whatsapp, buildWhatsappPrefill(locale, subject));
 
   const wechatCard = (
     <div
       key="wechat"
-      className="flex items-center justify-between gap-3 rounded-md border border-border bg-bg p-4 transition-colors duration-ui hover:border-border-hover"
+      className="flex items-center justify-between gap-3 rounded-md border border-accent/25 bg-accent-soft/45 p-4 transition-colors duration-ui hover:border-accent/40"
     >
       <div className="min-w-0">
         <p className="flex items-center gap-1.5 text-xs font-medium text-secondary">
@@ -233,58 +221,7 @@ export function ContactModal({ subject, onClose }: ContactModalProps) {
     </div>
   );
 
-  const whatsappCard = (
-    <div
-      key="whatsapp"
-      className="flex items-center justify-between gap-3 rounded-md border border-accent/25 bg-accent-soft/45 p-4"
-    >
-      <div className="min-w-0">
-        <p className="flex items-center gap-1.5 text-xs font-medium text-secondary">
-          <Icon icon={MessageSquare} className="h-3.5 w-3.5 text-accent" />
-          {t("contact.whatsapp")}
-        </p>
-        <a
-          href={waHref}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-1 inline-flex items-center gap-1 font-mono text-base font-semibold text-ink transition-colors duration-ui hover:text-accent"
-        >
-          {whatsapp}
-          <Icon icon={ArrowUpRight} className="h-3.5 w-3.5 text-accent" />
-        </a>
-        <p className="mt-0.5 text-xs text-secondary">{copy.whatsappHint}</p>
-      </div>
-      <div className="flex shrink-0 items-center gap-1.5">
-        <button
-          type="button"
-          onClick={() => copyValue("whatsapp", whatsapp)}
-          aria-label={copiedField === "whatsapp" ? copy.copied : copy.copy}
-          title={copiedField === "whatsapp" ? copy.copied : copy.copy}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border bg-bg text-ink transition-colors duration-ui hover:border-border-hover hover:bg-muted/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          <Icon
-            icon={copiedField === "whatsapp" ? Check : Copy}
-            className={
-              copiedField === "whatsapp"
-                ? "h-3.5 w-3.5 text-accent"
-                : "h-3.5 w-3.5 text-secondary"
-            }
-          />
-        </button>
-        <a
-          href={waHref}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex h-9 items-center gap-1 rounded-sm bg-accent px-3.5 text-xs font-medium text-white transition-colors duration-ui hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          <span>{copy.openWhatsapp}</span>
-          <Icon icon={ArrowUpRight} className="h-3.5 w-3.5" />
-        </a>
-      </div>
-    </div>
-  );
-
-  const contactCards = [whatsappCard, emailCard, phoneCard, wechatCard];
+  const contactCards = [wechatCard, phoneCard, emailCard];
 
   return createPortal(
     <div

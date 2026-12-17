@@ -77,7 +77,7 @@ export const CAPABILITIES_ZH: CapabilitiesPageContent = {
     },
     {
       step: "06 · 点数包装与交付",
-      detail: "逐批点数热缩塑封贴标，常规大货 7 天内按 EXW / FOB / 东南亚 DDP 交付。",
+      detail: "逐批点数热缩塑封贴标，常规大货 7 天内交付，珠三角可送货或顺丰次日达，全国发顺丰 / 物流。",
     },
   ],
   galleryLabel: "04 / 制造现场实拍",
@@ -104,7 +104,7 @@ export const CAPABILITIES_ZH: CapabilitiesPageContent = {
     {
       question: "打样和大货交期多久？打样费用怎么算？",
       answer:
-        "常规打样 3–5 天、标准大货 7 天内交货。样品本身免费，国际运费由买方承担（可通过贵司 DHL/FedEx/UPS 到付或预付）；90 天内正式下达大货订单，样品运费可全额抵扣货款。",
+        "常规打样 3–5 天、标准大货 7 天内交货。常规材质样品免费试贴，确认尺寸与粘接效果后再安排量产；批量订单支持开具增值税发票。",
     },
   ],
   ctaLabel: "图纸与工艺评估",

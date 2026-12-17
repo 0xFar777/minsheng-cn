@@ -3,7 +3,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   Layers,
-  MessageCircle,
+  Phone,
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -23,7 +23,7 @@ import { ProductCard } from "@/features/products/product-card";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
 import type { CategoryPageData } from "@/types/product";
-import { buildWhatsappPrefill, whatsappHref } from "@/utils/contact";
+import { telHref } from "@/utils/contact";
 
 type ProductCategoryPageProps = {
   pageData: CategoryPageData;
@@ -45,10 +45,7 @@ export function ProductCategoryPage({ pageData }: ProductCategoryPageProps) {
 
   const productsIndexPath = localizeHref(locale, "/products");
   const pagePath = localizeHref(locale, `/products/category/${group.id}`);
-  const waLink = whatsappHref(
-    site.contact.whatsapp,
-    buildWhatsappPrefill(locale, group.name),
-  );
+  const phoneHref = telHref(site.contact.phones[0]);
 
   const collectionItems = products.map((product) => ({
     name: product.name,
@@ -159,13 +156,11 @@ export function ProductCategoryPage({ pageData }: ProductCategoryPageProps) {
                   <Icon icon={ArrowRight} className="h-4 w-4" />
                 </button>
                 <a
-                  href={waLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={phoneHref}
                   className="inline-flex h-11 items-center justify-center gap-1.5 rounded-sm border border-border bg-elevated px-4 text-sm font-medium text-ink transition-colors duration-ui hover:border-border-hover"
                 >
-                  <Icon icon={MessageCircle} className="h-4 w-4 text-accent" />
-                  <span>{t("categoryPage.ctaWhatsapp")}</span>
+                  <Icon icon={Phone} className="h-4 w-4 text-accent" />
+                  <span>{t("categoryPage.ctaPhone")}</span>
                 </a>
               </div>
             </header>
@@ -408,13 +403,11 @@ export function ProductCategoryPage({ pageData }: ProductCategoryPageProps) {
                     <Icon icon={ArrowRight} className="h-4 w-4" />
                   </button>
                   <a
-                    href={waLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={phoneHref}
                     className="inline-flex h-11 items-center justify-center gap-1.5 rounded-sm border border-border bg-elevated px-4 text-sm font-medium text-ink transition-colors duration-ui hover:border-border-hover"
                   >
-                    <Icon icon={MessageCircle} className="h-4 w-4 text-accent" />
-                    <span>WhatsApp</span>
+                    <Icon icon={Phone} className="h-4 w-4 text-accent" />
+                    <span>电话咨询</span>
                   </a>
                 </div>
               </div>

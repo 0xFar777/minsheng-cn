@@ -7,9 +7,8 @@ export const site: SiteContent = {
   },
   contact: {
     wechat: "ShenZhenMinSheng",
-    phones: ["+86-13922856837", "+852-44908846"],
+    phones: ["+86-13922856837"],
     email: "boss@minsheng.tech",
-    whatsapp: "+852-44908846",
     addresses: {
       zh: "深圳市宝安区沙井街道壆岗社区岗头路45号B1、B2栋B3、B5（中亚硅谷海岸A区-B馆片区）",
     },
@@ -21,6 +20,8 @@ export const site: SiteContent = {
   },
   // 外部权威档案链接（如 1688、百度商家档案等）；填写有效 https:// 地址后将自动写入 Organization JSON-LD 的 sameAs
   sameAs: [],
+  icpBeian: "",
+  gonganBeian: "",
   copyrightYear: 2026,
 };
 
@@ -28,7 +29,7 @@ export const trustItemsByLocale: Record<
   Locale,
   readonly [string, string, string]
 > = {
-  zh: ["15年源头模切厂", "样品免费", "支持出口报关与原产地证"],
+  zh: ["15年深圳源头模切厂", "支持免费打样", "支持开具增值税发票"],
 };
 
 export function getCompanyName(locale: Locale): string {

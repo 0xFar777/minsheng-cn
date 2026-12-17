@@ -456,7 +456,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
       "1:1 CAD / DXF / PDF",
       "4 种出货交付形态",
       "3–5 天免费打样",
-      "EXW / FOB / 东南亚 DDP",
+      "支持开具增值税发票",
     ],
     verdictHeading: "按产线装配方式快速匹配交付形态",
     verdictItems: [
@@ -566,10 +566,10 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
       },
       {
         id: "sampling-terms",
-        heading: "三、免费打样政策、图纸保密与出口交付",
+        heading: "三、免费打样政策、图纸保密与国内交付",
         paragraphs: [
-          "深圳宝安工厂常规 3–5 天完成免费实物样品寄出（国际快递运费由买家承担，可用 DHL/FedEx/UPS 到付账号或预付 PayPal，90 天内正式下单大货全额抵扣）。",
-          "客户所有 CAD/PDF 图纸与实物样品仅限厂内工程评估与生产使用，严格保密。常规大货 7 天内交货，支持 EXW 深圳、FOB 深圳或东南亚 DDP 到门，随货可提供 Form E 原产地证、商业发票（CI）、装箱单及常用材料的 TDS/RoHS 报告。",
+          "深圳宝安工厂常规 3–5 天完成免费实物样品打样并顺丰寄出，供贵司装机试贴确认尺寸公差与粘接效果。",
+          "客户所有 CAD/PDF 图纸与实物样品仅限厂内工程评估与生产使用，严格保密。常规大货 7 天内交货，珠三角支持送货或顺丰次日达、全国物流直达，支持开具增值税发票，并可按需提供常用材料的 TDS / RoHS / UL 报告。",
         ],
       },
     ],

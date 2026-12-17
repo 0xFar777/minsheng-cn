@@ -8,7 +8,6 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  MessageSquare,
   Phone,
   ShieldCheck,
 } from "lucide-react";
@@ -37,7 +36,7 @@ import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
 import type { ContactPageContent } from "@/types/site-pages";
 import { cn } from "@/utils/cn";
-import { copyText, mailtoHref, telHref, whatsappHref } from "@/utils/contact";
+import { copyText, mailtoHref, telHref } from "@/utils/contact";
 import { splitStepLabel } from "@/utils/step-label";
 
 const LazySiteMap = dynamic(
@@ -45,14 +44,14 @@ const LazySiteMap = dynamic(
   { ssr: false },
 );
 
-type CopyField = "whatsapp" | "email" | "wechat";
+type CopyField = "email" | "wechat";
 
 export function ContactPage({ content }: { content: ContactPageContent }) {
   const { t } = useTranslation("common");
   const locale = useLocale();
   const seo = contactSeoByLocale[locale];
   const pagePath = localizeHref(locale, "/contact");
-  const { wechat, phones, email, whatsapp } = site.contact;
+  const { wechat, phones, email } = site.contact;
   const companyName = getCompanyName(locale);
   const address = getCompanyAddress(locale);
   const mapHref = factoryMapUrl();
@@ -128,36 +127,19 @@ export function ContactPage({ content }: { content: ContactPageContent }) {
     highlight?: boolean;
   }> = [
     {
-      label: t("contact.whatsapp"),
-      icon: MessageSquare,
+      label: t("contact.wechat"),
+      icon: MessageCircle,
       highlight: true,
       value: (
-        <span className="flex items-center justify-between gap-2 sm:inline-flex">
-          <a
-            className="inline-flex items-center gap-1 font-mono font-semibold text-ink hover:text-accent sm:font-sans sm:font-medium"
-            href={whatsappHref(whatsapp)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {whatsapp}
-            <Icon icon={ArrowUpRight} className="h-3.5 w-3.5 text-accent" />
-          </a>
-          {renderCopyButton("whatsapp", whatsapp, "border-accent/25 sm:hidden")}
-        </span>
-      ),
-    },
-    {
-      label: t("contact.email"),
-      icon: Mail,
-      value: (
-        <span className="flex items-center justify-between gap-2 sm:inline-flex">
-          <a
-            className="break-all text-ink hover:text-accent sm:break-normal"
-            href={mailtoHref(email)}
-          >
-            {email}
-          </a>
-          {renderCopyButton("email", email, "sm:hidden")}
+        <span className="flex items-center justify-between gap-2 sm:inline-flex sm:flex-wrap sm:justify-start">
+          <span className="font-mono font-semibold sm:font-sans sm:font-medium">
+            {wechat}
+          </span>
+          {renderCopyButton(
+            "wechat",
+            wechat,
+            "border-accent/25 sm:h-7 sm:px-2 sm:text-[11px]",
+          )}
         </span>
       ),
     },
@@ -183,18 +165,17 @@ export function ContactPage({ content }: { content: ContactPageContent }) {
       ),
     },
     {
-      label: t("contact.wechat"),
-      icon: MessageCircle,
+      label: t("contact.email"),
+      icon: Mail,
       value: (
-        <span className="flex items-center justify-between gap-2 sm:inline-flex sm:flex-wrap sm:justify-start">
-          <span className="font-mono font-semibold sm:font-sans sm:font-medium">
-            {wechat}
-          </span>
-          {renderCopyButton(
-            "wechat",
-            wechat,
-            "sm:h-7 sm:px-2 sm:text-[11px]",
-          )}
+        <span className="flex items-center justify-between gap-2 sm:inline-flex">
+          <a
+            className="break-all text-ink hover:text-accent sm:break-normal"
+            href={mailtoHref(email)}
+          >
+            {email}
+          </a>
+          {renderCopyButton("email", email, "sm:hidden")}
         </span>
       ),
     },

@@ -9,7 +9,6 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  MessageSquare,
   Phone,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -27,7 +26,7 @@ import {
 } from "@/content/site/company";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
-import { copyText, mailtoHref, telHref, whatsappHref } from "@/utils/contact";
+import { copyText, mailtoHref, telHref } from "@/utils/contact";
 
 const LazySiteMap = dynamic(
   () => import("@/features/home/site-map").then((mod) => mod.SiteMap),
@@ -59,7 +58,7 @@ export function Contact() {
   const { t } = useTranslation("common");
   const locale = useLocale();
   const steps = readSteps(t("contact.steps", { returnObjects: true }));
-  const { wechat, phones, email, whatsapp } = site.contact;
+  const { wechat, phones, email } = site.contact;
   const companyName = getCompanyName(locale);
   const address = getCompanyAddress(locale);
   const mapHref = factoryMapUrl();
@@ -148,22 +147,6 @@ export function Contact() {
     value: linkValue(mailtoHref(email), email),
   };
 
-  const whatsappRow: { label: string; icon: LucideIcon; value: ReactNode } = {
-    label: t("contact.whatsapp"),
-    icon: MessageSquare,
-    value: (
-      <a
-        className="inline-flex items-center gap-1 text-ink hover:text-accent"
-        href={whatsappHref(whatsapp)}
-        target="_blank"
-        rel="noreferrer"
-      >
-        {whatsapp}
-        <Icon icon={ArrowUpRight} className="h-3.5 w-3.5 text-accent" />
-      </a>
-    ),
-  };
-
   const addressRow: { label: string; icon: LucideIcon; value: ReactNode } = {
     label: t("contact.address"),
     icon: MapPin,
@@ -183,7 +166,7 @@ export function Contact() {
     ),
   };
 
-  const rows = [whatsappRow, emailRow, phoneRow, wechatRow, addressRow];
+  const rows = [wechatRow, phoneRow, emailRow, addressRow];
 
   return (
     <section id="contact" className="scroll-mt-16 py-12 sm:py-section">

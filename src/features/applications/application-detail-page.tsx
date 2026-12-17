@@ -5,7 +5,7 @@ import {
   BookOpen,
   ChevronLeft,
   Layers,
-  MessageCircle,
+  Phone,
   ShieldAlert,
 } from "lucide-react";
 import Link from "next/link";
@@ -28,7 +28,7 @@ import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
 import type { ApplicationPageData } from "@/types/application";
 import { cn } from "@/utils/cn";
-import { buildWhatsappPrefill, whatsappHref } from "@/utils/contact";
+import { telHref } from "@/utils/contact";
 
 type ApplicationDetailPageProps = {
   pageData: ApplicationPageData;
@@ -52,10 +52,7 @@ export function ApplicationDetailPage({
   const AppIcon = APPLICATION_ICONS[application.iconKey];
   const pagePath = localizeHref(locale, `/applications/${application.slug}`);
   const indexPath = localizeHref(locale, "/applications");
-  const waLink = whatsappHref(
-    site.contact.whatsapp,
-    buildWhatsappPrefill(locale, detail.title),
-  );
+  const phoneHref = telHref(site.contact.phones[0]);
 
   const collectionItems = relatedProducts.map((product) => ({
     name: product.name,
@@ -515,13 +512,11 @@ export function ApplicationDetailPage({
                     <Icon icon={ArrowRight} className="h-4 w-4" />
                   </button>
                   <a
-                    href={waLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={phoneHref}
                     className="inline-flex h-11 items-center justify-center gap-1.5 rounded-sm border border-border bg-elevated px-4 text-sm font-medium text-ink transition-colors duration-ui hover:border-border-hover"
                   >
-                    <Icon icon={MessageCircle} className="h-4 w-4 text-accent" />
-                    <span>WhatsApp</span>
+                    <Icon icon={Phone} className="h-4 w-4 text-accent" />
+                    <span>电话咨询</span>
                   </a>
                 </div>
               </div>

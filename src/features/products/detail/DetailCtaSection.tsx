@@ -4,7 +4,6 @@ import {
   Check,
   Copy,
   Mail,
-  MessageCircle,
   MessageSquare,
   Phone,
 } from "lucide-react";
@@ -16,13 +15,7 @@ import { sampleFreightNote } from "@/content/site/trade";
 import { useLocale } from "@/i18n";
 import type { LocalizedProduct, ProductDetail } from "@/types/product";
 import { cn } from "@/utils/cn";
-import {
-  buildWhatsappPrefill,
-  copyText,
-  mailtoHref,
-  telHref,
-  whatsappHref,
-} from "@/utils/contact";
+import { copyText, mailtoHref, telHref } from "@/utils/contact";
 
 type CtaStep = { title: string; detail: string };
 
@@ -75,10 +68,6 @@ export function DetailCtaSection({
 
   const steps = readCtaSteps(
     t("productDetail.ctaDefaultSteps", { returnObjects: true }),
-  );
-  const waLink = whatsappHref(
-    site.contact.whatsapp,
-    buildWhatsappPrefill(locale, product.name),
   );
   const emailLink = mailtoHref(
     site.contact.email,
@@ -145,22 +134,6 @@ export function DetailCtaSection({
               <span>{t("productDetail.ctaOpenContact")}</span>
               <Icon icon={ArrowRight} className="h-4 w-4" />
             </button>
-
-            <a
-              href={waLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 w-full items-center justify-between rounded-sm border border-border bg-bg px-3.5 text-xs font-medium text-ink transition-colors hover:border-border-hover"
-            >
-              <span className="inline-flex items-center gap-2">
-                <Icon icon={MessageCircle} className="h-4 w-4 text-accent" />
-                WhatsApp · {site.contact.whatsapp}
-              </span>
-              <Icon
-                icon={ArrowUpRight}
-                className="h-3.5 w-3.5 text-secondary"
-              />
-            </a>
 
             <button
               type="button"

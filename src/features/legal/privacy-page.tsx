@@ -8,7 +8,7 @@ import { privacySeoByLocale } from "@/content/site/seo";
 import { getCompanyAddress, getCompanyName, site } from "@/content/site/company";
 import { localizeHref } from "@/i18n/config";
 import { useLocale } from "@/i18n";
-import { mailtoHref, telHref, whatsappHref } from "@/utils/contact";
+import { mailtoHref, telHref } from "@/utils/contact";
 
 type PrivacySection = { title: string; paragraphs: string[] };
 
@@ -40,7 +40,7 @@ export function PrivacyPage() {
   const address = getCompanyAddress(locale);
   const intro = t("privacy.intro", { company: companyName });
   const sections = readSections(t("privacy.sections", { returnObjects: true }));
-  const { wechat, phones, email, whatsapp } = site.contact;
+  const { wechat, phones, email } = site.contact;
   const pagePath = localizeHref(locale, "/privacy");
   const intlSeo = privacySeoByLocale[locale];
   const phoneNumbers = phones.map((number, index) => (
@@ -51,10 +51,7 @@ export function PrivacyPage() {
       </a>
     </Fragment>
   ));
-  const contactFacts: Record<
-    "wechat" | "phone" | "email" | "whatsapp",
-    ContactFact
-  > = {
+  const contactFacts: Record<"wechat" | "phone" | "email", ContactFact> = {
     wechat: {
       key: "wechat",
       label: t("contact.wechat"),
@@ -76,22 +73,8 @@ export function PrivacyPage() {
         </a>
       ),
     },
-    whatsapp: {
-      key: "whatsapp",
-      label: t("contact.whatsapp"),
-      value: (
-        <a
-          className="text-ink hover:text-accent"
-          href={whatsappHref(whatsapp)}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {whatsapp}
-        </a>
-      ),
-    },
   };
-  const contactOrder = ["whatsapp", "email", "phone", "wechat"] as const;
+  const contactOrder = ["wechat", "phone", "email"] as const;
   const orderedContactRows = contactOrder.map((key) => contactFacts[key]);
 
   return (

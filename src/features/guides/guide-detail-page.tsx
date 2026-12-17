@@ -6,7 +6,7 @@ import {
   ChevronLeft,
   Clock,
   Layers,
-  MessageCircle,
+  Phone,
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -27,7 +27,7 @@ import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
 import type { GuidePageData } from "@/types/guide";
 import { cn } from "@/utils/cn";
-import { buildWhatsappPrefill, whatsappHref } from "@/utils/contact";
+import { telHref } from "@/utils/contact";
 
 type GuideDetailPageProps = {
   pageData: GuidePageData;
@@ -41,10 +41,7 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
 
   const pagePath = localizeHref(locale, `/guides/${guide.slug}`);
   const guidesIndexPath = localizeHref(locale, "/guides");
-  const waLink = whatsappHref(
-    site.contact.whatsapp,
-    buildWhatsappPrefill(locale, detail.title),
-  );
+  const phoneHref = telHref(site.contact.phones[0]);
 
   return (
     <>
@@ -448,13 +445,11 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
                     <Icon icon={ArrowRight} className="h-4 w-4" />
                   </button>
                   <a
-                    href={waLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={phoneHref}
                     className="inline-flex h-11 items-center justify-center gap-1.5 rounded-sm border border-border bg-elevated px-4 text-sm font-medium text-ink transition-colors duration-ui hover:border-border-hover"
                   >
-                    <Icon icon={MessageCircle} className="h-4 w-4 text-accent" />
-                    <span>WhatsApp</span>
+                    <Icon icon={Phone} className="h-4 w-4 text-accent" />
+                    <span>电话咨询</span>
                   </a>
                 </div>
               </div>

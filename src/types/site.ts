@@ -4,7 +4,6 @@ export type SiteContact = {
   wechat: string;
   phones: readonly [string, ...string[]];
   email: string;
-  whatsapp: string;
   addresses: Record<Locale, string>;
 };
 
@@ -18,5 +17,7 @@ export type SiteContent = {
   contact: SiteContact;
   geo: SiteGeo;
   sameAs: readonly string[];
+  icpBeian: string;
+  gonganBeian: string;
   copyrightYear: number;
 };

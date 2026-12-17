@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Cpu, MessageCircle } from "lucide-react";
+import { ArrowRight, BookOpen, Cpu, Phone } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -17,7 +17,7 @@ import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
 import type { ProductPageData } from "@/types/product";
 import { cn } from "@/utils/cn";
-import { buildWhatsappPrefill, whatsappHref } from "@/utils/contact";
+import { telHref } from "@/utils/contact";
 
 type ProductDetailViewProps = {
   pageData: ProductPageData;
@@ -135,10 +135,7 @@ export function ProductDetailView({ pageData }: ProductDetailViewProps) {
     container.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
   }, [activeHref]);
 
-  const waLink = whatsappHref(
-    site.contact.whatsapp,
-    buildWhatsappPrefill(locale, product.name),
-  );
+  const phoneHref = telHref(site.contact.phones[0]);
 
   return (
     <div className="space-y-5 sm:space-y-7">
@@ -315,13 +312,11 @@ export function ProductDetailView({ pageData }: ProductDetailViewProps) {
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg/95 px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(15,23,42,0.06)] backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-matrix items-center gap-2.5">
           <a
-            href={waLink}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={phoneHref}
             className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-sm border border-border bg-bg px-3.5 text-sm font-medium text-ink transition-colors duration-ui hover:border-border-hover hover:bg-elevated"
           >
-            <Icon icon={MessageCircle} className="h-4 w-4 text-accent" />
-            <span>WhatsApp</span>
+            <Icon icon={Phone} className="h-4 w-4 text-accent" />
+            <span>拨打电话</span>
           </a>
           <button
             type="button"

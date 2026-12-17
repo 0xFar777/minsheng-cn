@@ -60,7 +60,7 @@ export const contactSeoByLocale: Record<Locale, PageSeo> = {
   zh: {
     title: "联系工厂与免费打样报价流程 - 闽盛科技",
     description:
-      "直连深圳闽盛模切工厂：WhatsApp/微信/邮箱快速核价，CAD图纸严格保密，打样3-5天大货7天，支持EXW/FOB/东南亚DDP及Form E。",
+      "直连深圳闽盛模切工厂：微信、电话或邮箱快速核价，CAD图纸严格保密，常规打样3-5天、大货7天内交付，支持开具增值税发票。",
   },
 };
 

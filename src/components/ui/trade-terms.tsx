@@ -13,7 +13,7 @@ import { cn } from "@/utils/cn";
 
 const termIcons: Record<TradeTermId, LucideIcon> = {
   leadTime: Clock,
-  incoterms: Truck,
+  delivery: Truck,
   payment: CreditCard,
   documents: FileText,
 };
