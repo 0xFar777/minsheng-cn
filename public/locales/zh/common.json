@@ -134,7 +134,7 @@
     "email": "邮箱",
     "address": "地址",
     "map": "工厂位置",
-    "openMap": "在 OpenStreetMap 中打开",
+    "openMap": "在百度地图中打开",
     "copy": "复制",
     "copied": "已复制",
     "process": "定制流程",
@@ -208,7 +208,7 @@
       {
         "title": "第三方服务说明",
         "paragraphs": [
-          "本网站“联系我们”页面使用 OpenFreeMap 展示工厂位置，地图数据来自 OpenStreetMap。加载地图时，浏览器会向 OpenFreeMap 请求地图图块（不支持 WebGL2 的浏览器会改向 OpenStreetMap 请求平面图块）；在 OpenStreetMap 中打开该位置时，会打开 openstreetmap.org。上述图块请求均不使用 Cookie。您通过微信或电子邮件与我们沟通时，通讯数据同样适用对应服务平台的隐私规则。"
+          "本网站不加载第三方广告或跨站行为追踪脚本；当您点击页面中的百度地图地址链接时，将跳转至百度地图页面，相关数据处理适用百度地图隐私政策。您通过微信或电子邮件与我们沟通时，通讯数据同样适用对应服务平台的隐私规则。"
         ]
       },
       {

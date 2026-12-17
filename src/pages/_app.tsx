@@ -1,5 +1,4 @@
 import type { AppProps } from "next/app";
-import { ClarityAnalytics } from "@/components/analytics/clarity";
 import { SiteLayout } from "@/components/layout/site-layout";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { I18nProvider } from "@/i18n";
@@ -20,7 +19,6 @@ export default function App({ Component, pageProps }: AppProps<PageProps>) {
 
   const content = (
     <div className={`${inter.variable} font-sans`}>
-      <ClarityAnalytics />
       {pageProps.messages ? (
         <SiteLayout>
           <Component {...pageProps} />

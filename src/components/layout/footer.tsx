@@ -272,6 +272,17 @@ export function Footer() {
               <Icon icon={Shield} className="h-3.5 w-3.5" />
               {t("footer.privacy")}
             </Link>
+            {site.icpBeian ? (
+              <a
+                href="https://beian.miit.gov.cn/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-ink"
+              >
+                {site.icpBeian}
+              </a>
+            ) : null}
+            {site.gonganBeian ? <span>{site.gonganBeian}</span> : null}
           </div>
         </div>
       </Container>

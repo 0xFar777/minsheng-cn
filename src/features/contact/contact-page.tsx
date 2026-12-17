@@ -12,7 +12,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -27,7 +26,6 @@ import { TradeTerms } from "@/components/ui/trade-terms";
 import {
   factoryMapUrl,
   getCompanyAddress,
-  getCompanyName,
   site,
 } from "@/content/site/company";
 import { contactSeoByLocale } from "@/content/site/seo";
@@ -39,11 +37,6 @@ import { cn } from "@/utils/cn";
 import { copyText, mailtoHref, telHref } from "@/utils/contact";
 import { splitStepLabel } from "@/utils/step-label";
 
-const LazySiteMap = dynamic(
-  () => import("@/features/home/site-map").then((mod) => mod.SiteMap),
-  { ssr: false },
-);
-
 type CopyField = "email" | "wechat";
 
 export function ContactPage({ content }: { content: ContactPageContent }) {
@@ -52,35 +45,11 @@ export function ContactPage({ content }: { content: ContactPageContent }) {
   const seo = contactSeoByLocale[locale];
   const pagePath = localizeHref(locale, "/contact");
   const { wechat, phones, email } = site.contact;
-  const companyName = getCompanyName(locale);
   const address = getCompanyAddress(locale);
   const mapHref = factoryMapUrl();
 
-  const mapContainerRef = useRef<HTMLDivElement>(null);
-  const [mapInView, setMapInView] = useState(false);
-  const [mapFailed, setMapFailed] = useState(false);
   const [copiedField, setCopiedField] = useState<CopyField | null>(null);
   const timerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const node = mapContainerRef.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setMapInView(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setMapInView(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "300px 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     return () => {
@@ -259,86 +228,47 @@ export function ContactPage({ content }: { content: ContactPageContent }) {
               </p>
             </header>
 
-            {/* 01 / Direct Channels & Factory Map */}
+            {/* 01 / Direct Channels & Factory Address */}
             <section
               aria-labelledby="contact-channels-heading"
-              className="overflow-hidden rounded-lg border border-border bg-bg"
+              className="rounded-lg border border-border bg-bg p-4 sm:p-7 lg:p-8"
             >
-              <div className="grid lg:grid-cols-2">
-                <div className="flex flex-col justify-center p-4 sm:p-7 lg:p-8">
-                  <div className="text-center lg:text-left">
-                    <p className="font-mono text-xs font-medium text-accent">
-                      {content.channelsLabel}
-                    </p>
-                    <h2
-                      id="contact-channels-heading"
-                      className="mt-1.5 text-lg font-semibold tracking-tight text-ink sm:text-2xl"
-                    >
-                      {content.channelsHeading}
-                    </h2>
-                  </div>
-
-                  <dl className="mt-4 space-y-2.5 sm:mt-6 sm:space-y-0 sm:border-t sm:border-border">
-                    {rows.map((row) => (
-                      <div
-                        key={row.label}
-                        className={cn(
-                          "rounded-md border p-3.5 sm:grid sm:grid-cols-[8.5rem_1fr] sm:items-start sm:gap-5 sm:rounded-none sm:border-x-0 sm:border-t-0 sm:border-b sm:border-border sm:bg-transparent sm:px-0 sm:py-3.5 sm:last:border-b-0",
-                          row.highlight
-                            ? "border-accent/25 bg-accent-soft/45"
-                            : "border-border bg-elevated/70",
-                        )}
-                      >
-                        <dt className="flex items-center gap-1.5 text-[11px] font-medium leading-5 text-secondary sm:gap-2 sm:text-xs sm:leading-6">
-                          <Icon
-                            icon={row.icon}
-                            className="h-3.5 w-3.5 shrink-0 text-accent"
-                          />
-                          {row.label}
-                        </dt>
-                        <dd className="mt-1.5 text-sm font-medium leading-6 text-ink sm:mt-0">
-                          {row.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-
-                <div
-                  ref={mapContainerRef}
-                  className="relative aspect-[16/10] min-h-[240px] overflow-hidden border-t border-border bg-muted sm:aspect-[4/3] sm:min-h-[320px] lg:aspect-auto lg:min-h-[420px] lg:self-stretch lg:border-l lg:border-t-0"
-                  aria-label={t("contact.map")}
+              <div className="mx-auto max-w-3xl text-center">
+                <p className="font-mono text-xs font-medium text-accent">
+                  {content.channelsLabel}
+                </p>
+                <h2
+                  id="contact-channels-heading"
+                  className="display-balance mt-1.5 text-lg font-semibold tracking-tight text-ink sm:text-2xl"
                 >
-                  {mapInView && !mapFailed ? (
-                    <LazySiteMap
-                      name={companyName}
-                      address={address}
-                      onUnavailable={() => setMapFailed(true)}
-                    />
-                  ) : (
-                    <div className="fine-dots flex h-full w-full flex-col items-center justify-center p-5 text-center sm:p-8">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-soft text-accent">
-                        <Icon icon={MapPin} className="h-5 w-5" />
-                      </span>
-                      <p className="mt-4 text-base font-semibold text-ink">
-                        {companyName}
-                      </p>
-                      <p className="mt-2 max-w-xs text-sm leading-6 text-secondary">
-                        {address}
-                      </p>
-                      <a
-                        className="mt-5 inline-flex h-10 items-center gap-1.5 rounded-sm bg-accent px-4 text-sm font-medium text-white transition-colors duration-ui hover:bg-accent-hover"
-                        href={mapHref}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {t("contact.openMap")}
-                        <Icon icon={ArrowUpRight} className="h-4 w-4" />
-                      </a>
-                    </div>
-                  )}
-                </div>
+                  {content.channelsHeading}
+                </h2>
               </div>
+
+              <dl className="mt-4 grid gap-2.5 sm:mt-6 sm:grid-cols-2 sm:gap-3">
+                {rows.map((row) => (
+                  <div
+                    key={row.label}
+                    className={cn(
+                      "rounded-md border p-4 sm:p-5",
+                      row.highlight
+                        ? "border-accent/25 bg-accent-soft/45"
+                        : "border-border bg-elevated/70",
+                    )}
+                  >
+                    <dt className="flex items-center gap-1.5 text-xs font-medium text-secondary">
+                      <Icon
+                        icon={row.icon}
+                        className="h-3.5 w-3.5 shrink-0 text-accent"
+                      />
+                      {row.label}
+                    </dt>
+                    <dd className="mt-2 text-sm font-medium leading-6 text-ink">
+                      {row.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </section>
 
             {/* 02 / 4-Item Fast-Quote Checklist */}

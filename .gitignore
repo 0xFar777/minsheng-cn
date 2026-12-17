@@ -1,6 +1,5 @@
 node_modules
 .next
-public/maplibre-gl-worker.mjs
 out
 .DS_Store
 *.tsbuildinfo

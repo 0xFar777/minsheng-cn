@@ -12,7 +12,6 @@ import {
   Phone,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import dynamic from "next/dynamic";
 import { useTranslation } from "react-i18next";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
@@ -21,17 +20,11 @@ import { TradeTerms } from "@/components/ui/trade-terms";
 import {
   factoryMapUrl,
   getCompanyAddress,
-  getCompanyName,
   site,
 } from "@/content/site/company";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
 import { copyText, mailtoHref, telHref } from "@/utils/contact";
-
-const LazySiteMap = dynamic(
-  () => import("@/features/home/site-map").then((mod) => mod.SiteMap),
-  { ssr: false },
-);
 
 function linkValue(href: string, label: string) {
   return (
@@ -59,34 +52,10 @@ export function Contact() {
   const locale = useLocale();
   const steps = readSteps(t("contact.steps", { returnObjects: true }));
   const { wechat, phones, email } = site.contact;
-  const companyName = getCompanyName(locale);
   const address = getCompanyAddress(locale);
   const mapHref = factoryMapUrl();
-  const mapContainerRef = useRef<HTMLDivElement>(null);
-  const [mapInView, setMapInView] = useState(false);
-  const [mapFailed, setMapFailed] = useState(false);
   const [copiedWechat, setCopiedWechat] = useState(false);
   const timerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const node = mapContainerRef.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setMapInView(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setMapInView(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "300px 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     return () => {
@@ -173,10 +142,10 @@ export function Contact() {
       <Container wide>
         <Reveal>
           <div className="overflow-hidden rounded-lg border border-border bg-elevated shadow-card">
-            <div className="grid lg:grid-cols-2">
-              <div className="relative flex flex-col justify-center px-4 py-7 sm:px-10 sm:py-10 lg:px-14 lg:py-16">
-                <div className="fine-dots pointer-events-none absolute inset-0 opacity-40" />
-                <div className="relative">
+            <div className="relative px-4 py-7 sm:px-10 sm:py-10 lg:px-14 lg:py-14">
+              <div className="fine-dots pointer-events-none absolute inset-0 opacity-40" />
+              <div className="relative grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12">
+                <div>
                   <p className="font-mono text-xs text-secondary">
                     {t("contact.eyebrow")}
                   </p>
@@ -186,60 +155,26 @@ export function Contact() {
                   <p className="mt-2.5 max-w-md text-sm leading-6 text-secondary sm:mt-5 sm:text-base sm:leading-7">
                     {t("contact.intro")}
                   </p>
-                  <dl className="mt-6 border-t border-border sm:mt-10">
-                    {rows.map((row) => (
-                      <div
-                        key={row.label}
-                        className="grid gap-1 border-b border-border py-3 last:border-b-0 sm:grid-cols-[9rem_1fr] sm:items-start sm:gap-6 sm:py-4"
-                      >
-                        <dt className="flex items-center gap-2 text-xs font-medium leading-6 text-secondary">
-                          <Icon
-                            icon={row.icon}
-                            className="h-3.5 w-3.5 shrink-0 text-accent"
-                          />
-                          {row.label}
-                        </dt>
-                        <dd className="text-sm font-medium leading-6 text-ink">
-                          {row.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
                 </div>
-              </div>
-              <div
-                ref={mapContainerRef}
-                className="relative aspect-square overflow-hidden border-t border-border bg-muted lg:self-center lg:border-l lg:border-t-0"
-                aria-label={t("contact.map")}
-              >
-                {mapInView && !mapFailed ? (
-                  <LazySiteMap
-                    name={companyName}
-                    address={address}
-                    onUnavailable={() => setMapFailed(true)}
-                  />
-                ) : (
-                  <div className="fine-dots flex h-full w-full flex-col items-center justify-center p-8 text-center">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-soft text-accent">
-                      <Icon icon={MapPin} className="h-5 w-5" />
-                    </span>
-                    <p className="mt-4 text-base font-semibold text-ink">
-                      {companyName}
-                    </p>
-                    <p className="mt-2 max-w-xs text-sm leading-6 text-secondary">
-                      {address}
-                    </p>
-                    <a
-                      className="mt-5 inline-flex h-10 items-center gap-1.5 rounded-sm bg-accent px-4 text-sm font-medium text-white transition-colors duration-ui hover:bg-accent-hover"
-                      href={mapHref}
-                      target="_blank"
-                      rel="noreferrer"
+                <dl className="border-t border-border lg:rounded-md lg:border lg:bg-bg/85 lg:px-6 lg:py-2">
+                  {rows.map((row) => (
+                    <div
+                      key={row.label}
+                      className="grid gap-1 border-b border-border py-3 last:border-b-0 sm:grid-cols-[7.5rem_1fr] sm:items-start sm:gap-5 sm:py-4"
                     >
-                      {t("contact.openMap")}
-                      <Icon icon={ArrowUpRight} className="h-4 w-4" />
-                    </a>
-                  </div>
-                )}
+                      <dt className="flex items-center gap-2 text-xs font-medium leading-6 text-secondary">
+                        <Icon
+                          icon={row.icon}
+                          className="h-3.5 w-3.5 shrink-0 text-accent"
+                        />
+                        {row.label}
+                      </dt>
+                      <dd className="text-sm font-medium leading-6 text-ink">
+                        {row.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </div>
             <div className="border-t border-border px-4 py-6 sm:px-10 sm:py-8 lg:px-14">

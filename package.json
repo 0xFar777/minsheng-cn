@@ -10,12 +10,10 @@
     "media:webp:check": "python scripts/generate-webp.py --check"
   },
   "dependencies": {
-    "@microsoft/clarity": "^1.0.2",
     "@t3-oss/env-nextjs": "^0.6.1",
     "clsx": "^2.1.1",
     "i18next": "^23.16.4",
     "lucide-react": "^1.79.0",
-    "maplibre-gl": "^6.22.0",
     "next": "^14.2.15",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

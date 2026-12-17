@@ -40,6 +40,19 @@ export function getCompanyAddress(locale: Locale): string {
   return site.contact.addresses[locale];
 }
 
-export function factoryMapUrl(zoom = 18): string {
-  return `https://www.openstreetmap.org/?mlat=${site.geo.latitude}&mlon=${site.geo.longitude}#map=${zoom}/${site.geo.latitude}/${site.geo.longitude}`;
+// 百度地点「深圳市闽盛科技有限公司」（uid a47ce2dcdfe9a51a88db7312），BD-09
+const BAIDU_LAT = 22.7513518;
+const BAIDU_LNG = 113.8274524;
+
+export function factoryMapUrl(zoom = 20): string {
+  const params = new URLSearchParams({
+    location: `${BAIDU_LAT},${BAIDU_LNG}`,
+    title: site.companyNames.zh,
+    content: site.contact.addresses.zh,
+    output: "html",
+    coord_type: "bd09ll",
+    zoom: String(zoom),
+    src: "webapp.minsheng",
+  });
+  return `https://api.map.baidu.com/marker?${params.toString()}`;
 }

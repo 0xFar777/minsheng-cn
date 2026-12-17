@@ -4,7 +4,7 @@ export const CONTACT_ZH: ContactPageContent = {
   eyebrow: "源头工厂直连 · 深圳宝安沙井",
   heading: "联系深圳市闽盛科技 · 免费打样与来图报价",
   lead: "直连工厂工程与业务团队，无中间贸易转手。发送 CAD 图纸、旧样照片或基材尺寸，快速完成配胶选型评估并安排 3–5 天免费打样。",
-  channelsLabel: "01 / 直连联系方式与工厂坐标",
+  channelsLabel: "01 / 直连联系方式与工厂地址",
   channelsHeading: "欢迎加微信、发邮件或致电核价",
   checklistLabel: "02 / 快速报价 4 项关键信息",
   checklistHeading: "发来这 4 项信息，工程师快速匹配选型与报价",
