@@ -5,19 +5,46 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
   // #12 tesa 4965
   // -------------------------------------------------------------------------
   "tesa-4965": {
-    officialName: "tesa® 4965 Original Next Gen（升级替代 4965 Original，参数一致、碳足迹降 40%）",
+    officialName:
+      "tesa® 4965 Original Next Gen（升级替代 4965 Original，参数一致、碳足迹降 40%）",
     title: "tesa 4965 透明 PET 高强红膜双面胶",
     lead: "205 μm 德莎旗舰“红膜胶”，短期耐 200°C、长期 100°C，集 UL 969、VDA 278 低 VOC、轨交 EN 45545-2 与 ISO 10993 皮肤接触认证于一体，是 EPDM 密封条、汽车 ABS 塑件与电池组件粘接标杆。",
-    badges: ["205 μm 红膜 PET", "短期 200°C / 长期 100°C", "低 VOC / EN 45545-2", "EPDM 粘接主力"],
-    quickSpecs: [
-      { label: "总厚度（不含膜）", value: "205 μm（0.205 mm / 8.1 mils）", sub: "90% PCR 回收透明 PET + 增粘丙烯酸" },
-      { label: "标志性离型层", value: "PV0 红色 MOPP 薄膜（80 μm）", sub: "另可选 PV1/PV2 棕格拉辛纸、PV4 白淋膜纸" },
-      { label: "耐温范围", value: "短期 200°C / 长期 100°C / 最低 -40°C" },
-      { label: "14 天剥离（N/cm）", value: "PC 14.0 / PVC 13.0 / SUS 11.8", sub: "PP 7.9 / PE 6.9 / PET 9.5 N/cm" },
-      { label: "耐候与抗增塑剂", value: "耐湿 Very Good · 耐增塑剂/UV/化学 Good", sub: "静剪 23°C & 40°C 均 Very Good" },
-      { label: "权威认证矩阵", value: "UL 969 (MH 18055) · VDA 278 低 VOC · EN 45545-2 轨交 · ISO 10993 皮肤接触" },
+    badges: [
+      "205 μm 红膜 PET",
+      "短期 200°C / 长期 100°C",
+      "低 VOC / EN 45545-2",
+      "EPDM 粘接主力",
     ],
-    highlightsHeading: "为什么 EPDM 密封条、车载低 VOC 与轨交项目指定 tesa 4965",
+    quickSpecs: [
+      {
+        label: "总厚度（不含膜）",
+        value: "205 μm（0.205 mm / 8.1 mils）",
+        sub: "90% PCR 回收透明 PET + 增粘丙烯酸",
+      },
+      {
+        label: "标志性离型层",
+        value: "PV0 红色 MOPP 薄膜（80 μm）",
+        sub: "另可选 PV1/PV2 棕格拉辛纸、PV4 白淋膜纸",
+      },
+      { label: "耐温范围", value: "短期 200°C / 长期 100°C / 最低 -40°C" },
+      {
+        label: "14 天剥离（N/cm）",
+        value: "PC 14.0 / PVC 13.0 / SUS 11.8",
+        sub: "PP 7.9 / PE 6.9 / PET 9.5 N/cm",
+      },
+      {
+        label: "耐候与抗增塑剂",
+        value: "耐湿 Very Good · 耐增塑剂/UV/化学 Good",
+        sub: "静剪 23°C & 40°C 均 Very Good",
+      },
+      {
+        label: "权威认证矩阵",
+        value:
+          "UL 969 (MH 18055) · VDA 278 低 VOC · EN 45545-2 轨交 · ISO 10993 皮肤接触",
+      },
+    ],
+    highlightsHeading:
+      "为什么 EPDM 密封条、车载低 VOC 与轨交项目指定 tesa 4965",
     highlights: [
       {
         title: "认证体系行业领先，直接过汽车/轨交/医疗门槛",
@@ -39,7 +66,8 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         question: "tesa 4965 和 3M 9495LE 应该怎么二选一？",
         answer:
           "4965 更厚（205 vs 170 μm）、短期耐温更高（200 vs 149°C），自带 VDA 278 低 VOC 与轨交阻燃且耐增塑剂评 Good，适合 EPDM、汽车与轨交项目；3M 9495LE 在 PP 剥离力（13.7 N/cm）和 7.1 kV 电气耐压上占优。",
-        keyPoint: "EPDM/低 VOC/轨交选 tesa 4965；极致 PP 剥离与 7.1 kV 耐压选 3M 9495LE",
+        keyPoint:
+          "EPDM/低 VOC/轨交选 tesa 4965；极致 PP 剥离与 7.1 kV 耐压选 3M 9495LE",
         relatedProductId: "3m-9495le",
         relatedProductLabel: "对比 3M 9495LE",
       },
@@ -51,7 +79,12 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         keyPoint: "人工手撕选红膜 PV0；精密高速圆刀可选纸衬 PV1 / PV4",
       },
     ],
-    dieCutForms: ["EPDM 密封条背胶复卷", "汽车内饰/电池件模切", "带红膜易撕拉耳", "片装/卷装排废"],
+    dieCutForms: [
+      "EPDM 密封条背胶复卷",
+      "汽车内饰/电池件模切",
+      "带红膜易撕拉耳",
+      "片装/卷装排废",
+    ],
   },
 
   // -------------------------------------------------------------------------
@@ -61,13 +94,38 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName: "tesa® 4972 — 48 µm double-sided transparent PET film tape",
     title: "tesa 4972 超薄 48 μm 透明 PET 薄膜双面胶",
     lead: "48 μm（0.048 mm）超薄透明 PET 薄膜基材增粘丙烯酸双面胶，钢 9.6 / PVC 9.4 / PC 8.6 N/cm 高剥离、短期 200°C / 长期 100°C 耐温且通过 UL 969（MH18055）认证，专为 LCD 框体反射膜固定、铭牌徽标与极窄间隙精密电子模切打造。",
-    badges: ["48 μm 超薄 PET 膜", "短期 200°C / 长期 100°C", "钢 9.6 / PVC 9.4 N/cm", "UL 969 (MH18055)"],
+    badges: [
+      "48 μm 超薄 PET 膜",
+      "短期 200°C / 长期 100°C",
+      "钢 9.6 / PVC 9.4 N/cm",
+      "UL 969 (MH18055)",
+    ],
     quickSpecs: [
-      { label: "结构与厚度", value: "48 μm（0.048 mm / 1.9 mils）透明 PET 膜", sub: "超薄聚酯薄膜基材 + 增粘丙烯酸胶粘剂" },
-      { label: "离型层", value: "PV20 棕底蓝标格拉辛 (71 μm) / PV43 白底蓝标 PE 纸 (122 μm)", sub: "亦可选 PV0 棕纸、PV6 红 MOPP 膜 (80 μm) 与 PV52 透明 PET (75 μm)" },
-      { label: "耐温与静剪", value: "短期 200°C / 长期 100°C", sub: "23°C 与 40°C 静态剪切均评级 Good" },
-      { label: "14 天剥离（N/cm）", value: "钢 9.6 / PVC 9.4 / PC 8.6", sub: "铝 7.7 / PS 7.1 / PET 7.0 / ABS 6.5 / PP 4.8 / PE 3.5 N/cm" },
-      { label: "力学与耐候", value: "拉伸 20 N/cm · 伸长 50% · 初粘 & 耐湿 Very Good", sub: "耐 UV 老化、耐化学与耐增塑剂均评级 Good" },
+      {
+        label: "结构与厚度",
+        value: "48 μm（0.048 mm / 1.9 mils）透明 PET 膜",
+        sub: "超薄聚酯薄膜基材 + 增粘丙烯酸胶粘剂",
+      },
+      {
+        label: "离型层",
+        value: "PV20 棕底蓝标格拉辛 (71 μm) / PV43 白底蓝标 PE 纸 (122 μm)",
+        sub: "亦可选 PV0 棕纸、PV6 红 MOPP 膜 (80 μm) 与 PV52 透明 PET (75 μm)",
+      },
+      {
+        label: "耐温与静剪",
+        value: "短期 200°C / 长期 100°C",
+        sub: "23°C 与 40°C 静态剪切均评级 Good",
+      },
+      {
+        label: "14 天剥离（N/cm）",
+        value: "钢 9.6 / PVC 9.4 / PC 8.6",
+        sub: "铝 7.7 / PS 7.1 / PET 7.0 / ABS 6.5 / PP 4.8 / PE 3.5 N/cm",
+      },
+      {
+        label: "力学与耐候",
+        value: "拉伸 20 N/cm · 伸长 50% · 初粘 & 耐湿 Very Good",
+        sub: "耐 UV 老化、耐化学与耐增塑剂均评级 Good",
+      },
       { label: "权威认证", value: "UL 969 铭牌与标签系统认证（File MH18055）" },
     ],
     highlightsHeading: "为什么 LCD 反射膜、铭牌背胶与超薄消费电子选 tesa 4972",
@@ -89,7 +147,8 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     pitfalls: [
       {
         tag: "超薄厚度边界",
-        question: "tesa 4972 能用于开孔 PU 海绵、粗孔 EVA 或 EPDM 密封条背胶吗？",
+        question:
+          "tesa 4972 能用于开孔 PU 海绵、粗孔 EVA 或 EPDM 密封条背胶吗？",
         answer:
           "不能。4972 总厚仅 48 μm（含 PET 芯），单面胶层很薄，无法充分润湿粗糙或开孔表面，也扛不住 EPDM 回弹。泡棉与 EPDM 请改用 205 μm 同胶系厚款 tesa 4965 或 3M 9495LE。",
         keyPoint: "泡棉 / EPDM / 粗糙面 → 改配 tesa 4965 或 3M 9495LE",
@@ -106,7 +165,11 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         relatedProductLabel: "查看 tesa 8853",
       },
     ],
-    dieCutForms: ["LCD 框体反射膜/麦拉超薄模切", "UL 969 金属与塑胶铭牌精密背胶", "超薄塑料薄膜接驳与窄边框条材"],
+    dieCutForms: [
+      "LCD 框体反射膜/麦拉超薄模切",
+      "UL 969 金属与塑胶铭牌精密背胶",
+      "超薄塑料薄膜接驳与窄边框条材",
+    ],
   },
 
   // -------------------------------------------------------------------------
@@ -116,12 +179,29 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName: "tesa® 8853 PV41 / PV40 — 50 µm translucent non-woven tape",
     title: "tesa 8853 超薄 50 μm 耐 260°C 回流焊 FPC 双面胶",
     lead: "专为 FPC 柔性线路板过无铅回流焊制程打造的 50 μm 超薄无纺布胶带，耐高温格拉辛离型纸过炉后仍可轻松剥离无残胶，对 PI 补强与 PET 麦拉均具优异附着力。",
-    badges: ["50 μm 超薄无纺布", "耐 260°C 无铅回流焊", "极低溢胶精密模切", "RoHS 合规"],
+    badges: [
+      "50 μm 超薄无纺布",
+      "耐 260°C 无铅回流焊",
+      "极低溢胶精密模切",
+      "RoHS 合规",
+    ],
     quickSpecs: [
-      { label: "总厚度（不含纸）", value: "50 μm（0.050 mm / 1.97 mils）", sub: "超薄无纺布 + 耐高温增粘丙烯酸" },
-      { label: "耐高温离型纸", value: "PV41 白色耐高温格拉辛（86 μm / 100g）", sub: "过 260°C 炉后仍可无残胶轻松撕离" },
+      {
+        label: "总厚度（不含纸）",
+        value: "50 μm（0.050 mm / 1.97 mils）",
+        sub: "超薄无纺布 + 耐高温增粘丙烯酸",
+      },
+      {
+        label: "耐高温离型纸",
+        value: "PV41 白色耐高温格拉辛（86 μm / 100g）",
+        sub: "过 260°C 炉后仍可无残胶轻松撕离",
+      },
       { label: "回流焊耐温", value: "最高 260°C（无铅回流焊制程）" },
-      { label: "14 天剥离（N/cm）", value: "PC 6.9 / SUS 6.5 / PI 6.0 / PET 5.4", sub: "针对 FPC 聚酰亚胺 PI 优化" },
+      {
+        label: "14 天剥离（N/cm）",
+        value: "PC 6.9 / SUS 6.5 / PI 6.0 / PET 5.4",
+        sub: "针对 FPC 聚酰亚胺 PI 优化",
+      },
       { label: "模切表现", value: "极低溢胶 · 少边缘起毛 · 高拉伸强度" },
       { label: "耐候与环保", value: "耐 UV & 耐湿 Very Good · 符合 RoHS" },
     ],
@@ -153,7 +233,8 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         tag: "不过回流焊选型",
-        question: "不需要过 260°C 锡炉，需要防拉伸 PET 载体高耐热超薄胶怎么选？",
+        question:
+          "不需要过 260°C 锡炉，需要防拉伸 PET 载体高耐热超薄胶怎么选？",
         answer:
           "若无过回流焊制程需求，麦拉与铭牌精密模切可选 tesa 4972（48 μm 超薄透明 PET，短期 200°C / 长期 100°C，UL 969 认证），防拉伸且排废更挺。",
         keyPoint: "48 μm 防拉伸 PET（非回流焊）→ 切换 tesa 4972",
@@ -161,24 +242,54 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         relatedProductLabel: "对比 tesa 4972",
       },
     ],
-    dieCutForms: ["FPC 补强板背胶模切", "SMT 过炉定位胶片", "高精度无溢胶异形小件", "卷装/片装排废"],
+    dieCutForms: [
+      "FPC 补强板背胶模切",
+      "SMT 过炉定位胶片",
+      "高精度无溢胶异形小件",
+      "卷装/片装排废",
+    ],
   },
 
   // -------------------------------------------------------------------------
   // #16 tesa 8854
   // -------------------------------------------------------------------------
   "tesa-8854": {
-    officialName: "tesa® 8854 — 100 µm double sided translucent non-woven tape",
+    officialName:
+      "tesa® 8854 — 100 µm double sided translucent non-woven tape",
     title: "tesa 8854 100 μm 耐回流焊无纺布双面胶",
     lead: "tesa 8853 的双倍厚度增强款，同样耐 260°C 无铅回流焊、长期 80°C，剥离力跃升至 9.4–10.0 N/cm，兼顾 FPC 固定与电子细孔泡棉/毛毡模切贴合。",
-    badges: ["100 μm 无纺布", "短期 260°C / 长期 80°C", "PC 10.0 / SUS 9.4 N/cm", "适泡棉与毛毡固定"],
+    badges: [
+      "100 μm 无纺布",
+      "短期 260°C / 长期 80°C",
+      "PC 10.0 / SUS 9.4 N/cm",
+      "适泡棉与毛毡固定",
+    ],
     quickSpecs: [
-      { label: "总厚度（不含纸）", value: "100 μm（0.100 mm / 3.94 mils）", sub: "tesa 8853 的双倍厚度，服帖更强" },
-      { label: "耐高温离型纸", value: "白色耐高温格拉辛纸（71 μm）", sub: "过回流焊后易剥离无残胶" },
+      {
+        label: "总厚度（不含纸）",
+        value: "100 μm（0.100 mm / 3.94 mils）",
+        sub: "tesa 8853 的双倍厚度，服帖更强",
+      },
+      {
+        label: "耐高温离型纸",
+        value: "白色耐高温格拉辛纸（71 μm）",
+        sub: "过回流焊后易剥离无残胶",
+      },
       { label: "耐温性能", value: "短期/回流焊 260°C · 长期 80°C" },
-      { label: "14 天剥离（N/cm）", value: "PC 10.0 / 玻璃 9.8 / SUS 9.4 / ABS 8.2", sub: "PE 仅 3.8 N/cm（不推未处理 PE）" },
-      { label: "耐候与初粘", value: "初粘 / 耐 UV / 耐湿 Very Good", sub: "23°C 静剪 Good · 耐增塑剂 Medium" },
-      { label: "适用场景", value: "FPC 固定 · 电子细孔 PU/EVA 垫片 · 毛毡/吸音棉" },
+      {
+        label: "14 天剥离（N/cm）",
+        value: "PC 10.0 / 玻璃 9.8 / SUS 9.4 / ABS 8.2",
+        sub: "PE 仅 3.8 N/cm（不推未处理 PE）",
+      },
+      {
+        label: "耐候与初粘",
+        value: "初粘 / 耐 UV / 耐湿 Very Good",
+        sub: "23°C 静剪 Good · 耐增塑剂 Medium",
+      },
+      {
+        label: "适用场景",
+        value: "FPC 固定 · 电子细孔 PU/EVA 垫片 · 毛毡/吸音棉",
+      },
     ],
     highlightsHeading: "为什么精密电子泡棉、毛毡与加厚 FPC 选 tesa 8854",
     highlights: [
@@ -217,14 +328,43 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName: "DIC DAITAC® #8800CH（双离型纸版 #8800CHW）",
     title: "DIC 8800CH 高强可再剥离双面无纺布胶带",
     lead: "145 μm 迪爱生旗舰环保拆解与返工双面胶：纵横拉伸强度达 32 / 31 N/20mm 撕除不断裂，经 60°C/90%RH × 7 天湿热老化后无残胶整条剥离，通过 UL 969 认证。",
-    badges: ["145 μm 高强无纺布", "纵横抗拉 32/31 N/20mm", "60°C/90%RH 老化无残胶", "UL 969 (MH12834)"],
+    badges: [
+      "145 μm 高强无纺布",
+      "纵横抗拉 32/31 N/20mm",
+      "60°C/90%RH 老化无残胶",
+      "UL 969 (MH12834)",
+    ],
     quickSpecs: [
-      { label: "总厚度（不含纸）", value: "145 μm（0.145 mm）", sub: "白色高强纤维素无纺布 + 丙烯酸" },
-      { label: "离型纸", value: "印 DIC #8800CH 离型纸", sub: "可选双离型纸版 #8800CHW" },
-      { label: "180° 剥离（1h）", value: "SUS/ABS/HIPS 15.2 · PET 15.0 · PP 13.0", sub: "单位 N/20mm（约 6.5–7.6 N/cm）" },
-      { label: "纵横抗撕强度", value: "MD 32 / TD 31 N/20mm", sub: "近各向同性，整条撕除绝不断裂" },
-      { label: "湿热返工实测", value: "60°C/90%RH×7d 后 SUS/ABS 无残胶", sub: "40°C/1kg 静剪 <1 mm/hr" },
-      { label: "合规认证", value: "UL 969（MH12834）· RoHS 10 项", sub: "注意：非无卤/非低 VOC 专款" },
+      {
+        label: "总厚度（不含纸）",
+        value: "145 μm（0.145 mm）",
+        sub: "白色高强纤维素无纺布 + 丙烯酸",
+      },
+      {
+        label: "离型纸",
+        value: "印 DIC #8800CH 离型纸",
+        sub: "可选双离型纸版 #8800CHW",
+      },
+      {
+        label: "180° 剥离（1h）",
+        value: "SUS/ABS/HIPS 15.2 · PET 15.0 · PP 13.0",
+        sub: "单位 N/20mm（约 6.5–7.6 N/cm）",
+      },
+      {
+        label: "纵横抗撕强度",
+        value: "MD 32 / TD 31 N/20mm",
+        sub: "近各向同性，整条撕除绝不断裂",
+      },
+      {
+        label: "湿热返工实测",
+        value: "60°C/90%RH×7d 后 SUS/ABS 无残胶",
+        sub: "40°C/1kg 静剪 <1 mm/hr",
+      },
+      {
+        label: "合规认证",
+        value: "UL 969（MH12834）· RoHS 10 项",
+        sub: "注意：非无卤/非低 VOC 专款",
+      },
     ],
     highlightsHeading: "为什么 OA 打印机与环保拆解家电选用 DIC 8800CH",
     highlights: [
@@ -245,15 +385,21 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     pitfalls: [
       {
         tag: "8800CH vs tesa 4965",
-        question: "需要售后可再剥离选 DIC 8800CH，还是耐高温低 VOC 永久固定选 tesa 4965？",
+        question:
+          "需要售后可再剥离选 DIC 8800CH，还是耐高温低 VOC 永久固定选 tesa 4965？",
         answer:
           "需要售后维修拆解、WEEE 回收无残胶时优选 DIC 8800CH（145 μm，UL 969）；若工况需要 200°C/100°C 永久高剪切、VDA 278 低 VOC 报告或含油 EPDM 阻隔密封，则优选红膜 PET 载体的 tesa 4965。",
-        keyPoint: "无残胶返工选 DIC 8800CH；永久耐热 / 低 VOC / EPDM 选 tesa 4965",
+        keyPoint:
+          "无残胶返工选 DIC 8800CH；永久耐热 / 低 VOC / EPDM 选 tesa 4965",
         relatedProductId: "tesa-4965",
         relatedProductLabel: "对比 tesa 4965",
       },
     ],
-    dieCutForms: ["OA 打印机海绵缓冲垫背胶", "可维修盖板/麦拉冲型", "双离型纸（8800CHW）异形模切"],
+    dieCutForms: [
+      "OA 打印机海绵缓冲垫背胶",
+      "可维修盖板/麦拉冲型",
+      "双离型纸（8800CHW）异形模切",
+    ],
   },
 
   // -------------------------------------------------------------------------
@@ -263,14 +409,36 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName: "皇冠高强度棉纸双面胶带 DS511（5 系列 / Series 5）",
     title: "皇冠 DS511 薄型高粘双面棉纸胶带（5 系列）",
     lead: "120 μm 薄型通用主力棉纸胶带，长期耐温 80°C（短期 100°C）、粘着力 ≥13 N/25mm、抗反弹抗翘曲，专为薄膜开关、铭牌标牌、麦拉绝缘片与薄型泡棉大批量模切降本设计。",
-    badges: ["120 ± 5 μm 薄型棉纸", "长期 80°C / 短期 100°C", "粘着力 ≥13 N/25mm", "薄型模切降本主力"],
+    badges: [
+      "120 ± 5 μm 薄型棉纸",
+      "长期 80°C / 短期 100°C",
+      "粘着力 ≥13 N/25mm",
+      "薄型模切降本主力",
+    ],
     quickSpecs: [
-      { label: "使用层厚度", value: "120 ± 5 μm（0.120 mm）", sub: "半透明棉纸 + 高性能油性丙烯酸胶" },
-      { label: "耐温性", value: "长期 80°C / 短期 100°C", sub: "高于 80–100°C 或贴 LSE 请升级皇冠 613" },
+      {
+        label: "使用层厚度",
+        value: "120 ± 5 μm（0.120 mm）",
+        sub: "半透明棉纸 + 高性能油性丙烯酸胶",
+      },
+      {
+        label: "耐温性",
+        value: "长期 80°C / 短期 100°C",
+        sub: "高于 80–100°C 或贴 LSE 请升级皇冠 613",
+      },
       { label: "剥离强度", value: "≥ 13 N/25mm（约 ≥ 5.2 N/cm）" },
-      { label: "初粘与持粘", value: "初粘 ≤100 mm（滚球）· 持粘 ≥24 h（1 kg）" },
-      { label: "离型与加工", value: "格拉辛/双硅离型纸 · 冲切不溢胶、排废爽利" },
-      { label: "典型场景", value: "薄膜开关、家电/电子铭牌、麦拉片、薄型 EVA/PU 泡棉" },
+      {
+        label: "初粘与持粘",
+        value: "初粘 ≤100 mm（滚球）· 持粘 ≥24 h（1 kg）",
+      },
+      {
+        label: "离型与加工",
+        value: "格拉辛/双硅离型纸 · 冲切不溢胶、排废爽利",
+      },
+      {
+        label: "典型场景",
+        value: "薄膜开关、家电/电子铭牌、麦拉片、薄型 EVA/PU 泡棉",
+      },
     ],
     highlightsHeading: "为什么薄膜开关、铭牌与薄型模切选皇冠 511",
     highlights: [
@@ -291,7 +459,8 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     pitfalls: [
       {
         tag: "511 vs 613",
-        question: "遇到 100–120°C 发热部位、需要厚胶填缝或粘 PP/PE 塑壳，511 行不行？",
+        question:
+          "遇到 100–120°C 发热部位、需要厚胶填缝或粘 PP/PE 塑壳，511 行不行？",
         answer:
           "不行。皇冠 511 为 120 μm、长期耐温 80°C 且非低表面能专款。遇到 80–120°C 较高温、粗糙泡棉需要 160 μm 胶厚，或 PP/PE 等低表面能表面，请升级皇冠 613（160 μm / 120°C / 适配 LSE）。",
         keyPoint: "中高温 / 厚胶填缝 / PP·PE 表面 → 升级皇冠 613",
@@ -308,24 +477,49 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         relatedProductLabel: "查看 DIC 8800CH",
       },
     ],
-    dieCutForms: ["薄膜开关与铭牌标牌背胶", "薄型 EVA/PU 泡棉与麦拉复胶", "圆点/方片卷装或整版半断排废"],
+    dieCutForms: [
+      "薄膜开关与铭牌标牌背胶",
+      "薄型 EVA/PU 泡棉与麦拉复胶",
+      "圆点/方片卷装或整版半断排废",
+    ],
   },
 
   // -------------------------------------------------------------------------
   // #19 皇冠 613
   // -------------------------------------------------------------------------
   "crown-ds613": {
-    officialName: "皇冠高强度棉纸双面胶带 DS613（6 系列 / Series 6 — 适配 LSE 低表面能）",
+    officialName:
+      "皇冠高强度棉纸双面胶带 DS613（6 系列 / Series 6 — 适配 LSE 低表面能）",
     title: "皇冠 DS613 耐温 120°C 低表面能棉纸双面胶（6 系列）",
     lead: "160 μm 国产高端棉纸双面胶主力，耐温升至 120°C 且适配 LSE 低表面能表面，兼顾强粘、耐热与国产替代成本优势。",
-    badges: ["160 ± 5 μm 棉纸", "耐温 120°C", "适配 LSE 低表面能", "国产中高端替代主力"],
+    badges: [
+      "160 ± 5 μm 棉纸",
+      "耐温 120°C",
+      "适配 LSE 低表面能",
+      "国产中高端替代主力",
+    ],
     quickSpecs: [
-      { label: "使用层厚度", value: "160 ± 5 μm（0.160 mm）", sub: "半透明棉纸 + 耐温 LSE 丙烯酸胶" },
-      { label: "耐温性", value: "120°C", sub: "比 5 系列提高 40°C，覆盖青稞纸 105°C 等级" },
+      {
+        label: "使用层厚度",
+        value: "160 ± 5 μm（0.160 mm）",
+        sub: "半透明棉纸 + 耐温 LSE 丙烯酸胶",
+      },
+      {
+        label: "耐温性",
+        value: "120°C",
+        sub: "比 5 系列提高 40°C，覆盖青稞纸 105°C 等级",
+      },
       { label: "粘着力", value: "≥ 15 N/25mm（≥ 6.0 N/cm）" },
       { label: "初粘与持粘", value: "初粘 ≤100 mm（滚球）· 持粘 ≥24 h" },
-      { label: "表面能适配", value: "适配 LSE 低表面能表面", sub: "可作为 PP/PE 塑壳与 PE 泡棉国产降本方案" },
-      { label: "交付形态", value: "冲型模切 / 泡棉与青稞纸复胶 / 卷装片装排废" },
+      {
+        label: "表面能适配",
+        value: "适配 LSE 低表面能表面",
+        sub: "可作为 PP/PE 塑壳与 PE 泡棉国产降本方案",
+      },
+      {
+        label: "交付形态",
+        value: "冲型模切 / 泡棉与青稞纸复胶 / 卷装片装排废",
+      },
     ],
     highlightsHeading: "为什么中高温与低表面能国产替代首选皇冠 613",
     highlights: [
@@ -354,6 +548,10 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         relatedProductLabel: "查看 tesa 4965",
       },
     ],
-    dieCutForms: ["泡棉/青稞纸/麦拉复胶冲型", "卷装/片装半断排废", "加宽易撕拉手"],
+    dieCutForms: [
+      "泡棉/青稞纸/麦拉复胶冲型",
+      "卷装/片装半断排废",
+      "加宽易撕拉手",
+    ],
   },
 };

@@ -81,7 +81,8 @@ export const CATEGORY_EDITORIAL_ZH: Record<
     ],
     faqs: [
       {
-        question: "3M 467MP/468MP（200MP）和 9471LE/9472LE（300LSE）如何区分选用？",
+        question:
+          "3M 467MP/468MP（200MP）和 9471LE/9472LE（300LSE）如何区分选用？",
         answer:
           "金属铭牌、不锈钢、玻璃及 ABS/PC 且要求耐 149–204°C 高温时选 200MP 系列；被贴物若是 PP、PE、TPO 等低表面能塑料或磨砂喷粉外壳，必须选用 300LSE 系列才能充分润湿牢固粘接。",
       },
@@ -143,7 +144,8 @@ export const CATEGORY_EDITORIAL_ZH: Record<
     ],
     faqs: [
       {
-        question: "开孔 PU 泡棉胶（3M 4026）和闭孔 PE 泡棉胶（1600T / tesa 4952）怎么选？",
+        question:
+          "开孔 PU 泡棉胶（3M 4026）和闭孔 PE 泡棉胶（1600T / tesa 4952）怎么选？",
         answer:
           "3M 4026 耐温更高（短期 193°C / 长期 104°C）、高载荷抗剪切能力更强，适合室内工业外壳与高温周边；3M 1600T 与 tesa 4952 属于闭孔 PE 泡棉，更适合防潮减震垫片、标识装潢与常规成本预算。",
       },

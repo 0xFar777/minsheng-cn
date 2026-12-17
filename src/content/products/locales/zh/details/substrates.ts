@@ -5,7 +5,8 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
   // #23 EVA 泡棉
   // -------------------------------------------------------------------------
   "eva-foam": {
-    officialName: "闭孔化学交联 EVA 泡棉模切件（38°–70° / 阻燃 / 防静电 / 导电）",
+    officialName:
+      "闭孔化学交联 EVA 泡棉模切件（38°–70° / 阻燃 / 防静电 / 导电）",
     title: "EVA 泡棉模切垫片",
     lead: "供应无背胶裸片、单面背胶、双面背胶全形态，按图定制厚度与硬度，广泛用于电子防震缓冲、家电脚垫、电池包隔震与工业内衬。",
     badges: [
@@ -122,7 +123,8 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
   // #24 PE 泡棉（XPE / IXPE）
   // -------------------------------------------------------------------------
   "pe-foam": {
-    officialName: "交联闭孔聚乙烯泡棉模切件（IXPE 电子束辐照交联 / XPE 化学交联）",
+    officialName:
+      "交联闭孔聚乙烯泡棉模切件（IXPE 电子束辐照交联 / XPE 化学交联）",
     title: "PE 泡棉（IXPE / XPE 交联闭孔防水泡棉）",
     lead: "供应无背胶、单面背胶、双面背胶全形态，极低吸水率（<0.01 g/cm²），从 0.15 mm 超薄电子 IP67/IP68 防水密封框到 10 mm 暖通/汽车保温缓冲垫全覆盖。",
     badges: [
@@ -134,13 +136,33 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     supplyModes: ["无背胶裸片", "单面背胶", "双面背胶"],
     quickSpecs: [
       { label: "供应形态", value: "无背胶 / 单面背胶 / 双面背胶" },
-      { label: "两大工艺档位", value: "IXPE（电子束超细孔）/ XPE（化学交联）", sub: "IXPE 可至 0.15 mm 超薄防水；XPE 2–10 mm 经济保温" },
-      { label: "常用发泡倍率", value: "5 倍 / 10 倍 / 15 倍 / 20 倍 / 30 倍", sub: "密度 25–230 kg/m³，硬度 15°–70° Shore C" },
-      { label: "防水与耐温", value: "24h 吸水率 <0.002–0.01 g/cm²", sub: "连续耐温 -40 ~ +80/100°C（IXPE 更高）" },
-      { label: "表面能特性", value: "经典低表面能（~31 mN/m）", sub: "专配 LSE 改性丙烯酸胶系或在线电晕预处理" },
-      { label: "阻燃与防静电", value: "UL 94 HBF / 可选 UL 94 HF-1、FMVSS 302、ESD" },
+      {
+        label: "两大工艺档位",
+        value: "IXPE（电子束超细孔）/ XPE（化学交联）",
+        sub: "IXPE 可至 0.15 mm 超薄防水；XPE 2–10 mm 经济保温",
+      },
+      {
+        label: "常用发泡倍率",
+        value: "5 倍 / 10 倍 / 15 倍 / 20 倍 / 30 倍",
+        sub: "密度 25–230 kg/m³，硬度 15°–70° Shore C",
+      },
+      {
+        label: "防水与耐温",
+        value: "24h 吸水率 <0.002–0.01 g/cm²",
+        sub: "连续耐温 -40 ~ +80/100°C（IXPE 更高）",
+      },
+      {
+        label: "表面能特性",
+        value: "经典低表面能（~31 mN/m）",
+        sub: "专配 LSE 改性丙烯酸胶系或在线电晕预处理",
+      },
+      {
+        label: "阻燃与防静电",
+        value: "UL 94 HBF / 可选 UL 94 HF-1、FMVSS 302、ESD",
+      },
     ],
-    highlightsHeading: "为什么消费电子防水框与暖通汽车保温选 PE（IXPE / XPE）泡棉",
+    highlightsHeading:
+      "为什么消费电子防水框与暖通汽车保温选 PE（IXPE / XPE）泡棉",
     highlights: [
       {
         title: "IXPE 电子束超细孔，可做到 0.15 mm 精密防水级",
@@ -173,10 +195,12 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     pitfalls: [
       {
         tag: "自粘成品 vs 基材复胶",
-        question: "什么时候直接选成品 PE 泡棉双面胶（3M 1600T / tesa 4952），什么时候选 PE 泡棉基材定制复胶？",
+        question:
+          "什么时候直接选成品 PE 泡棉双面胶（3M 1600T / tesa 4952），什么时候选 PE 泡棉基材定制复胶？",
         answer:
           "如果是 0.8–1.15 mm 常规厚度做饰条挂装、镜面固定，直接用成品 3M 1600T 或 tesa 4952 最省心；如果需要 0.15–0.5 mm 超薄防水框、3–10 mm 厚保温垫、无背胶/单面背胶或指定发泡倍率，则选 PE 泡棉基材按图定制。",
-        keyPoint: "常规双面挂装选成品 1600T / 4952；定制厚薄/单面背胶选 PE 泡棉模切",
+        keyPoint:
+          "常规双面挂装选成品 1600T / 4952；定制厚薄/单面背胶选 PE 泡棉模切",
         relatedProductId: "3m-1600t",
         relatedProductLabel: "对比成品 3M 1600T",
       },
@@ -203,7 +227,8 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
   // #25 PU 泡棉（不含 PORON）
   // -------------------------------------------------------------------------
   "pu-foam": {
-    officialName: "工业开孔 / 爆破网状过滤 / 高密度聚氨酯海绵模切件（不含 PORON）",
+    officialName:
+      "工业开孔 / 爆破网状过滤 / 高密度聚氨酯海绵模切件（不含 PORON）",
     title: "PU 泡棉 / 工业海绵模切件（防尘 / 吸音 / 过滤）",
     lead: "供应无背胶、单面背胶、双面背胶全形态，覆盖聚醚/聚酯开孔海绵、10–80 PPI 爆破网状过滤棉与 45–80 kg/m³ 高密度海绵，可选 UL 94 HF-1 阻燃与导电防静电（明确不含 PORON）。",
     badges: [
@@ -215,11 +240,26 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     supplyModes: ["无背胶裸片", "单面背胶", "双面背胶"],
     quickSpecs: [
       { label: "供应形态", value: "无背胶 / 单面背胶 / 双面背胶" },
-      { label: "材质细分", value: "聚醚型（耐水解）/ 聚酯型（细孔耐油）", sub: "明确不含 PORON 微孔聚氨酯" },
-      { label: "孔数与透气", value: "网状过滤棉 10 / 20 / 30 / 45 / 60 / 80 PPI", sub: "透气量 25.5 (10 PPI) ~ 6.5 (80 PPI) cfm" },
-      { label: "吸音与耐温", value: "NRC 0.40–0.85 · 连续耐温 -40 ~ +90/100°C" },
+      {
+        label: "材质细分",
+        value: "聚醚型（耐水解）/ 聚酯型（细孔耐油）",
+        sub: "明确不含 PORON 微孔聚氨酯",
+      },
+      {
+        label: "孔数与透气",
+        value: "网状过滤棉 10 / 20 / 30 / 45 / 60 / 80 PPI",
+        sub: "透气量 25.5 (10 PPI) ~ 6.5 (80 PPI) cfm",
+      },
+      {
+        label: "吸音与耐温",
+        value: "NRC 0.40–0.85 · 连续耐温 -40 ~ +90/100°C",
+      },
       { label: "阻燃等级", value: "UL 94 HF-1 / UL 900 / FMVSS 302 可选" },
-      { label: "背胶红线", value: "仅配带棉纸/PET 载体的 9 款防渗胶双面胶", sub: "严禁配无基材纯转移胶（467MP/9471LE/9472LE）" },
+      {
+        label: "背胶红线",
+        value: "仅配带棉纸/PET 载体的 9 款防渗胶双面胶",
+        sub: "严禁配无基材纯转移胶（467MP/9471LE/9472LE）",
+      },
     ],
     highlightsHeading: "为什么防尘过滤、声学吸音与机箱缓冲选定制 PU 海绵模切",
     highlights: [
@@ -264,7 +304,8 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         question: "PU 海绵背胶哪款最稳、且后期还能无残胶返工？",
         answer:
           "售后整条返工或环保拆解首选 UL 969 认证的可再剥离 DIC 8800CH（不撕断无残胶）；车内低 VOC 与高剪切选 tesa 4965；需要粘 PP/喷粉机壳选带 PET 阻隔的 3M 9495LE。",
-        keyPoint: "返工选 DIC 8800CH · 低 VOC 选 tesa 4965 · LSE 机壳选 3M 9495LE",
+        keyPoint:
+          "返工选 DIC 8800CH · 低 VOC 选 tesa 4965 · LSE 机壳选 3M 9495LE",
         relatedProductId: "dic-8800ch",
         relatedProductLabel: "查看 DIC 8800CH",
       },
@@ -294,11 +335,26 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     supplyModes: ["无背胶裸片", "单面背胶", "双面背胶"],
     quickSpecs: [
       { label: "供应形态", value: "无背胶 / 单面背胶 / 双面背胶" },
-      { label: "硬度与压缩档", value: "ASTM D1056 2A1（软）至 2A5（硬）", sub: "25% 压缩负荷 14–172 kPa，密度 65–350 kg/m³" },
+      {
+        label: "硬度与压缩档",
+        value: "ASTM D1056 2A1（软）至 2A5（硬）",
+        sub: "25% 压缩负荷 14–172 kPa，密度 65–350 kg/m³",
+      },
       { label: "厚度范围", value: "常规 1.0–10 mm（卷材剖片）" },
-      { label: "宽温与户外耐候", value: "-40 ~ +120°C（瞬时 130–150°C）", sub: "ASTM D1171 臭氧 72h 无龟裂，户外服役 >10 年" },
-      { label: "防水与阻燃", value: "闭孔真空吸水率 ≤5%（典型 1–3%）", sub: "可选 EPDM/CR 阻燃混炼达 UL 94 HF-1 / V-0" },
-      { label: "耐化学边界", value: "耐水/蒸汽/酸碱；不耐矿物油、燃油与芳烃溶剂" },
+      {
+        label: "宽温与户外耐候",
+        value: "-40 ~ +120°C（瞬时 130–150°C）",
+        sub: "ASTM D1171 臭氧 72h 无龟裂，户外服役 >10 年",
+      },
+      {
+        label: "防水与阻燃",
+        value: "闭孔真空吸水率 ≤5%（典型 1–3%）",
+        sub: "可选 EPDM/CR 阻燃混炼达 UL 94 HF-1 / V-0",
+      },
+      {
+        label: "耐化学边界",
+        value: "耐水/蒸汽/酸碱；不耐矿物油、燃油与芳烃溶剂",
+      },
     ],
     highlightsHeading: "为什么户外储能柜、动力电池包与汽车门封首选 EPDM 泡棉",
     highlights: [
@@ -361,7 +417,8 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
   // #27 硅胶垫
   // -------------------------------------------------------------------------
   "silicone-pad": {
-    officialName: "固态硫化硅橡胶片材与脚垫（VMQ 过氧化物 / 铂金硫化 / UL 94 V-0）",
+    officialName:
+      "固态硫化硅橡胶片材与脚垫（VMQ 过氧化物 / 铂金硫化 / UL 94 V-0）",
     title: "硅胶垫 / 固态硅橡胶防滑脚垫与耐高温密封垫",
     lead: "供应无背胶裸片与硅胶专用处理剂预处理后单/双面背胶（支持按需定制免底涂硅胶 AB 胶），Shore A 30°–70°、-60~200°C、可选 FDA/LFGB 食品级与 UL 94 V-0 阻燃。",
     badges: [
@@ -376,12 +433,22 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       "硅胶处理剂预处理 + 双面背胶",
     ],
     quickSpecs: [
-      { label: "供应形态", value: "无背胶 / 处理剂预处理背胶 / 按需定制 AB 胶" },
+      {
+        label: "供应形态",
+        value: "无背胶 / 处理剂预处理背胶 / 按需定制 AB 胶",
+      },
       { label: "常规硬度", value: "Shore A 30°–70°（常备 40° / 50° / 60°）" },
       { label: "厚度与公差", value: "0.3–10.0 mm（压延卷材 ±0.05–0.15 mm）" },
       { label: "宽温极限", value: "-60 ~ +200°C（瞬时 +230–250°C）" },
-      { label: "电气绝缘", value: "介电强度 18–25 kV/mm · 体积电阻率 10¹⁴–10¹⁵ Ω·cm" },
-      { label: "表面能红线", value: "20–24 mN/m · 所有丙烯酸胶不可直贴", sub: "必须经硅胶专用处理剂预处理或定制硅胶 AB 胶" },
+      {
+        label: "电气绝缘",
+        value: "介电强度 18–25 kV/mm · 体积电阻率 10¹⁴–10¹⁵ Ω·cm",
+      },
+      {
+        label: "表面能红线",
+        value: "20–24 mN/m · 所有丙烯酸胶不可直贴",
+        sub: "必须经硅胶专用处理剂预处理或定制硅胶 AB 胶",
+      },
     ],
     highlightsHeading: "为什么防滑脚垫、高温密封与食品级垫片选专业硫化硅胶",
     highlights: [
@@ -444,7 +511,8 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
   // #28 青稞纸
   // -------------------------------------------------------------------------
   "fish-paper": {
-    officialName: "电气级硫化纤维纸 / 绝缘钢纸（青稞纸 / Fishpaper · IEC 60667 / ASTM D710）",
+    officialName:
+      "电气级硫化纤维纸 / 绝缘钢纸（青稞纸 / Fishpaper · IEC 60667 / ASTM D710）",
     title: "青稞纸绝缘垫片（锂电正极面垫与电池包绝缘隔片）",
     lead: "供应无背胶、单面背胶、双面背胶全形态，0.13–0.50 mm 多厚现货，UL Class A 105°C、0.25 mm 击穿 4–6 kV，可选 UL 94 V-0 阻燃与低氯电池级，抗刺穿耐焊点毛刺。",
     badges: [
@@ -455,10 +523,26 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     ],
     supplyModes: ["无背胶裸片", "单面背胶", "双面背胶"],
     quickSpecs: [
-      { label: "供应形态", value: "无背胶 / 单面背胶 / 双面背胶", sub: "支持 18650/21700 自动贴面垫机专用卷料" },
-      { label: "常用厚度", value: "0.13 / 0.18 / 0.20 / 0.25 / 0.30 / 0.35 / 0.50 mm", sub: "≤0.30 mm 公差 ±0.03–0.05 mm" },
-      { label: "颜色与阻燃", value: "青绿色主力 / 深灰 / 本白 / 黑", sub: "常规 UL 94 HB；电池包可选 UL 94 V-0（≥0.20 mm）" },
-      { label: "击穿电压（干态）", value: "0.20 mm：3–5 kV · 0.25 mm：4–6 kV", sub: "耐电弧 75–125 s · CTI 400–599 V（PLC 1）" },
+      {
+        label: "供应形态",
+        value: "无背胶 / 单面背胶 / 双面背胶",
+        sub: "支持 18650/21700 自动贴面垫机专用卷料",
+      },
+      {
+        label: "常用厚度",
+        value: "0.13 / 0.18 / 0.20 / 0.25 / 0.30 / 0.35 / 0.50 mm",
+        sub: "≤0.30 mm 公差 ±0.03–0.05 mm",
+      },
+      {
+        label: "颜色与阻燃",
+        value: "青绿色主力 / 深灰 / 本白 / 黑",
+        sub: "常规 UL 94 HB；电池包可选 UL 94 V-0（≥0.20 mm）",
+      },
+      {
+        label: "击穿电压（干态）",
+        value: "0.20 mm：3–5 kV · 0.25 mm：4–6 kV",
+        sub: "耐电弧 75–125 s · CTI 400–599 V（PLC 1）",
+      },
       { label: "耐热等级", value: "UL Class A（105°C）· 短期 120°C" },
       { label: "氯离子控制", value: "≤500 mg/kg 低氯电池级（防腐蚀镍片铜排）" },
     ],
@@ -525,7 +609,8 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
   // #29 麦拉片（BOPET）
   // -------------------------------------------------------------------------
   "mylar-pet-film": {
-    officialName: "BOPET 双向拉伸聚酯绝缘薄膜（透明 / 乳白 / 哑黑 / FR-PET 阻燃 VTM-0）",
+    officialName:
+      "BOPET 双向拉伸聚酯绝缘薄膜（透明 / 乳白 / 哑黑 / FR-PET 阻燃 VTM-0）",
     title: "麦拉片（BOPET 透明 / 乳白 / 哑黑 / UL 94 VTM-0 阻燃绝缘片）",
     lead: "供应无背胶、单面背胶、双面背胶及 3D 压痕折弯绝缘罩，0.05–0.35 mm 全厚度现货，IEC Class B 130°C、0.125 mm 击穿达 13 kV，几乎不吸潮，全适配 16 款薄双面胶。",
     badges: [
@@ -537,11 +622,28 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     supplyModes: ["无背胶裸片", "单面背胶", "双面背胶"],
     quickSpecs: [
       { label: "供应形态", value: "无背胶 / 单面背胶 / 双面背胶 / 3D 折弯罩" },
-      { label: "四大常规档位", value: "透明 · 乳白/磨砂白 · 哑黑绝缘 · 无卤阻燃 FR-PET", sub: "阻燃档达 UL 94 VTM-0（0.05–0.20）/ V-0（≥0.25）" },
-      { label: "常规厚度", value: "0.050 / 0.075 / 0.100 / 0.125 / 0.188 / 0.250 / 0.350 mm" },
-      { label: "交流击穿电压", value: "0.05 mm 7–8 kV · 0.125 mm 13 kV · 0.25 mm 19 kV" },
-      { label: "耐热与防潮", value: "Class B 130°C（-40~130/150°C）· 吸水 <0.6%" },
-      { label: "背胶兼容性", value: "高表面能（42–44 mN/m）· 16 款薄胶全适用", sub: "选胶完全取决于另一侧机壳材质与耐温要求" },
+      {
+        label: "四大常规档位",
+        value: "透明 · 乳白/磨砂白 · 哑黑绝缘 · 无卤阻燃 FR-PET",
+        sub: "阻燃档达 UL 94 VTM-0（0.05–0.20）/ V-0（≥0.25）",
+      },
+      {
+        label: "常规厚度",
+        value: "0.050 / 0.075 / 0.100 / 0.125 / 0.188 / 0.250 / 0.350 mm",
+      },
+      {
+        label: "交流击穿电压",
+        value: "0.05 mm 7–8 kV · 0.125 mm 13 kV · 0.25 mm 19 kV",
+      },
+      {
+        label: "耐热与防潮",
+        value: "Class B 130°C（-40~130/150°C）· 吸水 <0.6%",
+      },
+      {
+        label: "背胶兼容性",
+        value: "高表面能（42–44 mN/m）· 16 款薄胶全适用",
+        sub: "选胶完全取决于另一侧机壳材质与耐温要求",
+      },
     ],
     highlightsHeading: "为什么开关电源、充电器与电机变压器首选麦拉绝缘片",
     highlights: [
@@ -585,7 +687,8 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         tag: "0.10 mm 精密电子贴合",
-        question: "手机/适配器内部需要防拉伸、高剥离的透明 PET 双面胶贴麦拉怎么选？",
+        question:
+          "手机/适配器内部需要防拉伸、高剥离的透明 PET 双面胶贴麦拉怎么选？",
         answer:
           "不需要过 260°C 回流焊时可选 48 μm 超薄透明 PET 的 tesa 4972（短期 200°C / 长期 100°C，UL 969 认证），防拉伸排废挺括；若需过 260°C 锡炉则选 tesa 8853（50 μm）。",
         keyPoint: "48 μm 非回流焊 PET 选 tesa 4972；260°C 回流焊选 tesa 8853",

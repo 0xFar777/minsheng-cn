@@ -75,8 +75,7 @@ function toGuideSummary(
   bundle: GuideLocaleBundle,
   locale: Locale,
 ): LocalizedGuideSummary | undefined {
-  const detail =
-    bundle.guides[base.slug] ?? GUIDES_LOCALE_ZH.guides[base.slug];
+  const detail = bundle.guides[base.slug] ?? GUIDES_LOCALE_ZH.guides[base.slug];
   if (!detail) return undefined;
   const coverPair = resolveCoverPair(base, locale);
   const coverQuad = resolveCoverQuad(base, locale);
@@ -115,8 +114,7 @@ export function loadGuidePageData(
   if (!base) return undefined;
 
   const bundle = GUIDES_BY_LOCALE[locale];
-  const detail =
-    bundle.guides[slug] ?? GUIDES_LOCALE_ZH.guides[slug];
+  const detail = bundle.guides[slug] ?? GUIDES_LOCALE_ZH.guides[slug];
   if (!detail) return undefined;
 
   const coverPair = resolveCoverPair(base, locale);

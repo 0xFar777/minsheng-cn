@@ -1,9 +1,4 @@
-import {
-  ArrowRight,
-  Camera,
-  Factory,
-  ZoomIn,
-} from "lucide-react";
+import { ArrowRight, Camera, Factory, ZoomIn } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

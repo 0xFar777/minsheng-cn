@@ -98,7 +98,9 @@ export function GuidesIndexPage({ indexData }: GuidesIndexPageProps) {
                   <div className="flex items-center gap-3 text-xs text-secondary">
                     <span className="inline-flex items-center gap-1">
                       <Icon icon={Clock} className="h-3.5 w-3.5 text-accent" />
-                      {t("guides.readingTime", { minutes: guide.readingMinutes })}
+                      {t("guides.readingTime", {
+                        minutes: guide.readingMinutes,
+                      })}
                     </span>
                     <span className="opacity-40">·</span>
                     <span className="font-mono">{guide.updatedAt}</span>

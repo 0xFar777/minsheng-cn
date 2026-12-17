@@ -13,12 +13,7 @@ export type ProductGroupId =
 
 export type DetailTemplate = "thin-tape" | "substrate" | "finished";
 
-export type ProductBrand =
-  | "3M"
-  | "tesa"
-  | "DIC"
-  | "crown"
-  | "die-cut";
+export type ProductBrand = "3M" | "tesa" | "DIC" | "crown" | "die-cut";
 
 export const SUBSTRATE_IDS = [
   "eva-foam",

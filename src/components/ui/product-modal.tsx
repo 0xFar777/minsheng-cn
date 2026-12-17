@@ -88,7 +88,9 @@ export function ProductModal({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={mediaUrl(cover)}
-              alt={alts?.[index] || t("productsSection.photo", { n: index + 1 })}
+              alt={
+                alts?.[index] || t("productsSection.photo", { n: index + 1 })
+              }
               width={800}
               height={600}
               loading="eager"

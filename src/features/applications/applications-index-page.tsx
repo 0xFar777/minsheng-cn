@@ -1,8 +1,4 @@
-import {
-  ArrowRight,
-  ChevronLeft,
-  Layers,
-} from "lucide-react";
+import { ArrowRight, ChevronLeft, Layers } from "lucide-react";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import {

@@ -23,11 +23,7 @@ import {
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { TradeTerms } from "@/components/ui/trade-terms";
-import {
-  factoryMapUrl,
-  getCompanyAddress,
-  site,
-} from "@/content/site/company";
+import { factoryMapUrl, getCompanyAddress, site } from "@/content/site/company";
 import { contactSeoByLocale } from "@/content/site/seo";
 import { sampleFreightNote } from "@/content/site/trade";
 import { useLocale } from "@/i18n";

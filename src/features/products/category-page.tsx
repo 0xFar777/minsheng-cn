@@ -220,7 +220,10 @@ export function ProductCategoryPage({ pageData }: ProductCategoryPageProps) {
                     </thead>
                     <tbody className="divide-y divide-border bg-bg">
                       {compareRows.map((row) => (
-                        <tr key={row.id} className="align-top hover:bg-muted/50">
+                        <tr
+                          key={row.id}
+                          className="align-top hover:bg-muted/50"
+                        >
                           <td className="px-3.5 py-3 font-semibold text-ink">
                             <Link
                               href={localizeHref(locale, `/products/${row.id}`)}

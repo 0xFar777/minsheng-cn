@@ -5,7 +5,11 @@ import { breadcrumbJsonLd, PageMeta } from "@/components/seo/page-meta";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { privacySeoByLocale } from "@/content/site/seo";
-import { getCompanyAddress, getCompanyName, site } from "@/content/site/company";
+import {
+  getCompanyAddress,
+  getCompanyName,
+  site,
+} from "@/content/site/company";
 import { localizeHref } from "@/i18n/config";
 import { useLocale } from "@/i18n";
 import { mailtoHref, telHref } from "@/utils/contact";

@@ -17,11 +17,7 @@ import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { Reveal } from "@/components/ui/reveal";
 import { TradeTerms } from "@/components/ui/trade-terms";
-import {
-  factoryMapUrl,
-  getCompanyAddress,
-  site,
-} from "@/content/site/company";
+import { factoryMapUrl, getCompanyAddress, site } from "@/content/site/company";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
 import { copyText, mailtoHref, telHref } from "@/utils/contact";

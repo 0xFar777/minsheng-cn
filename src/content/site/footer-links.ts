@@ -59,8 +59,14 @@ export const footerGuidesByLocale: Record<Locale, readonly FooterGuideLink[]> =
         slug: "eva-vs-pe-vs-pu-vs-epdm-foam",
         label: "EVA / PE / PU / EPDM 泡棉对比",
       },
-      { slug: "how-to-bond-silicone-rubber", label: "硅胶垫背胶与底涂选型指南" },
+      {
+        slug: "how-to-bond-silicone-rubber",
+        label: "硅胶垫背胶与底涂选型指南",
+      },
       { slug: "high-temp-masking-tapes-guide", label: "高温遮蔽胶带选型对比" },
-      { slug: "die-cut-cad-drawing-delivery-guide", label: "模切 CAD 与交付形态指南" },
+      {
+        slug: "die-cut-cad-drawing-delivery-guide",
+        label: "模切 CAD 与交付形态指南",
+      },
     ],
   };

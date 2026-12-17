@@ -256,9 +256,7 @@ export function ContactModal({ subject, onClose }: ContactModalProps) {
               </p>
               {subject ? (
                 <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent-soft/80 px-2.5 py-0.5 text-xs font-medium text-ink">
-                  <span className="text-secondary">
-                    {copy.subjectLabel}：
-                  </span>
+                  <span className="text-secondary">{copy.subjectLabel}：</span>
                   <span>{subject}</span>
                 </p>
               ) : null}

@@ -1,8 +1,6 @@
 import i18NConfig from "../../next-i18next.config.mjs";
 
-export const locales = i18NConfig.i18n.locales as unknown as readonly [
-  "zh",
-];
+export const locales = i18NConfig.i18n.locales as unknown as readonly ["zh"];
 
 export type Locale = (typeof locales)[number];
 
@@ -60,7 +58,8 @@ export function localizeHref(locale: Locale, href: string): string {
   const beforeHash = hashIndex >= 0 ? href.slice(0, hashIndex) : href;
   const queryIndex = beforeHash.indexOf("?");
   const query = queryIndex >= 0 ? beforeHash.slice(queryIndex) : "";
-  const rawPath = queryIndex >= 0 ? beforeHash.slice(0, queryIndex) : beforeHash;
+  const rawPath =
+    queryIndex >= 0 ? beforeHash.slice(0, queryIndex) : beforeHash;
   const normalizedPath = normalizePathname(rawPath || "/");
   const prefix = locale === defaultLocale() ? "" : `/${locale}`;
 

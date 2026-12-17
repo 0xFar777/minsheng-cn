@@ -9,7 +9,10 @@ import { useIsMobile } from "@/hooks/use-is-mobile";
 import { useSwipe } from "@/hooks/use-swipe";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
-import type { LocalizedProduct, ResolvedSubstrateCompat } from "@/types/product";
+import type {
+  LocalizedProduct,
+  ResolvedSubstrateCompat,
+} from "@/types/product";
 import { cn } from "@/utils/cn";
 
 type ThinTapeMatrixSectionProps = {
@@ -30,10 +33,7 @@ function CompatBadge({ isCompatible }: { isCompatible: boolean }) {
         isCompatible ? "bg-emerald-600/90 text-white" : "bg-ink/80 text-white",
       )}
     >
-      <Icon
-        icon={isCompatible ? CheckCircle2 : XCircle}
-        className="h-3 w-3"
-      />
+      <Icon icon={isCompatible ? CheckCircle2 : XCircle} className="h-3 w-3" />
       {isCompatible
         ? t("productDetail.badgeCompatible")
         : t("productDetail.badgeIncompatible")}
@@ -86,8 +86,7 @@ export function ThinTapeMatrixSection({
   );
   const compatSwipeHandlers = useSwipe({
     enabled: isMobile && compatible.length > 1,
-    onSwipeLeft: () =>
-      setCompatPage((p) => Math.min(compatible.length, p + 1)),
+    onSwipeLeft: () => setCompatPage((p) => Math.min(compatible.length, p + 1)),
     onSwipeRight: () => setCompatPage((p) => Math.max(1, p - 1)),
   });
   const incompatSwipeHandlers = useSwipe({

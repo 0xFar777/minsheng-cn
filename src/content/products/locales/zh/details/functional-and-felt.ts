@@ -9,7 +9,9 @@ const buildHighTempCompareTable = (currentId: string): MultiColumnTable => ({
       productId: "pet-amber-high-temp-tape",
       highlight: currentId === "pet-amber-high-temp-tape",
       cells: [
-        currentId === "pet-amber-high-temp-tape" ? "PET 茶色高温胶带（当前）" : "PET 茶色高温胶带",
+        currentId === "pet-amber-high-temp-tape"
+          ? "PET 茶色高温胶带（当前）"
+          : "PET 茶色高温胶带",
         "茶色 PET + 有机硅胶",
         "0.05–0.08 mm",
         "连续 150–180°C / 短期 200–220°C",
@@ -20,7 +22,9 @@ const buildHighTempCompareTable = (currentId: string): MultiColumnTable => ({
       productId: "pet-green-high-temp-tape",
       highlight: currentId === "pet-green-high-temp-tape",
       cells: [
-        currentId === "pet-green-high-temp-tape" ? "PET 绿色高温胶带（当前）" : "PET 绿色高温胶带",
+        currentId === "pet-green-high-temp-tape"
+          ? "PET 绿色高温胶带（当前）"
+          : "PET 绿色高温胶带",
         "绿色 PET + 有机硅胶",
         "0.06–0.10 mm",
         "连续 180°C / 短期 200–220°C",
@@ -57,19 +61,43 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
   // #36 导热双面胶
   // -------------------------------------------------------------------------
   "thermal-tape": {
-    officialName: "工业玻纤增强陶瓷导热双面胶（0.8–1.5 W/m·K / 可选 UL 94 V-0）",
+    officialName:
+      "工业玻纤增强陶瓷导热双面胶（0.8–1.5 W/m·K / 可选 UL 94 V-0）",
     title: "工业玻纤导热双面胶（0.8–1.5 W/m·K）",
     lead: "0.15–0.50 mm 编织玻纤网格增强陶瓷导热双面胶，兼具机械固定与电气绝缘导热，替代螺丝与导热硅脂，成本仅进口无基材导热胶约 25–45%，LED 灯条、散热器与 M.2 SSD 模切走量主力。",
-    badges: ["0.15–0.50 mm 玻纤网格", "0.8–1.5 W/m·K（ASTM D5470）", "0.25 mm 击穿 ≥3–5 kV", "可选 UL 94 V-0 无卤"],
-    quickSpecs: [
-      { label: "常规厚度", value: "0.15 / 0.20 / 0.25 / 0.30 / 0.50 mm（±10%）" },
-      { label: "导热系数（ASTM D5470）", value: "常规 0.8–1.0 / 高导热 1.0–1.5 W/m·K", sub: "选型建议结合实测热阻与界面贴合度评估" },
-      { label: "热阻（0.25 mm）", value: "0.65–1.06 °C·in²/W（按导热档）" },
-      { label: "电气绝缘", value: "0.25 mm 总击穿 ≥3–5 kV · 体积电阻率 ≥10¹² Ω·cm" },
-      { label: "180° 剥离与耐温", value: "10–18 N/25mm（铝/钢）· 连续 -20~120°C", sub: "短期峰值 180°C（15–30 min）" },
-      { label: "阻燃与环保", value: "可选 UL 94 V-0 · 无卤 IEC 61249-2-21 · 无硅油" },
+    badges: [
+      "0.15–0.50 mm 玻纤网格",
+      "0.8–1.5 W/m·K（ASTM D5470）",
+      "0.25 mm 击穿 ≥3–5 kV",
+      "可选 UL 94 V-0 无卤",
     ],
-    highlightsHeading: "为什么 LED 灯条、M.2 固态与铝散热片大批量选用玻纤导热双面胶",
+    quickSpecs: [
+      {
+        label: "常规厚度",
+        value: "0.15 / 0.20 / 0.25 / 0.30 / 0.50 mm（±10%）",
+      },
+      {
+        label: "导热系数（ASTM D5470）",
+        value: "常规 0.8–1.0 / 高导热 1.0–1.5 W/m·K",
+        sub: "选型建议结合实测热阻与界面贴合度评估",
+      },
+      { label: "热阻（0.25 mm）", value: "0.65–1.06 °C·in²/W（按导热档）" },
+      {
+        label: "电气绝缘",
+        value: "0.25 mm 总击穿 ≥3–5 kV · 体积电阻率 ≥10¹² Ω·cm",
+      },
+      {
+        label: "180° 剥离与耐温",
+        value: "10–18 N/25mm（铝/钢）· 连续 -20~120°C",
+        sub: "短期峰值 180°C（15–30 min）",
+      },
+      {
+        label: "阻燃与环保",
+        value: "可选 UL 94 V-0 · 无卤 IEC 61249-2-21 · 无硅油",
+      },
+    ],
+    highlightsHeading:
+      "为什么 LED 灯条、M.2 固态与铝散热片大批量选用玻纤导热双面胶",
     highlights: [
       {
         title: "内置编织玻纤网，抗拉不断裂、模切返工极友好",
@@ -88,7 +116,8 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
     pitfalls: [
       {
         tag: "警惕虚标高导热",
-        question: "为什么不建议盲买市面上号称 2.5–3.0 W/m·K 的“超高导热双面胶”？",
+        question:
+          "为什么不建议盲买市面上号称 2.5–3.0 W/m·K 的“超高导热双面胶”？",
         answer:
           "压敏胶加入过多陶瓷粉会变成“干粉状态”丧失润湿粘力，贴合后在微米级界面留下大量空气层（空气导热仅 0.026 W/m·K），实测整机温升反而更差！选型务必看 ASTM D5470 实测热阻值并上机测温。",
         keyPoint: "真实可靠的玻纤导热胶集中在 0.8–1.5 W/m·K，看热阻不看虚标",
@@ -101,7 +130,12 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         keyPoint: "重型竖装散热器（>50–100 g）须配机械卡扣/螺丝辅助",
       },
     ],
-    dieCutForms: ["LED 灯条 5–25 mm 精密分切卷", "双面 PET 离型膜（蓝+透）片装排废", "加长 3–5 mm 易撕拉耳", "硬化蚀刻刀模防玻纤毛刺"],
+    dieCutForms: [
+      "LED 灯条 5–25 mm 精密分切卷",
+      "双面 PET 离型膜（蓝+透）片装排废",
+      "加长 3–5 mm 易撕拉耳",
+      "硬化蚀刻刀模防玻纤毛刺",
+    ],
     siblingIds: [
       "pet-amber-high-temp-tape",
       "pet-green-high-temp-tape",
@@ -114,17 +148,35 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
   // #37 PET 茶色高温胶带
   // -------------------------------------------------------------------------
   "pet-amber-high-temp-tape": {
-    officialName: "琥珀茶色 PET 有机硅高温胶带（200°C 级，明确区别于 PI 金手指）",
+    officialName:
+      "琥珀茶色 PET 有机硅高温胶带（200°C 级，明确区别于 PI 金手指）",
     title: "PET 茶色高温胶带（烤漆 / 电芯固定 / 线圈绝缘）",
     lead: "0.05–0.08 mm 琥珀茶色聚酯薄膜 + 有机硅压敏胶，200°C 烘烤 30 分钟撕除不留残胶、击穿电压 5–8 kV，为 ≤200°C 烤漆喷粉、锂电芯固定与变压器包扎提供高性价比方案（成本仅 PI 金手指的 25–35%）。",
-    badges: ["0.05 / 0.06 / 0.08 mm", "连续 150–180°C / 短期 200–220°C", "击穿 ≥5–8 kV", "必覆氟素膜模切"],
+    badges: [
+      "0.05 / 0.06 / 0.08 mm",
+      "连续 150–180°C / 短期 200–220°C",
+      "击穿 ≥5–8 kV",
+      "必覆氟素膜模切",
+    ],
     quickSpecs: [
-      { label: "常规厚度", value: "0.05 / 0.06（主力）/ 0.08 mm（±0.005）", sub: "另可选防静电茶色 PET（10⁶–10⁹ Ω/sq）" },
+      {
+        label: "常规厚度",
+        value: "0.05 / 0.06（主力）/ 0.08 mm（±0.005）",
+        sub: "另可选防静电茶色 PET（10⁶–10⁹ Ω/sq）",
+      },
       { label: "基材与胶系", value: "半透明茶色 BOPET 薄膜 + 有机硅压敏胶" },
-      { label: "耐温上限", value: "连续 150–180°C · 短期 200–220°C", sub: "BOPET 基材，>220°C 工况请选 PI 高温胶带" },
+      {
+        label: "耐温上限",
+        value: "连续 150–180°C · 短期 200–220°C",
+        sub: "BOPET 基材，>220°C 工况请选 PI 高温胶带",
+      },
       { label: "180° 剥离力", value: "5.0–8.5 N/25mm（SUS，按厚度）" },
       { label: "击穿电压", value: "≥4.5–8.0 kV（0.06 mm 档 ≥5–6 kV）" },
-      { label: "模切离型硬要求", value: "必须覆 50–75 μm 氟素 PET 离型膜", sub: "普通硅油膜会与有机硅胶永久死粘" },
+      {
+        label: "模切离型硬要求",
+        value: "必须覆 50–75 μm 氟素 PET 离型膜",
+        sub: "普通硅油膜会与有机硅胶永久死粘",
+      },
     ],
     comparisonTable: buildHighTempCompareTable("pet-amber-high-temp-tape"),
     highlightsHeading: "为什么锂电芯、线圈绝缘与 200°C 烤漆选茶色 PET 高温带",
@@ -152,7 +204,11 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         keyPoint: "有机硅胶带模切必须搭配氟素 PET 离型膜",
       },
     ],
-    dieCutForms: ["覆氟素离型膜圆点/异形片", "带非粘性折边易撕拉耳", "33 m / 66 m 无尘塑芯分切卷"],
+    dieCutForms: [
+      "覆氟素离型膜圆点/异形片",
+      "带非粘性折边易撕拉耳",
+      "33 m / 66 m 无尘塑芯分切卷",
+    ],
     siblingIds: ["pet-green-high-temp-tape", "3m-8992", "masking-tape"],
   },
 
@@ -160,20 +216,46 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
   // #38 PET 绿色高温胶带
   // -------------------------------------------------------------------------
   "pet-green-high-temp-tape": {
-    officialName: "绿色 BOPET 有机硅高温遮蔽胶带（喷粉 / 阳极氧化 / PCB 电镀主力）",
+    officialName:
+      "绿色 BOPET 有机硅高温遮蔽胶带（喷粉 / 阳极氧化 / PCB 电镀主力）",
     title: "PET 绿色高温遮蔽胶带（喷粉 / 电镀 / 阳极氧化）",
     lead: "0.06–0.10 mm 高视觉对比度绿色聚酯硅胶带，耐 200–220°C 烘烤与强酸碱电镀/阳极氧化槽液，撕除不裂边不留残胶，是五金喷粉螺孔圆点与异形遮蔽的走量主力。",
-    badges: ["0.06 / 0.08 / 0.10 mm", "连续 180°C / 短期 200–220°C", "耐酸碱电镀 & 阳极氧化", "高对比度绿色防漏撕"],
+    badges: [
+      "0.06 / 0.08 / 0.10 mm",
+      "连续 180°C / 短期 200–220°C",
+      "耐酸碱电镀 & 阳极氧化",
+      "高对比度绿色防漏撕",
+    ],
     quickSpecs: [
-      { label: "三档厚度选择", value: "0.06（薄边）/ 0.08（主力）/ 0.10 mm（粗糙面）", sub: "喷砂铸铝防渗液优先选 0.10 mm 厚胶款" },
-      { label: "耐温区间", value: "连续 180°C · 短期 200–220°C（30 min 无残胶）" },
-      { label: "180° 剥离与抗拉", value: "剥离 6.5–9.0 · 拉伸 ≥150–200 N/25mm（0.08 mm）" },
-      { label: "耐化学槽液", value: "耐 10% H₂SO₄、10% NaOH、MEK/IPA、阳极氧化与沉金槽" },
-      { label: "视觉防错", value: "高对比度深绿，AOI 机检与人工一眼识别防漏撕" },
-      { label: "最佳撕膜温度", value: "喷粉出炉后 50–80°C 温热态撕除漆线最齐整" },
+      {
+        label: "三档厚度选择",
+        value: "0.06（薄边）/ 0.08（主力）/ 0.10 mm（粗糙面）",
+        sub: "喷砂铸铝防渗液优先选 0.10 mm 厚胶款",
+      },
+      {
+        label: "耐温区间",
+        value: "连续 180°C · 短期 200–220°C（30 min 无残胶）",
+      },
+      {
+        label: "180° 剥离与抗拉",
+        value: "剥离 6.5–9.0 · 拉伸 ≥150–200 N/25mm（0.08 mm）",
+      },
+      {
+        label: "耐化学槽液",
+        value: "耐 10% H₂SO₄、10% NaOH、MEK/IPA、阳极氧化与沉金槽",
+      },
+      {
+        label: "视觉防错",
+        value: "高对比度深绿，AOI 机检与人工一眼识别防漏撕",
+      },
+      {
+        label: "最佳撕膜温度",
+        value: "喷粉出炉后 50–80°C 温热态撕除漆线最齐整",
+      },
     ],
     comparisonTable: buildHighTempCompareTable("pet-green-high-temp-tape"),
-    highlightsHeading: "为什么五金喷粉厂、阳极氧化与 PCB 电镀大量定制绿色 PET 模切件",
+    highlightsHeading:
+      "为什么五金喷粉厂、阳极氧化与 PCB 电镀大量定制绿色 PET 模切件",
     highlights: [
       {
         title: "成本仅 3M 8992 的 20–35%，覆盖 90% 工业喷粉遮蔽",
@@ -207,7 +289,11 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         relatedProductLabel: "对比 3M 8992 / 8992L",
       },
     ],
-    dieCutForms: ["Ø3–Ø150 mm 螺孔遮蔽圆点卷装", "异形带非粘性折边拉耳", "50–75 μm 氟素 PET 离型膜片装/卷装"],
+    dieCutForms: [
+      "Ø3–Ø150 mm 螺孔遮蔽圆点卷装",
+      "异形带非粘性折边拉耳",
+      "50–75 μm 氟素 PET 离型膜片装/卷装",
+    ],
     siblingIds: ["3m-8992", "pet-amber-high-temp-tape", "masking-tape"],
   },
 
@@ -215,17 +301,46 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
   // #39 3M 8992
   // -------------------------------------------------------------------------
   "3m-8992": {
-    officialName: "3M™ Polyester Tape 8992（无衬自卷）/ 8992L（带 3.0 mil PET 离型膜模切版）",
+    officialName:
+      "3M™ Polyester Tape 8992（无衬自卷）/ 8992L（带 3.0 mil PET 离型膜模切版）",
     title: "3M 8992 / 8992L 暗绿色耐高温 PET 硅胶遮蔽胶带",
     lead: "3M 原厂航空与高端工业高温遮蔽标杆：0.082 mm 强韧暗绿 PET（拉伸高达 99.8 N/cm、伸长 148%）配有机硅胶，耐 -50 ~ +204°C，专为严苛粉末喷涂、OEM 阳极氧化与复材固化隔离（Flashbreaker）打造。",
-    badges: ["0.082 mm 暗绿 PET 硅胶", "耐温 -50 ~ +204°C", "拉伸 99.8 N/cm / 伸长 148%", "8992L 带 3 mil 离型膜"],
+    badges: [
+      "0.082 mm 暗绿 PET 硅胶",
+      "耐温 -50 ~ +204°C",
+      "拉伸 99.8 N/cm / 伸长 148%",
+      "8992L 带 3 mil 离型膜",
+    ],
     quickSpecs: [
-      { label: "结构与厚度", value: "总厚 0.082 mm（3.2 mil）", sub: "0.052 mm 暗绿 PET 基材 + 有机硅压敏胶" },
-      { label: "8992 vs 8992L", value: "8992 无离型膜自卷 / 8992L 自带 3 mil PET 膜", sub: "异形精密模切优先选带膜版 8992L" },
-      { label: "工作温度", value: "-50°C 至 +204°C（-60°F 至 400°F）", sub: "持续及烘烤耐温上限可达 204°C" },
-      { label: "180° 钢剥离", value: "4.8 N/cm（12.0 N/25mm / 44 oz/in）", sub: "显著高于常规绿 PET（6.5–9.0 N/25mm）" },
-      { label: "极限抗拉撕裂", value: "拉伸 99.8 N/cm（249.5 N/25mm）· 伸长 148%", sub: "整条拉穿超厚固化环氧粉不断裂" },
-      { label: "阳极氧化认证", value: "硼酸-硫酸 / 磷酸 / 硫酸 / 酒石酸-硫酸阳极氧化 OEM 首选" },
+      {
+        label: "结构与厚度",
+        value: "总厚 0.082 mm（3.2 mil）",
+        sub: "0.052 mm 暗绿 PET 基材 + 有机硅压敏胶",
+      },
+      {
+        label: "8992 vs 8992L",
+        value: "8992 无离型膜自卷 / 8992L 自带 3 mil PET 膜",
+        sub: "异形精密模切优先选带膜版 8992L",
+      },
+      {
+        label: "工作温度",
+        value: "-50°C 至 +204°C（-60°F 至 400°F）",
+        sub: "持续及烘烤耐温上限可达 204°C",
+      },
+      {
+        label: "180° 钢剥离",
+        value: "4.8 N/cm（12.0 N/25mm / 44 oz/in）",
+        sub: "显著高于常规绿 PET（6.5–9.0 N/25mm）",
+      },
+      {
+        label: "极限抗拉撕裂",
+        value: "拉伸 99.8 N/cm（249.5 N/25mm）· 伸长 148%",
+        sub: "整条拉穿超厚固化环氧粉不断裂",
+      },
+      {
+        label: "阳极氧化认证",
+        value: "硼酸-硫酸 / 磷酸 / 硫酸 / 酒石酸-硫酸阳极氧化 OEM 首选",
+      },
     ],
     comparisonTable: buildHighTempCompareTable("3m-8992"),
     highlightsHeading: "为什么航空阳极氧化、复材脱模与高端喷粉指定 3M 8992",
@@ -255,25 +370,55 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         relatedProductLabel: "对比 PET 绿色高温胶带",
       },
     ],
-    dieCutForms: ["基于 8992L 精密模切圆点与异形片", "阳极氧化/喷粉带拉耳切片", "66 m 原装分切卷"],
-    siblingIds: ["pet-green-high-temp-tape", "pet-amber-high-temp-tape", "masking-tape"],
+    dieCutForms: [
+      "基于 8992L 精密模切圆点与异形片",
+      "阳极氧化/喷粉带拉耳切片",
+      "66 m 原装分切卷",
+    ],
+    siblingIds: [
+      "pet-green-high-temp-tape",
+      "pet-amber-high-temp-tape",
+      "masking-tape",
+    ],
   },
 
   // -------------------------------------------------------------------------
   // #40 美纹纸胶贴
   // -------------------------------------------------------------------------
   "masking-tape": {
-    officialName: "工业皱纹纸喷涂遮蔽模切贴片（常温 80°C / 中温 120°C / 高温 180°C 三档）",
+    officialName:
+      "工业皱纹纸喷涂遮蔽模切贴片（常温 80°C / 中温 120°C / 高温 180°C 三档）",
     title: "美纹纸模切胶贴（80°C / 120°C / 180°C 喷涂遮蔽）",
     lead: "三档耐温精准匹配液态喷漆与烤漆制程，皱纹牛皮纸锁漆不掉粉、曲面服帖极佳且完全不含硅油（零喷漆鱼眼缩孔隐患），支持圆点、方片与带拉耳异形孔位模切。",
-    badges: ["80°C / 120°C / 180°C 三档", "零硅油防喷漆缩孔", "皱纹纸锁漆不掉皮", "曲面服帖 6–10% 伸长"],
+    badges: [
+      "80°C / 120°C / 180°C 三档",
+      "零硅油防喷漆缩孔",
+      "皱纹纸锁漆不掉皮",
+      "曲面服帖 6–10% 伸长",
+    ],
     quickSpecs: [
-      { label: "三档耐温（禁跨温混用）", value: "常温 60–80°C · 中温 120°C · 高温 150–180°C", sub: "标杆级对标：中温 3M 232/tesa 4309；高温 3M 501+" },
-      { label: "基材与胶系", value: "树脂浸渍皱纹牛皮纸 + 交联天然橡胶（完全无硅）" },
+      {
+        label: "三档耐温（禁跨温混用）",
+        value: "常温 60–80°C · 中温 120°C · 高温 150–180°C",
+        sub: "标杆级对标：中温 3M 232/tesa 4309；高温 3M 501+",
+      },
+      {
+        label: "基材与胶系",
+        value: "树脂浸渍皱纹牛皮纸 + 交联天然橡胶（完全无硅）",
+      },
       { label: "总厚度", value: "0.13–0.16 mm" },
-      { label: "180° 剥离与伸长", value: "4.0–8.5 N/25mm · 伸长 6–10%（优异曲面贴合）" },
-      { label: "防渗漆与零污染", value: "耐稀释剂/二甲苯 · 锁住多道液态漆不剥落" },
-      { label: "UV 停放提醒", value: "天然橡胶款怕直晒 >24–72 h，室外长停须换耐 UV 亚克力款" },
+      {
+        label: "180° 剥离与伸长",
+        value: "4.0–8.5 N/25mm · 伸长 6–10%（优异曲面贴合）",
+      },
+      {
+        label: "防渗漆与零污染",
+        value: "耐稀释剂/二甲苯 · 锁住多道液态漆不剥落",
+      },
+      {
+        label: "UV 停放提醒",
+        value: "天然橡胶款怕直晒 >24–72 h，室外长停须换耐 UV 亚克力款",
+      },
     ],
     comparisonTable: buildHighTempCompareTable("masking-tape"),
     highlightsHeading: "为什么汽车、3C 喷漆线与五金烤漆优选美纹纸模切贴片",
@@ -310,27 +455,60 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         keyPoint: "严禁将美纹纸直接浸入 260°C 波峰焊锡波",
       },
     ],
-    dieCutForms: ["Ø3–Ø100 mm 多排卷装圆点（配剥标机）", "异形喷涂窗口贴片", "带折边易撕拉手", "格拉辛/PET 除尘底纸排废"],
-    siblingIds: ["pet-green-high-temp-tape", "pet-amber-high-temp-tape", "3m-8992"],
+    dieCutForms: [
+      "Ø3–Ø100 mm 多排卷装圆点（配剥标机）",
+      "异形喷涂窗口贴片",
+      "带折边易撕拉手",
+      "格拉辛/PET 除尘底纸排废",
+    ],
+    siblingIds: [
+      "pet-green-high-temp-tape",
+      "pet-amber-high-temp-tape",
+      "3m-8992",
+    ],
   },
 
   // -------------------------------------------------------------------------
   // #41 PET 保护膜
   // -------------------------------------------------------------------------
   "pet-protective-film": {
-    officialName: "工业与光学级 PET 表面保护膜模切件（单/双/三层 · 硅胶/亚克力/PU · 双抗防静电）",
+    officialName:
+      "工业与光学级 PET 表面保护膜模切件（单/双/三层 · 硅胶/亚克力/PU · 双抗防静电）",
     title: "PET 表面保护膜模切件（1–150 g 全粘性谱 · 可选双抗 ESD）",
     lead: "覆盖硅胶、亚克力、PU 三大胶系与单/双/三层结构，1–150 g/25mm 四档精准粘性谱，ISO 无尘车间配离子风棒冲切，自带一体拉耳或 1/2 号撕膜标，保护屏幕、玻璃、高光塑胶与拉丝金属全程零划痕无残胶。",
-    badges: ["单/双/三层 PET 结构", "1–150 g/25mm 四档粘性", "硅胶 / 亚克力 / PU 三胶系", "可选双面防静电 <500 V"],
+    badges: [
+      "单/双/三层 PET 结构",
+      "1–150 g/25mm 四档粘性",
+      "硅胶 / 亚克力 / PU 三胶系",
+      "可选双面防静电 <500 V",
+    ],
     quickSpecs: [
       { label: "层数结构", value: "单层自卷 / 双层模切主力 / 三层光学出货膜" },
-      { label: "三大胶系选择", value: "硅胶（耐 180°C 快排气）· 亚克力（无硅经济）· PU（零鬼影）", sub: "AF 防指纹/OLED 玻璃首选低粘 PU 防鬼影" },
-      { label: "全粘性谱（g/25mm）", value: "超低 1–5 · 低粘 5–15 · 中粘 15–50 · 高粘 50–150+" },
-      { label: "光学与基膜厚", value: "基膜 0.05–0.125 mm · 透光 ≥90–92% · 雾度 <1–2%" },
-      { label: "双抗防静电 ESD", value: "胶面 10⁸–10¹⁰ · 背面 10⁶–10¹¹ Ω/sq", sub: "撕膜静电压 <100–500 V（普通膜高达 5–15 kV）" },
-      { label: "双 85 老化验证", value: "85°C/85%RH × 72–168h 无残胶、无雾化鬼影" },
+      {
+        label: "三大胶系选择",
+        value: "硅胶（耐 180°C 快排气）· 亚克力（无硅经济）· PU（零鬼影）",
+        sub: "AF 防指纹/OLED 玻璃首选低粘 PU 防鬼影",
+      },
+      {
+        label: "全粘性谱（g/25mm）",
+        value: "超低 1–5 · 低粘 5–15 · 中粘 15–50 · 高粘 50–150+",
+      },
+      {
+        label: "光学与基膜厚",
+        value: "基膜 0.05–0.125 mm · 透光 ≥90–92% · 雾度 <1–2%",
+      },
+      {
+        label: "双抗防静电 ESD",
+        value: "胶面 10⁸–10¹⁰ · 背面 10⁶–10¹¹ Ω/sq",
+        sub: "撕膜静电压 <100–500 V（普通膜高达 5–15 kV）",
+      },
+      {
+        label: "双 85 老化验证",
+        value: "85°C/85%RH × 72–168h 无残胶、无雾化鬼影",
+      },
     ],
-    highlightsHeading: "为什么盖板玻璃、显示屏与 CNC 精密件选无尘定制 PET 保护膜",
+    highlightsHeading:
+      "为什么盖板玻璃、显示屏与 CNC 精密件选无尘定制 PET 保护膜",
     highlights: [
       {
         title: "硅胶 / 亚克力 / PU 三胶系按面匹配，零鬼影零残胶",
@@ -355,25 +533,58 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         keyPoint: "制程周转选双层；终端屏幕出货选三层（带 1/2 号撕膜标）",
       },
     ],
-    dieCutForms: ["无尘车间离子风模切", "一体成型无粘性拉耳", "三层结构 1/2 号撕膜标", "带治具定位孔片装", "防静电真空袋包装"],
-    siblingIds: ["pet-green-high-temp-tape", "pet-amber-high-temp-tape", "masking-tape"],
+    dieCutForms: [
+      "无尘车间离子风模切",
+      "一体成型无粘性拉耳",
+      "三层结构 1/2 号撕膜标",
+      "带治具定位孔片装",
+      "防静电真空袋包装",
+    ],
+    siblingIds: [
+      "pet-green-high-temp-tape",
+      "pet-amber-high-temp-tape",
+      "masking-tape",
+    ],
   },
 
   // -------------------------------------------------------------------------
   // #42 吸油棉
   // -------------------------------------------------------------------------
   "oil-absorbing-felt": {
-    officialName: "工业模切吸油棉 / 电机储油毡 / 油雾过滤棉（熔喷 PP / 针刺 PET / 针刺 PP）",
+    officialName:
+      "工业模切吸油棉 / 电机储油毡 / 油雾过滤棉（熔喷 PP / 针刺 PET / 针刺 PP）",
     title: "工业模切吸油棉与电机储油毡",
     lead: "150–600 g/m²、1–5 mm 厚度按图冲切，涵盖 12–20× 高倍疏水亲油熔喷 PP 吸油垫与耐 150°C 抗压不掉毛针刺 PET 电机储油环，支持超声波熔切封边、UL 94 V-0 阻燃与底面防渗油阻隔背胶。",
-    badges: ["熔喷 PP / 针刺 PET 双路线", "吸油倍率 8–20× (ASTM F726)", "针刺 PET 耐温 120–150°C", "支持超声波封边 & 防渗背胶"],
+    badges: [
+      "熔喷 PP / 针刺 PET 双路线",
+      "吸油倍率 8–20× (ASTM F726)",
+      "针刺 PET 耐温 120–150°C",
+      "支持超声波封边 & 防渗背胶",
+    ],
     quickSpecs: [
-      { label: "两大主力材质", value: "熔喷 PP（疏水高吸油）/ 针刺 PET（电机储油）", sub: "旋转机械内部严禁用裸熔喷 PP，必选热烧毛针刺 PET" },
-      { label: "克重与厚度", value: "150–600 g/m²（高密环至 1000+）· 厚 1.0–5.0 mm" },
-      { label: "吸油倍率（5W-30）", value: "熔喷 PP 12–20× · 针刺 PET 8–14× · 针刺 PP 10–15×", sub: "轻质柴油/切削油同材质倍率约降 35–50%" },
+      {
+        label: "两大主力材质",
+        value: "熔喷 PP（疏水高吸油）/ 针刺 PET（电机储油）",
+        sub: "旋转机械内部严禁用裸熔喷 PP，必选热烧毛针刺 PET",
+      },
+      {
+        label: "克重与厚度",
+        value: "150–600 g/m²（高密环至 1000+）· 厚 1.0–5.0 mm",
+      },
+      {
+        label: "吸油倍率（5W-30）",
+        value: "熔喷 PP 12–20× · 针刺 PET 8–14× · 针刺 PP 10–15×",
+        sub: "轻质柴油/切削油同材质倍率约降 35–50%",
+      },
       { label: "连续使用温度", value: "针刺 PET 120–150°C · 熔喷 PP 80–100°C" },
-      { label: "掉毛控制", value: "针刺 PET 热烧毛/压光极低掉絮 · PP 加 SMS 包覆" },
-      { label: "防渗背胶红线", value: "带背胶必须先复 PET/PE/铝箔防渗阻隔膜再背胶" },
+      {
+        label: "掉毛控制",
+        value: "针刺 PET 热烧毛/压光极低掉絮 · PP 加 SMS 包覆",
+      },
+      {
+        label: "防渗背胶红线",
+        value: "带背胶必须先复 PET/PE/铝箔防渗阻隔膜再背胶",
+      },
     ],
     highlightsHeading: "为什么微特电机储油环、空压机与油烟接油垫定制精密吸油棉",
     highlights: [
@@ -400,7 +611,13 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         keyPoint: "打样时请注明目标油品与工作温度，精准匹配克重与厚度",
       },
     ],
-    dieCutForms: ["液压冲床精密同心储油环", "CNC 振动刀厚棉无压扁切割", "超声波熔切封边（零掉毛）", "防渗底膜+背胶卷装/片装", "平铺防压扁纸箱包装"],
+    dieCutForms: [
+      "液压冲床精密同心储油环",
+      "CNC 振动刀厚棉无压扁切割",
+      "超声波熔切封边（零掉毛）",
+      "防渗底膜+背胶卷装/片装",
+      "平铺防压扁纸箱包装",
+    ],
     siblingIds: ["pu-foam", "eva-foam"],
   },
 };

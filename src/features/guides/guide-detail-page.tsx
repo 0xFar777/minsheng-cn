@@ -104,7 +104,9 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
                   </span>
                   <span className="inline-flex items-center gap-1">
                     <Icon icon={Clock} className="h-3.5 w-3.5 text-accent" />
-                    {t("guides.readingTime", { minutes: detail.readingMinutes })}
+                    {t("guides.readingTime", {
+                      minutes: detail.readingMinutes,
+                    })}
                   </span>
                   <span className="font-mono">
                     {t("guides.updatedLabel", { date: guide.updatedAt })}

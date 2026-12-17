@@ -10,8 +10,6 @@ export default function Page({ indexData }: PageProps) {
 }
 
 export async function getStaticProps() {
-  const { applicationsIndexDefaultStaticProps } = await import(
-    "@/i18n/static"
-  );
+  const { applicationsIndexDefaultStaticProps } = await import("@/i18n/static");
   return applicationsIndexDefaultStaticProps();
 }

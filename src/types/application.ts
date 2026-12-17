@@ -1,4 +1,7 @@
-import type { LocalizedGuideSummary, ResolvedGuideCoverQuad } from "@/types/guide";
+import type {
+  LocalizedGuideSummary,
+  ResolvedGuideCoverQuad,
+} from "@/types/guide";
 import type { ProductSummary } from "@/types/product";
 
 export type ApplicationIconKey =

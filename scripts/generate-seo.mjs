@@ -239,7 +239,9 @@ function checkCatalogSync(
   }
 
   const staleProducts = [...outProducts].filter((id) => !srcProductIds.has(id));
-  const missingProducts = [...srcProductIds].filter((id) => !outProducts.has(id));
+  const missingProducts = [...srcProductIds].filter(
+    (id) => !outProducts.has(id),
+  );
   const staleCategories = [...outCategories].filter(
     (id) => !srcProductGroupIds.has(id),
   );
@@ -490,7 +492,9 @@ function resolveLastMod(barePath, locale, jsonLdBlocks, ctx) {
         `src/content/applications/locales/${locale}.ts`,
         "src/content/applications/catalog.ts",
         "src/features/applications/application-detail-page.tsx",
-      ]) || applicationsMaxUpdatedAt || undefined
+      ]) ||
+      applicationsMaxUpdatedAt ||
+      undefined
     );
   }
 
@@ -500,7 +504,10 @@ function resolveLastMod(barePath, locale, jsonLdBlocks, ctx) {
       "src/content/site/seo.ts",
       `src/content/applications/locales/${locale}.ts`,
     ]);
-    if (applicationsMaxUpdatedAt && (!gitDate || applicationsMaxUpdatedAt > gitDate)) {
+    if (
+      applicationsMaxUpdatedAt &&
+      (!gitDate || applicationsMaxUpdatedAt > gitDate)
+    ) {
       return applicationsMaxUpdatedAt;
     }
     return gitDate;

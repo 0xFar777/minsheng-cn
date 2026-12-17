@@ -42,8 +42,7 @@ export function FinishedCompareSection({
   const safeSiblingPage = Math.min(siblingPage, Math.max(1, siblings.length));
   const siblingSwipeHandlers = useSwipe({
     enabled: isMobile && siblings.length > 1,
-    onSwipeLeft: () =>
-      setSiblingPage((p) => Math.min(siblings.length, p + 1)),
+    onSwipeLeft: () => setSiblingPage((p) => Math.min(siblings.length, p + 1)),
     onSwipeRight: () => setSiblingPage((p) => Math.max(1, p - 1)),
   });
 

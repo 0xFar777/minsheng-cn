@@ -251,7 +251,9 @@ export function loadProductPageData(
     const isPrimerOnly = base.id === "silicone-pad";
     const tapes: ResolvedTapeCompat[] = [];
 
-    for (const [tapeId, row] of Object.entries(COMPATIBILITY_MATRIX_RELATIONS)) {
+    for (const [tapeId, row] of Object.entries(
+      COMPATIBILITY_MATRIX_RELATIONS,
+    )) {
       const rel = row[base.id];
       if (!rel) continue;
       const matches = isPrimerOnly

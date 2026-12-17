@@ -359,7 +359,9 @@ export function productJsonLd({
     manufacturer: {
       "@type": "Organization",
       name: getCompanyName(locale),
-      ...(origin ? { "@id": `${origin}/#organization`, url: `${origin}/` } : {}),
+      ...(origin
+        ? { "@id": `${origin}/#organization`, url: `${origin}/` }
+        : {}),
     },
   };
 
@@ -625,7 +627,10 @@ export function PageMeta({
         <meta name="baidu-site-verification" content={baiduVerification} />
       ) : null}
       {env.NEXT_PUBLIC_BING_VERIFICATION ? (
-        <meta name="msvalidate.01" content={env.NEXT_PUBLIC_BING_VERIFICATION} />
+        <meta
+          name="msvalidate.01"
+          content={env.NEXT_PUBLIC_BING_VERIFICATION}
+        />
       ) : null}
       <meta property="og:site_name" content={siteName} />
       <meta property="og:title" content={title} />

@@ -92,8 +92,7 @@ export function SubstrateTapesSection({
 
   const swipeHandlers = useSwipe({
     enabled: isMobile && totalPages > 1,
-    onSwipeLeft: () =>
-      setCurrentPage((p) => Math.min(totalPages, p + 1)),
+    onSwipeLeft: () => setCurrentPage((p) => Math.min(totalPages, p + 1)),
     onSwipeRight: () => setCurrentPage((p) => Math.max(1, p - 1)),
   });
 
@@ -229,55 +228,57 @@ export function SubstrateTapesSection({
                 !isVisible && "hidden",
               )}
             >
-            <DetailCardThumb
-              product={tape}
-              imageClassName="transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
-              badge={
-                <span className="absolute left-2.5 top-2.5 rounded bg-bg/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-ink ring-1 ring-border/70 backdrop-blur-sm">
-                  {tape.brandLabel}
-                </span>
-              }
-            />
-
-            <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-ink group-hover:text-accent">
-                  {tape.name}
-                </h3>
-                {isPrimerOnly ? (
-                  <span className="rounded-full border border-amber-600/25 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-900">
-                    {t("productDetail.badgeNeedsSiliconePrimer")}
+              <DetailCardThumb
+                product={tape}
+                imageClassName="transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+                badge={
+                  <span className="absolute left-2.5 top-2.5 rounded bg-bg/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-ink ring-1 ring-border/70 backdrop-blur-sm">
+                    {tape.brandLabel}
                   </span>
-                ) : cell.tag ? (
-                  <span className="rounded-full border border-emerald-600/20 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
-                    {cell.tag}
+                }
+              />
+
+              <div className="flex flex-1 flex-col p-3.5 sm:p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-sm font-semibold text-ink group-hover:text-accent">
+                    {tape.name}
+                  </h3>
+                  {isPrimerOnly ? (
+                    <span className="rounded-full border border-amber-600/25 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-900">
+                      {t("productDetail.badgeNeedsSiliconePrimer")}
+                    </span>
+                  ) : cell.tag ? (
+                    <span className="rounded-full border border-emerald-600/20 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
+                      {cell.tag}
+                    </span>
+                  ) : null}
+                </div>
+
+                <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-secondary sm:mt-2">
+                  <Icon icon={Layers} className="h-3 w-3 text-accent" />
+                  <span>{tape.keySpec}</span>
+                  {tape.groupShortName ? (
+                    <>
+                      <span className="opacity-40">·</span>
+                      <span>{tape.groupShortName}</span>
+                    </>
+                  ) : null}
+                </div>
+
+                <p className="mt-2 flex-1 text-xs leading-5 text-secondary sm:mt-2.5">
+                  {cell.detail}
+                </p>
+
+                <div className="mt-2.5 flex items-center justify-between border-t border-border pt-2 text-xs font-medium text-accent sm:mt-3 sm:pt-2.5">
+                  <span>
+                    {t("productDetail.viewTapeTds", { name: tape.name })}
                   </span>
-                ) : null}
+                  <Icon
+                    icon={ArrowUpRight}
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </div>
               </div>
-
-              <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-secondary sm:mt-2">
-                <Icon icon={Layers} className="h-3 w-3 text-accent" />
-                <span>{tape.keySpec}</span>
-                {tape.groupShortName ? (
-                  <>
-                    <span className="opacity-40">·</span>
-                    <span>{tape.groupShortName}</span>
-                  </>
-                ) : null}
-              </div>
-
-              <p className="mt-2 flex-1 text-xs leading-5 text-secondary sm:mt-2.5">
-                {cell.detail}
-              </p>
-
-              <div className="mt-2.5 flex items-center justify-between border-t border-border pt-2 text-xs font-medium text-accent sm:mt-3 sm:pt-2.5">
-                <span>{t("productDetail.viewTapeTds", { name: tape.name })}</span>
-                <Icon
-                  icon={ArrowUpRight}
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </div>
-            </div>
             </Link>
           );
         })}

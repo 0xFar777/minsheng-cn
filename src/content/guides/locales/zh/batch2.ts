@@ -248,7 +248,8 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
     sections: [
       {
         id: "bopet-limit",
-        heading: "一、致命红线：茶色琥珀 PET（≤220°C）不能直接当 260°C 金手指用",
+        heading:
+          "一、致命红线：茶色琥珀 PET（≤220°C）不能直接当 260°C 金手指用",
         paragraphs: [
           "茶色半透明的琥珀 PET 高温胶带在外观上很像聚酰亚胺（PI Kapton 金手指），因此常被误用于 260°C 无铅回流焊或波峰焊过炉。两者耐温上限截然不同：琥珀/绿色 BOPET 基材在 200–220°C × 30 分钟烘烤下表现稳定且成本仅为 PI 的 25–35%，但超过 250–260°C 会直接软化熔融。",
           "如果工况是 204°C 工业烤炉或强酸阳极氧化槽，且固化后的环氧粉末很厚、普通薄胶带容易拉断留茬，建议直接上 3M 8992 / 8992L（99.8 N/cm 抗拉 + 148% 延展率），一次性完整撕穿厚涂层。",
@@ -300,7 +301,8 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
     seoTitle: "1600T vs 4952 vs 4026 泡棉胶 - 闽盛科技",
     seoDescription:
       "对比 3M 1600T、tesa 4952 闭孔 PE 泡棉与 193°C 耐高温 3M 4026 开孔 PU 泡棉双面胶在防水、LGA 镜面认证与高剪力悬垂上的差异。",
-    title: "3M 1600T vs tesa 4952 vs 3M 4026：PE 闭孔泡棉与高温 PU 泡棉胶带对比",
+    title:
+      "3M 1600T vs tesa 4952 vs 3M 4026：PE 闭孔泡棉与高温 PU 泡棉胶带对比",
     lead: "同为成品泡棉双面胶带，基材结构却划出两道截然不同的红线：3M 1600T 与 tesa 4952 属于防水闭孔 PE 泡棉，长期耐温 70–80°C；而 3M 4026 采用开孔高密度 PU 泡棉配 3M 100 号高温胶，可抗 193°C 峰值与 93°C 750 g 悬垂剪力，但严禁接触雨水。",
     readingMinutes: 4,
     badges: [
@@ -342,7 +344,8 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
     ],
     comparisonTable: {
       caption: "成品泡棉双面胶带 vs VHB 核心指标对比",
-      source: "整理自 3M 1600T、tesa 4952、3M 4026 与 3M VHB 官方 TDS（按各原厂原始测试标准与单位列示）",
+      source:
+        "整理自 3M 1600T、tesa 4952、3M 4026 与 3M VHB 官方 TDS（按各原厂原始测试标准与单位列示）",
       columns: [
         "型号",
         "泡棉结构与厚度",
@@ -409,7 +412,8 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
       },
       {
         id: "1600t-vs-4952",
-        heading: "二、同是闭孔 PE 泡棉双面胶：什么时候用 tesa 4952 替换 3M 1600T？",
+        heading:
+          "二、同是闭孔 PE 泡棉双面胶：什么时候用 tesa 4952 替换 3M 1600T？",
         paragraphs: [
           "一般室内外塑料卡扣、家用挂钩与标牌用 3M 1600T 即可覆盖：有 1.1 mm 白色（1600T）、1.1 mm 灰色（1600TG，暗色壳体贴合防侧边露白）以及薄款 0.8 mm（1600T-08）可选；设计时请预留 ≥10°C 施工环境温度并控制长时静载 ≤2 kg/in²。",
           "当项目要求 80°C 长期耐温（高于 1600T 的 70°C）、潮湿卫浴/化妆镜悬挂（tesa 4952 具备德国 LGA 镜面安装权威认证及 ISO 10993-5/-10 皮肤接触安全评估）或看重 14 天后稳定达到 8.0 N/cm 泡棉内聚破坏力时，tesa 4952 更稳妥。",

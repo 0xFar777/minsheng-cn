@@ -35,7 +35,9 @@ export function FeaturedProductsGrid({ products }: FeaturedProductsGridProps) {
 
       <div className="flex justify-center">
         <Button href={localizeHref(locale, "/products")} className="gap-2 px-6">
-          <span>{t("productsSection.viewAll", { count: products.length })}</span>
+          <span>
+            {t("productsSection.viewAll", { count: products.length })}
+          </span>
           <Icon icon={ArrowRight} className="h-4 w-4" />
         </Button>
       </div>

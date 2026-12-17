@@ -252,7 +252,9 @@ export function CapabilitiesPage({
                       <div className="relative aspect-[9/16] w-full overflow-hidden border-b border-border bg-[#0f1419]">
                         <video
                           src={mediaUrl(proc.video)}
-                          poster={proc.poster ? webpMediaUrl(proc.poster) : undefined}
+                          poster={
+                            proc.poster ? webpMediaUrl(proc.poster) : undefined
+                          }
                           controls
                           playsInline
                           preload="metadata"
@@ -497,7 +499,10 @@ export function CapabilitiesPage({
                         </h3>
                         <p className="text-xs text-secondary">{groupDesc}</p>
                       </div>
-                      <MediaGrid columnsDesktop={4} className="gap-2.5 sm:gap-4">
+                      <MediaGrid
+                        columnsDesktop={4}
+                        className="gap-2.5 sm:gap-4"
+                      >
                         {group.photos.map((photo) => {
                           const caption = t(
                             `workshop.captions.${photo.captionKey}`,

@@ -70,12 +70,12 @@ pnpm build             # Next.js 静态导出到 out/，并生成 robots.txt / s
 
 复制根目录 `.example.env` 为 `.env`（`.env` 已被 `.gitignore` 忽略，不提交到 Git），变量定义与校验位于 `src/env.mjs`：
 
-| 变量名                           | 说明                                                                                              |
-| -------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 变量名                           | 说明                                                                                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`           | 正式站点域名（不含末尾斜杠，填 `https://www.minsheng.tech`）。设置后输出 `canonical`、`og:url` 与 `sitemap.xml`；留空则跳过 `sitemap.xml`。 |
-| `NEXT_PUBLIC_MEDIA_CDN_BASE`     | 媒体 CDN 根地址（不含末尾斜杠）。留空时直接读取站内 `/media/...`。                                |
-| `NEXT_PUBLIC_BAIDU_VERIFICATION` | 百度搜索资源平台 HTML 标签验证码（可选，在构建环境填入）。                                        |
-| `NEXT_PUBLIC_BING_VERIFICATION`  | Bing Webmaster Tools HTML 标签验证码（可选，在构建环境填入）。                                    |
+| `NEXT_PUBLIC_MEDIA_CDN_BASE`     | 媒体 CDN 根地址（不含末尾斜杠）。留空时直接读取站内 `/media/...`。                                                                          |
+| `NEXT_PUBLIC_BAIDU_VERIFICATION` | 百度搜索资源平台 HTML 标签验证码（可选，在构建环境填入）。                                                                                  |
+| `NEXT_PUBLIC_BING_VERIFICATION`  | Bing Webmaster Tools HTML 标签验证码（可选，在构建环境填入）。                                                                              |
 
 - **ICP 备案号与公安备案号**：在 `src/content/site/company.ts` 中填入 `icpBeian` 和 `gonganBeian`，页脚会自动渲染链接至 `https://beian.miit.gov.cn/` 的备案信息。
 
@@ -93,20 +93,20 @@ pnpm build             # Next.js 静态导出到 out/，并生成 robots.txt / s
 
 如旧版国内站（15 款产品）曾被百度收录，建议在网关 / CDN 层配置以下 301 跳转规则，避免历史收录出现 404：
 
-| 旧版路由 | 新版路由 | 状态 |
-| --- | --- | --- |
-| `/products/eva-foam/` | `/products/eva-foam/` | 保持不变 |
-| `/products/pe-foam-1600t/` | `/products/3m-1600t/` | 301 重定向 |
-| `/products/tape-9448/` | `/products/3m-9448a/` | 301 重定向 |
-| `/products/pet-brown-tape/` | `/products/pet-amber-high-temp-tape/` | 301 重定向 |
-| `/products/vhb-4930/` | `/products/3m-vhb-white/` | 301 重定向 |
-| `/products/thermal-tape/` | `/products/thermal-tape/` | 保持不变 |
-| `/products/crown-613/` | `/products/crown-ds613/` | 301 重定向 |
-| `/products/silicone-feet/` | `/products/silicone-pad/` | 301 重定向 |
-| `/products/green-silicone-film/` | `/products/pet-green-high-temp-tape/` | 301 重定向 |
-| `/products/barley-paper/` | `/products/fish-paper/` | 301 重定向 |
-| `/products/nano-tape/` | `/products/nano-gel-tape/` | 301 重定向 |
-| `/products/pet-film/` | `/products/pet-protective-film/` | 301 重定向 |
-| `/products/masking-tape/` | `/products/masking-tape/` | 保持不变 |
-| `/products/magnet-tape/` | `/products/category/tissue-nonwoven-tapes/` | 301 重定向 |
-| `/products/oil-cotton/` | `/products/oil-absorbing-felt/` | 301 重定向 |
+| 旧版路由                         | 新版路由                                    | 状态       |
+| -------------------------------- | ------------------------------------------- | ---------- |
+| `/products/eva-foam/`            | `/products/eva-foam/`                       | 保持不变   |
+| `/products/pe-foam-1600t/`       | `/products/3m-1600t/`                       | 301 重定向 |
+| `/products/tape-9448/`           | `/products/3m-9448a/`                       | 301 重定向 |
+| `/products/pet-brown-tape/`      | `/products/pet-amber-high-temp-tape/`       | 301 重定向 |
+| `/products/vhb-4930/`            | `/products/3m-vhb-white/`                   | 301 重定向 |
+| `/products/thermal-tape/`        | `/products/thermal-tape/`                   | 保持不变   |
+| `/products/crown-613/`           | `/products/crown-ds613/`                    | 301 重定向 |
+| `/products/silicone-feet/`       | `/products/silicone-pad/`                   | 301 重定向 |
+| `/products/green-silicone-film/` | `/products/pet-green-high-temp-tape/`       | 301 重定向 |
+| `/products/barley-paper/`        | `/products/fish-paper/`                     | 301 重定向 |
+| `/products/nano-tape/`           | `/products/nano-gel-tape/`                  | 301 重定向 |
+| `/products/pet-film/`            | `/products/pet-protective-film/`            | 301 重定向 |
+| `/products/masking-tape/`        | `/products/masking-tape/`                   | 保持不变   |
+| `/products/magnet-tape/`         | `/products/category/tissue-nonwoven-tapes/` | 301 重定向 |
+| `/products/oil-cotton/`          | `/products/oil-absorbing-felt/`             | 301 重定向 |

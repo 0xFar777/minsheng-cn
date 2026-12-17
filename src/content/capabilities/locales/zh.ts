@@ -25,7 +25,12 @@ export const CAPABILITIES_ZH: CapabilitiesPageContent = {
   deliveryHeading: "根据您的产线节拍选择最省工时的出货形态",
   deliveryLead:
     "手工贴合、半自动剥离机或 SMT 自动贴装对排废方向、间距和底纸强度要求不同，打样阶段即可按您的作业方式一体定型。",
-  deliveryColumns: ["交付形态", "典型适用场景", "工艺与包装细节", "常规参考交期"],
+  deliveryColumns: [
+    "交付形态",
+    "典型适用场景",
+    "工艺与包装细节",
+    "常规参考交期",
+  ],
   deliveryRows: [
     {
       format: "卷装半断排废",
@@ -73,16 +78,19 @@ export const CAPABILITIES_ZH: CapabilitiesPageContent = {
     },
     {
       step: "05 · 排废与 3–5 天打样",
-      detail: "清理废边并验证边缘溢胶与剥离手感，3–5 天内免费发出实物样片供试贴。",
+      detail:
+        "清理废边并验证边缘溢胶与剥离手感，3–5 天内免费发出实物样片供试贴。",
     },
     {
       step: "06 · 点数包装与交付",
-      detail: "逐批点数热缩塑封贴标，常规大货 7 天内交付，珠三角可送货或顺丰次日达，全国发顺丰 / 物流。",
+      detail:
+        "逐批点数热缩塑封贴标，常规大货 7 天内交付，珠三角可送货或顺丰次日达，全国发顺丰 / 物流。",
     },
   ],
   galleryLabel: "04 / 制造现场实拍",
   galleryHeading: "16 张深圳工厂实景：车间、产线、品检与母卷仓库",
-  galleryLead: "真实拍摄于深圳市闽盛科技有限公司厂区，点击任意照片可放大全屏查看细节。",
+  galleryLead:
+    "真实拍摄于深圳市闽盛科技有限公司厂区，点击任意照片可放大全屏查看细节。",
   faqsLabel: "05 / 工艺与采购常见问答",
   faqsHeading: "来图打样、复合背胶与交付条件说明",
   faqs: [

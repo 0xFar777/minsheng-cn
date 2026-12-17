@@ -124,11 +124,7 @@ export function ProductsPage({ catalog }: ProductsPageProps) {
               );
 
               return (
-                <section
-                  key={group.id}
-                  id={group.id}
-                  className="scroll-mt-20"
-                >
+                <section key={group.id} id={group.id} className="scroll-mt-20">
                   <div className="flex flex-col justify-between gap-2 border-b border-border pb-3 sm:flex-row sm:items-end sm:pb-4">
                     <div>
                       <h2 className="flex flex-wrap items-baseline gap-2 text-lg font-semibold tracking-[-0.02em] text-ink sm:text-2xl">

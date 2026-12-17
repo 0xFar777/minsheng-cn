@@ -68,7 +68,8 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         requirement: "~13 kV 高压绝缘、吸水率 <0.6%、B 级 130°C 耐温",
         recommendedModel: "麦拉片（BOPET 绝缘膜）",
         productId: "mylar-pet-film",
-        backingOrForm: "0.125–0.25 mm 阻燃 FR-PET（VTM-0 / V-0），圆角压痕 3D 折弯",
+        backingOrForm:
+          "0.125–0.25 mm 阻燃 FR-PET（VTM-0 / V-0），圆角压痕 3D 折弯",
       },
       {
         position: "电芯捆扎固定与线圈层间绝缘",
@@ -82,7 +83,8 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         requirement: "闭孔防震压缩回弹，可选 UL 94 V-0 阻燃等级",
         recommendedModel: "EVA 泡棉 / PE 泡棉",
         productId: "eva-foam",
-        backingOrForm: "全断散片（EVA 配 3M 9448A；闭孔 PE 泡棉配低表面能专用 3M 9495LE）",
+        backingOrForm:
+          "全断散片（EVA 配 3M 9448A；闭孔 PE 泡棉配低表面能专用 3M 9495LE）",
       },
       {
         position: "金属散热板 / 电源外壳高温固定",
@@ -198,21 +200,25 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         requirement: "10–80 PPI 透气过滤与声学吸音防尘（密度 18–80 kg/m³）",
         recommendedModel: "PU 泡棉垫片",
         productId: "pu-foam",
-        backingOrForm: "严禁无基材纯胶膜，仅配 3M 9448A / DIC 8800CH 等带基材双面胶",
+        backingOrForm:
+          "严禁无基材纯胶膜，仅配 3M 9448A / DIC 8800CH 等带基材双面胶",
       },
       {
         position: "电池与中框防震缓冲隔垫",
-        requirement: "闭孔高回弹吸能（38°–70° Shore C，可选永久防静电 / HF-1 阻燃）",
+        requirement:
+          "闭孔高回弹吸能（38°–70° Shore C，可选永久防静电 / HF-1 阻燃）",
         recommendedModel: "EVA 泡棉垫片",
         productId: "eva-foam",
-        backingOrForm: "裸片或复背胶模切（防静电须选永久高分子型，禁用迁移型粉红 EVA）",
+        backingOrForm:
+          "裸片或复背胶模切（防静电须选永久高分子型，禁用迁移型粉红 EVA）",
       },
       {
         position: "电子底座防滑硅胶脚垫",
         requirement: "高摩擦防滑、持久不变形且背胶长期不脱落",
         recommendedModel: "硅胶脚垫 / 垫片",
         productId: "silicone-pad",
-        backingOrForm: "硅胶处理剂预处理复 3M 9448A / 9495LE / 468MP，或用硅胶 AB 胶",
+        backingOrForm:
+          "硅胶处理剂预处理复 3M 9448A / 9495LE / 468MP，或用硅胶 AB 胶",
       },
       {
         position: "LCD 背光反射片与窄边框固定",
@@ -328,14 +334,16 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         requirement: "长期淋雨、耐紫外线臭氧与多次开合压缩恢复",
         recommendedModel: "EPDM 泡棉密封条/框",
         productId: "epdm-foam",
-        backingOrForm: "复合 tesa 4965（低油配方 EPDM 可选 3M 9495LE）PET 带膜胶防拉伸模切",
+        backingOrForm:
+          "复合 tesa 4965（低油配方 EPDM 可选 3M 9495LE）PET 带膜胶防拉伸模切",
       },
       {
         position: "防水缓冲隔垫与车载防潮隔音",
         requirement: "独立闭孔 XPE/IXPE 阻水防潮、模切尺寸稳定性高",
         recommendedModel: "PE 泡棉（IXPE/XPE）",
         productId: "pe-foam",
-        backingOrForm: "复低表面能专用 3M 9495LE 或 tesa 4965，整框散片或分区拼接",
+        backingOrForm:
+          "复低表面能专用 3M 9495LE 或 tesa 4965，整框散片或分区拼接",
       },
       {
         position: "EPDM 胶条背胶与车内低散发装饰条",
@@ -356,7 +364,8 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         requirement: "高服帖 5952 系列黑色泡棉胶专治磨砂喷粉面与烤漆塑料",
         recommendedModel: "3M VHB 黑色系",
         productId: "3m-vhb-black",
-        backingOrForm: "5952 系列闭孔丙烯酸泡棉（短时 149°C / 长期 93°C），可配易撕拉耳",
+        backingOrForm:
+          "5952 系列闭孔丙烯酸泡棉（短时 149°C / 长期 93°C），可配易撕拉耳",
       },
       {
         position: "软质 PVC 密封、轨道交通与金属加强筋",
@@ -367,10 +376,12 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       },
       {
         position: "卫浴/家具防潮镜面、轻载饰条（≤70–80°C）",
-        requirement: "闭孔聚乙烯泡棉载体，适配防潮镜面与轻载微弧面装饰条（非结构重载）",
+        requirement:
+          "闭孔聚乙烯泡棉载体，适配防潮镜面与轻载微弧面装饰条（非结构重载）",
         recommendedModel: "tesa 4952 / 3M 1600T",
         productId: "tesa-4952",
-        backingOrForm: "闭孔 PE 泡棉双面胶按图形定尺冲型（tesa 4952 具 LGA 镜面认证）",
+        backingOrForm:
+          "闭孔 PE 泡棉双面胶按图形定尺冲型（tesa 4952 具 LGA 镜面认证）",
       },
     ],
     pitfallsHeading: "户外与汽车密封粘接 3 大常见踩坑",
@@ -493,7 +504,8 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         requirement: "200–220°C 高温烘烤 + 抗酸碱槽液 + 亮绿防漏撕识别",
         recommendedModel: "绿色 PET 高温遮蔽胶带",
         productId: "pet-green-high-temp-tape",
-        backingOrForm: "0.08–0.10 mm 氟素 PET 膜圆点（带折边无胶拉耳，便于快速揭撕）",
+        backingOrForm:
+          "0.08–0.10 mm 氟素 PET 膜圆点（带折边无胶拉耳，便于快速揭撕）",
       },
       {
         position: "超厚环氧粉末喷涂 / OEM 规范阳极氧化",
@@ -538,7 +550,8 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
     faqsHeading: "LED 导热、铭牌与遮蔽模切常见问答",
     faqs: [
       {
-        question: "一般五金粉体烤漆与阳极遮蔽，用工业绿 PET 还是必须上 3M 8992？",
+        question:
+          "一般五金粉体烤漆与阳极遮蔽，用工业绿 PET 还是必须上 3M 8992？",
         answer:
           "若无终端客户指定 3M 品牌或超厚环氧粉层拉断要求，我们的 0.08 / 0.10 mm 工业绿 PET 高温胶带即可覆盖多数常规烤漆与酸碱镀槽工况，单件耗材成本显著低于 3M 8992。",
       },
@@ -548,7 +561,8 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
           "可以。厂内自主分条 5–25 mm 窄幅 LED 灯条卷装，并可采用硬质蚀刻模冲切双层 PET 离型膜片装，预留 3–5 mm 易撕拉耳。",
       },
       {
-        question: "贴在磨砂 PP 塑料或喷粉机箱上的铭牌应该选 3M 467MP 还是 468MP？",
+        question:
+          "贴在磨砂 PP 塑料或喷粉机箱上的铭牌应该选 3M 467MP 还是 468MP？",
         answer:
           "467MP/468MP 均属高能金属专用的 200MP 胶系，贴在 PP/PE 低表面能塑壳或喷粉面上应改选 0.132 mm 300LSE 胶系的 3M 9472LE 或 3M 9495LE。",
       },

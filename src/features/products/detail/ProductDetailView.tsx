@@ -131,7 +131,9 @@ export function ProductDetailView({ pageData }: ProductDetailViewProps) {
     );
     if (!activeEl) return;
     const targetLeft =
-      activeEl.offsetLeft - container.clientWidth / 2 + activeEl.clientWidth / 2;
+      activeEl.offsetLeft -
+      container.clientWidth / 2 +
+      activeEl.clientWidth / 2;
     container.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
   }, [activeHref]);
 

@@ -60,8 +60,7 @@ function toApplicationSummary(
   bundle: ApplicationLocaleBundle,
   locale: Locale,
 ): LocalizedApplicationSummary | undefined {
-  const detail =
-    bundle[base.slug] ?? APPLICATIONS_LOCALE_ZH[base.slug];
+  const detail = bundle[base.slug] ?? APPLICATIONS_LOCALE_ZH[base.slug];
   if (!detail) return undefined;
   const coverQuad = resolveCoverQuad(base, locale);
   return {

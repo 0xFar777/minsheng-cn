@@ -37,12 +37,7 @@ export const APPLICATION_BASES: readonly ApplicationBase[] = [
     publishedAt: "2026-12-16",
     updatedAt: "2026-12-16",
     coverImage: "/media/products/silicone-pad/1.jpg",
-    coverQuadProductIds: [
-      "eva-foam",
-      "pu-foam",
-      "silicone-pad",
-      "tesa-8853",
-    ],
+    coverQuadProductIds: ["eva-foam", "pu-foam", "silicone-pad", "tesa-8853"],
     relatedProductIds: [
       "eva-foam",
       "pu-foam",

@@ -49,7 +49,11 @@ function readHighlights(value: unknown): string[] {
   return value.filter((item): item is string => typeof item === "string");
 }
 
-export function Hero({ hotItems: rawHotItems }: { hotItems: readonly HeroHotItem[] }) {
+export function Hero({
+  hotItems: rawHotItems,
+}: {
+  hotItems: readonly HeroHotItem[];
+}) {
   const { t } = useTranslation("common");
   const locale = useLocale();
   const [contactOpen, setContactOpen] = useState(false);

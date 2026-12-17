@@ -59,7 +59,8 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
       ],
       comparisonTable: {
         caption: "3M 467MP / 468MP / 9495MP 核心参数对比表",
-        source: "整理自 3M 200MP 系列官方 TDS（72h 不锈钢驻留，ASTM D3330 / D149）",
+        source:
+          "整理自 3M 200MP 系列官方 TDS（72h 不锈钢驻留，ASTM D3330 / D149）",
         columns: [
           "型号",
           "结构与厚度",
@@ -411,7 +412,8 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
         },
         {
           id: "primer-process",
-          heading: "二、路线一：硅胶专用底涂 + 热压复合丙烯酸双面胶（主力方案）",
+          heading:
+            "二、路线一：硅胶专用底涂 + 热压复合丙烯酸双面胶（主力方案）",
           paragraphs: [
             "对于大批量硅胶脚垫与阻燃垫片，我司成熟配套「硅胶专用底涂 + 7 款验证丙烯酸胶带」（涵盖 3M 9448A、9495LE、9472LE、467MP、468MP、tesa 4965、皇冠 613），兼顾成本与终端壳体粘接力。",
             "产线严格执行四步工艺窗口：① IPA/正庚烷表面脱脂；② 均匀涂布硅胶专用底涂并挥发 3–10 分钟；③ 立即通过 50–60°C 加热压辊贴合双面胶；④ 静置熟化 24–72 小时后再做出货剥离抽检，实测剥离可撕裂硅胶本体。",
@@ -719,7 +721,8 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
       ],
       faqs: [
         {
-          question: "黑色 VHB 5952 能不能替代灰色 4941 粘接黑色软质 PVC 密封条？",
+          question:
+            "黑色 VHB 5952 能不能替代灰色 4941 粘接黑色软质 PVC 密封条？",
           answer:
             "绝对不能。5952 不抗软质 PVC 增塑剂迁移，不管 PVC 本身是什么颜色，只要含增塑剂就必须选用灰色 4926/4936/4941/4956 系列。",
         },
