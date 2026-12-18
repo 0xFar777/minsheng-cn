@@ -635,6 +635,37 @@ function ensureRootNotFoundHtml() {
   fs.copyFileSync(nested404, root404);
 }
 
+const AI_AND_SEARCH_USER_AGENTS = [
+  "Baiduspider",
+  "Bytespider",
+  "Sogou web spider",
+  "YisouSpider",
+  "360Spider",
+  "OAI-SearchBot",
+  "GPTBot",
+  "PerplexityBot",
+  "ClaudeBot",
+  "Google-Extended",
+];
+
+function buildRobotsTxt(origin) {
+  const sections = [
+    [
+      ...AI_AND_SEARCH_USER_AGENTS.map((agent) => `User-agent: ${agent}`),
+      "Allow: /",
+    ].join("\n"),
+    ["User-agent: *", "Allow: /"].join("\n"),
+  ];
+  if (origin) {
+    const metaLines = [`Sitemap: ${origin}/sitemap.xml`];
+    if (fs.existsSync(path.join(OUT_DIR, "llms.txt"))) {
+      metaLines.push(`# llms.txt: ${origin}/llms.txt`);
+    }
+    sections.push(metaLines.join("\n"));
+  }
+  return `${sections.join("\n\n")}\n`;
+}
+
 function main() {
   loadEnvFiles();
   checkMediaWebpPairs();
@@ -649,13 +680,9 @@ function main() {
   const imageOrigin =
     normalizeOrigin(process.env.NEXT_PUBLIC_MEDIA_CDN_BASE) ?? origin;
 
-  const robotsLines = ["User-agent: *", "Allow: /"];
-  if (origin) {
-    robotsLines.push(`Sitemap: ${origin}/sitemap.xml`);
-  }
   fs.writeFileSync(
     path.join(OUT_DIR, "robots.txt"),
-    `${robotsLines.join("\n")}\n`,
+    buildRobotsTxt(origin),
     "utf8",
   );
 
