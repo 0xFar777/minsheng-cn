@@ -25,38 +25,6 @@ import { cn } from "@/utils/cn";
 const HIGHLIGHT_ICONS = [Sparkles, Layers, Scissors] as const;
 const PITFALL_ICONS = [GitCompareArrows, SlidersHorizontal, Wrench] as const;
 
-const FILM_AND_MASKING_PRECISION_IDS = new Set([
-  "fish-paper",
-  "mylar-pet-film",
-  "pet-amber-high-temp-tape",
-  "pet-green-high-temp-tape",
-  "3m-8992",
-  "masking-tape",
-  "pet-protective-film",
-]);
-
-const COMPRESSIBLE_SUBSTRATE_IDS = new Set([
-  "eva-foam",
-  "pe-foam",
-  "pu-foam",
-  "epdm-foam",
-  "silicone-pad",
-  "oil-absorbing-felt",
-]);
-
-function resolveConvertingTolerance(product: LocalizedProduct): string {
-  if (
-    product.template === "thin-tape" ||
-    FILM_AND_MASKING_PRECISION_IDS.has(product.id)
-  ) {
-    return "±0.15 mm";
-  }
-  if (COMPRESSIBLE_SUBSTRATE_IDS.has(product.id)) {
-    return "±0.25–0.3 mm";
-  }
-  return "±0.15–0.25 mm";
-}
-
 type EngineeringSectionsProps = {
   product: LocalizedProduct;
   detail: ProductDetail;
@@ -186,7 +154,6 @@ export function EngineeringSections({
             {t(bindingBodyKey, {
               company: getCompanyName(locale),
               name: product.name,
-              tolerance: resolveConvertingTolerance(product),
             })}
           </p>
         </div>
