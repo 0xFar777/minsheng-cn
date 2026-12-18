@@ -679,6 +679,61 @@ function readCompanyWechat() {
   return src.match(/\bwechat:\s*"([^"]+)"/)?.[1] || "ShenZhenMinSheng";
 }
 
+function readWorkshopScaleSummary() {
+  const fallback = "10 台模切/贴合/分条设备、5 条产线、日产能 80 万件";
+  const file = path.join(ROOT, "public/locales/zh/common.json");
+  if (!fs.existsSync(file)) return fallback;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
+    const stats = Array.isArray(parsed?.workshop?.stats) ? parsed.workshop.stats : [];
+    const parts = stats
+      .map((s) => {
+        const val = `${cleanLine(s?.value)}${cleanLine(s?.unit)}`;
+        const label = cleanLine(s?.label);
+        if (!val) return "";
+        if (!label) return val;
+        return label === "日产能" ? `${label} ${val}` : `${val}${label}`;
+      })
+      .filter(Boolean);
+    return parts.length > 0 ? parts.join("、") : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function readTradeFacts() {
+  const fallback = {
+    sampleNote:
+      "常规材质支持免费打样试贴，确认粘接效果与尺寸公差后再安排批量生产；样品通过顺丰寄出，批量下单工厂直供。",
+    leadTime: "常规打样 3–5 天，标准大货 7 天内交货（急单可协商加急）",
+    delivery: "珠三角支持送货或顺丰次日达，全国发顺丰 / 物流直达",
+    payment: "支持对公转账、微信 / 支付宝，可开具增值税专用 / 普通发票",
+    documents: "常用原厂材料可按需提供 TDS 规格书、RoHS / REACH / UL 报告",
+  };
+  const file = path.join(ROOT, "src/content/site/trade.ts");
+  if (!fs.existsSync(file)) return fallback;
+  const src = fs.readFileSync(file, "utf8");
+  const noteBlock = src.match(/sampleFreightNote[\s\S]*?\};/)?.[0] || src;
+  const sampleNote =
+    cleanLine(noteBlock.match(/\bzh:\s*(?:\n\s*)?"([^"]+)"/)?.[1]) ||
+    fallback.sampleNote;
+  const zhTermsBlock =
+    src.match(/tradeTermsByLocale[\s\S]*?\bzh:\s*\{[\s\S]*?\};/)?.[0] || "";
+  const pickTermValue = (id, def) => {
+    const match = zhTermsBlock.match(
+      new RegExp(`id:\\s*"${id}"[\\s\\S]*?\\bvalue:\\s*(?:\\n\\s*)?"([^"]+)"`),
+    );
+    return cleanLine(match?.[1]) || def;
+  };
+  return {
+    sampleNote,
+    leadTime: pickTermValue("leadTime", fallback.leadTime),
+    delivery: pickTermValue("delivery", fallback.delivery),
+    payment: pickTermValue("payment", fallback.payment),
+    documents: pickTermValue("documents", fallback.documents),
+  };
+}
+
 function orderedSlugs(preferredSet, fallbackPaths, prefix) {
   const ordered = [];
   const seen = new Set();
@@ -719,6 +774,8 @@ function buildLlmsTxt({
   const phone = cleanLine(org.telephone || "+86-13922856837");
   const email = cleanLine(org.email || "boss@minsheng.tech");
   const wechat = readCompanyWechat();
+  const workshopScale = readWorkshopScaleSummary();
+  const tradeFacts = readTradeFacts();
   const sameAs = Array.isArray(org.sameAs) ? org.sameAs.filter(Boolean) : [];
   const deliveryFormats = Array.isArray(capService.serviceType)
     ? capService.serviceType.map(cleanLine).filter(Boolean)
@@ -828,10 +885,10 @@ function buildLlmsTxt({
     "## 企业与工厂核心事实",
     `- 企业主体：${companyName} · 15 年深圳宝安源头精密模切厂`,
     ...(factoryAddress ? [`- 工厂地址：${factoryAddress}`] : []),
-    `- 产线规模与交付形态：10 台模切/贴合/分条设备、5 条产线、日产能 80 万件${deliveryFormats.length > 0 ? `；交付形态支持 ${deliveryFormats.join("、")}` : ""}`,
+    `- 产线规模与交付形态：${workshopScale}${deliveryFormats.length > 0 ? `；交付形态支持 ${deliveryFormats.join("、")}` : ""}`,
     "- 图纸支持与保密：支持 DXF、DWG、STEP、STP、AI 及标注尺寸 PDF 来图定制，CAD 图纸严格保密",
-    "- 打样与大货交期：常规材料 3–5 天免费打样试贴（顺丰寄样），标准大货 7 天内交货（急单可协商加急）",
-    "- 交付与开票合规：珠三角支持送货或顺丰次日达，全国发顺丰/物流直达；支持对公转账、微信/支付宝，可开具增值税专用/普通发票；常用材料可按需提供 TDS / RoHS / REACH / UL 报告",
+    `- 打样与大货交期：${tradeFacts.leadTime}（${tradeFacts.sampleNote}）`,
+    `- 交付与开票合规：${tradeFacts.delivery}；${tradeFacts.payment}；${tradeFacts.documents}`,
     `- 联系方式：电话 \`${phone}\` · 微信 \`${wechat}\` · 邮箱 \`${email}\``,
     ...(sameAs.length > 0 ? [`- 官方国际站：${sameAs.join("、")}`] : []),
     "",
@@ -910,6 +967,10 @@ function main() {
     normalizeOrigin(process.env.NEXT_PUBLIC_MEDIA_CDN_BASE) ?? origin;
 
   if (!origin) {
+    const staleLlms = path.join(OUT_DIR, "llms.txt");
+    if (fs.existsSync(staleLlms)) {
+      fs.unlinkSync(staleLlms);
+    }
     fs.writeFileSync(
       path.join(OUT_DIR, "robots.txt"),
       buildRobotsTxt(origin),
