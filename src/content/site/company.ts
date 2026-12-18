@@ -18,8 +18,21 @@ export const site: SiteContent = {
     latitude: 22.7486042,
     longitude: 113.8158442,
   },
-  // 外部权威档案链接（如 1688、百度商家档案等）；填写有效 https:// 地址后将自动写入 Organization JSON-LD 的 sameAs
-  sameAs: [],
+  // 外部权威档案链接（默认关联官方国际站；后续补充 1688、百度商家档案等后追加至数组，将自动写入 Organization JSON-LD 的 sameAs）
+  sameAs: ["https://minsheng.io/"],
+  // 可选：填入公司工商注册年份（如 "2011"）以写入 Organization.foundingDate
+  // foundingDate: "2011",
+  areaServed: ["CN", "中国大陆"],
+  knowsAbout: [
+    "精密模切加工",
+    "3M VHB 结构胶模切与分切",
+    "3M / 德莎 / DIC / 皇冠双面胶复胶与模切",
+    "EVA / PE (IXPE/XPE) / PU / EPDM 泡棉垫片模切",
+    "硅胶脚垫处理剂涂布与背胶模切",
+    "青稞纸与麦拉片（Mylar PET）锂电池绝缘件",
+    "高温遮蔽胶带与保护膜模切",
+    "半断出卷、带抓手切片与全断散片定制",
+  ],
   icpBeian: "粤ICP备2026208176号",
   gonganBeian: "",
   copyrightYear: 2026,

@@ -84,7 +84,7 @@ export function pageTitle(label: string, locale: Locale): string {
   return `${label} - ${shortBrandByLocale[locale]}`;
 }
 
-export function organizationJsonLd(
+function buildOrganizationEntity(
   description?: string,
   locale?: Locale,
 ): JsonLdBlock {
@@ -104,7 +104,6 @@ export function organizationJsonLd(
   }
 
   const data: JsonLdBlock = {
-    "@context": "https://schema.org",
     "@type": ["Organization", "LocalBusiness"],
     name: localizedName,
     legalName: registeredName,
@@ -128,6 +127,17 @@ export function organizationJsonLd(
   if (sameAs.length > 0) {
     data.sameAs = sameAs;
   }
+  if (site.foundingDate?.trim()) {
+    data.foundingDate = site.foundingDate.trim();
+  }
+  if (site.areaServed) {
+    data.areaServed = Array.isArray(site.areaServed)
+      ? [...site.areaServed]
+      : site.areaServed;
+  }
+  if (site.knowsAbout && site.knowsAbout.length > 0) {
+    data.knowsAbout = [...site.knowsAbout];
+  }
   if (description) {
     data.description = description;
   }
@@ -146,6 +156,16 @@ export function organizationJsonLd(
     }));
   }
   return data;
+}
+
+export function organizationJsonLd(
+  description?: string,
+  locale?: Locale,
+): JsonLdBlock {
+  return {
+    "@context": "https://schema.org",
+    ...buildOrganizationEntity(description, locale),
+  };
 }
 
 export function websiteJsonLd(
@@ -518,7 +538,7 @@ export function contactPageJsonLd({
     description,
     url: canonicalUrl,
     inLanguage: localeHtmlLang(locale),
-    mainEntity: organizationJsonLd(description, locale),
+    mainEntity: buildOrganizationEntity(description, locale),
   };
 }
 
