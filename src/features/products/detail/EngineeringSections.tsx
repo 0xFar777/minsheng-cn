@@ -1,6 +1,7 @@
 import {
   ArrowUpRight,
   ChevronDown,
+  Factory,
   GitCompareArrows,
   Layers,
   Scissors,
@@ -13,22 +14,58 @@ import Link from "next/link";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/ui/icon";
+import { getCompanyName } from "@/content/site/company";
+import { brandNameByLocale } from "@/content/site/seo";
 import { useIsMobile } from "@/hooks/use-is-mobile";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
-import type { ProductDetail } from "@/types/product";
+import type { LocalizedProduct, ProductDetail } from "@/types/product";
 import { cn } from "@/utils/cn";
 
 const HIGHLIGHT_ICONS = [Sparkles, Layers, Scissors] as const;
 const PITFALL_ICONS = [GitCompareArrows, SlidersHorizontal, Wrench] as const;
 
+const FILM_AND_MASKING_PRECISION_IDS = new Set([
+  "fish-paper",
+  "mylar-pet-film",
+  "pet-amber-high-temp-tape",
+  "pet-green-high-temp-tape",
+  "3m-8992",
+  "masking-tape",
+  "pet-protective-film",
+]);
+
+const COMPRESSIBLE_SUBSTRATE_IDS = new Set([
+  "eva-foam",
+  "pe-foam",
+  "pu-foam",
+  "epdm-foam",
+  "silicone-pad",
+  "oil-absorbing-felt",
+]);
+
+function resolveConvertingTolerance(product: LocalizedProduct): string {
+  if (
+    product.template === "thin-tape" ||
+    FILM_AND_MASKING_PRECISION_IDS.has(product.id)
+  ) {
+    return "±0.15 mm";
+  }
+  if (COMPRESSIBLE_SUBSTRATE_IDS.has(product.id)) {
+    return "±0.25–0.3 mm";
+  }
+  return "±0.15–0.25 mm";
+}
+
 type EngineeringSectionsProps = {
+  product: LocalizedProduct;
   detail: ProductDetail;
   highlightsNumber: string;
   pitfallsNumber: string;
 };
 
 export function EngineeringSections({
+  product,
   detail,
   highlightsNumber,
   pitfallsNumber,
@@ -37,6 +74,12 @@ export function EngineeringSections({
   const locale = useLocale();
   const isMobile = useIsMobile();
   const [openPitfallIndex, setOpenPitfallIndex] = useState<number | null>(0);
+  const bindingBodyKey =
+    product.template === "thin-tape"
+      ? "productDetail.factoryBindingBodyThinTape"
+      : product.template === "substrate"
+        ? "productDetail.factoryBindingBodySubstrate"
+        : "productDetail.factoryBindingBodyFinished";
 
   return (
     <>
@@ -128,6 +171,25 @@ export function EngineeringSections({
             </Link>
           </div>
         ) : null}
+
+        <div className="mt-3.5 rounded-md border border-border bg-elevated/80 p-3 sm:mt-4 sm:p-4">
+          <div className="flex items-center gap-2 text-xs font-semibold text-ink">
+            <Icon icon={Factory} className="h-3.5 w-3.5 shrink-0 text-accent" />
+            <span>
+              {t("productDetail.factoryBindingHeading", {
+                brand: brandNameByLocale[locale],
+                name: product.name,
+              })}
+            </span>
+          </div>
+          <p className="mt-1.5 text-xs leading-6 text-secondary">
+            {t(bindingBodyKey, {
+              company: getCompanyName(locale),
+              name: product.name,
+              tolerance: resolveConvertingTolerance(product),
+            })}
+          </p>
+        </div>
       </section>
 
       {detail.pitfalls.length > 0 ? (

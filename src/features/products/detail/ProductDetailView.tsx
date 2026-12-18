@@ -182,6 +182,7 @@ export function ProductDetailView({ pageData }: ProductDetailViewProps) {
       </nav>
 
       <EngineeringSections
+        product={product}
         detail={detail}
         highlightsNumber={highlightsNumber}
         pitfallsNumber={pitfallsNumber}

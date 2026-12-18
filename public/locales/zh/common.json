@@ -326,7 +326,11 @@
         "detail": "支持整版半断排废、卷装与散片出货，支持开具增值税发票。"
       }
     ],
-    "ctaDirectFactory": "直连工厂工程与业务",
+    "ctaDirectFactory": "直连深圳闽盛科技工厂工程与业务",
+    "factoryBindingHeading": "{{brand}}厂内自产模切与批量交付说明 · {{name}}",
+    "factoryBindingBodyThinTape": "{{company}}在深圳宝安自有 10 台设备、5 条自动化模切产线（日产能 80 万件），常备 {{name}} 原厂母卷，支持最窄 3 mm 精密分条、多轴泡棉/薄膜复胶贴合及半断/全断模切，常规公差控制在 {{tolerance}}。支持 DXF、DWG、STEP、PDF 来图保密报价，3–5 天免费打样、7 天内常规大货交付，珠三角送货/顺丰次日达，可开具 13% 增值税专用发票及提供 TDS/RoHS 资料。",
+    "factoryBindingBodySubstrate": "{{company}}在深圳宝安自有 5 条自动化模切产线（日产能 80 万件），自主冲切定制 {{name}} 裸片或厂内复贴 3M、德莎、DIC、皇冠原厂单/双面胶（硅胶件配套有机硅专用底涂预处理），常规公差控制在 {{tolerance}}。支持 DXF、DWG、STEP、PDF 来图保密定制，3–5 天免费打样、7 天内常规大货，珠三角送货/顺丰次日达，可开具 13% 增值税专用发票及提供 TDS/RoHS 资料。",
+    "factoryBindingBodyFinished": "{{company}}在深圳宝安自有 5 条自动化模切产线（日产能 80 万件），常备 {{name}} 母卷原料，自主完成窄幅分条、整版带拉耳半断排废或全断散片冲切，常规公差控制在 {{tolerance}}。支持 DXF、DWG、STEP、PDF 来图保密报价，3–5 天免费打样、7 天内常规大货，珠三角送货/顺丰次日达，可开具 13% 增值税专用发票及提供 TDS/RoHS 资料。",
     "ctaOpenContact": "打开联系方式 / 复制微信号",
     "ctaWechatLabel": "微信号",
     "ctaPhoneLabel": "电话",
