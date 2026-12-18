@@ -666,6 +666,229 @@ function buildRobotsTxt(origin) {
   return `${sections.join("\n\n")}\n`;
 }
 
+function cleanLine(value) {
+  return String(value || "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function orderedSlugs(preferredSet, fallbackPaths, prefix) {
+  const ordered = [];
+  const seen = new Set();
+  for (const slug of preferredSet) {
+    ordered.push(slug);
+    seen.add(slug);
+  }
+  for (const p of fallbackPaths) {
+    if (!p.startsWith(prefix) || p === prefix) continue;
+    const slug = p.slice(prefix.length, -1);
+    if (!seen.has(slug)) {
+      ordered.push(slug);
+      seen.add(slug);
+    }
+  }
+  return ordered;
+}
+
+function buildLlmsTxt({
+  origin,
+  barePaths,
+  srcProductGroupIds,
+  srcGuideSlugs,
+  srcApplicationSlugs,
+}) {
+  const homeBlocks = parseJsonLdBlocks(readOutHtml("/"));
+  const org = homeBlocks.find((b) => hasType(b, "Organization")) || {};
+  const capBlocks = parseJsonLdBlocks(readOutHtml("/capabilities/"));
+  const capService = capBlocks.find((b) => hasType(b, "Service")) || {};
+  const contactBlocks = parseJsonLdBlocks(readOutHtml("/contact/"));
+  const contactPage = contactBlocks.find((b) => hasType(b, "ContactPage")) || {};
+
+  const companyName = cleanLine(
+    org.legalName || org.name || "深圳市闽盛科技有限公司",
+  );
+  const factoryAddress = cleanLine(org.address?.streetAddress);
+  const summary = cleanLine(org.description);
+  const phone = cleanLine(org.telephone || "+86-13922856837");
+  const email = cleanLine(org.email || "boss@minsheng.tech");
+  const foundingDate = cleanLine(org.foundingDate || "2021");
+  const sameAs = Array.isArray(org.sameAs) ? org.sameAs.filter(Boolean) : [];
+  const deliveryFormats = Array.isArray(capService.serviceType)
+    ? capService.serviceType.map(cleanLine).filter(Boolean)
+    : [];
+
+  const categoryOrder = orderedSlugs(
+    srcProductGroupIds,
+    barePaths,
+    "/products/category/",
+  );
+  const productMetaByUrl = new Map();
+  for (const barePath of barePaths) {
+    if (
+      !barePath.startsWith("/products/") ||
+      barePath === "/products/" ||
+      barePath.startsWith("/products/category/")
+    ) {
+      continue;
+    }
+    const blocks = parseJsonLdBlocks(readOutHtml(barePath));
+    const item = blocks.find((b) => hasType(b, "Product") || hasType(b, "ItemPage"));
+    if (!item) continue;
+    const itemUrl = cleanLine(item.url) || `${origin}${barePath}`;
+    productMetaByUrl.set(itemUrl, {
+      name: cleanLine(item.name),
+      description: cleanLine(item.description),
+      url: itemUrl,
+    });
+  }
+
+  const categories = [];
+  const seenProductUrls = new Set();
+  for (const groupId of categoryOrder) {
+    const routePath = `/products/category/${groupId}/`;
+    const blocks = parseJsonLdBlocks(readOutHtml(routePath));
+    const col = blocks.find((b) => hasType(b, "CollectionPage"));
+    if (!col) continue;
+    const catUrl = cleanLine(col.url) || `${origin}${routePath}`;
+    const list = Array.isArray(col.mainEntity?.itemListElement)
+      ? col.mainEntity.itemListElement
+      : [];
+    const products = [];
+    for (const entry of list) {
+      const pUrl = cleanLine(entry.url);
+      if (!pUrl) continue;
+      seenProductUrls.add(pUrl);
+      const meta = productMetaByUrl.get(pUrl);
+      products.push({
+        name: meta?.name || cleanLine(entry.name),
+        description: meta?.description || "",
+        url: pUrl,
+      });
+    }
+    categories.push({
+      id: groupId,
+      name: cleanLine(col.name),
+      description: cleanLine(col.description),
+      url: catUrl,
+      products,
+    });
+  }
+
+  const uncategorizedProducts = [];
+  for (const [pUrl, meta] of productMetaByUrl) {
+    if (!seenProductUrls.has(pUrl)) {
+      uncategorizedProducts.push(meta);
+    }
+  }
+
+  const appOrder = orderedSlugs(
+    srcApplicationSlugs,
+    barePaths,
+    "/applications/",
+  );
+  const applications = [];
+  for (const slug of appOrder) {
+    const routePath = `/applications/${slug}/`;
+    const blocks = parseJsonLdBlocks(readOutHtml(routePath));
+    const col = blocks.find((b) => hasType(b, "CollectionPage"));
+    if (!col) continue;
+    applications.push({
+      name: cleanLine(col.name),
+      description: cleanLine(col.description),
+      url: cleanLine(col.url) || `${origin}${routePath}`,
+    });
+  }
+
+  const guideOrder = orderedSlugs(srcGuideSlugs, barePaths, "/guides/");
+  const guides = [];
+  for (const slug of guideOrder) {
+    const routePath = `/guides/${slug}/`;
+    const blocks = parseJsonLdBlocks(readOutHtml(routePath));
+    const article = blocks.find((b) => hasType(b, "TechArticle"));
+    if (!article) continue;
+    guides.push({
+      name: cleanLine(article.headline || article.name),
+      description: cleanLine(article.description),
+      url: cleanLine(article.url) || `${origin}${routePath}`,
+    });
+  }
+
+  const lines = [
+    `# ${companyName}（闽盛科技）`,
+    "",
+    `> ${summary || "深圳宝安源头精密模切工厂，主营 3M / 德莎 / DIC / 皇冠双面胶带模切分条，以及 EVA / PE (IXPE/XPE) / PU / EPDM 泡棉、硅胶脚垫、青稞纸与麦拉片背胶定制，支持 3–5 天免费打样与增值税专票。"}`,
+    "",
+    "## 企业与工厂核心事实",
+    `- 企业主体：${companyName} · 工商注册年份 ${foundingDate} 年（15 年源头模切加工经验）`,
+    ...(factoryAddress ? [`- 工厂地址：${factoryAddress}`] : []),
+    `- 产线规模与交付形态：10 台模切/贴合/分条设备、5 条产线、日产能 80 万件${deliveryFormats.length > 0 ? `；交付形态支持 ${deliveryFormats.join("、")}` : ""}`,
+    "- 模切精度公差：麦拉片 / 青稞纸 / 薄型胶带常规公差 ±0.15 mm；可压缩泡棉与硅胶垫片常规公差 ±0.25–0.3 mm",
+    "- 图纸支持与保密：支持 DXF、DWG、STEP、STP、AI 及标注尺寸 PDF 来图定制，CAD 图纸严格保密",
+    "- 打样与大货交期：常规材料 3–5 天免费打样试贴（顺丰寄样），标准大货 7 天内交货（急单可协商加急）",
+    "- 交付与开票合规：珠三角支持送货或顺丰次日达，全国发顺丰/物流直达；支持对公转账、微信/支付宝，可开具 13% 增值税专用发票及普通发票；常用材料可按需提供 TDS / RoHS / REACH / UL 报告",
+    `- 联系方式：电话 \`${phone}\` · 微信 \`ShenZhenMinSheng\` · 邮箱 \`${email}\``,
+    ...(sameAs.length > 0 ? [`- 官方国际站：${sameAs.join("、")}`] : []),
+    "",
+    "## 核心栏目入口",
+    `- [首页](${origin}/)：深圳闽盛源头模切厂概览、主推胶带与模切基材展示、车间实况与快速联系`,
+    `- [产品中心（${productMetaByUrl.size} 款）](${origin}/products/)：覆盖 ${categories.length} 大核心品类的规格参数、基材兼容与选型避坑指南`,
+    `- [${cleanLine(capService.name) || "加工工艺与交付"}](${origin}/capabilities/)：${cleanLine(capService.description)}`,
+    `- [行业应用方案（${applications.length} 套）](${origin}/applications/)：针对锂电绝缘、3C 缓震与 FPC、汽车户外密封、LED 导热与涂装遮蔽的工况边界与部位选型矩阵`,
+    `- [工程选型指南（${guides.length} 篇）](${origin}/guides/)：高频型号横向参数对比、低表面能/硅胶粘接攻略与模切 CAD 图纸交付规范`,
+    `- [${cleanLine(contactPage.name) || "联系我们与免费打样"}](${origin}/contact/)：${cleanLine(contactPage.description)}`,
+    "",
+    "## 产品分类",
+    ...categories.map(
+      (cat) =>
+        `- [${cat.name}（${cat.products.length} 款）](${cat.url})：${cat.description}`,
+    ),
+    "",
+    "## 产品目录",
+  ];
+
+  for (const cat of categories) {
+    lines.push("", `### ${cat.name}`);
+    for (const p of cat.products) {
+      lines.push(
+        p.description
+          ? `- [${p.name}](${p.url})：${p.description}`
+          : `- [${p.name}](${p.url})`,
+      );
+    }
+  }
+
+  if (uncategorizedProducts.length > 0) {
+    lines.push("", "### 其他产品");
+    for (const p of uncategorizedProducts) {
+      lines.push(
+        p.description
+          ? `- [${p.name}](${p.url})：${p.description}`
+          : `- [${p.name}](${p.url})`,
+      );
+    }
+  }
+
+  lines.push("", "## 行业应用方案");
+  for (const app of applications) {
+    lines.push(`- [${app.name}](${app.url})：${app.description}`);
+  }
+
+  lines.push("", "## 工程选型指南");
+  for (const guide of guides) {
+    lines.push(`- [${guide.name}](${guide.url})：${guide.description}`);
+  }
+
+  lines.push(
+    "",
+    "## Optional",
+    `- [站点地图 Sitemap](${origin}/sitemap.xml)：全站页面与图片收录索引`,
+    `- [隐私政策](${origin}/privacy/)：客户来图保密与隐私保护说明`,
+    "",
+  );
+
+  return lines.join("\n");
+}
+
 function main() {
   loadEnvFiles();
   checkMediaWebpPairs();
@@ -680,15 +903,14 @@ function main() {
   const imageOrigin =
     normalizeOrigin(process.env.NEXT_PUBLIC_MEDIA_CDN_BASE) ?? origin;
 
-  fs.writeFileSync(
-    path.join(OUT_DIR, "robots.txt"),
-    buildRobotsTxt(origin),
-    "utf8",
-  );
-
   if (!origin) {
+    fs.writeFileSync(
+      path.join(OUT_DIR, "robots.txt"),
+      buildRobotsTxt(origin),
+      "utf8",
+    );
     console.log(
-      "[seo] NEXT_PUBLIC_SITE_URL is empty: wrote out/robots.txt without Sitemap, skipped out/sitemap.xml.",
+      "[seo] NEXT_PUBLIC_SITE_URL is empty: wrote out/robots.txt without Sitemap, skipped out/llms.txt and out/sitemap.xml.",
     );
     return;
   }
@@ -710,6 +932,21 @@ function main() {
     srcProductGroupIds,
     srcGuideSlugs,
     srcApplicationSlugs,
+  );
+
+  const llmsTxt = buildLlmsTxt({
+    origin,
+    barePaths,
+    srcProductGroupIds,
+    srcGuideSlugs,
+    srcApplicationSlugs,
+  });
+  fs.writeFileSync(path.join(OUT_DIR, "llms.txt"), llmsTxt, "utf8");
+
+  fs.writeFileSync(
+    path.join(OUT_DIR, "robots.txt"),
+    buildRobotsTxt(origin),
+    "utf8",
   );
 
   const fileDates = buildGitDateMap();
@@ -779,7 +1016,7 @@ function main() {
 
   fs.writeFileSync(path.join(OUT_DIR, "sitemap.xml"), xml, "utf8");
   console.log(
-    `[seo] Wrote out/robots.txt and out/sitemap.xml (${entries.length} URLs, ${totalImages} image tags, ${distinctDates.size} distinct lastmod dates, origin=${origin}).`,
+    `[seo] Wrote out/llms.txt, out/robots.txt and out/sitemap.xml (${entries.length} URLs, ${totalImages} image tags, ${distinctDates.size} distinct lastmod dates, origin=${origin}).`,
   );
 }
 
