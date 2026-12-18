@@ -17,7 +17,6 @@ export type SiteContent = {
   contact: SiteContact;
   geo: SiteGeo;
   sameAs: readonly string[];
-  foundingDate?: string;
   areaServed?: string | readonly string[];
   knowsAbout?: readonly string[];
   icpBeian: string;

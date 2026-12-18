@@ -45,9 +45,13 @@ export function EngineeringSections({
   const bindingBodyKey =
     product.template === "thin-tape"
       ? "productDetail.factoryBindingBodyThinTape"
-      : product.template === "substrate"
-        ? "productDetail.factoryBindingBodySubstrate"
-        : "productDetail.factoryBindingBodyFinished";
+      : product.id === "silicone-pad"
+        ? "productDetail.factoryBindingBodySilicone"
+        : product.template === "substrate"
+          ? "productDetail.factoryBindingBodySubstrate"
+          : product.brand !== "die-cut"
+            ? "productDetail.factoryBindingBodyFinishedOem"
+            : "productDetail.factoryBindingBodyFinishedCustom";
 
   return (
     <>

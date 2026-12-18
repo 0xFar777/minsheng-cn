@@ -672,6 +672,13 @@ function cleanLine(value) {
     .trim();
 }
 
+function readCompanyWechat() {
+  const file = path.join(ROOT, "src/content/site/company.ts");
+  if (!fs.existsSync(file)) return "ShenZhenMinSheng";
+  const src = fs.readFileSync(file, "utf8");
+  return src.match(/\bwechat:\s*"([^"]+)"/)?.[1] || "ShenZhenMinSheng";
+}
+
 function orderedSlugs(preferredSet, fallbackPaths, prefix) {
   const ordered = [];
   const seen = new Set();
@@ -711,7 +718,7 @@ function buildLlmsTxt({
   const summary = cleanLine(org.description);
   const phone = cleanLine(org.telephone || "+86-13922856837");
   const email = cleanLine(org.email || "boss@minsheng.tech");
-  const foundingDate = cleanLine(org.foundingDate || "2021");
+  const wechat = readCompanyWechat();
   const sameAs = Array.isArray(org.sameAs) ? org.sameAs.filter(Boolean) : [];
   const deliveryFormats = Array.isArray(capService.serviceType)
     ? capService.serviceType.map(cleanLine).filter(Boolean)
@@ -819,13 +826,13 @@ function buildLlmsTxt({
     `> ${summary || "深圳宝安源头精密模切工厂，主营 3M / 德莎 / DIC / 皇冠双面胶带模切分条，以及 EVA / PE (IXPE/XPE) / PU / EPDM 泡棉、硅胶脚垫、青稞纸与麦拉片背胶定制，支持 3–5 天免费打样与增值税专票。"}`,
     "",
     "## 企业与工厂核心事实",
-    `- 企业主体：${companyName} · 工商注册年份 ${foundingDate} 年（15 年源头模切加工经验）`,
+    `- 企业主体：${companyName} · 15 年深圳宝安源头精密模切厂`,
     ...(factoryAddress ? [`- 工厂地址：${factoryAddress}`] : []),
     `- 产线规模与交付形态：10 台模切/贴合/分条设备、5 条产线、日产能 80 万件${deliveryFormats.length > 0 ? `；交付形态支持 ${deliveryFormats.join("、")}` : ""}`,
     "- 图纸支持与保密：支持 DXF、DWG、STEP、STP、AI 及标注尺寸 PDF 来图定制，CAD 图纸严格保密",
     "- 打样与大货交期：常规材料 3–5 天免费打样试贴（顺丰寄样），标准大货 7 天内交货（急单可协商加急）",
-    "- 交付与开票合规：珠三角支持送货或顺丰次日达，全国发顺丰/物流直达；支持对公转账、微信/支付宝，可开具 13% 增值税专用发票及普通发票；常用材料可按需提供 TDS / RoHS / REACH / UL 报告",
-    `- 联系方式：电话 \`${phone}\` · 微信 \`ShenZhenMinSheng\` · 邮箱 \`${email}\``,
+    "- 交付与开票合规：珠三角支持送货或顺丰次日达，全国发顺丰/物流直达；支持对公转账、微信/支付宝，可开具增值税专用/普通发票；常用材料可按需提供 TDS / RoHS / REACH / UL 报告",
+    `- 联系方式：电话 \`${phone}\` · 微信 \`${wechat}\` · 邮箱 \`${email}\``,
     ...(sameAs.length > 0 ? [`- 官方国际站：${sameAs.join("、")}`] : []),
     "",
     "## 核心栏目入口",

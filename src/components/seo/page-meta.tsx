@@ -127,9 +127,6 @@ function buildOrganizationEntity(
   if (sameAs.length > 0) {
     data.sameAs = sameAs;
   }
-  if (site.foundingDate?.trim()) {
-    data.foundingDate = site.foundingDate.trim();
-  }
   if (site.areaServed) {
     data.areaServed = Array.isArray(site.areaServed)
       ? [...site.areaServed]

@@ -20,8 +20,6 @@ export const site: SiteContent = {
   },
   // 外部权威档案链接（默认关联官方国际站；后续补充 1688、百度商家档案等后追加至数组，将自动写入 Organization JSON-LD 的 sameAs）
   sameAs: ["https://minsheng.io/"],
-  // 可选：填入公司工商注册年份（如 "2011"）以写入 Organization.foundingDate
-  foundingDate: "2021",
   areaServed: ["CN", "中国大陆"],
   knowsAbout: [
     "精密模切加工",
