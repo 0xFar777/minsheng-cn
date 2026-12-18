@@ -1008,7 +1008,8 @@ function main() {
     srcGuideSlugs,
     srcApplicationSlugs,
   });
-  fs.writeFileSync(path.join(OUT_DIR, "llms.txt"), llmsTxt, "utf8");
+  // Prepend UTF-8 BOM so CloudBase static hosting (serving text/plain without charset=utf-8) renders Chinese cleanly.
+  fs.writeFileSync(path.join(OUT_DIR, "llms.txt"), `\uFEFF${llmsTxt}`, "utf8");
 
   fs.writeFileSync(
     path.join(OUT_DIR, "robots.txt"),
