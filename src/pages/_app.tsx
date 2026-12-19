@@ -2,13 +2,13 @@ import type { AppProps } from "next/app";
 import { SiteLayout } from "@/components/layout/site-layout";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { I18nProvider } from "@/i18n";
-import type { Messages } from "@/i18n/messages";
+import type { I18nMessages } from "@/i18n/messages";
 import { inter } from "@/styles/fonts";
 import "@/styles/globals.css";
 
 type PageProps = {
   locale?: string;
-  messages?: Messages;
+  messages?: I18nMessages;
 };
 
 export default function App({ Component, pageProps }: AppProps<PageProps>) {

@@ -883,7 +883,7 @@ function buildLlmsTxt({
     `> ${summary || "深圳宝安源头精密模切工厂，主营 3M / 德莎 / DIC / 皇冠双面胶带模切分条，以及 EVA / PE (IXPE/XPE) / PU / EPDM 泡棉、硅胶脚垫、青稞纸与麦拉片背胶定制，支持 3–5 天免费打样与增值税专票。"}`,
     "",
     "## 企业与工厂核心事实",
-    `- 企业主体：${companyName} · 15 年深圳宝安源头精密模切厂`,
+    `- 企业主体：${companyName} · 深圳宝安源头自主精密模切厂`,
     ...(factoryAddress ? [`- 工厂地址：${factoryAddress}`] : []),
     `- 产线规模与交付形态：${workshopScale}${deliveryFormats.length > 0 ? `；交付形态支持 ${deliveryFormats.join("、")}` : ""}`,
     "- 图纸支持与保密：支持 DXF、DWG、STEP、STP、AI 及标注尺寸 PDF 来图定制，CAD 图纸严格保密",

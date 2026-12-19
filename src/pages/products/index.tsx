@@ -10,6 +10,6 @@ export default function Page({ catalog }: PageProps) {
 }
 
 export async function getStaticProps() {
-  const { homeDefaultStaticProps } = await import("@/i18n/static");
-  return homeDefaultStaticProps();
+  const { productsIndexDefaultStaticProps } = await import("@/i18n/static");
+  return productsIndexDefaultStaticProps();
 }

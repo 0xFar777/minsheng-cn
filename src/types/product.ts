@@ -198,7 +198,20 @@ export type ProductDetail = {
   ctaSubtitle?: string;
 };
 
-/** Single-locale homepage payload injected via getStaticProps */
+/** Compact featured product item used in homepage grid & JSON-LD */
+export type HomeFeaturedProduct = Pick<
+  LocalizedProduct,
+  "id" | "brand" | "brandLabel" | "name" | "shortDesc" | "keySpec" | "images"
+>;
+
+/** Compact single-locale homepage catalog payload injected via getStaticProps */
+export type HomePageCatalogData = {
+  totalProducts: number;
+  featuredProducts: readonly HomeFeaturedProduct[];
+  hotItems: ReadonlyArray<{ id: string; name: string; photo: string }>;
+};
+
+/** Single-locale catalog payload injected via getStaticProps for /products */
 export type HomeCatalogData = {
   groups: readonly LocalizedProductGroup[];
   products: readonly LocalizedProduct[];

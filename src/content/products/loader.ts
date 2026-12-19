@@ -2,6 +2,7 @@ import {
   getProductBase,
   getProductGroupBase,
   HERO_HOT_PRODUCT_SPECS,
+  HOME_FEATURED_PRODUCT_IDS,
   isProductGroupId,
   PRODUCT_BASES,
   PRODUCT_GROUP_BASES,
@@ -27,6 +28,8 @@ import {
   type CategoryCompareRow,
   type CategoryPageData,
   type HomeCatalogData,
+  type HomeFeaturedProduct,
+  type HomePageCatalogData,
   type LocalizedProduct,
   type LocalizedProductGroup,
   type ProductBase,
@@ -163,6 +166,43 @@ function resolveMatrixCell(
 
 function isSubstrateId(value: string): value is SubstrateId {
   return (SUBSTRATE_IDS as readonly string[]).includes(value);
+}
+
+/** Compact single-locale catalog payload for HomePage (only featured 16 + hot 5 + total count) */
+export function loadHomePageCatalog(locale: Locale): HomePageCatalogData {
+  const featuredProducts: HomeFeaturedProduct[] = HOME_FEATURED_PRODUCT_IDS.flatMap(
+    (id) => {
+      const base = getProductBase(id);
+      if (!base) return [];
+      const p = resolveProduct(base, locale);
+      return [
+        {
+          id: p.id,
+          brand: p.brand,
+          brandLabel: p.brandLabel,
+          name: p.name,
+          shortDesc: p.shortDesc,
+          keySpec: p.keySpec,
+          images: p.images[0] ? [p.images[0]] : [],
+        },
+      ];
+    },
+  );
+
+  const hotItems = HERO_HOT_PRODUCT_SPECS.flatMap((spec) => {
+    const base = getProductBase(spec.id);
+    if (!base) return [];
+    const p = resolveProduct(base, locale);
+    const photo = p.images[spec.photoIndex] ?? p.images[0];
+    if (!photo) return [];
+    return [{ id: p.id, name: p.name, photo }];
+  });
+
+  return {
+    totalProducts: PRODUCT_BASES.length,
+    featuredProducts,
+    hotItems,
+  };
 }
 
 /** Single-locale catalog payload for HomePage (Hero + FeaturedProductsGrid + JSON-LD) */

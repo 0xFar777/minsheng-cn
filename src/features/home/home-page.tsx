@@ -11,21 +11,22 @@ import { Icon } from "@/components/ui/icon";
 import { Reveal } from "@/components/ui/reveal";
 import { brandNameByLocale, homeSeoByLocale } from "@/content/site/seo";
 import { Contact } from "@/features/home/contact";
-import { Hero } from "@/features/home/hero";
+import { Hero, HERO_FACTORY_PHOTO } from "@/features/home/hero";
 import { WorkshopSection } from "@/features/manufacturing/workshop-section";
 import { FeaturedProductsGrid } from "@/features/products/featured-products-grid";
 import { useLocale } from "@/i18n";
 import { localeHtmlLang, localizeHref } from "@/i18n/config";
-import type { HomeCatalogData } from "@/types/product";
+import type { HomePageCatalogData } from "@/types/product";
+import { webpMediaUrl } from "@/utils/media-url";
 
-export function HomePage({ catalog }: { catalog: HomeCatalogData }) {
+export function HomePage({ catalog }: { catalog: HomePageCatalogData }) {
   const { t } = useTranslation("common");
   const locale = useLocale();
   const seo = homeSeoByLocale[locale];
   const about = seo.description;
   const title = seo.title;
   const siteName = brandNameByLocale[locale];
-  const catalogItems = catalog.products.map((product) => ({
+  const catalogItems = catalog.featuredProducts.map((product) => ({
     name: product.name,
     path: localizeHref(locale, `/products/${product.id}`),
     image: product.images[0],
@@ -38,6 +39,7 @@ export function HomePage({ catalog }: { catalog: HomeCatalogData }) {
         description={about}
         keywords={seo.keywords}
         path={localizeHref(locale, "/")}
+        preloadImage={webpMediaUrl(HERO_FACTORY_PHOTO)}
         jsonLd={[
           organizationJsonLd(about, locale),
           websiteJsonLd(
@@ -72,7 +74,10 @@ export function HomePage({ catalog }: { catalog: HomeCatalogData }) {
               </p>
             </header>
           </Reveal>
-          <FeaturedProductsGrid products={catalog.products} />
+          <FeaturedProductsGrid
+            products={catalog.featuredProducts}
+            totalCount={catalog.totalProducts}
+          />
         </Container>
       </section>
       <WorkshopSection />

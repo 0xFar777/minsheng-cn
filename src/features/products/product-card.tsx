@@ -3,11 +3,11 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
-import type { LocalizedProduct } from "@/types/product";
+import type { HomeFeaturedProduct } from "@/types/product";
 import { webpMediaUrl } from "@/utils/media-url";
 
 type ProductCardProps = {
-  product: LocalizedProduct;
+  product: HomeFeaturedProduct;
 };
 
 export function ProductCard({ product }: ProductCardProps) {
@@ -20,13 +20,13 @@ export function ProductCard({ product }: ProductCardProps) {
       className="group flex flex-col overflow-hidden rounded-lg border border-border bg-bg transition-all duration-ui hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-card outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
     >
       {cover ? (
-        <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-muted">
+        <div className="relative aspect-square w-full overflow-hidden border-b border-border bg-muted">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={webpMediaUrl(cover)}
             alt={product.name}
             width={800}
-            height={600}
+            height={800}
             loading="lazy"
             decoding="async"
             className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
@@ -38,7 +38,7 @@ export function ProductCard({ product }: ProductCardProps) {
           ) : null}
         </div>
       ) : (
-        <div className="fine-dots relative flex aspect-[4/3] w-full flex-col items-center justify-center border-b border-border bg-muted/75 px-3 text-center">
+        <div className="fine-dots relative flex aspect-square w-full flex-col items-center justify-center border-b border-border bg-muted/75 px-3 text-center">
           {product.brand !== "die-cut" ? (
             <span className="absolute left-2.5 top-2.5 rounded border border-border bg-bg/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-secondary">
               {product.brandLabel}

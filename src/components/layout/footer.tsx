@@ -155,10 +155,13 @@ export function Footer() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/mark.png"
+                src="/mark.webp"
                 alt=""
-                width={256}
-                height={256}
+                aria-hidden="true"
+                width={96}
+                height={96}
+                loading="lazy"
+                decoding="async"
                 className="h-8 w-8 shrink-0 object-contain"
               />
               <span className="text-sm font-semibold tracking-tight">

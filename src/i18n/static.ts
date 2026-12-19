@@ -18,17 +18,42 @@ import { getProductGroupIds, getProductIds } from "@/content/products/catalog";
 import {
   loadCategoryPageData,
   loadHomeCatalog,
+  loadHomePageCatalog,
   loadProductPageData,
 } from "@/content/products/loader";
 import { defaultLocale } from "@/i18n/config";
-import { messagesFor } from "@/i18n/messages";
+import { messagesFor, type HomeMessages, type Messages } from "@/i18n/messages";
 
 export function defaultStaticProps() {
   const locale = defaultLocale();
   return { props: { locale, messages: messagesFor(locale) } };
 }
 
+function pickHomeMessages(m: Messages): HomeMessages {
+  return {
+    site: m.site,
+    nav: m.nav,
+    footer: m.footer,
+    language: m.language,
+    hero: m.hero,
+    productsSection: m.productsSection,
+    workshop: m.workshop,
+    contact: m.contact,
+  };
+}
+
 export function homeDefaultStaticProps() {
+  const locale = defaultLocale();
+  return {
+    props: {
+      locale,
+      messages: pickHomeMessages(messagesFor(locale)),
+      catalog: loadHomePageCatalog(locale),
+    },
+  };
+}
+
+export function productsIndexDefaultStaticProps() {
   const locale = defaultLocale();
   return {
     props: {

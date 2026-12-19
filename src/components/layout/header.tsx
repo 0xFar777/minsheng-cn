@@ -73,10 +73,12 @@ export function Header() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/mark.png"
+            src="/mark.webp"
             alt=""
-            width={256}
-            height={256}
+            aria-hidden="true"
+            width={96}
+            height={96}
+            decoding="async"
             className="h-8 w-8 shrink-0 object-contain md:h-10 md:w-10"
           />
           <span className="truncate text-sm font-semibold tracking-tight text-ink">

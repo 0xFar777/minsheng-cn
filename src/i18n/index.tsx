@@ -8,7 +8,7 @@ import {
 } from "react";
 import { I18nextProvider, initReactI18next } from "react-i18next";
 import { defaultLocale, localeHtmlLang, type Locale } from "@/i18n/config";
-import type { Messages } from "@/i18n/messages";
+import type { I18nMessages } from "@/i18n/messages";
 
 const LocaleContext = createContext<Locale>(defaultLocale());
 
@@ -18,7 +18,7 @@ export function useLocale(): Locale {
 
 type I18nProviderProps = {
   locale: Locale;
-  messages: Messages;
+  messages: I18nMessages;
   children: ReactNode;
 };
 

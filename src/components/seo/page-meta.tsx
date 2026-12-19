@@ -37,6 +37,7 @@ type PageMetaProps = {
   image?: string;
   imageWidth?: number;
   imageHeight?: number;
+  preloadImage?: string;
   ogType?: "website" | "article";
   jsonLd?: JsonLdBlock | Array<JsonLdBlock | undefined>;
   index?: boolean;
@@ -602,6 +603,7 @@ export function PageMeta({
   image,
   imageWidth,
   imageHeight,
+  preloadImage,
   ogType = "website",
   jsonLd,
   index = true,
@@ -637,6 +639,14 @@ export function PageMeta({
   return (
     <Head>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
+      {preloadImage ? (
+        <link
+          rel="preload"
+          as="image"
+          href={preloadImage}
+          {...({ fetchpriority: "high" } as Record<string, string>)}
+        />
+      ) : null}
       <title>{title}</title>
       {summary ? <meta name="description" content={summary} /> : null}
       {keywords ? <meta name="keywords" content={keywords} /> : null}

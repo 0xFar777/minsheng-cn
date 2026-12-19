@@ -40,7 +40,7 @@ export const trustItemsByLocale: Record<
   Locale,
   readonly [string, string, string]
 > = {
-  zh: ["15年深圳源头模切厂", "支持免费打样", "支持开具增值税发票"],
+  zh: ["深圳源头模切厂", "支持免费打样", "支持开具增值税发票"],
 };
 
 export function getCompanyName(locale: Locale): string {

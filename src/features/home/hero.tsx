@@ -22,7 +22,7 @@ import { localizeHref } from "@/i18n/config";
 import { cn } from "@/utils/cn";
 import { webpMediaUrl } from "@/utils/media-url";
 
-const HERO_FACTORY_PHOTO = "/media/manufacturing/photos/reception.jpg";
+export const HERO_FACTORY_PHOTO = "/media/manufacturing/photos/reception.jpg";
 const TOTAL_PRODUCTS = getProductIds().length;
 
 type HeroHotItem = {
@@ -92,10 +92,7 @@ export function Hero({
                   </span>
                 </div>
 
-                <h1
-                  className="motion-in mt-3.5 whitespace-pre-line text-[clamp(1.75rem,0.85rem+2.15vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-ink sm:mt-5"
-                  style={{ animationDelay: "70ms" }}
-                >
+                <h1 className="mt-3.5 whitespace-pre-line text-[clamp(1.75rem,0.85rem+2.15vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-ink sm:mt-5">
                   {t("site.heroTitle")}
                 </h1>
 
@@ -153,10 +150,7 @@ export function Hero({
                 </button>
               </div>
 
-              <div
-                className="motion-in order-3 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 lg:order-none lg:mt-6 lg:shrink-0"
-                style={{ animationDelay: "200ms" }}
-              >
+              <div className="order-2 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 lg:order-none lg:mt-6 lg:shrink-0">
                 <Button
                   href={localizeHref(locale, "/#products")}
                   className="w-full gap-1.5 px-3 text-[13px] sm:w-auto sm:gap-2 sm:px-5 sm:text-sm"
@@ -205,10 +199,7 @@ export function Hero({
             </div>
           </div>
 
-          <div
-            className="motion-in relative order-2 lg:order-none"
-            style={{ animationDelay: "150ms" }}
-          >
+          <div className="relative order-3 lg:order-none">
             <div className="rounded-xl border border-border bg-elevated/90 p-2 shadow-card backdrop-blur-sm sm:p-3">
               <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
                 <Link
