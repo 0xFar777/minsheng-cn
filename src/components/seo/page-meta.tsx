@@ -353,20 +353,24 @@ export function productJsonLd({
   const images = product.images
     .map((src) => absoluteMediaUrl(src, origin))
     .filter((url): url is string => Boolean(url));
-  const additionalProperty = detail.quickSpecs.map((spec) => ({
-    "@type": "PropertyValue",
-    name: spec.label,
-    value: spec.sub ? `${spec.value} (${spec.sub})` : spec.value,
-  }));
 
-  const data: JsonLdBlock = {
-    "@context": "https://schema.org",
-    "@type": "Product",
+  const sku = product.id.toUpperCase();
+  const mpn = deriveProductMpn(product);
+  const identifiers: JsonLdBlock[] = [
+    { "@type": "PropertyValue", propertyID: "SKU", value: sku },
+    { "@type": "PropertyValue", propertyID: "MPN", value: mpn },
+  ];
+
+  const mainEntity: JsonLdBlock = {
+    "@type": "Service",
     name: detail.title,
     description: detail.lead || product.shortDesc || product.name,
-    sku: product.id.toUpperCase(),
-    mpn: deriveProductMpn(product),
     category: group.name,
+    serviceType:
+      detail.dieCutForms.length > 0
+        ? [group.name, ...detail.dieCutForms]
+        : group.name,
+    identifier: identifiers,
     brand: {
       "@type": "Brand",
       name:
@@ -374,30 +378,90 @@ export function productJsonLd({
           ? brandNameByLocale[locale]
           : product.brandLabel,
     },
-    manufacturer: {
+    provider: {
       "@type": "Organization",
       name: getCompanyName(locale),
       ...(origin
         ? { "@id": `${origin}/#organization`, url: `${origin}/` }
         : {}),
     },
+    areaServed: site.areaServed
+      ? Array.isArray(site.areaServed)
+        ? [...site.areaServed]
+        : site.areaServed
+      : "CN",
+  };
+  if (detail.officialName && detail.officialName !== detail.title) {
+    mainEntity.alternateName = detail.officialName;
+  }
+  if (images.length > 0) {
+    mainEntity.image = images;
+  }
+  if (canonicalUrl) {
+    mainEntity["@id"] = `${canonicalUrl}#converting-service`;
+    mainEntity.url = canonicalUrl;
+  }
+
+  const specMentions: JsonLdBlock[] = detail.quickSpecs.map((spec) => ({
+    "@type": "PropertyValue",
+    name: spec.label,
+    value: spec.sub ? `${spec.value} (${spec.sub})` : spec.value,
+  }));
+
+  const keywords = Array.from(
+    new Set(
+      [
+        ...detail.badges,
+        ...(detail.supplyModes ?? []),
+        ...detail.dieCutForms,
+      ]
+        .map((item) => item.trim())
+        .filter(Boolean),
+    ),
+  );
+
+  const data: JsonLdBlock = {
+    "@context": "https://schema.org",
+    "@type": "ItemPage",
+    name: detail.title,
+    description: detail.lead || product.shortDesc || product.name,
+    inLanguage: localeHtmlLang(locale),
+    mainEntity,
+    publisher: {
+      "@type": "Organization",
+      name: getCompanyName(locale),
+      ...(origin ? { "@id": `${origin}/#organization`, url: `${origin}/` } : {}),
+    },
   };
 
   if (canonicalUrl) {
-    data["@id"] = `${canonicalUrl}#product`;
+    data["@id"] = `${canonicalUrl}#webpage`;
     data.url = canonicalUrl;
   }
-  if (detail.officialName && detail.officialName !== detail.title) {
-    data.alternateName = detail.officialName;
+  if (origin) {
+    data.isPartOf = {
+      "@type": "WebSite",
+      "@id": `${origin}/#website`,
+    };
   }
   if (images.length > 0) {
     data.image = images;
   }
-  if (additionalProperty.length > 0) {
-    data.additionalProperty = additionalProperty;
+  if (specMentions.length > 0) {
+    data.mentions = specMentions;
+  }
+  if (keywords.length > 0) {
+    data.keywords = keywords.join(", ");
   }
 
   return data;
+}
+
+function normalizeIsoDateTime(value: string): string {
+  const trimmed = value.trim();
+  return /^\d{4}-\d{2}-\d{2}$/.test(trimmed)
+    ? `${trimmed}T09:00:00+08:00`
+    : trimmed;
 }
 
 export function articleJsonLd({
@@ -445,8 +509,8 @@ export function articleJsonLd({
     headline,
     description,
     inLanguage: localeHtmlLang(locale),
-    datePublished,
-    dateModified,
+    datePublished: normalizeIsoDateTime(datePublished),
+    dateModified: normalizeIsoDateTime(dateModified),
     author: orgRef,
     publisher: orgRef,
   };
@@ -577,16 +641,22 @@ export function videoObjectJsonLd({
     description,
     contentUrl: absContent,
     thumbnailUrl: [absThumb],
-    uploadDate,
+    uploadDate: normalizeIsoDateTime(uploadDate),
     inLanguage,
-    embedUrl: `${canonicalUrl}#${id}`,
+    url: `${canonicalUrl}#${id}`,
     isPartOf: {
       "@type": "WebPage",
       "@id": canonicalUrl,
     },
+    creator: {
+      "@type": "Organization",
+      "@id": `${origin}/#organization`,
+      name: site.companyNames.zh,
+    },
     publisher: {
       "@type": "Organization",
       "@id": `${origin}/#organization`,
+      name: site.companyNames.zh,
     },
   };
   if (duration) {

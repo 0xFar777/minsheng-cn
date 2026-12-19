@@ -103,7 +103,7 @@ export function CapabilitiesPage({
                   description: content.processesLead,
                   contentUrl: proc.video,
                   thumbnailUrl: proc.poster,
-                  uploadDate: proc.uploadDate ?? "2026-12-16",
+                  uploadDate: proc.uploadDate ?? "2026-12-16T09:00:00+08:00",
                   duration: proc.duration,
                   inLanguage: localeHtmlLang(locale),
                   pagePath,
