@@ -59,6 +59,65 @@ function ensureTrailingSlash(routePath) {
   return `${withLeading}/`;
 }
 
+const LEGACY_REDIRECTS = [
+  {
+    from: "/applications/led-thermal-nameplate-masking/",
+    to: "/applications/nameplate-bonding-coating-masking/",
+  },
+  { from: "/products/pe-foam-1600t/", to: "/products/3m-1600t/" },
+  { from: "/products/tape-9448/", to: "/products/3m-9448a/" },
+  { from: "/products/pet-brown-tape/", to: "/products/pet-amber-high-temp-tape/" },
+  { from: "/products/vhb-4930/", to: "/products/3m-vhb-white/" },
+  { from: "/products/crown-613/", to: "/products/crown-ds613/" },
+  { from: "/products/silicone-feet/", to: "/products/silicone-pad/" },
+  {
+    from: "/products/green-silicone-film/",
+    to: "/products/pet-green-high-temp-tape/",
+  },
+  { from: "/products/barley-paper/", to: "/products/fish-paper/" },
+  { from: "/products/nano-tape/", to: "/products/nano-gel-tape/" },
+  { from: "/products/pet-film/", to: "/products/pet-protective-film/" },
+  {
+    from: "/products/magnet-tape/",
+    to: "/products/category/tissue-nonwoven-tapes/",
+  },
+  { from: "/products/oil-cotton/", to: "/products/oil-absorbing-felt/" },
+];
+
+const LEGACY_REDIRECT_FROM_SET = new Set(LEGACY_REDIRECTS.map((r) => r.from));
+
+function writeLegacyRedirectPages(origin) {
+  for (const { from, to } of LEGACY_REDIRECTS) {
+    const targetUrl = origin ? `${origin}${to}` : to;
+    const escapedUrl = escapeXml(targetUrl);
+    const jsonUrl = JSON.stringify(targetUrl).replace(/</g, "\\u003c");
+    const html = [
+      "<!doctype html>",
+      '<html lang="zh-CN">',
+      "<head>",
+      '  <meta charset="utf-8">',
+      '  <meta name="robots" content="noindex">',
+      `  <link rel="canonical" href="${escapedUrl}">`,
+      `  <meta http-equiv="refresh" content="0;url=${escapedUrl}">`,
+      "  <title>页面已迁移 - 深圳市闽盛科技有限公司</title>",
+      `  <script>window.location.replace(${jsonUrl});</script>`,
+      "</head>",
+      "<body>",
+      `  <p>页面已迁移至 <a href="${escapedUrl}">${escapedUrl}</a>。</p>`,
+      "</body>",
+      "</html>",
+      "",
+    ].join("\n");
+    const relDir = from.replace(/^\/+|\/+$/g, "");
+    const outFile = path.join(OUT_DIR, relDir, "index.html");
+    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    fs.writeFileSync(outFile, html, "utf8");
+  }
+  console.log(
+    `[seo] Wrote ${LEGACY_REDIRECTS.length} legacy redirect stub pages.`,
+  );
+}
+
 function collectBarePaths() {
   const bare = new Set(["/"]);
   for (const page of [
@@ -98,7 +157,9 @@ function collectBarePaths() {
       }
     }
   }
-  return [...bare].sort((a, b) => {
+  return [...bare]
+    .filter((p) => !LEGACY_REDIRECT_FROM_SET.has(p))
+    .sort((a, b) => {
     if (a === "/") return -1;
     if (b === "/") return 1;
     if (a === "/privacy/") return 1;
@@ -1373,6 +1434,8 @@ async function main() {
   console.log(
     `[seo] Wrote out/llms.txt, out/robots.txt and out/sitemap.xml (${entries.length} URLs, ${totalImages} image tags, ${distinctDates.size} distinct lastmod dates, origin=${origin}).`,
   );
+
+  writeLegacyRedirectPages(origin);
 }
 
 main().catch((err) => {
