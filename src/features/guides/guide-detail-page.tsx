@@ -7,6 +7,7 @@ import {
   Clock,
   Layers,
   Phone,
+  ShieldCheck,
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -36,7 +37,16 @@ type GuideDetailPageProps = {
 export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
   const { t } = useTranslation("common");
   const locale = useLocale();
-  const { guide, detail, relatedProducts, otherGuides } = pageData;
+  const {
+    guide,
+    detail,
+    relatedProducts,
+    furtherReading = [],
+    relatedApplications = [],
+    otherGuides,
+    officialReferences = [],
+    officialRefPrefix = "",
+  } = pageData;
   const [contactOpen, setContactOpen] = useState(false);
 
   const pagePath = localizeHref(locale, `/guides/${guide.slug}`);
@@ -61,6 +71,7 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
             datePublished: guide.publishedAt,
             dateModified: guide.updatedAt,
             locale,
+            citations: officialReferences.map((ref) => ref.url),
           }),
           breadcrumbJsonLd([
             { name: t("nav.home"), path: localizeHref(locale, "/") },
@@ -132,6 +143,20 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
                     ))}
                   </div>
                 ) : null}
+
+                <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-border pt-3 text-xs text-secondary">
+                  <Icon
+                    icon={ShieldCheck}
+                    className="h-3.5 w-3.5 shrink-0 text-accent"
+                  />
+                  <span>{t("guides.authorBylinePrefix")}</span>
+                  <Link
+                    href={localizeHref(locale, "/about")}
+                    className="font-medium text-ink underline decoration-border underline-offset-2 transition-colors hover:text-accent hover:decoration-accent"
+                  >
+                    {t("guides.authorTeamName")}
+                  </Link>
+                </div>
               </div>
 
               <div className="flex items-center justify-center border-t border-border bg-muted/40 p-4 sm:p-6 lg:border-l lg:border-t-0">
@@ -195,6 +220,102 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
                   </div>
                 ))}
               </div>
+              {!detail.comparisonTable && officialReferences.length > 0 ? (
+                <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-md border border-border bg-muted/40 px-4 py-2.5 text-xs">
+                  <span className="text-secondary">{officialRefPrefix}</span>
+                  {officialReferences.map((ref) => (
+                    <a
+                      key={ref.url}
+                      href={ref.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-7 items-center gap-1 font-medium text-accent hover:underline"
+                    >
+                      <span>{ref.label}</span>
+                      <Icon icon={ArrowUpRight} className="h-3 w-3 shrink-0" />
+                    </a>
+                  ))}
+                </div>
+              ) : null}
+
+              {furtherReading.length > 0 ? (
+                <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-border pt-4 text-xs">
+                  <span className="font-medium text-secondary">
+                    {t("guides.furtherReadingLabel")}
+                  </span>
+                  {furtherReading.map((item) => (
+                    <Link
+                      key={item.slug}
+                      href={localizeHref(locale, `/guides/${item.slug}`)}
+                      className="inline-flex items-center gap-1 rounded-full border border-border bg-elevated px-3 py-1 font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+                    >
+                      <span>{item.title}</span>
+                      <Icon
+                        icon={ArrowRight}
+                        className="h-3 w-3 shrink-0 text-accent"
+                      />
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+
+              {relatedApplications.length > 0 ? (
+                <div
+                  className={cn(
+                    "flex flex-wrap items-center gap-2 text-xs",
+                    furtherReading.length > 0
+                      ? "mt-3"
+                      : "mt-6 border-t border-border pt-4",
+                  )}
+                >
+                  <span className="font-medium text-secondary">
+                    {t("guides.relatedApplicationsLabel")}
+                  </span>
+                  {relatedApplications.map((item) => (
+                    <Link
+                      key={item.slug}
+                      href={localizeHref(locale, `/applications/${item.slug}`)}
+                      className="inline-flex items-center gap-1 rounded-full border border-border bg-elevated px-3 py-1 font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+                    >
+                      <span>{item.title}</span>
+                      <Icon
+                        icon={ArrowRight}
+                        className="h-3 w-3 shrink-0 text-accent"
+                      />
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+
+              <aside
+                aria-label={t("guides.methodologyLabel")}
+                className="mt-5 rounded-md border border-border bg-elevated/80 p-3.5 text-xs leading-6 text-secondary sm:p-4"
+              >
+                <p className="inline-flex items-center gap-1.5 font-semibold text-ink">
+                  <Icon
+                    icon={ShieldCheck}
+                    className="h-3.5 w-3.5 shrink-0 text-accent"
+                  />
+                  <span>{t("guides.methodologyLabel")}</span>
+                </p>
+                <p className="mt-1.5">{t("guides.methodologyBody")}</p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <Link
+                    href={localizeHref(locale, "/about")}
+                    className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
+                  >
+                    <span>{t("guides.methodologyAboutLink")}</span>
+                    <Icon icon={ArrowRight} className="h-3 w-3 shrink-0" />
+                  </Link>
+                  <Link
+                    href={localizeHref(locale, "/capabilities")}
+                    className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
+                  >
+                    <span>{t("guides.methodologyCapabilitiesLink")}</span>
+                    <Icon icon={ArrowRight} className="h-3 w-3 shrink-0" />
+                  </Link>
+                </div>
+              </aside>
             </section>
 
             {/* 02 / Comparison Table */}
@@ -293,6 +414,26 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
                     </p>
                   ) : null}
                 </div>
+                {officialReferences.length > 0 ? (
+                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-md border border-border bg-muted/40 px-4 py-2.5 text-xs">
+                    <span className="text-secondary">{officialRefPrefix}</span>
+                    {officialReferences.map((ref) => (
+                      <a
+                        key={ref.url}
+                        href={ref.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-7 items-center gap-1 font-medium text-accent hover:underline"
+                      >
+                        <span>{ref.label}</span>
+                        <Icon
+                          icon={ArrowUpRight}
+                          className="h-3 w-3 shrink-0"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                ) : null}
               </section>
             ) : null}
 
@@ -335,6 +476,102 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
                   </div>
                 ))}
               </div>
+              {!detail.comparisonTable && officialReferences.length > 0 ? (
+                <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-md border border-border bg-muted/40 px-4 py-2.5 text-xs">
+                  <span className="text-secondary">{officialRefPrefix}</span>
+                  {officialReferences.map((ref) => (
+                    <a
+                      key={ref.url}
+                      href={ref.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-7 items-center gap-1 font-medium text-accent hover:underline"
+                    >
+                      <span>{ref.label}</span>
+                      <Icon icon={ArrowUpRight} className="h-3 w-3 shrink-0" />
+                    </a>
+                  ))}
+                </div>
+              ) : null}
+
+              {furtherReading.length > 0 ? (
+                <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-border pt-4 text-xs">
+                  <span className="font-medium text-secondary">
+                    {t("guides.furtherReadingLabel")}
+                  </span>
+                  {furtherReading.map((item) => (
+                    <Link
+                      key={item.slug}
+                      href={localizeHref(locale, `/guides/${item.slug}`)}
+                      className="inline-flex items-center gap-1 rounded-full border border-border bg-elevated px-3 py-1 font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+                    >
+                      <span>{item.title}</span>
+                      <Icon
+                        icon={ArrowRight}
+                        className="h-3 w-3 shrink-0 text-accent"
+                      />
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+
+              {relatedApplications.length > 0 ? (
+                <div
+                  className={cn(
+                    "flex flex-wrap items-center gap-2 text-xs",
+                    furtherReading.length > 0
+                      ? "mt-3"
+                      : "mt-6 border-t border-border pt-4",
+                  )}
+                >
+                  <span className="font-medium text-secondary">
+                    {t("guides.relatedApplicationsLabel")}
+                  </span>
+                  {relatedApplications.map((item) => (
+                    <Link
+                      key={item.slug}
+                      href={localizeHref(locale, `/applications/${item.slug}`)}
+                      className="inline-flex items-center gap-1 rounded-full border border-border bg-elevated px-3 py-1 font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+                    >
+                      <span>{item.title}</span>
+                      <Icon
+                        icon={ArrowRight}
+                        className="h-3 w-3 shrink-0 text-accent"
+                      />
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+
+              <aside
+                aria-label={t("guides.methodologyLabel")}
+                className="mt-5 rounded-md border border-border bg-elevated/80 p-3.5 text-xs leading-6 text-secondary sm:p-4"
+              >
+                <p className="inline-flex items-center gap-1.5 font-semibold text-ink">
+                  <Icon
+                    icon={ShieldCheck}
+                    className="h-3.5 w-3.5 shrink-0 text-accent"
+                  />
+                  <span>{t("guides.methodologyLabel")}</span>
+                </p>
+                <p className="mt-1.5">{t("guides.methodologyBody")}</p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <Link
+                    href={localizeHref(locale, "/about")}
+                    className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
+                  >
+                    <span>{t("guides.methodologyAboutLink")}</span>
+                    <Icon icon={ArrowRight} className="h-3 w-3 shrink-0" />
+                  </Link>
+                  <Link
+                    href={localizeHref(locale, "/capabilities")}
+                    className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
+                  >
+                    <span>{t("guides.methodologyCapabilitiesLink")}</span>
+                    <Icon icon={ArrowRight} className="h-3 w-3 shrink-0" />
+                  </Link>
+                </div>
+              </aside>
             </section>
 
             {/* 04 / Selection FAQ */}
@@ -377,7 +614,7 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
                 className="rounded-lg border border-border bg-bg p-4 sm:p-7"
               >
                 <p className="font-mono text-xs font-medium text-accent">
-                  {t("guides.relatedProductsLabel")}
+                  {t("guides.productCount", { count: relatedProducts.length })}
                 </p>
                 <h2
                   id="guide-products-heading"

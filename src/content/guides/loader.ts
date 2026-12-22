@@ -4,10 +4,15 @@ import {
   type GuideLocaleBundle,
 } from "@/content/guides/locales/zh";
 import { loadProductSummary } from "@/content/products/loader";
+import {
+  getGuideOfficialReferences,
+  officialRefUiByLocale,
+} from "@/content/site/official-references";
 import type { Locale } from "@/i18n/config";
 import type {
   GuideBase,
   GuideCoverSide,
+  GuideFurtherReadingLink,
   GuideIndexData,
   GuidePageData,
   LocalizedGuideSummary,
@@ -125,12 +130,31 @@ export function loadGuidePageData(
     return summary ? [summary] : [];
   });
 
+  const furtherReading: GuideFurtherReadingLink[] = (
+    base.relatedGuideSlugs ?? []
+  ).flatMap((targetSlug) => {
+    if (targetSlug === slug) return [];
+    const targetBase = getGuideBase(targetSlug);
+    if (!targetBase) return [];
+    const targetDetail =
+      bundle.guides[targetSlug] ?? GUIDES_LOCALE_ZH.guides[targetSlug];
+    if (!targetDetail) return [];
+    return [
+      {
+        slug: targetBase.slug,
+        title: targetDetail.title,
+      },
+    ];
+  });
+
   const otherGuides = GUIDE_BASES.filter((item) => item.slug !== slug).flatMap(
     (item) => {
       const summary = toGuideSummary(item, bundle, locale);
       return summary ? [summary] : [];
     },
   );
+
+  const officialRefs = getGuideOfficialReferences(base.slug, locale);
 
   return {
     guide: {
@@ -145,7 +169,14 @@ export function loadGuidePageData(
     ...(coverPair ? { coverPair } : {}),
     ...(coverQuad ? { coverQuad } : {}),
     relatedProducts,
+    furtherReading,
     otherGuides,
+    ...(officialRefs.length > 0
+      ? {
+          officialReferences: officialRefs,
+          officialRefPrefix: officialRefUiByLocale[locale].guidePrefix,
+        }
+      : {}),
   };
 }
 
@@ -165,16 +196,15 @@ export function loadGuidesForProduct(
 export function loadGuidesForProducts(
   productIds: readonly string[],
   locale: Locale,
-  limit = 4,
+  limit?: number,
 ): LocalizedGuideSummary[] {
   const idSet = new Set(productIds);
   const bundle = GUIDES_BY_LOCALE[locale];
-  return GUIDE_BASES.filter((base) =>
+  const matched = GUIDE_BASES.filter((base) =>
     base.relatedProductIds.some((id) => idSet.has(id)),
-  )
-    .flatMap((base) => {
-      const summary = toGuideSummary(base, bundle, locale);
-      return summary ? [summary] : [];
-    })
-    .slice(0, limit);
+  ).flatMap((base) => {
+    const summary = toGuideSummary(base, bundle, locale);
+    return summary ? [summary] : [];
+  });
+  return typeof limit === "number" ? matched.slice(0, limit) : matched;
 }

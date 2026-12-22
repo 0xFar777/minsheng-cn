@@ -1,3 +1,4 @@
+import { TOTAL_PRODUCTS } from "@/content/site/counts";
 import type {
   DetailTemplate,
   ProductBase,
@@ -30,8 +31,6 @@ type RawProductDef = {
   group: ProductGroupId;
   brand: ProductBrand;
   template: DetailTemplate;
-  hasPhotos?: boolean;
-  photoCount?: number;
 };
 
 const RAW_PRODUCTS: readonly RawProductDef[] = [
@@ -42,7 +41,6 @@ const RAW_PRODUCTS: readonly RawProductDef[] = [
     group: "tissue-nonwoven-tapes",
     brand: "3M",
     template: "thin-tape",
-    hasPhotos: true,
   },
   {
     id: "3m-9080a",
@@ -50,7 +48,6 @@ const RAW_PRODUCTS: readonly RawProductDef[] = [
     group: "tissue-nonwoven-tapes",
     brand: "3M",
     template: "thin-tape",
-    hasPhotos: true,
   },
   {
     id: "3m-55236",
@@ -58,311 +55,281 @@ const RAW_PRODUCTS: readonly RawProductDef[] = [
     group: "tissue-nonwoven-tapes",
     brand: "3M",
     template: "thin-tape",
-    hasPhotos: true,
   },
   {
     id: "tesa-8853",
-    catalogNo: 14,
+    catalogNo: 4,
     group: "tissue-nonwoven-tapes",
     brand: "tesa",
     template: "thin-tape",
-    hasPhotos: true,
   },
   {
     id: "tesa-8854",
-    catalogNo: 15,
+    catalogNo: 5,
     group: "tissue-nonwoven-tapes",
     brand: "tesa",
     template: "thin-tape",
-    hasPhotos: true,
   },
   {
     id: "dic-8800ch",
-    catalogNo: 16,
+    catalogNo: 6,
     group: "tissue-nonwoven-tapes",
     brand: "DIC",
     template: "thin-tape",
-    hasPhotos: true,
   },
   {
     id: "crown-ds511",
-    catalogNo: 17,
+    catalogNo: 7,
     group: "tissue-nonwoven-tapes",
     brand: "crown",
     template: "thin-tape",
-    hasPhotos: true,
   },
   {
     id: "crown-ds613",
-    catalogNo: 18,
+    catalogNo: 8,
     group: "tissue-nonwoven-tapes",
     brand: "crown",
     template: "thin-tape",
-    hasPhotos: true,
   },
 
   // 2. Carrierless Transfer Tapes (4 models · Template A)
   {
     id: "3m-467mp",
-    catalogNo: 5,
+    catalogNo: 9,
     group: "transfer-tapes",
     brand: "3M",
     template: "thin-tape",
-    hasPhotos: true,
   },
   {
     id: "3m-468mp",
-    catalogNo: 6,
-    group: "transfer-tapes",
-    brand: "3M",
-    template: "thin-tape",
-    hasPhotos: true,
-  },
-  {
-    id: "3m-9471le",
-    catalogNo: 7,
-    group: "transfer-tapes",
-    brand: "3M",
-    template: "thin-tape",
-    hasPhotos: true,
-  },
-  {
-    id: "3m-9472le",
     catalogNo: 10,
     group: "transfer-tapes",
     brand: "3M",
     template: "thin-tape",
-    hasPhotos: true,
+  },
+  {
+    id: "3m-9471le",
+    catalogNo: 11,
+    group: "transfer-tapes",
+    brand: "3M",
+    template: "thin-tape",
+  },
+  {
+    id: "3m-9472le",
+    catalogNo: 12,
+    group: "transfer-tapes",
+    brand: "3M",
+    template: "thin-tape",
   },
 
   // 3. PET Film Double-Sided Tapes (4 models · Template A)
   {
     id: "3m-9495le",
-    catalogNo: 8,
+    catalogNo: 13,
     group: "film-tapes",
     brand: "3M",
     template: "thin-tape",
-    hasPhotos: true,
   },
   {
     id: "3m-9495mp",
-    catalogNo: 9,
+    catalogNo: 14,
     group: "film-tapes",
     brand: "3M",
     template: "thin-tape",
-    hasPhotos: true,
   },
   {
     id: "tesa-4965",
-    catalogNo: 12,
+    catalogNo: 15,
     group: "film-tapes",
     brand: "tesa",
     template: "thin-tape",
-    hasPhotos: true,
   },
   {
     id: "tesa-4972",
-    catalogNo: 13,
+    catalogNo: 16,
     group: "film-tapes",
     brand: "tesa",
     template: "thin-tape",
-    hasPhotos: true,
   },
 
   // 4. Finished Foam Double-Sided Tapes (3 models · Template C)
   {
     id: "tesa-4952",
-    catalogNo: 11,
+    catalogNo: 17,
     group: "foam-tapes",
     brand: "tesa",
     template: "finished",
-    hasPhotos: true,
   },
   {
     id: "3m-1600t",
-    catalogNo: 29,
+    catalogNo: 18,
     group: "foam-tapes",
     brand: "3M",
     template: "finished",
-    hasPhotos: true,
   },
   {
     id: "3m-4026",
-    catalogNo: 30,
+    catalogNo: 19,
     group: "foam-tapes",
     brand: "3M",
     template: "finished",
-    hasPhotos: true,
   },
 
-  // 5. 3M VHB Structural Tapes (4 color series · Template C)
+  // 5. 3M VHB Structural Tapes (4 adhesive families · Template C)
   {
     id: "3m-vhb-clear",
-    catalogNo: 31,
+    catalogNo: 20,
     group: "vhb-tapes",
     brand: "3M",
     template: "finished",
-    hasPhotos: true,
   },
   {
     id: "3m-vhb-white",
-    catalogNo: 32,
+    catalogNo: 21,
     group: "vhb-tapes",
     brand: "3M",
     template: "finished",
-    hasPhotos: true,
   },
   {
     id: "3m-vhb-gray",
-    catalogNo: 33,
+    catalogNo: 22,
     group: "vhb-tapes",
     brand: "3M",
     template: "finished",
-    hasPhotos: true,
   },
   {
     id: "3m-vhb-black",
-    catalogNo: 34,
+    catalogNo: 23,
     group: "vhb-tapes",
     brand: "3M",
     template: "finished",
-    hasPhotos: true,
   },
 
   // 6. Removable Nano Gel Tape (1 model · Template C)
   {
     id: "nano-gel-tape",
-    catalogNo: 35,
+    catalogNo: 24,
     group: "nano-gel-tapes",
     brand: "die-cut",
     template: "finished",
-    hasPhotos: true,
   },
 
   // 7. Thermal, High-Temp Masking & Protective Films (6 models · Template C)
   {
     id: "thermal-tape",
-    catalogNo: 36,
+    catalogNo: 25,
     group: "functional-tapes",
     brand: "die-cut",
     template: "finished",
-    hasPhotos: true,
   },
   {
     id: "pet-amber-high-temp-tape",
-    catalogNo: 37,
+    catalogNo: 26,
     group: "functional-tapes",
     brand: "die-cut",
     template: "finished",
-    hasPhotos: true,
   },
   {
     id: "pet-green-high-temp-tape",
-    catalogNo: 38,
+    catalogNo: 27,
     group: "functional-tapes",
     brand: "die-cut",
     template: "finished",
-    hasPhotos: true,
   },
   {
     id: "3m-8992",
-    catalogNo: 39,
+    catalogNo: 28,
     group: "functional-tapes",
     brand: "3M",
     template: "finished",
-    hasPhotos: true,
   },
   {
     id: "masking-tape",
-    catalogNo: 40,
+    catalogNo: 29,
     group: "functional-tapes",
     brand: "die-cut",
     template: "finished",
-    hasPhotos: true,
   },
   {
     id: "pet-protective-film",
-    catalogNo: 41,
+    catalogNo: 30,
     group: "functional-tapes",
     brand: "die-cut",
     template: "finished",
-    hasPhotos: true,
   },
 
   // 8. Foams, Silicone & Functional Die-Cut Materials (7 Template B + 1 Template C)
   {
     id: "eva-foam",
-    catalogNo: 22,
+    catalogNo: 31,
     group: "die-cut-materials",
     brand: "die-cut",
     template: "substrate",
-    hasPhotos: true,
   },
   {
     id: "pe-foam",
-    catalogNo: 23,
+    catalogNo: 32,
     group: "die-cut-materials",
     brand: "die-cut",
     template: "substrate",
-    hasPhotos: true,
   },
   {
     id: "pu-foam",
-    catalogNo: 24,
+    catalogNo: 33,
     group: "die-cut-materials",
     brand: "die-cut",
     template: "substrate",
-    hasPhotos: true,
   },
   {
     id: "epdm-foam",
-    catalogNo: 25,
+    catalogNo: 34,
     group: "die-cut-materials",
     brand: "die-cut",
     template: "substrate",
-    hasPhotos: true,
   },
   {
     id: "silicone-pad",
-    catalogNo: 26,
+    catalogNo: 35,
     group: "die-cut-materials",
     brand: "die-cut",
     template: "substrate",
-    hasPhotos: true,
   },
   {
     id: "fish-paper",
-    catalogNo: 27,
+    catalogNo: 36,
     group: "die-cut-materials",
     brand: "die-cut",
     template: "substrate",
-    hasPhotos: true,
   },
   {
     id: "mylar-pet-film",
-    catalogNo: 28,
+    catalogNo: 37,
     group: "die-cut-materials",
     brand: "die-cut",
     template: "substrate",
-    hasPhotos: true,
   },
   {
     id: "oil-absorbing-felt",
-    catalogNo: 42,
+    catalogNo: 38,
     group: "die-cut-materials",
     brand: "die-cut",
     template: "finished",
-    hasPhotos: true,
   },
 ];
 
 export const PRODUCT_BASES: readonly ProductBase[] = RAW_PRODUCTS.map(
-  ({ hasPhotos, photoCount, ...rest }, idx) => ({
+  (rest, idx) => ({
     ...rest,
     sort: idx + 1,
-    images: hasPhotos ? buildProductPhotos(rest.id, photoCount) : [],
+    images: buildProductPhotos(rest.id),
   }),
 );
+
+if (PRODUCT_BASES.length !== TOTAL_PRODUCTS) {
+  throw new Error(
+    `TOTAL_PRODUCTS (${TOTAL_PRODUCTS}) does not match PRODUCT_BASES.length (${PRODUCT_BASES.length})`,
+  );
+}
 
 export const HERO_HOT_PRODUCT_SPECS: ReadonlyArray<{
   id: string;

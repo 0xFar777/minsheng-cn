@@ -1,12 +1,16 @@
 import {
+  AlertTriangle,
   ArrowRight,
   ArrowRightLeft,
   ArrowUpRight,
   BookOpen,
   ChevronLeft,
+  ClipboardCheck,
   Layers,
+  PackageCheck,
   Phone,
   ShieldAlert,
+  Wrench,
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -21,6 +25,10 @@ import { ContactModal } from "@/components/ui/contact-modal";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { site } from "@/content/site/company";
+import {
+  drawingReviewNoteByLocale,
+  sampleFreightShortByLocale,
+} from "@/content/site/trade";
 import { APPLICATION_ICONS } from "@/features/applications/application-icons";
 import { GuideCoverVisual } from "@/features/guides/guide-cover-visual";
 import { DetailCardThumb } from "@/features/products/detail/DetailCardThumb";
@@ -29,6 +37,7 @@ import { localizeHref } from "@/i18n/config";
 import type { ApplicationPageData } from "@/types/application";
 import { cn } from "@/utils/cn";
 import { telHref } from "@/utils/contact";
+import { webpMediaUrl } from "@/utils/media-url";
 
 type ApplicationDetailPageProps = {
   pageData: ApplicationPageData;
@@ -349,7 +358,119 @@ export function ApplicationDetailPage({
               </div>
             </section>
 
-            {/* 04 / Recommended Products */}
+            {/* 04 / Reference Converting Case Study */}
+            {detail.caseStudy ? (
+              <section
+                id="case-study"
+                aria-labelledby="app-case-heading"
+                className="scroll-mt-20 rounded-lg border border-border bg-bg p-5 sm:p-7 lg:p-8"
+              >
+                <div className="mx-auto max-w-3xl text-center">
+                  <p className="font-mono text-xs font-medium text-accent">
+                    {t("applications.caseStudyLabel")}
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+                    <span className="inline-flex items-center rounded-full border border-accent/20 bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent">
+                      {detail.caseStudy.statusBadge}
+                    </span>
+                    <span className="inline-flex items-center rounded-full border border-border bg-elevated px-2.5 py-0.5 text-xs font-medium text-secondary">
+                      {detail.caseStudy.marketTag}
+                    </span>
+                  </div>
+                  <h2
+                    id="app-case-heading"
+                    className="display-balance mt-3 text-xl font-semibold tracking-tight text-ink sm:text-2xl"
+                  >
+                    {detail.caseStudy.title}
+                  </h2>
+                  <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-secondary">
+                    {detail.caseStudy.summary}
+                  </p>
+                </div>
+
+                {detail.caseStudy.photo ? (
+                  <div className="mt-5 overflow-hidden rounded-md border border-border bg-muted">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={webpMediaUrl(detail.caseStudy.photo)}
+                      alt={detail.caseStudy.photoAlt ?? detail.caseStudy.title}
+                      width={1200}
+                      height={675}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/9] max-h-[360px] w-full object-cover"
+                    />
+                  </div>
+                ) : null}
+
+                <div className="mt-6 grid gap-3 md:grid-cols-2">
+                  <article className="rounded-md border border-border bg-elevated p-4 sm:p-5">
+                    <h3 className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
+                      <Icon
+                        icon={AlertTriangle}
+                        className="h-4 w-4 shrink-0 text-accent"
+                      />
+                      <span>{t("applications.caseChallengeLabel")}</span>
+                    </h3>
+                    <p className="mt-2 text-xs leading-6 text-secondary sm:text-sm">
+                      {detail.caseStudy.challenge}
+                    </p>
+                  </article>
+
+                  <article className="rounded-md border border-border bg-elevated p-4 sm:p-5">
+                    <h3 className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
+                      <Icon
+                        icon={Wrench}
+                        className="h-4 w-4 shrink-0 text-accent"
+                      />
+                      <span>{t("applications.caseSolutionLabel")}</span>
+                    </h3>
+                    <p className="mt-2 text-xs leading-6 text-secondary sm:text-sm">
+                      {detail.caseStudy.stackSolution}
+                    </p>
+                  </article>
+
+                  <article className="rounded-md border border-border bg-elevated p-4 sm:p-5">
+                    <h3 className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
+                      <Icon
+                        icon={PackageCheck}
+                        className="h-4 w-4 shrink-0 text-accent"
+                      />
+                      <span>{t("applications.caseDeliveryLabel")}</span>
+                    </h3>
+                    <p className="mt-2 text-xs leading-6 text-secondary sm:text-sm">
+                      {detail.caseStudy.convertingDelivery}
+                    </p>
+                  </article>
+
+                  <article className="rounded-md border border-border bg-elevated p-4 sm:p-5">
+                    <h3 className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
+                      <Icon
+                        icon={ClipboardCheck}
+                        className="h-4 w-4 shrink-0 text-accent"
+                      />
+                      <span>{t("applications.caseBoundaryLabel")}</span>
+                    </h3>
+                    <p className="mt-2 text-xs leading-6 text-secondary sm:text-sm">
+                      {detail.caseStudy.qcAndBoundary}
+                    </p>
+                  </article>
+                </div>
+
+                <div className="mt-5 flex justify-center sm:justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setContactOpen(true)}
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-sm border border-accent/30 bg-accent-soft px-4 text-xs font-semibold text-accent transition-colors duration-ui hover:border-accent hover:bg-accent hover:text-white sm:text-sm"
+                  >
+                    <span>{t("applications.caseRfqCta")}</span>
+                    <Icon icon={ArrowRight} className="h-4 w-4" />
+                  </button>
+                </div>
+              </section>
+            ) : null}
+
+            {/* Recommended Products */}
             {relatedProducts.length > 0 ? (
               <section
                 aria-labelledby="app-products-heading"
@@ -357,7 +478,9 @@ export function ApplicationDetailPage({
               >
                 <div className="mx-auto max-w-3xl text-center">
                   <p className="font-mono text-xs font-medium text-accent">
-                    {t("applications.relatedProductsLabel")}
+                    {t("applications.productCount", {
+                      count: relatedProducts.length,
+                    })}
                   </p>
                   <h2
                     id="app-products-heading"
@@ -399,7 +522,7 @@ export function ApplicationDetailPage({
               </section>
             ) : null}
 
-            {/* 05 / Related Engineering Guides */}
+            {/* Related Engineering Guides */}
             {relatedGuides.length > 0 ? (
               <section
                 aria-labelledby="app-guides-heading"
@@ -408,7 +531,7 @@ export function ApplicationDetailPage({
                 <div className="mx-auto max-w-3xl text-center">
                   <p className="inline-flex items-center justify-center gap-1.5 font-mono text-xs font-medium text-accent">
                     <Icon icon={BookOpen} className="h-3.5 w-3.5" />
-                    <span>{t("applications.relatedGuidesLabel")}</span>
+                    <span>{t("nav.guides")}</span>
                   </p>
                   <h2
                     id="app-guides-heading"
@@ -500,6 +623,12 @@ export function ApplicationDetailPage({
                   </h2>
                   <p className="mt-2 text-sm leading-6 text-secondary">
                     {detail.ctaSubtitle}
+                  </p>
+                  <p className="mt-1.5 text-xs font-medium text-accent">
+                    {sampleFreightShortByLocale[locale]}
+                  </p>
+                  <p className="mt-1.5 text-xs leading-5 text-secondary">
+                    {drawingReviewNoteByLocale[locale]}
                   </p>
                 </div>
 

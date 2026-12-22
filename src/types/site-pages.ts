@@ -1,6 +1,7 @@
 export type CapabilityProcessItem = {
   id: string;
   title: string;
+  description?: string;
   video?: string;
   poster?: string;
   duration?: string;
@@ -73,4 +74,56 @@ export type ContactPageContent = {
   samplePolicyLabel: string;
   samplePolicyHeading: string;
   confidentialityNote: string;
+};
+
+export type AboutEntityFact = {
+  label: string;
+  value: string;
+};
+
+export type AboutPillar = {
+  title: string;
+  detail: string;
+};
+
+export type AboutComplianceRow = {
+  material: string;
+  docs: string;
+  notes: string;
+};
+
+export type AboutPageContent = {
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  badges: readonly string[];
+  heroPhotoAlt: string;
+  ctaPrimary: string;
+  ctaSecondary: string;
+  entityLabel: string;
+  entityHeading: string;
+  entityLead: string;
+  entityFacts: readonly AboutEntityFact[];
+  entityDisclaimer: string;
+  pillars: readonly AboutPillar[];
+  qcLabel: string;
+  qcHeading: string;
+  qcLead: string;
+  qcSteps: readonly WorkflowStepItem[];
+  galleryHeading: string;
+  galleryCta: string;
+  complianceLabel: string;
+  complianceHeading: string;
+  complianceLead: string;
+  complianceNote: string;
+  complianceColumns: readonly [string, string, string];
+  complianceRows: readonly AboutComplianceRow[];
+  complianceCta: string;
+  faqsLabel: string;
+  faqsHeading: string;
+  faqs: readonly PageFaqItem[];
+  ctaLabel: string;
+  ctaHeading: string;
+  ctaSubtitle: string;
+  ctaCatalog: string;
 };

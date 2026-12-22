@@ -1,9 +1,11 @@
+import { loadAboutContent } from "@/content/about/loader";
 import { getApplicationIds } from "@/content/applications/catalog";
 import {
   loadApplicationPageData,
   loadApplicationsForProduct,
   loadApplicationsForProducts,
   loadApplicationsIndex,
+  loadCompactApplicationsForGuide,
 } from "@/content/applications/loader";
 import { loadCapabilitiesContent } from "@/content/capabilities/loader";
 import { loadContactContent } from "@/content/contact/loader";
@@ -60,6 +62,17 @@ export function productsIndexDefaultStaticProps() {
       locale,
       messages: messagesFor(locale),
       catalog: loadHomeCatalog(locale),
+    },
+  };
+}
+
+export function aboutDefaultStaticProps() {
+  const locale = defaultLocale();
+  return {
+    props: {
+      locale,
+      messages: messagesFor(locale),
+      content: loadAboutContent(locale),
     },
   };
 }
@@ -142,11 +155,15 @@ export function guideStaticProps(slug: string) {
   if (!pageData) {
     return { notFound: true as const };
   }
+  const relatedApplications = loadCompactApplicationsForGuide(slug, locale);
   return {
     props: {
       locale,
       messages: messagesFor(locale),
-      pageData,
+      pageData: {
+        ...pageData,
+        ...(relatedApplications.length > 0 ? { relatedApplications } : {}),
+      },
     },
   };
 }

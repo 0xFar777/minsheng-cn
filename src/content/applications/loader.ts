@@ -15,7 +15,11 @@ import type {
   ApplicationPageData,
   LocalizedApplicationSummary,
 } from "@/types/application";
-import type { GuideCoverSide, ResolvedGuideCoverQuad } from "@/types/guide";
+import type {
+  GuideCoverSide,
+  GuideFurtherReadingLink,
+  ResolvedGuideCoverQuad,
+} from "@/types/guide";
 
 const APPLICATIONS_BY_LOCALE: Record<Locale, ApplicationLocaleBundle> = {
   zh: APPLICATIONS_LOCALE_ZH,
@@ -137,6 +141,22 @@ export function loadApplicationPageData(
   };
 }
 
+export function loadCompactApplicationsForGuide(
+  guideSlug: string,
+  locale: Locale,
+): GuideFurtherReadingLink[] {
+  const bundle = APPLICATIONS_BY_LOCALE[locale];
+  return APPLICATION_BASES.filter((base) =>
+    base.relatedGuideSlugs.includes(guideSlug),
+  )
+    .slice(0, 2)
+    .flatMap((base) => {
+      const detail = bundle[base.slug] ?? APPLICATIONS_LOCALE_ZH[base.slug];
+      if (!detail) return [];
+      return [{ slug: base.slug, title: detail.title }];
+    });
+}
+
 export function loadApplicationsForProduct(
   productId: string,
   locale: Locale,
@@ -153,16 +173,15 @@ export function loadApplicationsForProduct(
 export function loadApplicationsForProducts(
   productIds: readonly string[],
   locale: Locale,
-  limit = 4,
+  limit?: number,
 ): LocalizedApplicationSummary[] {
   const idSet = new Set(productIds);
   const bundle = APPLICATIONS_BY_LOCALE[locale];
-  return APPLICATION_BASES.filter((base) =>
+  const matched = APPLICATION_BASES.filter((base) =>
     base.relatedProductIds.some((id) => idSet.has(id)),
-  )
-    .flatMap((base) => {
-      const summary = toApplicationSummary(base, bundle, locale);
-      return summary ? [summary] : [];
-    })
-    .slice(0, limit);
+  ).flatMap((base) => {
+    const summary = toApplicationSummary(base, bundle, locale);
+    return summary ? [summary] : [];
+  });
+  return typeof limit === "number" ? matched.slice(0, limit) : matched;
 }

@@ -8,15 +8,15 @@
 
 - **框架**：Next.js 14（Pages Router，`output: "export"`）+ React 18 + TypeScript + Tailwind CSS 3
 - **语言**：简体中文（`zh-CN`），配置位于 `next-i18next.config.mjs` 与 `src/i18n/`
-- **静态页面（共 69 页，含 67 个可索引页面）**：
+- **静态页面（共 73 页，含 71 个可索引页面）**：
   - 首页 `/`
   - 全部产品目录 `/products/`、8 大产品品类页 `/products/category/[group]/`、38 款产品详情页 `/products/[slug]/`
-  - 工程选型指南总览 `/guides/`、10 篇选型对比指南 `/guides/[slug]/`
-  - 行业应用方案总览 `/applications/`、4 套行业应用方案 `/applications/[slug]/`
-  - 工厂实力与工艺页 `/capabilities/`、联系与免费打样页 `/contact/`、隐私政策页 `/privacy/`
+  - 工程选型指南总览 `/guides/`、12 篇选型对比指南 `/guides/[slug]/`
+  - 行业应用方案总览 `/applications/`、5 套行业应用方案 `/applications/[slug]/`
+  - 关于我们 `/about/`、工厂实力与工艺页 `/capabilities/`、联系与打样报价页 `/contact/`、隐私政策页 `/privacy/`
   - 自定义 `404` 页与根目录 `out/404.html`
 - **字体**：`next/font/local` 本地自托管 Inter（`src/fonts/`），搭配 `PingFang SC` / `Microsoft YaHei` 中文无衬线回退栈，不加载外部字体
-- **SEO 与结构化数据**：`src/components/seo/page-meta.tsx` 输出 `canonical`、中文 `keywords`、百度/必应站长验证码标签、Open Graph（`1200×630` 中文 OG 图）、Twitter Card 与 JSON-LD；构建后由 `scripts/generate-seo.mjs` 自动生成 `out/robots.txt`、`out/sitemap.xml`（67 URL + 图片 sitemap）与 `out/404.html`
+- **SEO 与结构化数据**：`src/components/seo/page-meta.tsx` 输出 `canonical`、中文 `keywords`、百度/必应站长验证码标签、Open Graph（`1200×630` 中文 OG 图）、Twitter Card 与 JSON-LD；构建后由 `scripts/generate-seo.mjs` 自动生成 `out/robots.txt`、`out/sitemap.xml`（71 URL + 图片 sitemap）与 `out/404.html`
 
 ---
 
@@ -110,3 +110,12 @@ pnpm build             # Next.js 静态导出到 out/，并生成 robots.txt / s
 | `/products/masking-tape/`        | `/products/masking-tape/`                   | 保持不变   |
 | `/products/magnet-tape/`         | `/products/category/tissue-nonwoven-tapes/` | 301 重定向 |
 | `/products/oil-cotton/`          | `/products/oil-absorbing-felt/`             | 301 重定向 |
+
+## 行业应用页拆分 301 重定向（CloudBase 网关配置）
+
+旧版「LED 导热与铭牌遮蔽」合并页已拆分为两套独立专题页，请在腾讯云 CloudBase 网关 / CDN 层配置以下 301 规则：
+
+| 旧版路由 | 新版路由 | 状态 |
+| --- | --- | --- |
+| `/applications/led-thermal-nameplate-masking/` | `/applications/nameplate-bonding-coating-masking/` | 301 重定向 |
+| `/applications/led-thermal-nameplate-masking` | `/applications/nameplate-bonding-coating-masking/` | 301 重定向 |

@@ -48,7 +48,7 @@ export const CATALOG_LOCALE_ZH: ProductCatalogLocale = {
       name: "VHB 结构胶带",
       shortName: "VHB 结构胶带",
       description:
-        "3M VHB 透明、白色、灰色、黑色 4 大色系结构胶带，覆盖 0.4–1.6 mm 多档厚度（4910/4930/4950/4941/5952），替代铆钉焊接。",
+        "3M VHB 4 大胶系结构胶带（0.4–1.6 mm）：4905/4910（透明实心）、4920–4950（硬质高强）、4926–4956（4941 抗塑剂）、5915–5962（5952 粉体涂装），替代铆钉焊接。",
     },
     "nano-gel-tapes": {
       name: "可移凝胶胶带",
@@ -105,13 +105,13 @@ export const CATALOG_LOCALE_ZH: ProductCatalogLocale = {
       keySpec: "0.145 mm · 可返工无残胶",
     },
     "crown-ds511": {
-      name: "皇冠 511",
+      name: "皇冠 DS511",
       shortDesc:
         "120 μm 薄型高粘棉纸双面胶（长耐 80°C / 短耐 100°C），铭牌、薄膜开关、麦拉与薄型泡棉经济冲型",
       keySpec: "0.12 mm · 80°C 薄型经济主力",
     },
     "crown-ds613": {
-      name: "皇冠 613",
+      name: "皇冠 DS613",
       shortDesc:
         "160 μm 国产耐高温棉纸双面胶（120°C），适用低表面能材料与高要求冲型",
       keySpec: "0.16 mm · 120°C 耐温 LSE",
@@ -161,7 +161,7 @@ export const CATALOG_LOCALE_ZH: ProductCatalogLocale = {
     "tesa-4972": {
       name: "tesa 4972",
       shortDesc:
-        "48 μm 超薄透明 PET 薄膜双面胶，UL 969 认证、耐温 200°C/100°C，专为 LCD 反射膜、铭牌与精密电子模切打造。",
+        "48 μm 超薄透明 PET 薄膜双面胶，UL 969 认证、耐温 200°C/100°C，专为 LCD 反射膜、铭牌与精密电子模切打造",
       keySpec: "0.048 mm · 超薄透明 PET · 200°C/100°C",
     },
     "tesa-4952": {
@@ -183,33 +183,33 @@ export const CATALOG_LOCALE_ZH: ProductCatalogLocale = {
       keySpec: "1.6 mm · 短期 193°C",
     },
     "3m-vhb-clear": {
-      name: "3M VHB 透明结构胶带",
+      name: "3M VHB 4905 / 4910（透明实心）",
       shortDesc:
         "0.5 / 1.0 mm 全透明实心丙烯酸结构胶带（4905 / 4910），玻璃、亚克力与导光结构隐形粘接",
       keySpec: "0.5–1.0 mm · 4905 / 4910 透明实心",
     },
     "3m-vhb-white": {
-      name: "3M VHB 白色结构胶带",
+      name: "3M VHB 4950 系列（白色高强）",
       shortDesc:
         "0.4 / 0.6 / 1.1 mm 白色硬质通用丙烯酸泡棉胶带（4920 / 4930 / 4950），高正拉与剥离替代铆焊",
       keySpec: "0.4–1.1 mm · 4920 / 4930 / 4950 白色硬质",
     },
     "3m-vhb-gray": {
-      name: "3M VHB 灰色结构胶带",
+      name: "3M VHB 4941 系列（灰服贴抗塑）",
       shortDesc:
         "0.4 / 0.6 / 1.1 / 1.6 mm 灰色服帖丙烯酸泡棉胶带（4926 / 4936 / 4941 / 4956），核心特长抗软质 PVC 增塑剂",
       keySpec: "0.4–1.6 mm · 4926–4956 抗 PVC 增塑剂",
     },
     "3m-vhb-black": {
-      name: "3M VHB 黑色结构胶带",
+      name: "3M VHB 5952 系列（黑粉体涂装）",
       shortDesc:
-        "0.4 / 0.6 / 1.1 / 1.6 mm 黑色极服帖改性丙烯酸胶带（5915 / 5925 / 5952 / 5962），专攻喷粉件与中低表面能塑料",
-      keySpec: "0.4–1.6 mm · 5915–5962 黑色喷粉专攻",
+        "0.4 / 0.6 / 1.1 / 1.6 mm 黑色极服帖改性丙烯酸胶带（5915 / 5925 / 5952 / 5962），针对喷粉件与中低表面能塑料",
+      keySpec: "0.4–1.6 mm · 5915–5962 黑色喷粉针对",
     },
     "nano-gel-tape": {
       name: "纳米胶",
       shortDesc:
-        "0.5–3.0 mm 透明可水洗无痕凝胶双面胶（亚克力/PU），光滑室内面可移固定",
+        "0.5–3.0 mm 透明可水洗无痕凝胶双面胶（丙烯酸/PU），光滑室内面可移固定",
       keySpec: "0.5–3.0 mm · 可水洗无痕",
     },
     "thermal-tape": {
@@ -245,7 +245,7 @@ export const CATALOG_LOCALE_ZH: ProductCatalogLocale = {
     "pet-protective-film": {
       name: "PET 保护膜",
       shortDesc:
-        "单/双/三层 PET 表面保护膜（硅胶/亚克力/PU 胶系，1–150 g 粘性谱，可选双抗防静电）",
+        "单/双/三层 PET 表面保护膜（硅胶/丙烯酸/PU 胶系，1–150 g 粘性谱，可选双抗防静电）",
       keySpec: "1–150 g · 表面制程保护",
     },
     "eva-foam": {

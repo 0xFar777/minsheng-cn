@@ -63,6 +63,7 @@ function collectBarePaths() {
     "guides",
     "applications",
     "capabilities",
+    "about",
     "contact",
     "privacy",
   ]) {
@@ -137,6 +138,9 @@ function routeMeta(barePath) {
   }
   if (clean === "/capabilities/") {
     return { changefreq: "monthly", priority: "0.9" };
+  }
+  if (clean === "/about/") {
+    return { changefreq: "monthly", priority: "0.85" };
   }
   if (clean === "/contact/") {
     return { changefreq: "monthly", priority: "0.8" };
@@ -522,6 +526,15 @@ function resolveLastMod(barePath, locale, jsonLdBlocks, ctx) {
     ]);
   }
 
+  if (barePath === "/about/") {
+    return latestGitDate(fileDates, [
+      "src/features/about/about-page.tsx",
+      `src/content/about/locales/${locale}.ts`,
+      "src/content/site/company.ts",
+      "src/content/site/seo.ts",
+    ]);
+  }
+
   if (barePath === "/contact/") {
     return latestGitDate(fileDates, [
       "src/features/contact/contact-page.tsx",
@@ -704,11 +717,11 @@ function readWorkshopScaleSummary() {
 function readTradeFacts() {
   const fallback = {
     sampleNote:
-      "常规材质支持免费打样试贴，确认粘接效果与尺寸公差后再安排批量生产；样品通过顺丰寄出，批量下单工厂直供。",
+      "常规材质支持免费打样试贴，确认粘接效果与装配适配后再安排批量生产；样品免费，常规包邮寄出，批量下单工厂直供。",
     leadTime: "常规打样 3–5 天，标准大货 7 天内交货（急单可协商加急）",
-    delivery: "珠三角支持送货或顺丰次日达，全国发顺丰 / 物流直达",
+    delivery: "珠三角支持送货或快递直达，全国常规快递 / 物流发货",
     payment: "支持对公转账、微信 / 支付宝，可开具增值税专用 / 普通发票",
-    documents: "常用原厂材料可按需提供 TDS 规格书、RoHS / REACH / UL 报告",
+    documents: "常用原厂材料可按需提供上游 TDS 规格书、RoHS / REACH / UL 报告",
   };
   const file = path.join(ROOT, "src/content/site/trade.ts");
   if (!fs.existsSync(file)) return fallback;
@@ -894,11 +907,12 @@ function buildLlmsTxt({
     "",
     "## 核心栏目入口",
     `- [首页](${origin}/)：深圳闽盛源头模切厂概览、主推胶带与模切基材展示、车间实况与快速联系`,
-    `- [产品中心（${productMetaByUrl.size} 款）](${origin}/products/)：覆盖 ${categories.length} 大核心品类的规格参数、基材兼容与选型避坑指南`,
+    `- [产品中心（${productMetaByUrl.size} 款）](${origin}/products/)：覆盖 ${categories.length} 大核心品类的规格参数、基材兼容与选型要点`,
     `- [${cleanLine(capService.name) || "加工工艺与交付"}](${origin}/capabilities/)：${cleanLine(capService.description)}`,
-    `- [行业应用方案（${applications.length} 套）](${origin}/applications/)：针对锂电绝缘、3C 缓震与 FPC、汽车户外密封、LED 导热与涂装遮蔽的工况边界与部位选型矩阵`,
+    `- [行业应用方案（${applications.length} 套）](${origin}/applications/)：针对锂电绝缘、消费电子缓震与 FPC、汽车户外密封、LED 导热散热与铭牌高温遮蔽的工况边界与部位选型矩阵`,
     `- [工程选型指南（${guides.length} 篇）](${origin}/guides/)：高频型号横向参数对比、低表面能/硅胶粘接攻略与模切 CAD 图纸交付规范`,
-    `- [${cleanLine(contactPage.name) || "联系我们与免费打样"}](${origin}/contact/)：${cleanLine(contactPage.description)}`,
+    `- [关于我们](${origin}/about/)：深圳宝安独立精密模切工厂主体资质、厂内四步品控与上游 RoHS/REACH/TDS/SGS 报告说明`,
+    `- [${cleanLine(contactPage.name) || "联系我们与打样报价"}](${origin}/contact/)：${cleanLine(contactPage.description)}`,
     "",
     "## 产品分类",
     ...categories.map(

@@ -8,7 +8,7 @@ export const CAPABILITIES_ZH: CapabilitiesPageContent = {
     "深圳宝安源头厂",
     "10 台设备 · 5 条自动化产线",
     "日产 80 万件",
-    "3–5 天免费打样",
+    "3–5 天打样 · 样品免费包邮",
   ],
   processesLabel: "01 / 产线实况",
   processesHeading: "深圳工厂产线实况",
@@ -16,10 +16,30 @@ export const CAPABILITIES_ZH: CapabilitiesPageContent = {
     "车间日常开机运行实拍，直观呈现自动化模切设备、产线作业与现场生产节拍。",
   videoPendingLabel: "产线实况视频待上传",
   processes: [
-    { id: "line-01", title: "产线实况 01" },
-    { id: "line-02", title: "产线实况 02" },
-    { id: "line-03", title: "产线实况 03" },
-    { id: "line-04", title: "产线实况 04" },
+    {
+      id: "line-01",
+      title: "产线实况 01",
+      description:
+        "深圳宝安模切车间自动化平刀模切产线实拍，演示工业双面胶与泡棉材料的连续进料、冲型与排废收卷节奏。",
+    },
+    {
+      id: "line-02",
+      title: "产线实况 02",
+      description:
+        "多轴复胶贴合与半断模切机台开机运行实拍，呈现基材与原厂背胶母卷同步贴合、精准裁切及卷装收料过程。",
+    },
+    {
+      id: "line-03",
+      title: "产线实况 03",
+      description:
+        "高精度模切机台冲切加工实况，展示异形垫片、绝缘片与胶带制品的稳定批量冲型与切边质量控制。",
+    },
+    {
+      id: "line-04",
+      title: "产线实况 04",
+      description:
+        "车间产线作业与收放卷分切流程实拍，体现从原厂母卷开卷到成品整理装箱的厂内闭环交付能力。",
+    },
   ],
   deliveryLabel: "02 / 交付形态与产线适配",
   deliveryHeading: "根据您的产线节拍选择最省工时的出货形态",
@@ -79,12 +99,12 @@ export const CAPABILITIES_ZH: CapabilitiesPageContent = {
     {
       step: "05 · 排废与 3–5 天打样",
       detail:
-        "清理废边并验证边缘溢胶与剥离手感，3–5 天内免费发出实物样片供试贴。",
+        "清理废边并验证边缘溢胶与剥离手感，3–5 天内发出实物样片供试贴（样品免费，常规包邮寄出）。",
     },
     {
       step: "06 · 点数包装与交付",
       detail:
-        "逐批点数热缩塑封贴标，常规大货 7 天内交付，珠三角可送货或顺丰次日达，全国发顺丰 / 物流。",
+        "逐批点数热缩塑封贴标，常规大货 7 天内交付，珠三角可送货或快递直达，全国发常规快递 / 物流。",
     },
   ],
   galleryLabel: "04 / 制造现场实拍",

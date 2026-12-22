@@ -14,7 +14,15 @@ type TradeTermsContent = {
 };
 
 export const sampleFreightNote: Record<Locale, string> = {
-  zh: "常规材质支持免费打样试贴，确认粘接效果与尺寸公差后再安排批量生产；样品通过顺丰寄出，批量下单工厂直供。",
+  zh: "常规材质支持免费打样试贴，确认粘接效果与装配适配后再安排批量生产；样品免费，常规包邮寄出，批量下单工厂直供。",
+};
+
+export const sampleFreightShortByLocale: Record<Locale, string> = {
+  zh: "3–5 天免费打样 · 样品免费，常规包邮寄出",
+};
+
+export const drawingReviewNoteByLocale: Record<Locale, string> = {
+  zh: "图纸与公差评估：因不同基材的厚度与弹性回弹特性各异，请随询盘附 CAD（DXF/DWG/PDF）并标注关键装配尺寸，由工程团队按图评审并通过实物首件实测确认。",
 };
 
 export const tradeTermsByLocale: Record<Locale, TradeTermsContent> = {
@@ -29,7 +37,7 @@ export const tradeTermsByLocale: Record<Locale, TradeTermsContent> = {
       {
         id: "delivery",
         label: "配送方式",
-        value: "珠三角支持送货或顺丰次日达，全国发顺丰 / 物流直达",
+        value: "珠三角支持送货或快递直达，全国常规快递 / 物流发货",
       },
       {
         id: "payment",
@@ -39,7 +47,7 @@ export const tradeTermsByLocale: Record<Locale, TradeTermsContent> = {
       {
         id: "documents",
         label: "品质与资料",
-        value: "常用原厂材料可按需提供 TDS 规格书、RoHS / REACH / UL 报告",
+        value: "常用原厂材料可按需提供上游 TDS 规格书、RoHS / REACH / UL 报告",
       },
     ],
   },

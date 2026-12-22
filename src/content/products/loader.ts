@@ -128,16 +128,13 @@ function resolveMatrixCell(
 ): ResolvedMatrixCell {
   const matrixLoc = MATRIX_BY_LOCALE[locale];
   const catalogLoc = CATALOG_BY_LOCALE[locale];
-  const override = matrixLoc.cellDetails?.[tapeId]?.[substrateId];
-  const fallbackTpl = matrixLoc.defaultDetails[substrateId];
-
-  const detail =
-    override?.detail ??
-    (rel.status === "compatible"
-      ? fallbackTpl.compatible
-      : rel.status === "primer-required"
-        ? fallbackTpl.primer
-        : fallbackTpl.incompatible);
+  const override = matrixLoc.cellDetails[tapeId]?.[substrateId];
+  if (!override?.detail) {
+    throw new Error(
+      `Missing matrix cellDetails for ${locale}:${tapeId}:${substrateId}`,
+    );
+  }
+  const detail = override.detail;
 
   const tag = rel.tagId ? matrixLoc.tags[rel.tagId] : undefined;
   const backingForm = rel.backingFormId

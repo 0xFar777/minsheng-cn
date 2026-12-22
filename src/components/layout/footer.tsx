@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Building2,
   ChevronDown,
   Cpu,
   Factory,
@@ -220,6 +221,18 @@ export function Footer() {
                     className="h-3.5 w-3.5 shrink-0 text-accent"
                   />
                   <span>{t("footer.allApplications")}</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={localizeHref(locale, "/about")}
+                  className="inline-flex items-center gap-1.5 hover:text-ink"
+                >
+                  <Icon
+                    icon={Building2}
+                    className="h-3.5 w-3.5 shrink-0 text-accent"
+                  />
+                  <span>{t("footer.about")}</span>
                 </Link>
               </li>
               <li>

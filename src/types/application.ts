@@ -8,7 +8,8 @@ export type ApplicationIconKey =
   | "battery"
   | "electronics"
   | "automotive"
-  | "thermal";
+  | "thermal"
+  | "masking";
 
 export type ApplicationBase = {
   slug: string;
@@ -41,6 +42,20 @@ export type ApplicationPitfall = {
   detail: string;
 };
 
+export type ApplicationCaseStudy = {
+  statusBadge: string;
+  marketTag: string;
+  title: string;
+  summary: string;
+  challenge: string;
+  stackSolution: string;
+  convertingDelivery: string;
+  qcAndBoundary: string;
+  primaryProductId: string;
+  photo?: string;
+  photoAlt?: string;
+};
+
 export type ApplicationFaq = {
   question: string;
   answer: string;
@@ -61,6 +76,7 @@ export type ApplicationDetail = {
   matrixRows: readonly ApplicationMatrixRow[];
   pitfallsHeading: string;
   pitfalls: readonly ApplicationPitfall[];
+  caseStudy?: ApplicationCaseStudy;
   faqsHeading: string;
   faqs: readonly ApplicationFaq[];
   ctaHeading: string;

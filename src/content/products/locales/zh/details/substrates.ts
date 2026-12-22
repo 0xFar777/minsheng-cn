@@ -30,7 +30,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       {
         label: "厚度与颜色",
         value: "常规 0.5–10 mm（卷材剖片）",
-        sub: "黑 / 白常备，多色按批定制；≤3 mm 公差 ±0.15–0.3 mm",
+        sub: "黑 / 白常备，多色按批定制",
       },
       {
         label: "连续使用温度",
@@ -59,7 +59,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "严控剖片回弹与刀模切边，告别束腰变形",
-        body: "剖片静置回弹 12–24 h 后再复胶模切，厚件采用长斜角薄刃刀或 CNC 振动刀，保证整版排废边缘利落、公差可控。",
+        body: "剖片静置回弹 12–24 h 后再复胶模切，厚件采用长斜角薄刃刀或 CNC 振动刀，保证整版排废边缘利落、尺寸稳定。",
       },
     ],
     surfaceEnergyNotes: [
@@ -69,17 +69,17 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "防静电 EVA 背胶迁移预警",
-        body: "切勿给迁移型胺类粉红防静电 EVA 直接背普通亚克力胶（表面活性剂析出会在数周后导致整片脱胶）；有背胶防静电需求必须指定永久型聚合物防静电 EVA。",
+        body: "切勿给迁移型胺类粉红防静电 EVA 直接背普通丙烯酸胶（表面活性剂析出会在数周后导致整片脱胶）；有背胶防静电需求必须指定永久型聚合物防静电 EVA。",
       },
       {
         title: "厚件模切防束腰与尺寸收缩控制",
         body: "EVA 剖片后须静置回弹 12–24 h 再复合双面胶；厚度 >5 mm 用普通刀模直冲易产生束腰凹边，须改用 30°–35° 薄刃长斜角刀 + 硬弹垫，8–10 mm 厚件可配 CNC 振动刀。",
       },
     ],
-    pitfallsHeading: "EVA 泡棉选型避坑指南",
+    pitfallsHeading: "EVA 泡棉选型注意事项指南",
     pitfalls: [
       {
-        tag: "温度红线",
+        tag: "温度边界",
         question: "EVA 泡棉可以用于户外暴晒或 90°C 以上机箱密封吗？",
         answer:
           "不建议。常规 EVA 连续使用上限约 70°C（短期 80°C），超过 80°C 容易软化与热收缩，且耐臭氧/UV 能力有限。户外门封或 80–120°C 耐温密封请改选 EPDM 泡棉，更高温度请改选硅胶垫。",
@@ -100,7 +100,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "背胶选配",
         question: "EVA 背胶应该选棉纸胶还是 PET 胶？",
         answer:
-          "贴金属/ABS 等常规高表面能外壳，3M 9448A、皇冠 511/613 性价比极佳；如果贴 PP/PE/喷粉外壳，或者泡棉长条怕贴装拉伸，必须选带 PET 载体的 3M 9495LE 或 tesa 4965。",
+          "贴金属/ABS 等常规高表面能外壳，3M 9448A、皇冠 DS511/DS613 性价比极佳；如果贴 PP/PE/喷粉外壳，或者泡棉长条怕贴装拉伸，必须选带 PET 载体的 3M 9495LE 或 tesa 4965。",
         keyPoint: "常规面选 9448A / 皇冠；LSE 或防拉伸选 9495LE / 4965",
         relatedProductId: "3m-9495le",
         relatedProductLabel: "查看 3M 9495LE",
@@ -114,9 +114,9 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       "厚件 CNC 振动刀切割",
       "加宽易撕离型边",
     ],
-    ctaHeading: "免费寄出 EVA 硬度色卡与背胶模切样片",
+    ctaHeading: "申请 EVA 硬度色卡与背胶模切样片（3–5 天打样）",
     ctaSubtitle:
-      "告知所需硬度（38°–70°）、厚度、是否阻燃/防静电，以及是否需要背胶（无胶/单面/双面），我们帮您匹配胶系并安排免费打样。",
+      "告知所需硬度（38°–70°）、厚度、是否阻燃/防静电，以及是否需要背胶（无胶/单面/双面），我们帮您匹配胶系并在 3–5 天内寄样。",
   },
 
   // -------------------------------------------------------------------------
@@ -174,7 +174,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "微张力 + PET 载体背胶工艺，消除冲切椭圆变形",
-        body: "针对连续卷材 IXPE 易拉伸痛点，采用微张力放卷复合带 PET 载体的 LSE 双面胶并静置 24 h 精冲，锁住窄边框公差。",
+        body: "针对连续卷材 IXPE 易拉伸难点，采用微张力放卷复合带 PET 载体的 LSE 双面胶并静置 24 h 精冲，稳定窄边框尺寸。",
       },
     ],
     surfaceEnergyNotes: [
@@ -184,14 +184,14 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "两条可靠背胶工程路线",
-        body: "① 直接选用 LSE 低表面能改性丙烯酸胶系（3M 9495LE / 9472LE / 9471LE、tesa 4965、皇冠 613）；② 对 IXPE 原卷先做在线电晕（≥38–42 mN/m）或火焰处理并在 24–72 小时内立刻复胶。",
+        body: "① 直接选用 LSE 低表面能改性丙烯酸胶系（3M 9495LE / 9472LE / 9471LE、tesa 4965、皇冠 DS613）；② 对 IXPE 原卷先做在线电晕（≥38–42 mN/m）或火焰处理并在 24–72 小时内立刻复胶。",
       },
       {
-        title: "头号模切痛点：防拉伸回缩变形",
+        title: "头号模切难点：防拉伸回缩变形",
         body: "高张力复胶会使 IXPE 纵向拉长，冲切后回缩 1–3% 导致圆孔变椭圆。工厂须微张力放卷、优先复配 PET 载体双面胶并静置 24 h 精冲；0.15–0.5 mm 超薄防水框配 50–75 μm PET 离型膜圆刀半断。",
       },
     ],
-    pitfallsHeading: "PE 泡棉选型避坑指南",
+    pitfallsHeading: "PE 泡棉选型注意事项指南",
     pitfalls: [
       {
         tag: "自粘成品 vs 基材复胶",
@@ -256,7 +256,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       { label: "阻燃等级", value: "UL 94 HF-1 / UL 900 / FMVSS 302 可选" },
       {
-        label: "背胶红线",
+        label: "背胶边界",
         value: "仅配带棉纸/PET 载体的 9 款防渗胶双面胶",
         sub: "严禁配无基材纯转移胶（467MP/9471LE/9472LE）",
       },
@@ -290,11 +290,11 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "防尘过滤网棉来图询价时，建议同步注明 PPI 孔数、目标透气量（cfm）、聚醚/聚酯类型及是否需要 UL 94 HF-1 阻燃或背胶定位边。",
       },
     ],
-    pitfallsHeading: "PU 泡棉选型避坑指南",
+    pitfallsHeading: "PU 泡棉选型注意事项指南",
     pitfalls: [
       {
         tag: "湿热粉化",
-        question: "海绵用了两年变黏掉粉（粉化）是怎么回事？",
+        question: "海绵用了两年变粘掉粉（粉化）是怎么回事？",
         answer:
           "通常是潮湿/涉水环境误用了聚酯型 PU 海绵发生了酯基水解。凡接触水汽、冷热凝露或沿海湿热环境的工况，必须选用耐水解优异的聚醚型 PU，或直接升级闭孔 EVA / EPDM 泡棉。",
         keyPoint: "湿热环境 → 选聚醚型 PU 或闭孔泡棉",
@@ -325,7 +325,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
   "epdm-foam": {
     officialName: "闭孔 / 半闭孔三元乙丙橡胶泡棉密封垫（ASTM D1056 2A1–2A5）",
     title: "EPDM 三元乙丙橡胶泡棉密封垫",
-    lead: "供应无背胶、单面背胶、双面背胶全形态，-40~120°C 户外超强耐臭氧、耐紫外线与防水密封（户外 >10 年无龟裂），专攻新能源电池包、户外通信/储能机柜、汽车门窗与工业箱体密封。",
+    lead: "供应无背胶、单面背胶、双面背胶全形态，-40~120°C 户外超强耐臭氧、耐紫外线与防水密封（户外 >10 年无龟裂），针对新能源电池包、户外通信/储能机柜、汽车门窗与工业箱体密封。",
     badges: [
       "ASTM D1056 2A1–2A5",
       "连续耐温 -40 ~ +120°C",
@@ -378,14 +378,14 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "可靠背胶铁律",
-        body: "必须选用带固体 PET 薄膜阻隔层且抗增塑剂或 LSE 专攻的胶带：首选 tesa 4965（主推 EPDM 复合），其次低油/过氧化物硫化 EPDM 可配 3M 9495LE / 9472LE（须 70–85°C×168h 老化验证）。",
+        body: "优先选用带固体 PET 薄膜阻隔层且抗增塑剂/LSE 胶带：首选 tesa 4965，其次为带 PET 阻隔层的 3M 9495LE；无基材 5 mil 3M 9472LE 仅限低油/过氧化物硫化 EPDM 短尺寸特例（须 70–85°C×168h 老化验证）。",
       },
       {
         title: "去皮防喷霜与厚件切割",
         body: "复胶前须确认双面去皮或彻底除喷霜；大厚件（>8 mm）推荐 CNC 振动刀或水刀切割以消除刀模直压产生的斜边。",
       },
     ],
-    pitfallsHeading: "EPDM 泡棉选型避坑指南",
+    pitfallsHeading: "EPDM 泡棉选型注意事项指南",
     pitfalls: [
       {
         tag: "油类环境禁忌",
@@ -438,14 +438,14 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         value: "无背胶 / 处理剂预处理背胶 / 按需定制 AB 胶",
       },
       { label: "常规硬度", value: "Shore A 30°–70°（常备 40° / 50° / 60°）" },
-      { label: "厚度与公差", value: "0.3–10.0 mm（压延卷材 ±0.05–0.15 mm）" },
+      { label: "常规厚度", value: "0.3–10.0 mm" },
       { label: "宽温极限", value: "-60 ~ +200°C（瞬时 +230–250°C）" },
       {
         label: "电气绝缘",
         value: "介电强度 18–25 kV/mm · 体积电阻率 10¹⁴–10¹⁵ Ω·cm",
       },
       {
-        label: "表面能红线",
+        label: "表面能边界",
         value: "20–24 mN/m · 所有丙烯酸胶不可直贴",
         sub: "必须经硅胶专用处理剂预处理或定制硅胶 AB 胶",
       },
@@ -454,7 +454,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     highlights: [
       {
         title: "-60 ~ +200°C 极限宽温与 18–25 kV/mm 电气绝缘",
-        body: "低温不发硬、200°C 高温压缩永久变形仍低至 9–18%，轻松胜任小家电发热腔、新能源电池与高压电源密封。",
+        body: "低温不发硬、150–175°C 高温压缩永久变形仍低至 9–18%，轻松胜任小家电发热腔、新能源电池与高压电源密封。",
       },
       {
         title: "过氧化物二次硫化 & 铂金硫化 FDA 食品级双轨供应",
@@ -462,24 +462,24 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "成熟防脱背胶工艺 + 覆膜防尘蚀刻模切",
-        body: "量产提供「有机硅烷处理剂 + 7 款主力丙烯酸胶」高性价比方案及「免底涂硅胶 AB 胶」高端方案；外观面先覆防静电保护膜再冲型防粘灰。",
+        body: "量产提供“有机硅烷处理剂 + 7 款主力丙烯酸胶”高性价比方案及“免底涂硅胶 AB 胶”高端方案；外观面先覆防静电保护膜再冲型防粘灰。",
       },
     ],
     surfaceEnergyNotes: [
       {
         title: "工艺路线一：硅胶专用处理剂 + 丙烯酸双面胶（量产脚垫降本主力）",
-        body: "异丙醇/正庚烷除油 → 涂布硅胶专用有机硅烷/硅树脂处理剂晾干 3–10 min → 50–60°C 热辊压合 3M 9495LE / 9448A / tesa 4965 / 皇冠 613 等 → 熟化 24–72 h，实测撕裂硅胶本体而不脱胶。",
+        body: "异丙醇/正庚烷除油 → 涂布硅胶专用有机硅烷/硅树脂处理剂晾干 3–10 min → 50–60°C 热辊压合 3M 9495LE / 9448A / tesa 4965 / 皇冠 DS613 等 → 熟化 24–72 h，实测撕裂硅胶本体而不脱胶。",
       },
       {
         title: "工艺路线二：按需定制免底涂硅胶 AB 双面胶",
-        body: "针对零 VOC、无底涂波动或 >150°C 长期高温工况，工厂可按图采购一面硅胶+一面丙烯酸的专用 AB 胶复合（配氟素离型膜防死粘）。",
+        body: "免底涂方案分两档：硅胶/丙烯酸 AB 双面胶（免液态底涂，连续耐温受丙烯酸面与 PET 基材限制约 100–125°C）；若需 >150°C（可达 200°C+）持续高温，则须采用双面全硅胶（S/S）配 PI/高温基材（配氟素离型膜）或结构卡槽机械固定。",
       },
       {
         title: "模切防粘灰与防斜边控制",
         body: "硅胶极易吸静电粘尘，外观面先覆防静电保护膜再冲型；≥2.0 mm 实心硅胶宜采用高硬度蚀刻刀模或雕刻刀模减少切口斜边，且须确认原片已完成二次硫化。",
       },
     ],
-    pitfallsHeading: "硅胶垫背胶与选型避坑指南",
+    pitfallsHeading: "硅胶垫背胶与选型注意事项指南",
     pitfalls: [
       {
         tag: "底涂误用",
@@ -492,7 +492,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "高温背胶匹配",
         question: "硅胶垫本身耐 200°C，背胶后整体也能耐 200°C 吗？",
         answer:
-          "不能！背胶件的耐温上限受限于所用双面胶（如 9448A 长期 70°C、9495LE 93°C、tesa 4965 100°C、467MP/468MP 149°C）。如果长期工作温度 >150°C，应改用无背胶卡槽装配或定制全硅胶系 AB 胶。",
+          "不能！背胶件的耐温上限受限于所用双面胶（如 9448A 长期 70°C、9495LE 93°C、tesa 4965 100°C、467MP/468MP 149°C）。如果长期工作温度 >150°C，应改用无背胶卡槽装配或双面全硅胶（S/S）高温胶带。",
         keyPoint: "背胶件耐温由胶层决定；150°C 以内优选预处理 + 467MP/468MP",
         relatedProductId: "3m-468mp",
         relatedProductLabel: "查看 3M 468MP（长期 149°C）",
@@ -531,7 +531,6 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       {
         label: "常用厚度",
         value: "0.13 / 0.18 / 0.20 / 0.25 / 0.30 / 0.35 / 0.50 mm",
-        sub: "≤0.30 mm 公差 ±0.03–0.05 mm",
       },
       {
         label: "颜色与阻燃",
@@ -567,15 +566,15 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "纤维素极性面对全库 16 款丙烯酸薄胶均高度友好（超薄紧凑隔片亦可选 48 μm UL 969 认证的 tesa 4972）；UL V-0 电池包建议搭配无卤 UL 胶系。",
       },
       {
-        title: "防潮储存红线（40–60% RH）",
+        title: "防潮储存边界（40–60% RH）",
         body: ">70% RH 会膨胀起翘且绝缘电阻暴跌 2–3 个数量级；<25% RH 过干又易折裂。成品须防潮袋密封存放于 15–30°C、40–60% RH。",
       },
       {
         title: "耐磨刀模与顺纹折弯",
-        body: "钢纸硬度高、磨损普通刀模快，大批量须用高硬度圆刀模或五金冲模；有 90° 折弯压痕线时应尽量平行于纤维纵向（MD）防止折裂。",
+        body: "钢纸硬度高、磨损普通刀模快，大批量须用高硬度圆刀模或五金冲模；有 90° 折弯压痕线时须垂直于纤维纵向（横跨 MD 纹路）并配合 40–60% RH 调湿防外弯开裂。",
       },
     ],
-    pitfallsHeading: "青稞纸选型避坑指南",
+    pitfallsHeading: "青稞纸选型注意事项指南",
     pitfalls: [
       {
         tag: "湿热绝缘 vs 麦拉片",
@@ -590,8 +589,8 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "贴 PP 电池塑壳",
         question: "青稞纸贴在 PP 材质电池塑料支架上容易翘边怎么办？",
         answer:
-          "青稞纸这一面不挑胶，但另一面是低表面能 PP 塑壳！必须选 3M 9495LE（自带 7.1 kV 耐压）、3M 9472LE 或国产 120°C 的皇冠 613。",
-        keyPoint: "青稞纸贴 PP 塑壳 → 选 3M 9495LE / 9472LE / 皇冠 613",
+          "青稞纸这一面不挑胶，但另一面是低表面能 PP 塑壳！必须选 3M 9495LE（自带 7.1 kV 耐压）、3M 9472LE 或国产 120°C 的皇冠 DS613。",
+        keyPoint: "青稞纸贴 PP 塑壳 → 选 3M 9495LE / 9472LE / 皇冠 DS613",
         relatedProductId: "3m-9495le",
         relatedProductLabel: "查看 3M 9495LE",
       },
@@ -649,7 +648,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     highlights: [
       {
         title: "0.125 mm 即达 13 kV 击穿，防潮耐湿热极稳",
-        body: "24h 吸水率低于 0.6%，体积电阻率高达 10¹⁶–10¹⁸ Ω·cm，在高湿海运与电源安规耐压测试中零掉链子。",
+        body: "24h 吸水率低于 0.6%，体积电阻率高达 10¹⁶–10¹⁸ Ω·cm，在高湿海运与电源安规耐压测试中零性能波动。",
       },
       {
         title: "圆头压痕刀精制 3D L/U 型电源绝缘罩",
@@ -674,7 +673,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "乳白 TiO₂ 与阻燃厚麦拉较磨刀，批量 >5 万片须用高硬度雕刻/蚀刻刀模或五金连续冲模，配离子风棒防吸尘叠粘。",
       },
     ],
-    pitfallsHeading: "麦拉片选型与背胶避坑指南",
+    pitfallsHeading: "麦拉片选型与背胶注意事项指南",
     pitfalls: [
       {
         tag: "折弯后翘边",

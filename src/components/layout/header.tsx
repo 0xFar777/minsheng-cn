@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Building2,
   Cpu,
   Factory,
   House,
@@ -27,6 +28,7 @@ const nav = [
   { href: "/capabilities", label: "nav.manufacturing", icon: Factory },
   { href: "/applications", label: "nav.applications", icon: Cpu },
   { href: "/guides", label: "nav.guides", icon: BookOpen },
+  { href: "/about", label: "nav.about", icon: Building2 },
 ];
 
 export function Header() {

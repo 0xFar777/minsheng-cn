@@ -9,6 +9,7 @@
     "guides": "选型指南",
     "manufacturing": "工厂实力",
     "applications": "行业应用",
+    "about": "关于我们",
     "contact": "联系我们",
     "openMenu": "打开菜单",
     "closeMenu": "关闭菜单",
@@ -21,11 +22,11 @@
     "mobileHighlights": [
       "深圳宝安源头厂",
       "厂内全工序闭环",
-      "样品免费"
+      "样品免费包邮"
     ],
     "expandIntro": "展开完整公司介绍",
     "collapseIntro": "收起介绍",
-    "introLead": "深圳市闽盛科技有限公司专注电子辅料精密模切，立足深圳宝安电子制造核心区，主营 EVA 背胶泡棉、PE-1600T 泡棉胶、硅胶脚垫、3M VHB 与 9448A 双面胶、导热双面胶、纳米圆点胶、磁铁胶贴、彩盒胶贴、美纹胶贴、PET 高温胶带与保护膜、青稞纸绝缘垫片及吸油棉等全系列模切件，并支持来图来样异形定制，广泛应用于电子、PCB、电池、磁铁、铭板标牌及周边配件的粘接固定、缓冲减震、导热绝缘、防滑与表面保护。",
+    "introLead": "深圳市闽盛科技有限公司专注电子辅料精密模切，立足深圳宝安电子制造核心区，主营 EVA 背胶泡棉、3M 1600T 泡棉胶、硅胶脚垫、3M VHB 与 9448A 双面胶、导热双面胶、纳米圆点胶、磁铁胶贴、彩盒胶贴、美纹胶贴、PET 高温胶带与保护膜、青稞纸绝缘垫片及吸油棉等全系列模切件，并支持来图来样异形定制，广泛应用于电子、PCB、电池、磁铁、铭板标牌及周边配件的粘接固定、缓冲减震、导热绝缘、防滑与表面保护。",
     "introDetail": "依托深圳原厂胶材与珠三角成熟供应链，从母卷直采到厂内分条、贴合、模切、裁切与质检全程自主闭环，省去中间贸易与外发周转，把真正的源头价格优势与快速交期直接让利给客户。10 台精密设备、5 条自动化产线、日产 80 万件，来图来样即可评估。",
     "explore": "查看全部产品",
     "sampleCta": "发规格免费打样",
@@ -128,7 +129,7 @@
     "eyebrow": "03 / 联系",
     "heading": "联系我们，按规格定制",
     "intro": "说明材料、尺寸和数量。",
-    "viewFullContact": "进入完整联系与免费打样政策页",
+    "viewFullContact": "进入完整联系与打样政策页",
     "wechat": "微信",
     "phone": "手机号",
     "email": "邮箱",
@@ -152,8 +153,8 @@
         "detail": "按规格和数量报价。"
       },
       {
-        "title": "免费打样",
-        "detail": "常规材质免费打样，确认后顺丰寄出。"
+        "title": "3–5 天打样",
+        "detail": "样品免费，常规包邮寄出。"
       },
       {
         "title": "寄样确认",
@@ -182,7 +183,8 @@
     "allGuides": "全部选型与对比指南",
     "factory": "工厂实景与产线",
     "allApplications": "行业应用方案",
-    "contact": "免费打样与联系"
+    "about": "关于闽盛科技",
+    "contact": "打样与联系"
   },
   "privacy": {
     "heading": "隐私政策",
@@ -201,7 +203,7 @@
       {
         "title": "信息使用与图纸保密",
         "paragraphs": [
-          "您提供的信息仅用于回复业务咨询、开展工艺评估、提供报价、安排免费打样与寄送、履行订单及提供售后服务。我们绝不出售、出租您的信息，也不会向您发送无关的营销推广内容。",
+          "您提供的信息仅用于回复业务咨询、开展工艺评估、提供报价、安排打样与寄送、履行订单及提供售后服务。我们绝不出售、出租您的信息，也不会向您发送无关的营销推广内容。",
           "您提交的 CAD/PDF 图纸、尺寸参数及实物样品仅限厂内工程评估、打样与生产使用，我们将严格保密，绝不向无关第三方披露。"
         ]
       },
@@ -232,7 +234,14 @@
     ]
   },
   "notFound": {
-    "heading": "页面不存在"
+    "heading": "页面不存在",
+    "description": "您访问的链接可能已调整或更新。可直接浏览全系模切产品品类、工程选型指南，或联系工厂工程师获取选胶建议。",
+    "browseProducts": "浏览全部产品",
+    "productsDesc": "查看 8 大品类共 {{count}} 款胶带、泡棉、硅胶与绝缘模切件。",
+    "guidesDesc": "阅读 {{count}} 篇工程胶带选型对比与表面能粘接指南。",
+    "applicationsDesc": "按电池绝缘、消费电子、户外防水密封、LED 导热与铭牌遮蔽工况挑材。",
+    "contactDesc": "发送 CAD 图纸或工况参数，3–5 天安排打样寄出。",
+    "categoriesHeading": "按产品品类快速直达"
   },
   "language": {
     "label": "语言",
@@ -258,7 +267,7 @@
     "heroCtaButton": "发规格免费打样",
     "quickNavAria": "详情页快捷导航",
     "navHighlights": "工艺",
-    "navPitfalls": "避坑",
+    "navPitfalls": "选型要点",
     "navSubstrates": "适配基材",
     "navAdhesives": "可选背胶",
     "navCompare": "同系列",
@@ -267,7 +276,7 @@
     "surfaceEnergyTitle": "表面能与背胶 / 模切工程要点",
     "dieCutFormsLabel": "模切与交付形态：",
     "viewCapabilitiesLink": "查看厂内模切与复胶工艺",
-    "pitfallsSectionLabel": "选型避坑与对照",
+    "pitfallsSectionLabel": "选型注意事项与对照",
     "viewAltFallback": "查看推荐替代型号",
     "matrixSectionLabel": "7 类基材适配对照",
     "matrixHeading": "{{name}} 适用与不适用模切基材一览",
@@ -313,17 +322,17 @@
     "compareSectionLabel": "同系列对照与相近型号",
     "compareFallbackTitle": "{{groupName}}相近型号切换",
     "siblingsHeading": "同大类其他型号快速切换",
-    "ctaSectionLabel": "免费打样与工程咨询",
-    "ctaDefaultHeading": "获取 {{name}} 免费样品与模切报价",
-    "ctaDefaultSubtitle": "深圳源头模切厂直供（10 台设备 · 5 条产线），发来图纸或目标粘接材质，工程师协助选型并安排免费打样。",
+    "ctaSectionLabel": "打样与工程咨询",
+    "ctaDefaultHeading": "申请 {{name}} 样片与模切报价（3–5 天打样）",
+    "ctaDefaultSubtitle": "深圳源头模切厂直供（10 台设备 · 5 条产线），发来图纸或目标粘接材质，工程师协助选型并在 3–5 天内安排免费打样。",
     "ctaDefaultSteps": [
       {
         "title": "发送图纸或规格",
         "detail": "CAD / DXF / PDF 图纸，或直接告知长宽厚、基材与温度工况。"
       },
       {
-        "title": "选胶确认与免费打样",
-        "detail": "按表面能与耐温边界核对方案，常规 3–5 天免费寄出实物样片。"
+        "title": "选胶确认与打样",
+        "detail": "按表面能与耐温边界核对方案，常规 3–5 天寄出实物样片（样品免费，常规包邮）。"
       },
       {
         "title": "试贴通过后批量排产",
@@ -332,11 +341,11 @@
     ],
     "ctaDirectFactory": "直连深圳闽盛科技工厂工程与业务",
     "factoryBindingHeading": "{{brand}}厂内自产模切与批量交付说明 · {{name}}",
-    "factoryBindingBodyThinTape": "{{company}}在深圳宝安自有 10 台设备、5 条自动化模切产线（日产能 80 万件），常备 {{name}} 原厂母卷，支持最窄 3 mm 精密分条、多轴泡棉/薄膜复胶贴合及按图精密半断/全断模切。支持 DXF、DWG、STEP、PDF 来图保密报价，3–5 天免费打样、7 天内常规大货交付，珠三角送货/顺丰次日达，可开具增值税专用/普通发票及提供 TDS/RoHS 资料。",
-    "factoryBindingBodySilicone": "{{company}}在深圳宝安自有 10 台设备、5 条自动化模切产线（日产能 80 万件），按图精密冲切定制 {{name}} 裸片，或经有机硅专用底涂预处理后厂内复贴 3M、德莎、DIC、皇冠原厂单/双面胶（亦可按需提供免底涂硅胶 AB 胶）。支持 DXF、DWG、STEP、PDF 来图保密定制，3–5 天免费打样、7 天内常规大货，珠三角送货/顺丰次日达，可开具增值税专用/普通发票及提供 TDS/RoHS 资料。",
-    "factoryBindingBodySubstrate": "{{company}}在深圳宝安自有 10 台设备、5 条自动化模切产线（日产能 80 万件），按图精密冲切定制 {{name}} 裸片或厂内复贴 3M、德莎、DIC、皇冠原厂单/双面胶。支持 DXF、DWG、STEP、PDF 来图保密定制，3–5 天免费打样、7 天内常规大货，珠三角送货/顺丰次日达，可开具增值税专用/普通发票及提供 TDS/RoHS 资料。",
-    "factoryBindingBodyFinishedOem": "{{company}}在深圳宝安自有 10 台设备、5 条自动化模切产线（日产能 80 万件），常备 {{name}} 原厂母卷，按图自主完成窄幅精密分条、整版带拉耳半断排废或全断散片冲切。支持 DXF、DWG、STEP、PDF 来图保密报价，3–5 天免费打样、7 天内常规大货，珠三角送货/顺丰次日达，可开具增值税专用/普通发票及提供 TDS/RoHS 资料。",
-    "factoryBindingBodyFinishedCustom": "{{company}}在深圳宝安自有 10 台设备、5 条自动化模切产线（日产能 80 万件），常备 {{name}} 卷材原料，按图自主完成窄幅精密分条、整版带拉耳半断排废或全断散片冲切。支持 DXF、DWG、STEP、PDF 来图保密报价，3–5 天免费打样、7 天内常规大货，珠三角送货/顺丰次日达，可开具增值税专用/普通发票及提供 TDS/RoHS 资料。",
+    "factoryBindingBodyThinTape": "{{company}}在深圳宝安自有 10 台设备、5 条自动化模切产线（日产能 80 万件），常备 {{name}} 原厂母卷，支持最窄 3 mm 精密分条、多轴泡棉/薄膜复胶贴合及按图精密半断/全断模切。支持 DXF、DWG、STEP、PDF 来图保密报价，3–5 天打样（样品免费，常规包邮）、7 天内常规大货交付，珠三角送货/全国快递物流直达，可开具增值税专用/普通发票并提供上游原材料 TDS/RoHS 资料。",
+    "factoryBindingBodySilicone": "{{company}}在深圳宝安自有 10 台设备、5 条自动化模切产线（日产能 80 万件），按图精密冲切定制 {{name}} 裸片，或经硅胶专用处理剂预处理后厂内复合 3M、tesa、DIC、皇冠原厂单/双面胶（亦可按需提供免底涂硅胶 AB 胶）。支持 DXF、DWG、STEP、PDF 来图保密定制，3–5 天打样（样品免费，常规包邮）、7 天内常规大货交付，珠三角送货/全国快递物流直达，可开具增值税专用/普通发票及提供上游原材料 TDS/RoHS 资料。",
+    "factoryBindingBodySubstrate": "{{company}}在深圳宝安自有 10 台设备、5 条自动化模切产线（日产能 80 万件），按图精密冲切定制 {{name}} 裸片或厂内复合 3M、tesa、DIC、皇冠原厂单/双面胶。支持 DXF、DWG、STEP、PDF 来图保密定制，3–5 天打样（样品免费，常规包邮）、7 天内常规大货交付，珠三角送货/全国快递物流直达，可开具增值税专用/普通发票及提供上游原材料 TDS/RoHS 资料。",
+    "factoryBindingBodyFinishedOem": "{{company}}在深圳宝安自有 10 台设备、5 条自动化模切产线（日产能 80 万件），常备 {{name}} 原厂母卷，按图自主完成窄幅精密分条、整版带拉耳半断排废或全断散片冲切。支持 DXF、DWG、STEP、PDF 来图保密报价，3–5 天打样（样品免费，常规包邮）、7 天内常规大货交付，珠三角送货/全国快递物流直达，可开具增值税专用/普通发票及提供上游原材料 TDS/RoHS 资料。",
+    "factoryBindingBodyFinishedCustom": "{{company}}在深圳宝安自有 10 台设备、5 条自动化模切产线（日产能 80 万件），常备 {{name}} 卷材原料，按图自主完成窄幅精密分条、整版带拉耳半断排废或全断散片冲切。支持 DXF、DWG、STEP、PDF 来图保密报价，3–5 天打样（样品免费，常规包邮）、7 天内常规大货交付，珠三角送货/全国快递物流直达，可开具增值税专用/普通发票及提供上游原材料 TDS/RoHS 资料。",
     "ctaOpenContact": "打开联系方式 / 复制微信号",
     "ctaWechatLabel": "微信号",
     "ctaPhoneLabel": "电话",
@@ -346,7 +355,7 @@
   "guides": {
     "eyebrow": "工程选型与对比指南",
     "heading": "电子辅料与模切选型指南",
-    "intro": "由深圳市闽盛科技工程团队整理，涵盖热门双面胶型号对比、低表面能/硅胶粘接方案与模切防溢胶实务。",
+    "intro": "由闽盛科技工程团队整理，涵盖热门双面胶型号对比、低表面能/硅胶粘接方案与模切防溢胶工艺实践。",
     "summary": "共 {{count}} 篇指南",
     "readGuide": "阅读指南",
     "readingTime": "约 {{minutes}} 分钟",
@@ -355,14 +364,22 @@
     "compareLabel": "02 / 核心参数对比",
     "analysisLabel": "03 / 工程深度拆解",
     "faqLabel": "04 / 选型常见问答",
-    "relatedProductsLabel": "05 / 涉及型号与基材",
     "relatedProductsHeading": "本指南涉及的模切产品",
+    "productCount": "涉及 {{count}} 款产品",
     "moreGuidesHeading": "更多选型指南",
-    "ctaLabel": "免费对照试样",
+    "ctaLabel": "对照试样与选型评估",
     "ctaButton": "申请对照试样与报价",
     "backToGuides": "全部选型指南",
     "productDetailSectionLabel": "相关工程选型指南",
-    "productDetailHeading": "涉及 {{name}} 的对比与工艺指南"
+    "productDetailHeading": "涉及 {{name}} 的对比与工艺指南",
+    "authorBylinePrefix": "编写与核验：",
+    "authorTeamName": "深圳市闽盛科技模切工程团队",
+    "methodologyLabel": "数据与工艺核验说明",
+    "methodologyBody": "文中剥离力、耐温与击穿耐压等数值均整理自 3M、tesa、DIC、IEC 及 ASTM 官方公开资料（见上方出处链接）；模切排废、离型底纸搭配与选型边界结合深圳宝安车间日常打样与加工经验梳理，最终适配建议以实物试贴为准。",
+    "methodologyAboutLink": "查看深圳工厂实体资质",
+    "methodologyCapabilitiesLink": "查看厂内模切与贴合工艺",
+    "furtherReadingLabel": "延伸关联指南：",
+    "relatedApplicationsLabel": "适用行业应用方案："
   },
   "applications": {
     "eyebrow": "行业工况选型方案",
@@ -374,19 +391,27 @@
     "backToApplications": "全部行业应用",
     "boundariesLabel": "01 / 核心工况边界",
     "matrixLabel": "02 / 部位与用材对照矩阵",
-    "pitfallsLabel": "03 / 选型常见踩坑",
-    "relatedProductsLabel": "04 / 涉及型号与材料",
+    "pitfallsLabel": "03 / 选型注意事项",
+    "caseStudyLabel": "04 / 典型工程工况案例",
+    "caseChallengeLabel": "常见失效与产线难题",
+    "caseSolutionLabel": "选材与叠层方案",
+    "caseDeliveryLabel": "模切工艺与交付形态",
+    "caseBoundaryLabel": "品控要点与适用边界",
+    "caseRfqCta": "按同类工况传图打样",
+    "capabilitiesCasesLabel": "05 / 典型行业模切工况",
+    "capabilitiesCasesHeading": "深圳厂内模切如何解决产线常见失效难题",
+    "capabilitiesCasesLead": "基于深圳常备原厂母卷与厂内刀模工艺整理的参考方案——点击任意工况查看材料叠层、交付形态与适用边界。",
+    "capabilitiesCaseLink": "查看工况拆解",
     "relatedProductsHeading": "本行业高频模切产品",
-    "relatedGuidesLabel": "05 / 相关选型对比指南",
     "relatedGuidesHeading": "延伸工程对照与粘接工艺指南",
-    "faqLabel": "06 / 行业常见问答",
+    "faqLabel": "05 / 行业常见问答",
     "otherApplicationsHeading": "浏览其他行业应用方案",
-    "ctaLabel": "免费对照打样",
+    "ctaLabel": "对照打样与选型评估",
     "ctaButton": "申请行业样品与报价",
     "ctaCapabilities": "查看厂内模切工艺",
     "indexCtaLabel": "非标复合与定制",
     "indexCtaHeading": "未找到您的细分工位？发来图纸直接配胶打样",
-    "indexCtaSubtitle": "告知耐温、绝缘耐压及两端贴合基材，工程师免费协助选胶并在 3–5 天内寄样。",
+    "indexCtaSubtitle": "告知耐温、绝缘耐压及两端贴合基材，工程师协助选胶并在 3–5 天内安排样品寄出。",
     "productDetailSectionLabel": "行业应用场景",
     "productDetailHeading": "{{name}} 适用的核心行业方案"
   },
@@ -406,8 +431,8 @@
     "relatedAppsHeading": "相关行业应用方案",
     "otherCategoriesHeading": "浏览其他产品品类",
     "ctaTitle": "需要该品类的异形模切定制或窄幅分条？",
-    "ctaSubtitle": "发送 CAD/PDF 图纸或告知贴合基材，工程师免费选胶并在 3–5 天内安排免费试样。",
+    "ctaSubtitle": "发送 CAD/PDF 图纸或告知贴合基材，工程师免费选胶并在 3–5 天内安排样品（样品免费，常规包邮）。",
     "ctaPhone": "电话联系工程",
-    "ctaContact": "申请免费样品与报价"
+    "ctaContact": "申请样品与报价"
   }
 }

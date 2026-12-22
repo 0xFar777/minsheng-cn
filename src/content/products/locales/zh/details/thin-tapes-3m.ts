@@ -60,7 +60,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "常规选白色半透明 9448A；遇背光、摄像头或深色壳体防漏光需求可直接切换同规格黑色 9448AB，并支持加宽易撕拉耳与覆透明离型膜。",
       },
     ],
-    pitfallsHeading: "3M 9448A 选型避坑与对照",
+    pitfallsHeading: "3M 9448A 选型注意事项与对照",
     pitfalls: [
       {
         tag: "高温持粘",
@@ -98,7 +98,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     ],
     ctaHeading: "寄样确认 3M 9448A 与您的基材贴合效果",
     ctaSubtitle:
-      "发来图纸、厚度要求或目标被粘材质，我们免费寄出 9448A（及需要对比的 9080A / 9495LE）试贴样片。",
+      "发来图纸、厚度要求或目标被粘材质，我们可在 3–5 天内安排 9448A（及需要对比的 9080A / 9495LE）试贴样片（样品免费，常规包邮寄出）。",
   },
 
   // -------------------------------------------------------------------------
@@ -153,7 +153,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "特制高初粘丙烯酸胶层对部分低表面能表面表现优于 9448A，整卷复胶 EVA、PU 及电晕 PE 泡棉后排废稳定。",
       },
     ],
-    pitfallsHeading: "3M 9080A 选型避坑与对照",
+    pitfallsHeading: "3M 9080A 选型注意事项与对照",
     pitfalls: [
       {
         tag: "型号混料",
@@ -237,7 +237,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "对称 0.06 mm 胶层既能浸润泡棉表层，又通过棉纸芯锁住模切尺寸，适合小批量至大批量精密排废。",
       },
     ],
-    pitfallsHeading: "3M 55236 选型避坑与对照",
+    pitfallsHeading: "3M 55236 选型注意事项与对照",
     pitfalls: [
       {
         tag: "耐溶剂偏低",
@@ -320,7 +320,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "兼备高绝缘电阻与完整北美/欧盟出口认证，广泛用于逆变器、工业仪表、医疗与新能源高要求铭牌及青稞纸/麦拉粘贴。",
       },
     ],
-    pitfallsHeading: "3M 467MP 选型避坑与对照",
+    pitfallsHeading: "3M 467MP 选型注意事项与对照",
     pitfalls: [
       {
         tag: "表面粗糙度",
@@ -418,13 +418,13 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "耐 UV 10/10、耐湿 10/10、耐化学 9/10，户外设备金属标牌历经多年日晒雨淋仍保持稳固粘接。",
       },
     ],
-    pitfallsHeading: "3M 468MP 选型避坑与对照",
+    pitfallsHeading: "3M 468MP 选型注意事项与对照",
     pitfalls: [
       {
         tag: "库存与溢胶",
         question: "5 mil 纯胶模切件仓储与发运需要注意什么？",
         answer:
-          "5 mil 无基材胶膜软且厚，刀压过重或成品堆叠重压、高温存放极易从边缘挤出残胶粘连。模切须控刀压并采用防粘隔纸平放包装，且严格按 18 个月新保质期先进先出。",
+          "5 mil 无基材胶膜软且厚，刀压过重或成品堆叠重压、高温存放极易从边缘挤出残胶粘连。模切须控刀压并采用防粘隔纸平放包装，且严格按 18 个月保质期先进先出。",
         keyPoint: "控刀压 + 隔纸包装 + 18 个月先进先出",
       },
       {
@@ -502,13 +502,13 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "兼具优异耐湿（9/10）与 100 小时浸水稳定性，覆盖消费电子、新能源电池包与出口设备标签固定需求。",
       },
     ],
-    pitfallsHeading: "3M 9471LE 选型避坑与对照",
+    pitfallsHeading: "3M 9471LE 选型注意事项与对照",
     pitfalls: [
       {
         tag: "咬花/粗糙面",
         question: "PP 塑壳表面带晒纹/咬花，用 9471LE 容易掉怎么办？",
         answer:
-          "0.058 mm 胶厚吃不住晒纹凹槽，实际接触面积大幅缩水。遇咬花 PP、磨砂喷粉外壳必须升级 5 mil 加厚纯胶 3M 9472LE 或带 PET 载体的 3M 9495LE。",
+          "0.058 mm 胶厚难以润湿填充晒纹凹槽，实际接触面积大幅缩水。遇咬花 PP、磨砂喷粉外壳必须升级 5 mil 加厚纯胶 3M 9472LE 或带 PET 载体的 3M 9495LE。",
         keyPoint: "咬花/磨砂表面 → 升级 3M 9472LE（5 mil）",
         relatedProductId: "3m-9472le",
         relatedProductLabel: "查看 3M 9472LE",
@@ -517,7 +517,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "料号混淆",
         question: "3M 9471 和 3M 9471LE 可以互相替代吗？",
         answer:
-          "不可以。9471 使用的是 300 胶系，而 9471LE 使用的是低表面能专攻的 300LSE 胶系；二者离型纸印字不同、对 PP/PE 剥离表现差距明显，下单务必写全 9471LE。",
+          "不可以。9471 使用的是 300 胶系，而 9471LE 使用的是低表面能针对的 300LSE 胶系；二者离型纸印字不同、对 PP/PE 剥离表现差距明显，下单务必写全 9471LE。",
         keyPoint: "下单与来料须认准 9471LE 与绿色 3M 300LSE 印字",
       },
     ],
@@ -534,7 +534,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
   "3m-9495le": {
     officialName: "3M™ Double Coated Tape 9495LE",
     title: "3M 9495LE PET 基材 300LSE 双面胶",
-    lead: "模切厂覆盖面最广的全能高强度双面胶：0.17 mm 厚双面非对称 300LSE + 0.5 mil PET 芯层，兼备防拉伸、7,100 V 高耐压与无卤认证，专攻 PP/PE、喷粉外壳、强磁铁贴合及泡棉复胶。",
+    lead: "模切厂覆盖面最广的全能高强度双面胶：0.17 mm 厚双面非对称 300LSE + 0.5 mil PET 芯层，兼备防拉伸、7,100 V 高耐压与无卤认证，针对 PP/PE、喷粉外壳、强磁铁贴合及泡棉复胶。",
     badges: [
       "170 μm PET + 300LSE",
       "PP 72h 13.7 N/cm",
@@ -572,7 +572,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     highlights: [
       {
         title: "非对称 2.8 / 3.4 mil 双面胶 + PET 芯层",
-        body: "复胶泡棉或粗糙件时将较厚的背面（3.4 mil）贴泡棉、正面（2.8 mil）贴光滑外壳，PET 薄膜既防泡棉拉伸回缩又阻隔海绵渗胶。",
+        body: "常规单道过机复胶时，外露面胶（2.8 mil）先贴泡棉/基材，底纸面（3.4 mil）留作贴外壳；若需将较厚的 3.4 mil 面贴泡棉或粗糙件，须经换离型纸复卷工序。PET 薄膜既防泡棉拉伸回缩又阻隔海绵渗胶。",
       },
       {
         title: "钕铁硼强磁铁胶贴主力，排废利落不溢胶",
@@ -583,7 +583,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "兼顾高绝缘耐压与 65°C/90%RH 湿热循环稳定性，覆盖动力/储能电池包青稞纸、汽车 PP 塑件及工业喷粉机箱。",
       },
     ],
-    pitfallsHeading: "3M 9495LE 选型避坑与对照",
+    pitfallsHeading: "3M 9495LE 选型注意事项与对照",
     pitfalls: [
       {
         tag: "9495LE vs 9495MP",
@@ -622,7 +622,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     lead: "0.14 mm 高尺寸稳定性 200MP 薄膜双面胶，长期耐温 121°C、击穿电压高达 7,800 V、耐 UV 与耐湿热满分，专为金属、视窗、LED 透镜与高压电气绝缘件打造。",
     badges: [
       "140 μm PET + 200MP",
-      "击穿 7,800 V（9款最高）",
+      "击穿 7,800 V（3M 薄胶最高）",
       "长期 121°C / 短期 149°C",
       "UL / 无卤",
     ],
@@ -650,7 +650,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
       {
         label: "电气绝缘",
         value: "击穿 7,800 V · 介电 1,373 V/mil",
-        sub: "9 款 3M 薄双面胶中耐压最高",
+        sub: "在 3M 薄双面胶系列中耐压最高",
       },
       {
         label: "合规与耐候",
@@ -661,18 +661,18 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     highlights: [
       {
         title: "7,800 V 击穿耐压 + 121°C 长期耐温",
-        body: "PET 载体叠加 200MP 高纯丙烯酸，实现 9 款 3M 薄胶中最高的电气击穿保护，适合开关电源、逆变器与大尺寸青稞纸/麦拉绝缘罩。",
+        body: "PET 载体叠加 200MP 高纯丙烯酸，在 3M 薄双面胶系列中具备最高的电气击穿保护，适合开关电源、逆变器与大尺寸青稞纸/麦拉绝缘罩。",
       },
       {
         title: "比无基材 468MP 更易大面积排废、少溢胶",
-        body: "0.5 mil PET 芯层锁住大尺寸视窗框胶的轮廓公差，模切排废爽利且叠放不易边缘挤胶粘连。",
+        body: "0.5 mil PET 芯层锁住大尺寸视窗框胶的轮廓尺寸，模切排废爽利且叠放不易边缘挤胶粘连。",
       },
       {
         title: "耐 UV 与耐湿热双满分，户外长期不发黄脱胶",
         body: "耐 UV 10/10、耐湿 10/10、耐化学 9/10，70°C 90° 不锈钢剥离升至 9.9 N/cm，越烤越牢。",
       },
     ],
-    pitfallsHeading: "3M 9495MP 选型避坑与对照",
+    pitfallsHeading: "3M 9495MP 选型注意事项与对照",
     pitfalls: [
       {
         tag: "短期耐温上限",
@@ -707,7 +707,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName:
       "3M™ Adhesive Transfer Tape 9472LE（注意区分非 LE 的 300 胶 9472）",
     title: "3M 9472LE 加厚无基材 300LSE 转移胶（5 mil）",
-    lead: "0.132 mm（5 mil）加厚纯 300LSE 转移胶膜，72h 对 PP 剥离高达 14.9 N/cm、对钢达 15.3 N/cm，专攻咬花 PP/PE 塑壳、粗糙喷粉件、轻油机加工金属与强磁铁高缓冲背胶。",
+    lead: "0.132 mm（5 mil）加厚纯 300LSE 转移胶膜，72h 对 PP 剥离高达 14.9 N/cm、对钢达 15.3 N/cm，针对咬花 PP/PE 塑壳、粗糙喷粉件、轻油机加工金属与强磁铁高缓冲背胶。",
     badges: [
       "5 mil 加厚 300LSE",
       "PP 72h 14.9 N/cm",
@@ -760,7 +760,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "经 144 小时湿雾老化后对 PP 180° 剥离仍高达 14.17 N/cm，带 UL 969、IEC 无卤与汽车 IMDS 编号，轻松过主机厂审核。",
       },
     ],
-    pitfallsHeading: "3M 9472LE 选型避坑与对照",
+    pitfallsHeading: "3M 9472LE 选型注意事项与对照",
     pitfalls: [
       {
         tag: "9472LE vs 9495LE",

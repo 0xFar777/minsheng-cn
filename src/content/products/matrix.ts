@@ -5,7 +5,6 @@ const MATRIX_TAG_IDS = [
   "70c-shear",
   "corona-test",
   "light-medium-load",
-  "ultra-thin-electronics",
   "high-temp-ul",
   "membrane-switch",
   "thick-high-voltage",

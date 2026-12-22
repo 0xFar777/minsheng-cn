@@ -472,6 +472,7 @@ export function articleJsonLd({
   datePublished,
   dateModified,
   locale,
+  citations,
 }: {
   headline: string;
   description: string;
@@ -480,6 +481,7 @@ export function articleJsonLd({
   datePublished: string;
   dateModified: string;
   locale: Locale;
+  citations?: readonly string[];
 }): JsonLdBlock {
   const origin = configuredOrigin();
   const canonicalPath = localizeHref(
@@ -526,6 +528,9 @@ export function articleJsonLd({
   if (imageUrl) {
     data.image = imageUrl;
   }
+  if (citations && citations.length > 0) {
+    data.citation = [...citations];
+  }
 
   return data;
 }
@@ -568,6 +573,39 @@ export function serviceJsonLd({
       name: getCompanyName(locale),
       url: `${origin}/`,
     },
+  };
+}
+
+export function aboutPageJsonLd({
+  name,
+  description,
+  path,
+  locale,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  locale: Locale;
+}): JsonLdBlock | undefined {
+  const origin = configuredOrigin();
+  if (!origin) {
+    return undefined;
+  }
+  const canonicalPath = localizeHref(
+    locale,
+    unlocalizedPath(path.split("#")[0] || "/"),
+  );
+  const canonicalUrl = `${origin}${canonicalPath}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${canonicalUrl}#webpage`,
+    name,
+    description,
+    url: canonicalUrl,
+    inLanguage: localeHtmlLang(locale),
+    mainEntity: buildOrganizationEntity(description, locale),
   };
 }
 

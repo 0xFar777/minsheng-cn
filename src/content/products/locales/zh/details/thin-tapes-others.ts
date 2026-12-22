@@ -59,7 +59,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "对 PC、PVC、ABS、PP、PE 与金属均提供高初始剥离，红膜 PV0 易撕拉，高速圆刀亦可切换纸衬版本 PV1 / PV4。",
       },
     ],
-    pitfallsHeading: "tesa 4965 选型避坑与对照",
+    pitfallsHeading: "tesa 4965 选型注意事项与对照",
     pitfalls: [
       {
         tag: "4965 vs 3M 9495LE",
@@ -143,7 +143,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "原厂持 UL 969 认证（MH18055）助力出口金属/塑胶铭牌与设备标签过审，覆盖格拉辛、PE 淋膜纸、红 MOPP 与透明 PET 离型方案。",
       },
     ],
-    pitfallsHeading: "tesa 4972 选型避坑与对照",
+    pitfallsHeading: "tesa 4972 选型注意事项与对照",
     pitfalls: [
       {
         tag: "超薄厚度边界",
@@ -159,7 +159,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "260°C 回流焊与低表面能限制",
         question: "tesa 4972 能过 260°C 无铅回流焊或重载粘接 PP/PE 外壳吗？",
         answer:
-          "不能。4972 短期耐温上限为 200°C（长期 100°C），不满足 260°C 过炉制程；对 PP/PE 的 14 天剥离为 4.8 / 3.5 N/cm（非 LSE 专攻胶）。过 260°C 回流焊请选 tesa 8853，难粘 PP/PE 外壳请选 3M 9495LE。",
+          "不能。4972 短期耐温上限为 200°C（长期 100°C），不满足 260°C 过炉制程；对 PP/PE 的 14 天剥离为 4.8 / 3.5 N/cm（非 LSE 针对胶）。过 260°C 回流焊请选 tesa 8853，难粘 PP/PE 外壳请选 3M 9495LE。",
         keyPoint: "260°C 回流焊 → tesa 8853 · 难粘 PP/PE → 3M 9495LE",
         relatedProductId: "tesa-8853",
         relatedProductLabel: "查看 tesa 8853",
@@ -208,7 +208,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     highlightsHeading: "为什么 FPC 柔性线路板过回流焊首选 tesa 8853",
     highlights: [
       {
-        title: "经受 260°C 无铅回流焊，离型纸不碳化易剥离",
+        title: "经受 260°C 无铅回流焊，离型纸不炭化易剥离",
         body: "PV41 耐高温格拉辛纸在经过 SMT 回流焊高温曲线后不会发脆卡死，撕除不留残胶，保障下游整机贴合良率。",
       },
       {
@@ -220,7 +220,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "满足消费电子、摄像头模组与精密穿戴设备在轻薄空间内的高可靠定位需求。",
       },
     ],
-    pitfallsHeading: "tesa 8853 选型避坑与对照",
+    pitfallsHeading: "tesa 8853 选型注意事项与对照",
     pitfalls: [
       {
         tag: "8853 vs 8854",
@@ -272,7 +272,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "耐高温离型纸",
-        value: "白色耐高温格拉辛纸（71 μm）",
+        value: "棕色耐高温格拉辛纸（71 μm）",
         sub: "过回流焊后易剥离无残胶",
       },
       { label: "耐温性能", value: "短期/回流焊 260°C · 长期 80°C" },
@@ -303,14 +303,14 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "兼容 260°C 回流焊与 80°C 长期热环境",
-        body: "71 μm 白色耐高温格拉辛离型纸过炉后易剥离无残胶，减少 SMT 产线返工。",
+        body: "71 μm 棕色耐高温格拉辛离型纸过炉后易剥离无残胶，减少 SMT 产线返工。",
       },
     ],
-    pitfallsHeading: "tesa 8854 选型避坑与对照",
+    pitfallsHeading: "tesa 8854 选型注意事项与对照",
     pitfalls: [
       {
         tag: "PE 与 EPDM 边界",
-        question: "8854 既然官方写适泡棉，那 PE 泡棉和 EPDM 能用吗？",
+        question: "8854 官方标明适用于泡棉，那 PE 泡棉和 EPDM 能用吗？",
         answer:
           "不能一概而论。8854 实测对 PE 剥离仅 3.4/3.8 N/cm 且耐增塑剂仅 Medium，因此只推荐用于细孔 PU/EVA 泡棉；PE 泡棉请换 3M 9495LE / 9472LE，EPDM 请换 tesa 4965。",
         keyPoint: "PE 泡棉选 3M 9495LE / 9472LE；EPDM 选 tesa 4965",
@@ -353,7 +353,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
       {
         label: "纵横抗撕强度",
         value: "MD 32 / TD 31 N/20mm",
-        sub: "近各向同性，整条撕除绝不断裂",
+        sub: "近各向同性，整条撕除不易断裂",
       },
       {
         label: "湿热返工实测",
@@ -381,7 +381,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "145 μm 薄型机身兼顾高抗拉强度，并提供宽幅 1,060 mm 双离型纸款 #8800CHW 方便异形套冲。",
       },
     ],
-    pitfallsHeading: "DIC 8800CH 选型避坑与对照",
+    pitfallsHeading: "DIC 8800CH 选型注意事项与对照",
     pitfalls: [
       {
         tag: "8800CH vs tesa 4965",
@@ -403,14 +403,14 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
   },
 
   // -------------------------------------------------------------------------
-  // #18 皇冠 511
+  // #18 皇冠 DS511
   // -------------------------------------------------------------------------
   "crown-ds511": {
     officialName: "皇冠高强度棉纸双面胶带 DS511（5 系列 / Series 5）",
     title: "皇冠 DS511 薄型高粘双面棉纸胶带（5 系列）",
     lead: "120 μm 薄型通用主力棉纸胶带，长期耐温 80°C（短期 100°C）、粘着力 ≥13 N/25mm、抗反弹抗翘曲，专为薄膜开关、铭牌标牌、麦拉绝缘片与薄型泡棉大批量模切降本设计。",
     badges: [
-      "120 ± 5 μm 薄型棉纸",
+      "120 μm 薄型棉纸",
       "长期 80°C / 短期 100°C",
       "粘着力 ≥13 N/25mm",
       "薄型模切降本主力",
@@ -418,13 +418,13 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     quickSpecs: [
       {
         label: "使用层厚度",
-        value: "120 ± 5 μm（0.120 mm）",
+        value: "120 μm（0.120 mm）",
         sub: "半透明棉纸 + 高性能油性丙烯酸胶",
       },
       {
         label: "耐温性",
         value: "长期 80°C / 短期 100°C",
-        sub: "高于 80–100°C 或贴 LSE 请升级皇冠 613",
+        sub: "高于 80–100°C 或贴 LSE 请升级皇冠 DS613",
       },
       { label: "剥离强度", value: "≥ 13 N/25mm（约 ≥ 5.2 N/cm）" },
       {
@@ -440,7 +440,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         value: "薄膜开关、家电/电子铭牌、麦拉片、薄型 EVA/PU 泡棉",
       },
     ],
-    highlightsHeading: "为什么薄膜开关、铭牌与薄型模切选皇冠 511",
+    highlightsHeading: "为什么薄膜开关、铭牌与薄型模切选皇冠 DS511",
     highlights: [
       {
         title: "120 μm 薄型低增厚，兼顾贴合平整与抗反弹",
@@ -455,23 +455,23 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "常备宽幅原卷库存，支持分条贴合、整版半断排废、加宽易撕边与卷装/散片交付，大幅降低大批量辅料成本。",
       },
     ],
-    pitfallsHeading: "皇冠 511 选型避坑与对照",
+    pitfallsHeading: "皇冠 DS511 选型注意事项与对照",
     pitfalls: [
       {
         tag: "511 vs 613",
         question:
           "遇到 100–120°C 发热部位、需要厚胶填缝或粘 PP/PE 塑壳，511 行不行？",
         answer:
-          "不行。皇冠 511 为 120 μm、长期耐温 80°C 且非低表面能专款。遇到 80–120°C 较高温、粗糙泡棉需要 160 μm 胶厚，或 PP/PE 等低表面能表面，请升级皇冠 613（160 μm / 120°C / 适配 LSE）。",
-        keyPoint: "中高温 / 厚胶填缝 / PP·PE 表面 → 升级皇冠 613",
+          "不行。皇冠 DS511 为 120 μm、长期耐温 80°C 且非低表面能专款。遇到 80–120°C 较高温、粗糙泡棉需要 160 μm 胶厚，或 PP/PE 等低表面能表面，请升级皇冠 DS613（160 μm / 120°C / 适配 LSE）。",
+        keyPoint: "中高温 / 厚胶填缝 / PP·PE 表面 → 升级皇冠 DS613",
         relatedProductId: "crown-ds613",
-        relatedProductLabel: "查看皇冠 613",
+        relatedProductLabel: "查看皇冠 DS613",
       },
       {
         tag: "出口 UL 认证项目",
         question: "欧美客户要求图纸必须带 UL 969 档案号怎么选？",
         answer:
-          "皇冠 511 未单列 UL 969 档案号；若终端强制查验 UL 969 编号，请切换 DIC 8800CH（145 μm 无纺布，UL 969）、tesa 4972（48 μm PET，UL 969）或 tesa 4965。",
+          "皇冠 DS511 未单列 UL 969 档案号；若终端强制查验 UL 969 编号，请切换 DIC 8800CH（145 μm 无纺布，UL 969）、tesa 4972（48 μm PET，UL 969）或 tesa 4965。",
         keyPoint: "强制 UL 969 → 选用 DIC 8800CH、tesa 4972 或 tesa 4965",
         relatedProductId: "dic-8800ch",
         relatedProductLabel: "查看 DIC 8800CH",
@@ -485,7 +485,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
   },
 
   // -------------------------------------------------------------------------
-  // #19 皇冠 613
+  // #19 皇冠 DS613
   // -------------------------------------------------------------------------
   "crown-ds613": {
     officialName:
@@ -493,7 +493,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     title: "皇冠 DS613 耐温 120°C 低表面能棉纸双面胶（6 系列）",
     lead: "160 μm 国产高端棉纸双面胶主力，耐温升至 120°C 且适配 LSE 低表面能表面，兼顾强粘、耐热与国产替代成本优势。",
     badges: [
-      "160 ± 5 μm 棉纸",
+      "160 μm 棉纸",
       "耐温 120°C",
       "适配 LSE 低表面能",
       "国产中高端替代主力",
@@ -501,7 +501,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     quickSpecs: [
       {
         label: "使用层厚度",
-        value: "160 ± 5 μm（0.160 mm）",
+        value: "160 μm（0.160 mm）",
         sub: "半透明棉纸 + 耐温 LSE 丙烯酸胶",
       },
       {
@@ -521,7 +521,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         value: "冲型模切 / 泡棉与青稞纸复胶 / 卷装片装排废",
       },
     ],
-    highlightsHeading: "为什么中高温与低表面能国产替代首选皇冠 613",
+    highlightsHeading: "为什么中高温与低表面能国产替代首选皇冠 DS613",
     highlights: [
       {
         title: "120°C 耐温直接覆盖 105°C 青稞纸与中高温家电",
@@ -529,18 +529,18 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "适配 LSE 表面，用于 PP/PE 与 PE 泡棉降本",
-        body: "预算不便全线使用 3M 9495LE 时，皇冠 613 是工厂最成熟的国产 LSE 替代方案（大货前建议寄样实测剥离）。",
+        body: "预算不便全线使用 3M 9495LE 时，皇冠 DS613 是工厂最成熟的国产 LSE 替代方案（大货前建议寄样实测剥离）。",
       },
       {
         title: "经硅胶处理剂预处理后亦可做经济型硅胶脚垫背胶",
         body: "兼顾 120°C 耐热与抗翘曲，配合硅胶处理剂可显著降低中温防滑硅胶脚垫的综合单价。",
       },
     ],
-    pitfallsHeading: "皇冠 613 选型避坑与对照",
+    pitfallsHeading: "皇冠 DS613 选型注意事项与对照",
     pitfalls: [
       {
         tag: "EPDM 析油边界",
-        question: "皇冠 613 既然适配 LSE，能用来贴户外 EPDM 密封条吗？",
+        question: "皇冠 DS613 既然适配 LSE，能用来贴户外 EPDM 密封条吗？",
         answer:
           "不建议。613 为棉纸基材无 PET 防油阻隔膜，遇到含操作油的 EPDM 橡胶长期热老化易渗透软化。EPDM 请选带 PET 阻隔层的 tesa 4965 或 3M 9495LE。",
         keyPoint: "EPDM 泡棉 → 切换 tesa 4965 或 3M 9495LE",
@@ -551,7 +551,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     dieCutForms: [
       "泡棉/青稞纸/麦拉复胶冲型",
       "卷装/片装半断排废",
-      "加宽易撕拉手",
+      "加宽易撕拉耳",
     ],
   },
 };
