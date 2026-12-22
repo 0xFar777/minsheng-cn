@@ -120,7 +120,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       summary:
         "降低 Pack 产线机贴断底纸、步距漂移与高湿环境吸湿翘边风险——常备可选 UL 94 V-0 原材青稞纸/FR-PET 麦拉与 ≥80 gsm 抗撕裂格拉辛底纸卷装。",
       challenge:
-        "越南、泰国等新投产动力与储能电池 Pack 厂，使用普通卷料上高速自动贴垫机时，常出现底纸拉断、步距漂移卡机与切边毛刺风险；当地雨季湿度长期高于 70% RH，常规青稞纸易吸湿翘边、绝缘电阻下降，存在刺穿隔膜隐患。",
+        "华南、华东高湿地区及沿海动力与储能电池 Pack 产线，使用普通卷料上高速自动贴垫机时，常出现底纸拉断、步距漂移卡机与切边毛刺风险；梅雨季及车间环境湿度长期高于 70% RH，常规青稞纸易吸湿翘边、绝缘电阻下降，存在刺穿隔膜隐患。",
       stackSolution:
         "依托深圳供应链常备的上游可选 UL 94 V-0 青稞纸（≥0.20 mm）或无卤阻燃 FR-PET 麦拉（VTM-0 / V-0，13 kV 级），厂内多轴复合 3M 9495LE（总厚 0.17 mm 不含底纸，约 12 μm PET 防拉伸夹芯 + 非对称 300LSE 涂胶），贴合低表面能 PP 电芯支架以降低翘边风险。",
       convertingDelivery:
@@ -442,7 +442,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
     caseStudy: {
       statusBadge: "标准工程工况案例",
       marketTag: "户外充电桩与车用密封",
-      title: "热带湿热高 UV 户外机柜 EPDM 密封与 VHB 结构粘接方案",
+      title: "高温高湿强 UV 户外机柜 EPDM 密封与 VHB 结构粘接方案",
       summary:
         "针对高温高湿强 UV 导致 PP/喷粉外壳泡棉数月内脱胶翘边的失效问题——闭孔 EPDM 复合 3M 9495LE/tesa 4965 与 VHB 5952。",
       challenge:

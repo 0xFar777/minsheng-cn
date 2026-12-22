@@ -23,6 +23,7 @@ import { ProductCard } from "@/features/products/product-card";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
 import type { CategoryPageData } from "@/types/product";
+import { cn } from "@/utils/cn";
 import { telHref } from "@/utils/contact";
 
 type ProductCategoryPageProps = {
@@ -181,8 +182,13 @@ export function ProductCategoryPage({ pageData }: ProductCategoryPageProps) {
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-5 sm:gap-4 lg:grid-cols-4">
-                {products.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                {products.map((product, idx) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    loading={idx < 4 ? "eager" : "lazy"}
+                    fetchPriority={idx === 0 ? "high" : undefined}
+                  />
                 ))}
               </div>
             </section>
@@ -227,7 +233,10 @@ export function ProductCategoryPage({ pageData }: ProductCategoryPageProps) {
                           key={row.id}
                           className="align-top hover:bg-muted/50"
                         >
-                          <td className="px-3.5 py-3 font-semibold text-ink">
+                          <th
+                            scope="row"
+                            className="px-3.5 py-3 text-left font-semibold text-ink"
+                          >
                             <Link
                               href={localizeHref(locale, `/products/${row.id}`)}
                               className="inline-flex items-center gap-1 text-accent hover:underline"
@@ -235,7 +244,7 @@ export function ProductCategoryPage({ pageData }: ProductCategoryPageProps) {
                               <span>{row.name}</span>
                               <Icon icon={ArrowRight} className="h-3 w-3" />
                             </Link>
-                          </td>
+                          </th>
                           <td className="px-3.5 py-3 text-secondary">
                             {row.brandLabel}
                           </td>
@@ -311,7 +320,14 @@ export function ProductCategoryPage({ pageData }: ProductCategoryPageProps) {
                 >
                   {t("categoryPage.relatedGuidesHeading")}
                 </h2>
-                <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+                <div
+                  className={cn(
+                    "mt-4 grid gap-3 md:grid-cols-2",
+                    relatedGuides.length === 3 || relatedGuides.length === 5
+                      ? "lg:grid-cols-3"
+                      : "lg:grid-cols-4",
+                  )}
+                >
                   {relatedGuides.map((guide) => (
                     <Link
                       key={guide.slug}
@@ -350,7 +366,15 @@ export function ProductCategoryPage({ pageData }: ProductCategoryPageProps) {
                 >
                   {t("categoryPage.relatedAppsHeading")}
                 </h2>
-                <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+                <div
+                  className={cn(
+                    "mt-4 grid gap-3 md:grid-cols-2",
+                    relatedApplications.length === 3 ||
+                      relatedApplications.length === 5
+                      ? "lg:grid-cols-3"
+                      : "lg:grid-cols-4",
+                  )}
+                >
                   {relatedApplications.map((app) => {
                     const AppIcon = APPLICATION_ICONS[app.iconKey];
                     return (

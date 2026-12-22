@@ -195,7 +195,7 @@ export const CATALOG_LOCALE_ZH: ProductCatalogLocale = {
       keySpec: "0.4–1.1 mm · 4920 / 4930 / 4950 白色硬质",
     },
     "3m-vhb-gray": {
-      name: "3M VHB 4941 系列（灰服贴抗塑）",
+      name: "3M VHB 4941 系列（灰服帖抗塑）",
       shortDesc:
         "0.4 / 0.6 / 1.1 / 1.6 mm 灰色服帖丙烯酸泡棉胶带（4926 / 4936 / 4941 / 4956），核心特长抗软质 PVC 增塑剂",
       keySpec: "0.4–1.6 mm · 4926–4956 抗 PVC 增塑剂",

@@ -173,9 +173,7 @@ export function loadCompactApplicationsForGuide(
   const bundle = APPLICATIONS_BY_LOCALE[locale];
   return APPLICATION_BASES.filter((base) =>
     base.relatedGuideSlugs.includes(guideSlug),
-  )
-    .slice(0, 2)
-    .flatMap((base) => {
+  ).flatMap((base) => {
       const detail = bundle[base.slug] ?? APPLICATIONS_LOCALE_ZH[base.slug];
       if (!detail) return [];
       return [{ slug: base.slug, title: detail.title }];

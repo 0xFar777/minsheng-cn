@@ -182,7 +182,7 @@ export function createGuideInlineLinker(
         <Link
           key={`${bestCandidate.productId}-${bestStart}`}
           href={bestCandidate.href}
-          className="font-medium text-accent underline decoration-accent/35 underline-offset-2 transition-colors hover:decoration-accent"
+          className="font-medium text-accent-text underline decoration-accent/35 underline-offset-2 transition-colors hover:text-accent hover:decoration-accent"
         >
           {text.slice(bestStart, end)}
         </Link>,

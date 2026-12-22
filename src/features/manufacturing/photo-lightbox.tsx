@@ -67,8 +67,8 @@ export function PhotoLightbox({
           <img
             src={webpMediaUrl(slide.src)}
             alt={slide.alt}
-            width={1600}
-            height={1600}
+            width={800}
+            height={800}
             className="max-h-[calc(100svh-6.5rem)] w-auto max-w-full rounded-md object-contain shadow-float"
           />
           <button

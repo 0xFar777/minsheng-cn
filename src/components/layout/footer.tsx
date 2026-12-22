@@ -89,7 +89,7 @@ function FooterLinkSection({
           <li key={item.href}>
             <Link
               href={item.href}
-              className="inline-block py-0.5 leading-5 transition-colors duration-ui hover:text-ink"
+              className="inline-flex min-h-7 items-center py-1 leading-5 transition-colors duration-ui hover:text-ink"
             >
               {item.label}
             </Link>
@@ -112,9 +112,7 @@ export function Footer() {
     },
   );
 
-  const isProductDetail =
-    router.pathname === "/products/[slug]" ||
-    router.pathname === "/[locale]/products/[slug]";
+  const isProductDetail = router.pathname === "/products/[slug]";
 
   const toggleGroup = (key: FooterGroupKey) => {
     setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -174,7 +172,7 @@ export function Footer() {
               <li>
                 <Link
                   href={localizeHref(locale, "/products")}
-                  className="inline-flex items-center gap-1.5 hover:text-ink"
+                  className="inline-flex min-h-8 items-center gap-1.5 py-1 hover:text-ink"
                 >
                   <Icon
                     icon={LayoutGrid}
@@ -188,7 +186,7 @@ export function Footer() {
               <li>
                 <Link
                   href={localizeHref(locale, "/guides")}
-                  className="inline-flex items-center gap-1.5 hover:text-ink"
+                  className="inline-flex min-h-8 items-center gap-1.5 py-1 hover:text-ink"
                 >
                   <Icon
                     icon={BookOpen}
@@ -200,7 +198,7 @@ export function Footer() {
               <li>
                 <Link
                   href={localizeHref(locale, "/capabilities")}
-                  className="inline-flex items-center gap-1.5 hover:text-ink"
+                  className="inline-flex min-h-8 items-center gap-1.5 py-1 hover:text-ink"
                 >
                   <Icon
                     icon={Factory}
@@ -212,7 +210,7 @@ export function Footer() {
               <li>
                 <Link
                   href={localizeHref(locale, "/applications")}
-                  className="inline-flex items-center gap-1.5 hover:text-ink"
+                  className="inline-flex min-h-8 items-center gap-1.5 py-1 hover:text-ink"
                 >
                   <Icon
                     icon={Cpu}
@@ -224,7 +222,7 @@ export function Footer() {
               <li>
                 <Link
                   href={localizeHref(locale, "/about")}
-                  className="inline-flex items-center gap-1.5 hover:text-ink"
+                  className="inline-flex min-h-8 items-center gap-1.5 py-1 hover:text-ink"
                 >
                   <Icon
                     icon={Building2}
@@ -236,7 +234,7 @@ export function Footer() {
               <li>
                 <Link
                   href={localizeHref(locale, "/contact")}
-                  className="inline-flex items-center gap-1.5 hover:text-ink"
+                  className="inline-flex min-h-8 items-center gap-1.5 py-1 hover:text-ink"
                 >
                   <Icon
                     icon={Phone}
@@ -283,7 +281,7 @@ export function Footer() {
             </p>
             <Link
               href={localizeHref(locale, "/privacy")}
-              className="inline-flex items-center gap-1.5 hover:text-ink"
+              className="inline-flex min-h-8 items-center gap-1.5 py-1 hover:text-ink"
             >
               <Icon icon={Shield} className="h-3.5 w-3.5" />
               {t("footer.privacy")}

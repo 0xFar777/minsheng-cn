@@ -14,11 +14,11 @@ type TradeTermsContent = {
 };
 
 export const sampleFreightNote: Record<Locale, string> = {
-  zh: "常规材质支持免费打样试贴，确认粘接效果与装配适配后再安排批量生产；样品免费，常规包邮寄出，批量下单工厂直供。",
+  zh: "常规材质支持试贴打样，样品免费、常规包邮寄出；确认粘接效果与装配适配后再安排批量生产，工厂直供。",
 };
 
 export const sampleFreightShortByLocale: Record<Locale, string> = {
-  zh: "3–5 天免费打样 · 样品免费，常规包邮寄出",
+  zh: "3–5 天打样 · 样品免费，常规包邮寄出",
 };
 
 export const drawingReviewNoteByLocale: Record<Locale, string> = {

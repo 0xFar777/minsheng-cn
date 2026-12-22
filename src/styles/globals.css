@@ -37,11 +37,16 @@ body {
     linear-gradient(to bottom, rgba(15, 20, 25, 0.035) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: linear-gradient(to bottom, black 0%, transparent 82%);
-  animation: grid-drift 36s linear infinite;
 }
 
-.hero-glow {
-  animation: glow-drift 16s ease-in-out infinite;
+@media (min-width: 1024px) {
+  .page-grid {
+    animation: grid-drift 36s linear infinite;
+  }
+
+  .hero-glow {
+    animation: glow-drift 16s ease-in-out infinite;
+  }
 }
 
 .pulse-dot {

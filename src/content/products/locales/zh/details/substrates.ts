@@ -76,7 +76,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "EVA 剖片后须静置回弹 12–24 h 再复合双面胶；厚度 >5 mm 用普通刀模直冲易产生束腰凹边，须改用 30°–35° 薄刃长斜角刀 + 硬弹垫，8–10 mm 厚件可配 CNC 振动刀。",
       },
     ],
-    pitfallsHeading: "EVA 泡棉选型注意事项指南",
+    pitfallsHeading: "EVA 泡棉选型与模切注意事项",
     pitfalls: [
       {
         tag: "温度边界",
@@ -191,7 +191,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "高张力复胶会使 IXPE 纵向拉长，冲切后回缩 1–3% 导致圆孔变椭圆。工厂须微张力放卷、优先复配 PET 载体双面胶并静置 24 h 精冲；0.15–0.5 mm 超薄防水框配 50–75 μm PET 离型膜圆刀半断。",
       },
     ],
-    pitfallsHeading: "PE 泡棉选型注意事项指南",
+    pitfallsHeading: "PE 泡棉选型与模切注意事项",
     pitfalls: [
       {
         tag: "自粘成品 vs 基材复胶",
@@ -290,7 +290,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "防尘过滤网棉来图询价时，建议同步注明 PPI 孔数、目标透气量（cfm）、聚醚/聚酯类型及是否需要 UL 94 HF-1 阻燃或背胶定位边。",
       },
     ],
-    pitfallsHeading: "PU 泡棉选型注意事项指南",
+    pitfallsHeading: "PU 泡棉选型与模切注意事项",
     pitfalls: [
       {
         tag: "湿热粉化",
@@ -385,7 +385,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "复胶前须确认双面去皮或彻底除喷霜；大厚件（>8 mm）推荐 CNC 振动刀或水刀切割以消除刀模直压产生的斜边。",
       },
     ],
-    pitfallsHeading: "EPDM 泡棉选型注意事项指南",
+    pitfallsHeading: "EPDM 泡棉选型与模切注意事项",
     pitfalls: [
       {
         tag: "油类环境禁忌",
@@ -479,7 +479,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "硅胶极易吸静电粘尘，外观面先覆防静电保护膜再冲型；≥2.0 mm 实心硅胶宜采用高硬度蚀刻刀模或雕刻刀模减少切口斜边，且须确认原片已完成二次硫化。",
       },
     ],
-    pitfallsHeading: "硅胶垫背胶与选型注意事项指南",
+    pitfallsHeading: "硅胶垫背胶与选型注意事项",
     pitfalls: [
       {
         tag: "底涂误用",
@@ -574,7 +574,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "钢纸硬度高、磨损普通刀模快，大批量须用高硬度圆刀模或五金冲模；有 90° 折弯压痕线时须垂直于纤维纵向（横跨 MD 纹路）并配合 40–60% RH 调湿防外弯开裂。",
       },
     ],
-    pitfallsHeading: "青稞纸选型注意事项指南",
+    pitfallsHeading: "青稞纸选型与模切注意事项",
     pitfalls: [
       {
         tag: "湿热绝缘 vs 麦拉片",
@@ -673,7 +673,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "乳白 TiO₂ 与阻燃厚麦拉较磨刀，批量 >5 万片须用高硬度雕刻/蚀刻刀模或五金连续冲模，配离子风棒防吸尘叠粘。",
       },
     ],
-    pitfallsHeading: "麦拉片选型与背胶注意事项指南",
+    pitfallsHeading: "麦拉片选型与背胶注意事项",
     pitfalls: [
       {
         tag: "折弯后翘边",

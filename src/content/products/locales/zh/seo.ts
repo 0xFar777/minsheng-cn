@@ -15,7 +15,7 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "3m-55236": {
     seoTitle: "3M 55236 120μm 棉纸双面胶模切 - 闽盛科技",
     seoDescription:
-      "3M 55236 0.12 mm 较薄棉纸高剥离双面胶模切冲型（短期 150°C），兼顾超薄空间与泡棉/PP 塑料粘接，深圳源头厂3–5 天打样。",
+      "3M 55236 0.12 mm 较薄棉纸高剥离双面胶模切冲型（短期 150°C），兼顾超薄空间与泡棉/PP 塑料粘接，深圳源头厂 3–5 天打样。",
   },
   "tesa-8853": {
     seoTitle: "tesa 8853 260°C 回流焊双面胶模切 - 闽盛科技",
@@ -25,12 +25,12 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "tesa-8854": {
     seoTitle: "tesa 8854 100μm 高温双面胶模切 - 闽盛科技",
     seoDescription:
-      "德莎 tesa 8854 0.10 mm 耐 260°C 回流焊无纺布双面胶模切加工，兼顾 FPC 固定与电子泡棉/毛毡复胶冲型。支持来图3–5 天打样。",
+      "德莎 tesa 8854 0.10 mm 耐 260°C 回流焊无纺布双面胶模切加工，兼顾 FPC 固定与电子泡棉/毛毡复胶冲型。支持来图 3–5 天打样。",
   },
   "dic-8800ch": {
     seoTitle: "DIC 8800CH 可返工双面胶模切定制 - 闽盛科技",
     seoDescription:
-      "日本 DIC 8800CH 0.145 mm 无纺布双面胶（UL 969）精密模切，60°C 湿热老化后仍可整条剥离返工无残胶，支持来图定制与3–5 天打样。",
+      "日本 DIC 8800CH 0.145 mm 无纺布双面胶（UL 969）精密模切，60°C 湿热老化后仍可整条剥离返工无残胶，支持来图定制与 3–5 天打样。",
   },
   "crown-ds511": {
     seoTitle: "皇冠 DS511 薄型棉纸双面胶模切定制 - 闽盛科技",
@@ -40,7 +40,7 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "crown-ds613": {
     seoTitle: "皇冠 DS613 耐温 120°C 棉纸胶模切 - 闽盛科技",
     seoDescription:
-      "皇冠 DS613 0.16 mm 120°C 耐高温棉纸双面胶模切定制，适配低表面能塑壳与高要求冲型工艺，深圳模切厂直供支持3–5 天打样。",
+      "皇冠 DS613 0.16 mm 120°C 耐高温棉纸双面胶模切定制，适配低表面能塑壳与高要求冲型工艺，深圳模切厂直供支持 3–5 天打样。",
   },
 
   // 2. 无基材转移胶 (4)
@@ -52,7 +52,7 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "3m-468mp": {
     seoTitle: "3M 468MP 5mil 200MP 转移胶模切 - 闽盛科技",
     seoDescription:
-      "3M 468MP 0.13 mm (5 mil) 加厚 200MP 转移胶来图模切（204°C/149°C），针对拉丝咬花金属、哑光面与高击穿耐压。支持3–5 天打样。",
+      "3M 468MP 0.13 mm (5 mil) 加厚 200MP 转移胶来图模切（204°C/149°C），针对拉丝咬花金属、哑光面与高击穿耐压。支持 3–5 天打样。",
   },
   "3m-9471le": {
     seoTitle: "3M 9471LE 300LSE 转移胶模切 - 闽盛科技",
@@ -142,7 +142,7 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "pet-amber-high-temp-tape": {
     seoTitle: "PET 茶色耐高温胶带模切冲型 - 闽盛科技",
     seoDescription:
-      "0.05–0.08 mm 琥珀茶色 PET 硅胶高温胶带（短期 200–220°C）模切圆片与异形遮蔽贴，适烤漆与电芯绝缘固定。支持3–5 天打样。",
+      "0.05–0.08 mm 琥珀茶色 PET 硅胶高温胶带（短期 200–220°C）模切圆片与异形遮蔽贴，适烤漆与电芯绝缘固定。支持 3–5 天打样。",
   },
   "pet-green-high-temp-tape": {
     seoTitle: "PET 绿色高温遮蔽胶贴模切定制 - 闽盛科技",

@@ -5,9 +5,6 @@ settings:
   excludeLinksFromLockfile: false
 
 dependencies:
-  '@t3-oss/env-nextjs':
-    specifier: ^0.6.1
-    version: 0.6.1(typescript@5.9.3)(zod@3.25.76)
   clsx:
     specifier: ^2.1.1
     version: 2.1.1
@@ -32,9 +29,6 @@ dependencies:
   tailwind-merge:
     specifier: ^2.5.4
     version: 2.6.1
-  zod:
-    specifier: ^3.22.2
-    version: 3.25.76
 
 devDependencies:
   '@types/node':
@@ -312,27 +306,6 @@ packages:
     dependencies:
       '@swc/counter': 0.1.3
       tslib: 2.9.1
-    dev: false
-
-  /@t3-oss/env-core@0.6.1(typescript@5.9.3)(zod@3.25.76):
-    resolution: {integrity: sha512-KQD7qEDJtkWIWWmTVjNvk0wnHpkvAQ6CRbUxbWMFNG/fiosBQDQvtRpBNu6USxBscJCoC4z6y7P9MN52/mLOzw==}
-    peerDependencies:
-      typescript: '>=4.7.2'
-      zod: ^3.0.0
-    dependencies:
-      typescript: 5.9.3
-      zod: 3.25.76
-    dev: false
-
-  /@t3-oss/env-nextjs@0.6.1(typescript@5.9.3)(zod@3.25.76):
-    resolution: {integrity: sha512-z1dIC++Vxj9kmzX5nSPfcrCSkszy3dTEPC4Ssx7Ap5AqR3c2Qa7S0xf8axn6coy7D/vCXDAAnHYnCMDhtcY3SQ==}
-    peerDependencies:
-      typescript: '>=4.7.2'
-      zod: ^3.0.0
-    dependencies:
-      '@t3-oss/env-core': 0.6.1(typescript@5.9.3)(zod@3.25.76)
-      typescript: 5.9.3
-      zod: 3.25.76
     dev: false
 
   /@types/json5@0.0.29:
@@ -3466,7 +3439,3 @@ packages:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
     engines: {node: '>=10'}
     dev: true
-
-  /zod@3.25.76:
-    resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
-    dev: false

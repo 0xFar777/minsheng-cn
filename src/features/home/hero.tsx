@@ -148,7 +148,7 @@ export function Hero({
                       </p>
                       <Link
                         href={localizeHref(locale, "/applications")}
-                        className="inline-flex min-h-7 items-center gap-1 text-[11px] font-medium text-accent transition-colors duration-ui hover:text-accent-hover"
+                        className="inline-flex min-h-7 items-center gap-1 text-[11px] font-medium text-accent-text transition-colors duration-ui hover:text-accent-hover"
                       >
                         <span>{t("nav.applications")}</span>
                         <Icon icon={ArrowRight} className="h-3 w-3" />
@@ -256,7 +256,6 @@ export function Hero({
                     height={484}
                     loading="eager"
                     fetchPriority="high"
-                    decoding="async"
                     className="absolute inset-0 h-full w-full object-cover object-[8%_center] transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
                   />
                   <span className="pointer-events-none absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-[#0f1419]/85 px-2 py-0.5 text-[10px] font-medium text-white lg:bg-[#0f1419]/75 lg:backdrop-blur-sm sm:left-2.5 sm:top-2.5 sm:px-2.5 sm:py-1 sm:text-[11px]">
@@ -310,7 +309,7 @@ export function Hero({
                 </span>
                 <Link
                   href={localizeHref(locale, "/products")}
-                  className="inline-flex min-h-8 shrink-0 items-center gap-1 py-1 font-medium text-accent transition-colors duration-ui hover:text-accent-hover"
+                  className="inline-flex min-h-8 shrink-0 items-center gap-1 py-1 font-medium text-accent-text transition-colors duration-ui hover:text-accent-hover"
                 >
                   {t("hero.gridAll", { count: TOTAL_PRODUCTS })}
                   <Icon icon={ArrowRight} className="h-3.5 w-3.5" />

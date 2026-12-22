@@ -19,22 +19,17 @@ const config: Config = {
         accent: "rgb(var(--color-accent-rgb) / <alpha-value>)",
         "accent-hover": "rgb(var(--color-accent-hover-rgb) / <alpha-value>)",
         "accent-soft": "rgb(var(--color-accent-soft-rgb) / <alpha-value>)",
+        "accent-text": "rgb(var(--color-accent-text-rgb) / <alpha-value>)",
       },
       fontFamily: {
         sans: [
-          "var(--font-inter-vi)",
           "var(--font-inter)",
           "PingFang SC",
           "Microsoft YaHei",
-          "Noto Sans Thai",
-          "Leelawadee UI",
-          "Thonburi",
-          "Tahoma",
           "sans-serif",
         ],
       },
       maxWidth: {
-        container: "var(--container)",
         matrix: "var(--matrix)",
       },
       borderRadius: {

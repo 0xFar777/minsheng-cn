@@ -121,14 +121,14 @@
       "warehouse": "原材与仓储库存"
     },
     "groupDescs": {
-      "overview": "实景厂区、洁净模切车间与定制刀模库",
+      "overview": "实景厂区、整洁规范的模切车间与定制刀模库",
       "line": "全自动模切、多轴贴合与精密收放卷设备",
       "pack": "逐批抽检点数、热缩塑封与贴标装箱发货",
       "warehouse": "3M 等品牌原装大卷母料与规格化常备库存"
     },
     "captions": {
       "overview1": "厂区大门实景",
-      "overview2": "厂房 A 洁净模切车间",
+      "overview2": "厂房 A 模切生产车间",
       "overview3": "厂房 B 多机台生产区",
       "overview4": "定制刀模存放区",
       "line1": "泡棉卷料全自动模切线",
@@ -154,7 +154,6 @@
     "phone": "手机号",
     "email": "邮箱",
     "address": "地址",
-    "map": "工厂位置",
     "openMap": "在百度地图中打开",
     "copy": "复制",
     "copied": "已复制",
@@ -444,7 +443,7 @@
     "relatedAppsHeading": "相关行业应用方案",
     "otherCategoriesHeading": "浏览其他产品品类",
     "ctaTitle": "需要该品类的异形模切定制或窄幅分条？",
-    "ctaSubtitle": "发送 CAD/PDF 图纸或告知贴合基材，工程师免费选胶并在 3–5 天内安排样品（样品免费，常规包邮）。",
+    "ctaSubtitle": "发送 CAD/PDF 图纸或告知贴合基材，工程师协助选胶并在 3–5 天内安排打样（样品免费，常规包邮）。",
     "ctaPhone": "电话联系工程",
     "ctaContact": "申请样品与报价"
   }

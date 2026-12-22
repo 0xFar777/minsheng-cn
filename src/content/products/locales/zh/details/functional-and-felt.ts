@@ -191,7 +191,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "严格采用 50–75 μm 氟素离型膜冲切圆点、条片与异形遮蔽件，绝不出现离型纸永久粘连撕不开的客诉。",
       },
     ],
-    pitfallsHeading: "PET 茶色高温胶带选型注意事项指南",
+    pitfallsHeading: "PET 茶色高温胶带选型与模切注意事项",
     pitfalls: [
       {
         tag: "模切永久粘连雷区",
@@ -267,7 +267,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "配合胶辊滚压封边，轻松抵御酸碱阳极氧化槽、ENIG 沉金槽与粗砂表面边缘渗入。",
       },
     ],
-    pitfallsHeading: "PET 绿色高温遮蔽选型注意事项指南",
+    pitfallsHeading: "PET 绿色高温遮蔽选型与模切注意事项",
     pitfalls: [
       {
         tag: "撕膜温度控制",
@@ -355,7 +355,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "经受严格航空/军工酸碱化铣与阳极氧化槽浸泡不渗液，亦可作为离型纸产线高温接驳带。",
       },
     ],
-    pitfallsHeading: "3M 8992 / 8992L 选型注意事项指南",
+    pitfallsHeading: "3M 8992 / 8992L 选型与模切注意事项",
     pitfalls: [
       {
         tag: "常规喷粉降本",
@@ -434,7 +434,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "Ø3–Ø100 mm 圆点与异形遮蔽窗口贴片覆 60–80g 格拉辛或 50 μm PET 底纸并除尘，贴标效率翻倍。",
       },
     ],
-    pitfallsHeading: "美纹纸胶贴选型注意事项指南",
+    pitfallsHeading: "美纹纸胶贴选型与模切注意事项",
     pitfalls: [
       {
         tag: "美纹纸 vs PET 绿胶",
@@ -521,7 +521,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "模切工位配备离子风棒除静电防尘，支持三层结构 1/2 号步进标、治具定位孔及防静电密封袋包装。",
       },
     ],
-    pitfallsHeading: "PET 保护膜选型注意事项指南",
+    pitfallsHeading: "PET 保护膜选型与模切注意事项",
     pitfalls: [
       {
         tag: "三层 vs 双层",
@@ -599,7 +599,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "厚熔喷棉走 CNC 振动刀防压扁孔隙，平铺纸箱出货（不真空抽扁）；背胶款标配底面防渗阻隔膜锁住油液。",
       },
     ],
-    pitfallsHeading: "吸油棉选型注意事项指南",
+    pitfallsHeading: "吸油棉选型与模切注意事项",
     pitfalls: [
       {
         tag: "油品粘度影响倍率",

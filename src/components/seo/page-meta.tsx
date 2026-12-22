@@ -35,8 +35,6 @@ type PageMetaProps = {
   keywords?: string;
   path?: string;
   image?: string;
-  imageWidth?: number;
-  imageHeight?: number;
   preloadImage?: string;
   ogType?: "website" | "article";
   jsonLd?: JsonLdBlock | Array<JsonLdBlock | undefined>;
@@ -803,8 +801,6 @@ export function PageMeta({
   keywords,
   path = "/",
   image,
-  imageWidth,
-  imageHeight,
   preloadImage,
   ogType = "website",
   jsonLd,
@@ -823,17 +819,13 @@ export function PageMeta({
     ? absoluteMediaUrl(image ?? DEFAULT_OG_IMAGE, origin)
     : undefined;
   const resolvedOgWidth =
-    imageWidth && imageHeight
-      ? imageWidth
-      : !image || image === DEFAULT_OG_IMAGE
-        ? DEFAULT_OG_IMAGE_WIDTH
-        : undefined;
+    !image || image === DEFAULT_OG_IMAGE
+      ? DEFAULT_OG_IMAGE_WIDTH
+      : undefined;
   const resolvedOgHeight =
-    imageWidth && imageHeight
-      ? imageHeight
-      : !image || image === DEFAULT_OG_IMAGE
-        ? DEFAULT_OG_IMAGE_HEIGHT
-        : undefined;
+    !image || image === DEFAULT_OG_IMAGE
+      ? DEFAULT_OG_IMAGE_HEIGHT
+      : undefined;
   const jsonBlocks = (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
     .filter((block): block is JsonLdBlock => Boolean(block))
     .map((block) => JSON.stringify(block).replace(/</g, "\\u003c"));
@@ -846,7 +838,7 @@ export function PageMeta({
           rel="preload"
           as="image"
           href={preloadImage}
-          {...({ fetchpriority: "high" } as Record<string, string>)}
+          fetchPriority="high"
         />
       ) : null}
       <title>{title}</title>

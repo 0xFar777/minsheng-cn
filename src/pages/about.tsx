@@ -1,11 +1,11 @@
-import type { InferGetStaticPropsType } from "next";
 import { AboutPage } from "@/features/about/about-page";
-import { aboutDefaultStaticProps } from "@/i18n/static";
+import type { AboutPageContent } from "@/types/site-pages";
 
-export const getStaticProps = aboutDefaultStaticProps;
-
-export default function About({
-  content,
-}: InferGetStaticPropsType<typeof getStaticProps>) {
+export default function About({ content }: { content: AboutPageContent }) {
   return <AboutPage content={content} />;
+}
+
+export async function getStaticProps() {
+  const { aboutDefaultStaticProps } = await import("@/i18n/static");
+  return aboutDefaultStaticProps();
 }

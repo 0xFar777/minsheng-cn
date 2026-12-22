@@ -34,7 +34,7 @@ export function DeliveryMatrixCard({
               key={metric.label}
               className="flex items-start gap-3 px-3.5 py-3 sm:px-5 sm:py-4"
             >
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-accent-soft text-accent">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-accent-soft text-accent-text">
                 <Icon icon={MetricIcon} className="h-4 w-4" />
               </span>
               <div className="min-w-0">
@@ -76,7 +76,7 @@ export function DeliveryMatrixCard({
               <span
                 className={cn(
                   "shrink-0 font-mono text-[10px] font-semibold tabular-nums",
-                  isActive ? "text-white/85" : "text-accent",
+                  isActive ? "text-white/85" : "text-accent-text",
                 )}
               >
                 {row.code}
@@ -120,14 +120,14 @@ export function DeliveryMatrixCard({
                   className="block md:table-cell md:px-5 md:py-4 md:align-top"
                 >
                   <div className="flex items-start gap-2.5">
-                    <span className="mt-0.5 hidden font-mono text-[11px] font-semibold text-accent tabular-nums md:inline">
+                    <span className="mt-0.5 hidden font-mono text-[11px] font-semibold text-accent-text tabular-nums md:inline">
                       {row.code}
                     </span>
                     <div className="min-w-0">
                       <p className="text-base font-semibold text-ink md:text-sm">
                         {row.format}
                       </p>
-                      <span className="mt-1.5 inline-flex items-center whitespace-nowrap rounded-sm border border-accent/20 bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent">
+                      <span className="mt-1.5 inline-flex items-center whitespace-nowrap rounded-sm border border-accent/20 bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent-text">
                         {row.modeTag}
                       </span>
                     </div>

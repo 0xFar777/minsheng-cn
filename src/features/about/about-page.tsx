@@ -177,7 +177,7 @@ export function AboutPage({ content }: { content: AboutPageContent }) {
                       width={866}
                       height={484}
                       loading="eager"
-                      {...({ fetchpriority: "high" } as Record<string, string>)}
+                      fetchPriority="high"
                       className="aspect-[3/2] h-full w-full object-cover"
                     />
                   </div>

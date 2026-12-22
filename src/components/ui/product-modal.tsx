@@ -93,7 +93,7 @@ export function ProductModal({
                 alts?.[index] || t("productsSection.photo", { n: index + 1 })
               }
               width={800}
-              height={600}
+              height={800}
               loading="eager"
               decoding="async"
               className="aspect-square w-full object-cover"

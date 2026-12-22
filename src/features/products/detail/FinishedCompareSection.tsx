@@ -206,11 +206,14 @@ export function FinishedCompareSection({
             {...siblingSwipeHandlers}
             className="mt-2.5 grid grid-cols-1 gap-3 sm:mt-3 md:grid-cols-2 lg:grid-cols-4"
           >
-            {visibleSiblings.map((sibling) => (
+            {visibleSiblings.map((sibling, idx) => (
               <Link
                 key={sibling.id}
                 href={localizeHref(locale, `/products/${sibling.id}`)}
-                className="group flex flex-col overflow-hidden rounded-md border border-border bg-elevated transition-all duration-ui hover:-translate-y-0.5 hover:border-accent/50 hover:bg-bg hover:shadow-card outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                className={cn(
+                  "group flex-col overflow-hidden rounded-md border border-border bg-elevated transition-all duration-ui hover:-translate-y-0.5 hover:border-accent/50 hover:bg-bg hover:shadow-card outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
+                  !isMobile && idx > 0 ? "hidden md:flex" : "flex",
+                )}
               >
                 <DetailCardThumb
                   product={sibling}

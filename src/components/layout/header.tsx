@@ -112,7 +112,7 @@ export function Header() {
               key={item.href}
               href={localizeHref(locale, item.href)}
               className={cn(
-                "inline-flex items-center gap-1.5 border-b-2 border-transparent py-1 font-medium text-secondary transition-colors duration-ui hover:text-ink",
+                "inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 border-transparent py-1 font-medium text-secondary transition-colors duration-ui hover:text-ink",
                 isNavActive(path, item.href) && "border-accent text-ink",
               )}
             >
@@ -167,7 +167,7 @@ export function Header() {
                   <button
                     ref={closeButtonRef}
                     type="button"
-                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-border text-ink"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-border text-ink transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     aria-label={t("nav.closeMenu")}
                     onClick={closeMenu}
                   >

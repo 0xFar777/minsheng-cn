@@ -201,8 +201,12 @@ export function ProductsPage({ catalog }: ProductsPageProps) {
                   </div>
 
                   <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-5 sm:gap-4 lg:grid-cols-4">
-                    {items.map((product) => (
-                      <ProductCard key={product.id} product={product} />
+                    {items.map((product, idx) => (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        loading={idx < 4 ? "eager" : "lazy"}
+                      />
                     ))}
                   </div>
                 </section>

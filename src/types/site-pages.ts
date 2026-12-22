@@ -26,7 +26,6 @@ export type CapabilitiesPageContent = {
   processesLabel: string;
   processesHeading: string;
   processesLead: string;
-  videoPendingLabel: string;
   processes: readonly CapabilityProcessItem[];
   deliveryLabel: string;
   deliveryHeading: string;

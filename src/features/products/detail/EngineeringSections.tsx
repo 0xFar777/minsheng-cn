@@ -174,7 +174,7 @@ export function EngineeringSections({
                   href={ref.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-7 items-center gap-1 font-medium text-accent hover:underline"
+                  className="inline-flex min-h-7 items-center gap-1 font-medium text-accent-text hover:underline"
                 >
                   <span>{ref.label}</span>
                   <Icon icon={ArrowUpRight} className="h-3 w-3 shrink-0" />
@@ -276,7 +276,10 @@ export function EngineeringSections({
               return (
                 <article
                   key={tip.question}
-                  className="flex flex-col rounded-md border border-border bg-elevated p-4 sm:p-5"
+                  className={cn(
+                    "flex-col rounded-md border border-border bg-elevated p-4 sm:p-5",
+                    !isMobile && idx > 0 ? "hidden md:flex" : "flex",
+                  )}
                 >
                   <div className="flex items-center gap-2">
                     <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm bg-accent-soft text-accent">

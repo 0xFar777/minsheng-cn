@@ -131,13 +131,12 @@ export function SubstrateTapesSection({
         {brands.length > 1 ? (
           <div
             className="flex w-full flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0"
-            role="tablist"
+            role="group"
             aria-label={t("productDetail.brandFilterAria")}
           >
             <button
               type="button"
-              role="tab"
-              aria-selected={selectedBrand === "ALL"}
+              aria-pressed={selectedBrand === "ALL"}
               onClick={() => handleSelectBrand("ALL")}
               className={cn(
                 "shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
@@ -154,8 +153,7 @@ export function SubstrateTapesSection({
                 <button
                   key={brand}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => handleSelectBrand(brand)}
                   className={cn(
                     "shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors",

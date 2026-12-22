@@ -60,7 +60,7 @@ export default function NotFoundPage() {
       <section className="border-b border-border bg-muted py-14 sm:py-20">
         <Container wide>
           <div className="rounded-lg border border-border bg-bg p-6 text-center sm:p-10">
-            <span className="inline-flex items-center rounded-sm bg-accent-soft px-3 py-1 font-mono text-xs font-semibold text-accent">
+            <span className="inline-flex items-center rounded-sm bg-accent-soft px-3 py-1 font-mono text-xs font-semibold text-accent-text">
               404
             </span>
             <h1 className="display-balance mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-4xl">

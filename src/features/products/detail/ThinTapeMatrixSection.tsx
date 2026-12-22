@@ -51,6 +51,7 @@ export function ThinTapeMatrixSection({
   const { compatible, incompatible } = matrix;
   const [compatPage, setCompatPage] = useState(1);
   const [incompatPage, setIncompatPage] = useState(1);
+  const [pendingScrollId, setPendingScrollId] = useState<string | null>(null);
   const isMobile = useIsMobile(() => {
     setCompatPage(1);
     setIncompatPage(1);
@@ -63,23 +64,26 @@ export function ThinTapeMatrixSection({
 
   useEffect(() => {
     if (!isMobile) return;
-    const selectByHash = (hash: string) => {
-      if (!hash.startsWith("#sub-")) return;
-      const targetId = hash.slice("#sub-".length);
+    const jumpToSubstrateId = (targetId: string) => {
       const idx = compatible.findIndex(
         ({ substrate }) => substrate.id === targetId,
       );
       if (idx >= 0) {
         setCompatPage(idx + 1);
+        setPendingScrollId(`sub-${targetId}`);
       }
     };
-    const syncFromHash = () => selectByHash(window.location.hash);
+    const syncFromHash = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith("#sub-")) return;
+      jumpToSubstrateId(hash.slice("#sub-".length));
+    };
     const onSubClick = (event: MouseEvent) => {
-      const target = event.target as Element | null;
+      const target = event.target as HTMLElement | null;
       const anchor = target?.closest('a[href^="#sub-"]');
       const href = anchor?.getAttribute("href");
-      if (href) {
-        selectByHash(href);
+      if (href && href.startsWith("#sub-")) {
+        jumpToSubstrateId(href.slice("#sub-".length));
       }
     };
     syncFromHash();
@@ -96,6 +100,24 @@ export function ThinTapeMatrixSection({
     incompatPage,
     Math.max(1, incompatible.length),
   );
+
+  useEffect(() => {
+    if (!pendingScrollId) return;
+    const raf = window.requestAnimationFrame(() => {
+      const el = document.getElementById(pendingScrollId);
+      if (el) {
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        el.scrollIntoView({
+          behavior: reduced ? "auto" : "smooth",
+          block: "start",
+        });
+      }
+      setPendingScrollId(null);
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [pendingScrollId, safeCompatPage]);
   const compatSwipeHandlers = useSwipe({
     enabled: isMobile && compatible.length > 1,
     onSwipeLeft: () => setCompatPage((p) => Math.min(compatible.length, p + 1)),
@@ -177,11 +199,14 @@ export function ThinTapeMatrixSection({
           {...compatSwipeHandlers}
           className="mt-2.5 grid grid-cols-1 gap-3 sm:mt-4 sm:gap-3.5 md:grid-cols-2 lg:grid-cols-3"
         >
-          {visibleCompatible.map(({ substrate, cell }) => (
+          {visibleCompatible.map(({ substrate, cell }, idx) => (
             <article
               key={substrate.id}
               id={`sub-${substrate.id}`}
-              className="flex flex-col overflow-hidden rounded-md border border-border bg-bg transition-colors hover:border-border-hover"
+              className={cn(
+                "scroll-mt-[112px] flex-col overflow-hidden rounded-md border border-border bg-bg transition-colors hover:border-border-hover lg:scroll-mt-20",
+                !isMobile && idx > 0 ? "hidden md:flex" : "flex",
+              )}
             >
               <DetailCardThumb
                 product={substrate}
@@ -269,10 +294,13 @@ export function ThinTapeMatrixSection({
             {...incompatSwipeHandlers}
             className="mt-2.5 grid grid-cols-1 gap-3 sm:mt-4 sm:gap-3.5 md:grid-cols-2 lg:grid-cols-3"
           >
-            {visibleIncompatible.map(({ substrate, cell }) => (
+            {visibleIncompatible.map(({ substrate, cell }, idx) => (
               <article
                 key={substrate.id}
-                className="flex flex-col overflow-hidden rounded-md border border-border bg-bg"
+                className={cn(
+                  "flex-col overflow-hidden rounded-md border border-border bg-bg",
+                  !isMobile && idx > 0 ? "hidden md:flex" : "flex",
+                )}
               >
                 <DetailCardThumb
                   product={substrate}
@@ -303,7 +331,7 @@ export function ThinTapeMatrixSection({
                           <Link
                             key={alt.id}
                             href={localizeHref(locale, `/products/${alt.id}`)}
-                            className="inline-flex items-center gap-0.5 rounded border border-accent/25 bg-accent-soft/75 px-2 py-0.5 text-[11px] font-semibold text-accent hover:bg-accent hover:text-white"
+                            className="inline-flex min-h-7 items-center gap-0.5 rounded border border-accent/25 bg-accent-soft/75 px-2 py-1 text-[11px] font-semibold text-accent-text hover:bg-accent hover:text-white"
                           >
                             {alt.name}
                             <Icon icon={ArrowUpRight} className="h-3 w-3" />
@@ -314,7 +342,7 @@ export function ThinTapeMatrixSection({
                   ) : null}
                   <Link
                     href={localizeHref(locale, `/products/${substrate.id}`)}
-                    className="mt-2.5 inline-flex items-center justify-between text-xs font-medium text-secondary hover:text-accent sm:mt-3"
+                    className="mt-2.5 inline-flex min-h-8 items-center justify-between py-1 text-xs font-medium text-secondary hover:text-accent sm:mt-3"
                   >
                     <span>
                       {t("productDetail.viewAllTapesForSubstrate", {

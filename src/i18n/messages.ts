@@ -1,4 +1,4 @@
-import zh from "../../public/locales/zh/common.json";
+import zh from "@/i18n/locales/zh/common.json";
 import type { Locale } from "@/i18n/config";
 
 export type Messages = typeof zh;
@@ -15,14 +15,10 @@ export type ContactModalFields = Pick<
 
 export type HomeMessages = Pick<
   Messages,
-  | "site"
-  | "nav"
-  | "footer"
-  | "hero"
-  | "productsSection"
-  | "workshop"
-  | "contact"
->;
+  "site" | "nav" | "footer" | "hero" | "workshop" | "contact"
+> & {
+  productsSection: Omit<Messages["productsSection"], "photo" | "pages">;
+};
 
 export type NotFoundMessages = BaseShellMessages &
   Pick<Messages, "notFound"> & {
@@ -39,18 +35,15 @@ export type ProductsIndexMessages = Omit<BaseShellMessages, "productsSection"> &
     productDetail: Pick<Messages["productDetail"], "productCenter">;
   };
 
-export type CategoryPageMessages = Omit<BaseShellMessages, "productsSection"> &
-  Pick<Messages, "categoryPage"> & {
-    productsSection: Pick<
-      Messages["productsSection"],
-      "close" | "cardPhotoAlt"
-    >;
-    productsPage: Pick<Messages["productsPage"], "heading">;
-    productDetail: Pick<Messages["productDetail"], "breadcrumbAria">;
-    guides: Pick<Messages["guides"], "readGuide">;
-    applications: Pick<Messages["applications"], "exploreIndustry">;
-    contact: ContactModalFields;
-  };
+export type CategoryPageMessages = Omit<BaseShellMessages, "productsSection"> & {
+  categoryPage: Omit<Messages["categoryPage"], "viewCategory">;
+  productsSection: Pick<Messages["productsSection"], "close" | "cardPhotoAlt">;
+  productsPage: Pick<Messages["productsPage"], "heading">;
+  productDetail: Pick<Messages["productDetail"], "breadcrumbAria">;
+  guides: Pick<Messages["guides"], "readGuide">;
+  applications: Pick<Messages["applications"], "exploreIndustry">;
+  contact: ContactModalFields;
+};
 
 export type ProductDetailMessages = Omit<
   BaseShellMessages,

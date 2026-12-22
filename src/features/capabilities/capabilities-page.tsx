@@ -5,7 +5,6 @@ import {
   Cpu,
   Factory,
   MessageCircle,
-  Video,
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -225,39 +224,23 @@ export function CapabilitiesPage({
                   <article
                     key={proc.id}
                     id={proc.id}
-                    className="flex w-[72vw] max-w-[268px] shrink-0 snap-center flex-col overflow-hidden rounded-md border border-border bg-elevated sm:w-auto sm:max-w-none"
+                    className="flex w-[72vw] max-w-[268px] shrink-0 snap-center scroll-mt-20 flex-col overflow-hidden rounded-md border border-border bg-elevated sm:w-auto sm:max-w-none"
                   >
-                    {proc.video ? (
-                      <div className="relative aspect-[9/16] w-full overflow-hidden border-b border-border bg-[#0f1419]">
-                        <video
-                          src={mediaUrl(proc.video)}
-                          poster={
-                            proc.poster ? webpMediaUrl(proc.poster) : undefined
-                          }
-                          controls
-                          playsInline
-                          preload="metadata"
-                          width={450}
-                          height={800}
-                          aria-label={proc.title}
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                    ) : (
-                      <div className="fine-dots flex aspect-[9/16] w-full flex-col items-center justify-center border-b border-border bg-muted/75 p-5 text-center">
-                        <span className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-elevated text-accent shadow-sm">
-                          <Icon icon={Video} className="h-5 w-5" />
-                        </span>
-                        <span className="mt-3 text-xs font-medium text-secondary sm:text-sm">
-                          {content.videoPendingLabel}
-                        </span>
-                        <span className="mt-1 font-mono text-[11px] tracking-[0.06em] text-secondary/75">
-                          {String(idx + 1).padStart(2, "0")} /{" "}
-                          {String(content.processes.length).padStart(2, "0")} ·
-                          9:16
-                        </span>
-                      </div>
-                    )}
+                    <div className="relative aspect-[9/16] w-full overflow-hidden border-b border-border bg-[#0f1419]">
+                      <video
+                        src={proc.video ? mediaUrl(proc.video) : undefined}
+                        poster={
+                          proc.poster ? webpMediaUrl(proc.poster) : undefined
+                        }
+                        controls
+                        playsInline
+                        preload="none"
+                        width={450}
+                        height={800}
+                        aria-label={proc.title}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
                     <div className="flex flex-1 flex-col px-3.5 py-3 sm:px-4 sm:py-3.5">
                       <div className="flex items-center justify-between gap-2">
                         <h3 className="text-sm font-semibold leading-snug text-ink">

@@ -38,7 +38,7 @@ function CoverHalf({
         height={compact ? 360 : 720}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority && isLeft ? "high" : undefined}
-        decoding="async"
+        decoding={priority && isLeft ? undefined : "async"}
         className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
       />
       <span
@@ -132,7 +132,7 @@ export function GuideCoverVisual({
           height={540}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : undefined}
-          decoding="async"
+          decoding={priority ? undefined : "async"}
           className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
         />
       )}

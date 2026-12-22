@@ -1,7 +1,10 @@
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { promisify } from "node:util";
 import i18NConfig from "../next-i18next.config.mjs";
+
+const execFileAsync = promisify(execFile);
 
 const ROOT = process.cwd();
 const ROOT_POSIX = ROOT.replace(/\\/g, "/");
@@ -162,19 +165,64 @@ function readSrcGuideInfo() {
 
 function readSrcApplicationInfo() {
   const file = path.join(ROOT, "src/content/applications/catalog.ts");
-  if (!fs.existsSync(file)) return { slugs: new Set(), maxUpdatedAt: "" };
+  if (!fs.existsSync(file)) {
+    return { slugs: new Set(), maxUpdatedAt: "", updatedAtBySlug: new Map() };
+  }
   const src = fs.readFileSync(file, "utf8");
   const slugs = new Set();
+  const updatedAtBySlug = new Map();
+  let maxUpdatedAt = "";
   for (const match of src.matchAll(/\bslug:\s*"([^"]+)"/g)) {
     slugs.add(match[1]);
   }
-  let maxUpdatedAt = "";
-  for (const match of src.matchAll(/\bupdatedAt:\s*"(\d{4}-\d{2}-\d{2})"/g)) {
-    if (match[1] > maxUpdatedAt) {
-      maxUpdatedAt = match[1];
+  for (const match of src.matchAll(
+    /\bslug:\s*"([^"]+)"[\s\S]*?\bupdatedAt:\s*"(\d{4}-\d{2}-\d{2})"/g,
+  )) {
+    const [, slug, date] = match;
+    updatedAtBySlug.set(slug, date);
+    if (date > maxUpdatedAt) {
+      maxUpdatedAt = date;
     }
   }
-  return { slugs, maxUpdatedAt };
+  return { slugs, maxUpdatedAt, updatedAtBySlug };
+}
+
+function readPrivacyUpdatedDate() {
+  const file = path.join(ROOT, "src/i18n/locales/zh/common.json");
+  if (!fs.existsSync(file)) return undefined;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
+    const text = String(parsed?.privacy?.updated || "");
+    const isoMatch = text.match(/(\d{4}-\d{2}-\d{2})/);
+    if (isoMatch) return isoMatch[1];
+    const cnMatch = text.match(
+      /(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/,
+    );
+    if (cnMatch) {
+      return `${cnMatch[1]}-${cnMatch[2].padStart(2, "0")}-${cnMatch[3].padStart(2, "0")}`;
+    }
+  } catch {
+    return undefined;
+  }
+  return undefined;
+}
+
+function isShallowGitRepo() {
+  try {
+    const out = execFileSync(
+      "git",
+      [
+        "-c",
+        `safe.directory=${ROOT_POSIX}`,
+        "rev-parse",
+        "--is-shallow-repository",
+      ],
+      { cwd: ROOT, encoding: "utf8" },
+    ).trim();
+    return out === "true";
+  } catch {
+    return false;
+  }
 }
 
 function checkCatalogSync(
@@ -397,7 +445,12 @@ function parseJsonLdBlocks(html) {
   )) {
     try {
       const parsed = JSON.parse(match[1]);
-      if (parsed && typeof parsed === "object") {
+      if (!parsed || typeof parsed !== "object") continue;
+      if (Array.isArray(parsed["@graph"])) {
+        for (const item of parsed["@graph"]) {
+          if (item && typeof item === "object") blocks.push(item);
+        }
+      } else {
         blocks.push(parsed);
       }
     } catch {
@@ -412,22 +465,213 @@ function hasType(block, expectedType) {
   return Array.isArray(t) ? t.includes(expectedType) : t === expectedType;
 }
 
+function latestProductPhotoDate(fileDates, slug) {
+  const prefix = `public/media/products/${slug}/`;
+  let latest = "";
+  for (const [filePath, date] of fileDates) {
+    if (date <= latest) continue;
+    if (!filePath.startsWith(prefix)) continue;
+    if (!/\.(jpe?g|png)$/i.test(filePath)) continue;
+    latest = date;
+  }
+  return latest || undefined;
+}
+
+function maxDate(dates) {
+  let latest = "";
+  for (const date of dates) {
+    if (date && date > latest) {
+      latest = date;
+    }
+  }
+  return latest || undefined;
+}
+
+async function blameLineDates(relPosix, useIgnoreRevs = false) {
+  const runBlame = async (extraArgs) => {
+    const { stdout } = await execFileAsync(
+      "git",
+      [
+        "-c",
+        `safe.directory=${ROOT_POSIX}`,
+        "blame",
+        ...extraArgs,
+        "--line-porcelain",
+        relPosix,
+      ],
+      { cwd: ROOT, encoding: "utf8", maxBuffer: 20 * 1024 * 1024 },
+    );
+    const dates = [];
+    let ts = 0;
+    for (const line of stdout.split(/\r?\n/)) {
+      if (line.startsWith("committer-time ")) {
+        ts = Number(line.slice(15));
+      } else if (line.startsWith("\t")) {
+        dates.push(
+          ts > 0 ? new Date(ts * 1000).toISOString().slice(0, 10) : "",
+        );
+      }
+    }
+    return dates;
+  };
+
+  if (useIgnoreRevs) {
+    try {
+      return await runBlame(["--ignore-revs-file", IGNORE_REVS_FILE]);
+    } catch {
+      // Fallback for shallow clones where ignored revisions are outside history.
+    }
+  }
+  try {
+    return await runBlame([]);
+  } catch {
+    return null;
+  }
+}
+
+async function extractBlockDates(relPosix, allowedKeys, useIgnoreRevs = false) {
+  const result = new Map();
+  const fullPath = path.join(ROOT, relPosix);
+  if (!fs.existsSync(fullPath)) return result;
+  const lineDates = await blameLineDates(relPosix, useIgnoreRevs);
+  if (!lineDates) return result;
+
+  const lines = fs.readFileSync(fullPath, "utf8").split(/\r?\n/);
+  const openings = [];
+  for (let i = 0; i < lines.length; i++) {
+    const match = lines[i].match(/^(\s{2,4})["']?([a-z0-9-]+)["']?\s*:\s*\{/);
+    if (!match) continue;
+    const [, indent, key] = match;
+    if (allowedKeys.has(key)) {
+      openings.push({ key, indent, start: i });
+    }
+  }
+
+  for (let i = 0; i < openings.length; i++) {
+    const { key, indent, start } = openings[i];
+    const closeRe = new RegExp(`^${indent}\\},?\\s*$`);
+    let end =
+      i + 1 < openings.length ? openings[i + 1].start - 1 : lines.length - 1;
+    for (let ln = start + 1; ln <= end; ln++) {
+      if (closeRe.test(lines[ln])) {
+        end = ln;
+        break;
+      }
+    }
+    let latest = "";
+    for (let ln = start; ln <= end; ln++) {
+      const date = lineDates[ln];
+      if (date && date > latest) {
+        latest = date;
+      }
+    }
+    if (latest && (!result.has(key) || latest > result.get(key))) {
+      result.set(key, latest);
+    }
+  }
+  return result;
+}
+
+async function buildContentBlameIndexes(
+  locales,
+  srcProductIds,
+  srcProductGroupIds,
+  useIgnoreRevs = false,
+) {
+  const productBlameDates = new Map();
+  const categoryBlameDates = new Map();
+
+  const mergeDate = (map, key, date) => {
+    if (!date) return;
+    if (!map.has(key) || date > map.get(key)) {
+      map.set(key, date);
+    }
+  };
+
+  const tasks = [];
+  for (const locale of locales) {
+    const detailsDir = path.join(
+      ROOT,
+      "src/content/products/locales",
+      locale,
+      "details",
+    );
+    if (fs.existsSync(detailsDir)) {
+      for (const entry of fs.readdirSync(detailsDir, { withFileTypes: true })) {
+        if (!entry.isFile() || !entry.name.endsWith(".ts") || entry.name === "index.ts") {
+          continue;
+        }
+        tasks.push({
+          locale,
+          relPosix: `src/content/products/locales/${locale}/details/${entry.name}`,
+          type: "product",
+        });
+      }
+    }
+    tasks.push(
+      {
+        locale,
+        relPosix: `src/content/products/locales/${locale}/seo.ts`,
+        type: "product",
+      },
+      {
+        locale,
+        relPosix: `src/content/products/locales/${locale}/catalog.ts`,
+        type: "product",
+      },
+      {
+        locale,
+        relPosix: `src/content/products/categories/${locale}.ts`,
+        type: "category",
+      },
+    );
+  }
+
+  for (const task of tasks) {
+    if (task.type === "product") {
+      const map = await extractBlockDates(
+        task.relPosix,
+        srcProductIds,
+        useIgnoreRevs,
+      );
+      for (const [slug, date] of map) {
+        mergeDate(productBlameDates, `${task.locale}:${slug}`, date);
+      }
+    } else {
+      const map = await extractBlockDates(
+        task.relPosix,
+        srcProductGroupIds,
+        useIgnoreRevs,
+      );
+      for (const [groupId, date] of map) {
+        mergeDate(categoryBlameDates, `${task.locale}:${groupId}`, date);
+      }
+    }
+  }
+
+  return { productBlameDates, categoryBlameDates };
+}
+
 function resolveLastMod(barePath, locale, jsonLdBlocks, ctx) {
   const {
     fileDates,
     detailFileIndex,
+    productBlameDates,
+    categoryBlameDates,
     guidesMaxUpdatedAt,
     applicationsMaxUpdatedAt,
+    applicationUpdatedAtBySlug,
+    privacyUpdatedDate,
   } = ctx;
 
   if (barePath.startsWith("/guides/") && barePath !== "/guides/") {
     const article = jsonLdBlocks.find((b) => hasType(b, "TechArticle"));
-    if (
-      article &&
-      typeof article.dateModified === "string" &&
-      /^\d{4}-\d{2}-\d{2}/.test(article.dateModified)
-    ) {
-      return article.dateModified.slice(0, 10);
+    const isoMatch =
+      article && typeof article.dateModified === "string"
+        ? article.dateModified.match(/^(\d{4}-\d{2}-\d{2})(?:$|[T\s])/)
+        : null;
+    if (isoMatch) {
+      return isoMatch[1];
     }
     return latestGitDate(fileDates, [
       `src/content/guides/locales/${locale}/`,
@@ -448,6 +692,9 @@ function resolveLastMod(barePath, locale, jsonLdBlocks, ctx) {
   }
 
   if (barePath.startsWith("/products/category/")) {
+    const groupId = barePath.slice("/products/category/".length, -1);
+    const blamed = categoryBlameDates.get(`${locale}:${groupId}`);
+    if (blamed) return blamed;
     return latestGitDate(fileDates, [
       `src/content/products/categories/${locale}.ts`,
       "src/features/products/category-page.tsx",
@@ -458,24 +705,35 @@ function resolveLastMod(barePath, locale, jsonLdBlocks, ctx) {
 
   if (barePath.startsWith("/products/") && barePath !== "/products/") {
     const slug = barePath.slice("/products/".length, -1);
+    const blamed = productBlameDates.get(`${locale}:${slug}`);
+    const photoDate = latestProductPhotoDate(fileDates, slug);
+    const combined = maxDate([blamed, photoDate]);
+    if (combined) return combined;
     return latestGitDate(fileDates, [
       detailFileIndex.get(`${locale}:${slug}`),
-      `public/media/products/${slug}/`,
       `src/content/products/locales/${locale}/seo.ts`,
       `src/content/products/locales/${locale}/catalog.ts`,
     ]);
   }
 
   if (barePath === "/products/") {
-    return latestGitDate(fileDates, [
-      "src/features/products/products-page.tsx",
-      "src/content/products/catalog.ts",
-      `src/content/products/locales/${locale}/catalog.ts`,
-      "src/content/site/seo.ts",
+    return maxDate([
+      ...productBlameDates.values(),
+      latestGitDate(fileDates, [
+        "src/features/products/products-page.tsx",
+        "src/content/products/catalog.ts",
+        `src/content/products/locales/${locale}/catalog.ts`,
+        "src/content/site/seo.ts",
+      ]),
     ]);
   }
 
   if (barePath.startsWith("/applications/") && barePath !== "/applications/") {
+    const slug = barePath.slice("/applications/".length, -1);
+    const catalogDate = applicationUpdatedAtBySlug.get(slug);
+    if (catalogDate) {
+      return catalogDate;
+    }
     return (
       latestGitDate(fileDates, [
         `src/content/applications/locales/${locale}.ts`,
@@ -488,18 +746,14 @@ function resolveLastMod(barePath, locale, jsonLdBlocks, ctx) {
   }
 
   if (barePath === "/applications/") {
-    const gitDate = latestGitDate(fileDates, [
+    if (applicationsMaxUpdatedAt) {
+      return applicationsMaxUpdatedAt;
+    }
+    return latestGitDate(fileDates, [
       "src/features/applications/applications-index-page.tsx",
       "src/content/site/seo.ts",
       `src/content/applications/locales/${locale}.ts`,
     ]);
-    if (
-      applicationsMaxUpdatedAt &&
-      (!gitDate || applicationsMaxUpdatedAt > gitDate)
-    ) {
-      return applicationsMaxUpdatedAt;
-    }
-    return gitDate;
   }
 
   if (barePath === "/capabilities/") {
@@ -533,7 +787,10 @@ function resolveLastMod(barePath, locale, jsonLdBlocks, ctx) {
   }
 
   if (barePath === "/privacy/") {
-    return latestGitDate(fileDates, ["src/features/legal/privacy-page.tsx"]);
+    return (
+      privacyUpdatedDate ||
+      latestGitDate(fileDates, ["src/features/legal/privacy-page.tsx"])
+    );
   }
 
   // Homepage
@@ -544,7 +801,7 @@ function resolveLastMod(barePath, locale, jsonLdBlocks, ctx) {
     "src/features/manufacturing/workshop-section.tsx",
     "src/content/site/seo.ts",
     "src/content/site/company.ts",
-    `public/locales/${locale}/common.json`,
+    `src/i18n/locales/${locale}/common.json`,
   ]);
 }
 
@@ -648,9 +905,14 @@ const AI_AND_SEARCH_USER_AGENTS = [
   "360Spider",
   "OAI-SearchBot",
   "GPTBot",
+  "ChatGPT-User",
   "PerplexityBot",
+  "Perplexity-User",
   "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
   "Google-Extended",
+  "Applebot-Extended",
 ];
 
 function buildRobotsTxt(origin) {
@@ -686,7 +948,7 @@ function readCompanyWechat() {
 
 function readWorkshopScaleSummary() {
   const fallback = "10 台模切/贴合/分条设备、5 条产线、日产能 80 万件";
-  const file = path.join(ROOT, "public/locales/zh/common.json");
+  const file = path.join(ROOT, "src/i18n/locales/zh/common.json");
   if (!fs.existsSync(file)) return fallback;
   try {
     const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -770,6 +1032,8 @@ function buildLlmsTxt({
   const capService = capBlocks.find((b) => hasType(b, "Service")) || {};
   const contactBlocks = parseJsonLdBlocks(readOutHtml("/contact/"));
   const contactPage = contactBlocks.find((b) => hasType(b, "ContactPage")) || {};
+  const aboutBlocks = parseJsonLdBlocks(readOutHtml("/about/"));
+  const aboutPage = aboutBlocks.find((b) => hasType(b, "AboutPage")) || {};
 
   const companyName = cleanLine(
     org.legalName || org.name || "深圳市闽盛科技有限公司",
@@ -892,7 +1156,7 @@ function buildLlmsTxt({
     ...(factoryAddress ? [`- 工厂地址：${factoryAddress}`] : []),
     `- 产线规模与交付形态：${workshopScale}${deliveryFormats.length > 0 ? `；交付形态支持 ${deliveryFormats.join("、")}` : ""}`,
     "- 图纸支持与保密：支持 DXF、DWG、STEP、STP、AI 及标注尺寸 PDF 来图定制，CAD 图纸严格保密",
-    `- 打样与大货交期：${tradeFacts.leadTime}（${tradeFacts.sampleNote}）`,
+    `- 打样与大货交期：${tradeFacts.leadTime}；${tradeFacts.sampleNote}`,
     `- 交付与开票合规：${tradeFacts.delivery}；${tradeFacts.payment}；${tradeFacts.documents}`,
     `- 联系方式：电话 \`${phone}\` · 微信 \`${wechat}\` · 邮箱 \`${email}\``,
     ...(sameAs.length > 0 ? [`- 官方国际站：${sameAs.join("、")}`] : []),
@@ -903,7 +1167,7 @@ function buildLlmsTxt({
     `- [${cleanLine(capService.name) || "加工工艺与交付"}](${origin}/capabilities/)：${cleanLine(capService.description)}`,
     `- [行业应用方案（${applications.length} 套）](${origin}/applications/)：针对锂电绝缘、消费电子缓震与 FPC、汽车户外密封、LED 导热散热与铭牌高温遮蔽的工况边界与部位选型矩阵`,
     `- [工程选型指南（${guides.length} 篇）](${origin}/guides/)：高频型号横向参数对比、低表面能/硅胶粘接攻略与模切 CAD 图纸交付规范`,
-    `- [关于我们](${origin}/about/)：深圳宝安独立精密模切工厂主体资质、厂内四步品控与上游 RoHS/REACH/TDS/SGS 报告说明`,
+    `- [${cleanLine(aboutPage.name) || "关于我们"}](${origin}/about/)：${cleanLine(aboutPage.description) || "深圳宝安独立精密模切工厂主体资质、厂内四步品控与上游 RoHS/REACH/TDS/SGS 报告说明"}`,
     `- [${cleanLine(contactPage.name) || "联系我们与打样报价"}](${origin}/contact/)：${cleanLine(contactPage.description)}`,
     "",
     "## 产品分类",
@@ -958,7 +1222,7 @@ function buildLlmsTxt({
   return lines.join("\n");
 }
 
-function main() {
+async function main() {
   loadEnvFiles();
   checkMediaWebpPairs();
 
@@ -996,8 +1260,12 @@ function main() {
   const srcProductGroupIds = readSrcProductGroupIds();
   const { slugs: srcGuideSlugs, maxUpdatedAt: guidesMaxUpdatedAt } =
     readSrcGuideInfo();
-  const { slugs: srcApplicationSlugs, maxUpdatedAt: applicationsMaxUpdatedAt } =
-    readSrcApplicationInfo();
+  const {
+    slugs: srcApplicationSlugs,
+    maxUpdatedAt: applicationsMaxUpdatedAt,
+    updatedAtBySlug: applicationUpdatedAtBySlug,
+  } = readSrcApplicationInfo();
+  const privacyUpdatedDate = readPrivacyUpdatedDate();
 
   checkCatalogSync(
     barePaths,
@@ -1023,14 +1291,31 @@ function main() {
     "utf8",
   );
 
+  if (isShallowGitRepo()) {
+    console.warn(
+      "[seo][warn] Shallow git clone detected; git-derived <lastmod> dates may collapse to the latest commit.",
+    );
+  }
   const ignoredRevs = loadIgnoredRevs();
+  const useIgnoreRevs = ignoredRevs.size > 0 && fs.existsSync(IGNORE_REVS_PATH);
   const fileDates = buildGitDateMap(ignoredRevs);
   const detailFileIndex = buildProductDetailFileIndex(locales, srcProductIds);
+  const { productBlameDates, categoryBlameDates } =
+    await buildContentBlameIndexes(
+      locales,
+      srcProductIds,
+      srcProductGroupIds,
+      useIgnoreRevs,
+    );
   const ctx = {
     fileDates,
     detailFileIndex,
+    productBlameDates,
+    categoryBlameDates,
     guidesMaxUpdatedAt,
     applicationsMaxUpdatedAt,
+    applicationUpdatedAtBySlug,
+    privacyUpdatedDate,
   };
 
   const distinctDates = new Set();
@@ -1090,4 +1375,7 @@ function main() {
   );
 }
 
-main();
+main().catch((err) => {
+  console.error("[seo] Fatal error:", err);
+  process.exit(1);
+});

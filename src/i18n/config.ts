@@ -12,10 +12,6 @@ const openGraphLocale: Record<Locale, string> = {
   zh: "zh_CN",
 };
 
-export const localeNativeName: Record<Locale, string> = {
-  zh: "简体中文",
-};
-
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }

@@ -97,7 +97,6 @@ function ProductPhotoGallery({
                     height={800}
                     loading={idx === 0 ? "eager" : "lazy"}
                     fetchPriority={idx === 0 ? "high" : undefined}
-                    decoding="async"
                     className="media-cover transition-transform duration-500 motion-safe:lg:group-hover:scale-[1.025]"
                   />
                   <span className="pointer-events-none absolute left-3 top-3 hidden rounded-full border border-border bg-bg/85 px-2 py-0.5 font-mono text-[10px] text-ink backdrop-blur lg:inline-flex">
@@ -124,7 +123,7 @@ function ProductPhotoGallery({
               type="button"
               aria-label={t("productDetail.prevPhoto")}
               onClick={() => setActiveIndex((c) => (c - 1 + total) % total)}
-              className="absolute left-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white/90 text-ink shadow-sm backdrop-blur-sm lg:hidden"
+              className="absolute left-2.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white/90 text-ink shadow-sm backdrop-blur-sm lg:hidden"
             >
               <Icon icon={ChevronLeft} className="h-4 w-4" />
             </button>
@@ -132,7 +131,7 @@ function ProductPhotoGallery({
               type="button"
               aria-label={t("productDetail.nextPhoto")}
               onClick={() => setActiveIndex((c) => (c + 1) % total)}
-              className="absolute right-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white/90 text-ink shadow-sm backdrop-blur-sm lg:hidden"
+              className="absolute right-2.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white/90 text-ink shadow-sm backdrop-blur-sm lg:hidden"
             >
               <Icon icon={ChevronRight} className="h-4 w-4" />
             </button>
@@ -152,7 +151,7 @@ function ProductPhotoGallery({
                 aria-current={isActive ? "true" : undefined}
                 onClick={() => setActiveIndex(idx)}
                 className={cn(
-                  "inline-flex h-9 flex-1 items-center justify-center rounded-md border font-mono text-xs font-medium transition-colors duration-ui outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                  "inline-flex h-11 flex-1 items-center justify-center rounded-md border font-mono text-xs font-medium transition-colors duration-ui outline-none focus-visible:ring-2 focus-visible:ring-accent",
                   isActive
                     ? "border-accent bg-accent text-white"
                     : "border-border bg-elevated text-secondary hover:border-border-hover hover:text-ink",
@@ -310,7 +309,7 @@ export function ProductHero({
                           <a
                             key={substrate.id}
                             href={`#sub-${substrate.id}`}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/25 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800 transition-colors hover:bg-emerald-100"
+                            className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-emerald-600/25 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-800 transition-colors hover:bg-emerald-100"
                           >
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
                             {substrate.name}
@@ -330,7 +329,7 @@ export function ProductHero({
                             <a
                               key={substrate.id}
                               href="#sub-incompatible"
-                              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11px] font-medium text-secondary transition-colors hover:border-border-hover hover:text-ink"
+                              className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-border bg-muted px-2.5 py-1 text-[11px] font-medium text-secondary transition-colors hover:border-border-hover hover:text-ink"
                             >
                               <span className="h-1.5 w-1.5 rounded-full bg-secondary/50" />
                               {substrate.name}
@@ -360,7 +359,7 @@ export function ProductHero({
                           key={tape.id}
                           href="#detail-adhesives"
                           className={cn(
-                            "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors",
+                            "inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors",
                             substrateTapes.isPrimerOnly
                               ? "border-amber-600/25 bg-amber-50 text-amber-900 hover:bg-amber-100"
                               : "border-emerald-600/25 bg-emerald-50 text-emerald-800 hover:bg-emerald-100",
@@ -380,7 +379,7 @@ export function ProductHero({
                       {substrateTapes.tapes.length > 8 ? (
                         <a
                           href="#detail-adhesives"
-                          className="inline-flex items-center rounded-full border border-border bg-bg px-2.5 py-0.5 text-[11px] font-medium text-accent hover:border-accent"
+                          className="inline-flex min-h-7 items-center rounded-full border border-border bg-bg px-2.5 py-1 text-[11px] font-medium text-accent-text hover:border-accent"
                         >
                           {t("productDetail.allCountLink", {
                             count: substrateTapes.tapes.length,

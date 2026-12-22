@@ -67,12 +67,15 @@ function pickContactModal(m: Messages): ContactModalFields {
 }
 
 function pickHomeMessages(m: Messages): HomeMessages {
+  const { photo: _photo, pages: _pages, ...productsSection } = m.productsSection;
+  void _photo;
+  void _pages;
   return {
     site: m.site,
     nav: m.nav,
     footer: m.footer,
     hero: m.hero,
-    productsSection: m.productsSection,
+    productsSection,
     workshop: m.workshop,
     contact: m.contact,
   };
@@ -113,13 +116,15 @@ function pickProductsIndexMessages(m: Messages): ProductsIndexMessages {
 }
 
 function pickCategoryMessages(m: Messages): CategoryPageMessages {
+  const { viewCategory: _viewCategory, ...categoryPage } = m.categoryPage;
+  void _viewCategory;
   return {
     ...pickBaseShell(m),
     productsSection: {
       close: m.productsSection.close,
       cardPhotoAlt: m.productsSection.cardPhotoAlt,
     },
-    categoryPage: m.categoryPage,
+    categoryPage,
     productsPage: { heading: m.productsPage.heading },
     productDetail: { breadcrumbAria: m.productDetail.breadcrumbAria },
     guides: { readGuide: m.guides.readGuide },

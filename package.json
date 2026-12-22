@@ -10,7 +10,6 @@
     "media:webp:check": "python scripts/generate-webp.py --check"
   },
   "dependencies": {
-    "@t3-oss/env-nextjs": "^0.6.1",
     "clsx": "^2.1.1",
     "i18next": "^23.16.4",
     "lucide-react": "^1.79.0",
@@ -18,8 +17,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-i18next": "^15.1.1",
-    "tailwind-merge": "^2.5.4",
-    "zod": "^3.22.2"
+    "tailwind-merge": "^2.5.4"
   },
   "devDependencies": {
     "@types/node": "^20.16.11",

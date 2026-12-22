@@ -259,9 +259,11 @@ export function ContactModal({ subject, onClose }: ContactModalProps) {
                 {copy.subtitle}
               </p>
               {subject ? (
-                <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent-soft/80 px-2.5 py-0.5 text-xs font-medium text-ink">
-                  <span className="text-secondary">{copy.subjectLabel}：</span>
-                  <span>{subject}</span>
+                <p className="mt-3 inline-flex max-w-full items-center gap-1.5 rounded-full border border-accent/20 bg-accent-soft/80 px-2.5 py-0.5 text-xs font-medium text-ink">
+                  <span className="shrink-0 text-secondary">
+                    {copy.subjectLabel}：
+                  </span>
+                  <span className="truncate">{subject}</span>
                 </p>
               ) : null}
             </div>
@@ -280,7 +282,7 @@ export function ContactModal({ subject, onClose }: ContactModalProps) {
         <div
           role="tablist"
           aria-label={copy.title}
-          className="grid shrink-0 grid-cols-2 gap-1 border-b border-border bg-bg px-5 sm:px-7"
+          className="grid shrink-0 grid-cols-2 gap-1 border-b border-border bg-bg px-5 py-2 sm:px-7"
         >
           {(["contact", "terms"] as const).map((id, idx, tabs) => {
             const selected = tab === id;
@@ -318,8 +320,8 @@ export function ContactModal({ subject, onClose }: ContactModalProps) {
                 }}
                 className={
                   selected
-                    ? "h-9 rounded-sm bg-accent text-sm font-medium text-white"
-                    : "h-9 rounded-sm text-sm font-medium text-secondary transition-colors duration-ui hover:bg-muted hover:text-ink"
+                    ? "h-10 rounded-sm bg-accent text-sm font-medium text-white sm:h-11"
+                    : "h-10 rounded-sm text-sm font-medium text-secondary transition-colors duration-ui hover:bg-muted hover:text-ink sm:h-11"
                 }
               >
                 {id === "contact" ? copy.contactTab : copy.termsTab}

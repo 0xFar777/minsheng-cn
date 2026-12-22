@@ -9,9 +9,15 @@ import { webpMediaUrl } from "@/utils/media-url";
 
 type ProductCardProps = {
   product: HomeFeaturedProduct;
+  loading?: "eager" | "lazy";
+  fetchPriority?: "high" | "low" | "auto";
 };
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({
+  product,
+  loading = "lazy",
+  fetchPriority,
+}: ProductCardProps) {
   const { t } = useTranslation("common");
   const locale = useLocale();
   const cover = product.images[0];
@@ -32,8 +38,9 @@ export function ProductCard({ product }: ProductCardProps) {
             })}
             width={800}
             height={800}
-            loading="lazy"
-            decoding="async"
+            loading={loading}
+            fetchPriority={fetchPriority}
+            decoding={fetchPriority === "high" ? undefined : "async"}
             className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
           />
           {product.brand !== "die-cut" ? (

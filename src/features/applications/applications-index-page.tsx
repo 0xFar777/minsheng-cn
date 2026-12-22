@@ -87,8 +87,8 @@ export function ApplicationsIndexPage({
             </p>
           </header>
 
-          {/* 4 Industry Solution Cards */}
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {/* 5 Industry Solution Cards */}
+          <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {indexData.applications.map((app, idx) => {
               const AppIcon = APPLICATION_ICONS[app.iconKey];
               return (
