@@ -1,20 +1,41 @@
 import { useEffect, useRef, type RefObject } from "react";
 
-const FOCUSABLE = 'button, a[href], [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 type UseDialogOptions = {
   open: boolean;
   dialogRef: RefObject<HTMLElement | null>;
   initialFocusRef?: RefObject<HTMLElement | null>;
+  returnFocusRef?: RefObject<HTMLElement | null>;
   onClose: () => void;
   onPrev?: () => void;
   onNext?: () => void;
 };
 
+let scrollLockCount = 0;
+let savedBodyOverflow = "";
+
+function lockBodyScroll() {
+  if (scrollLockCount === 0) {
+    savedBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+  }
+  scrollLockCount += 1;
+}
+
+function unlockBodyScroll() {
+  scrollLockCount = Math.max(0, scrollLockCount - 1);
+  if (scrollLockCount === 0) {
+    document.body.style.overflow = savedBodyOverflow;
+  }
+}
+
 export function useDialog({
   open,
   dialogRef,
   initialFocusRef,
+  returnFocusRef,
   onClose,
   onPrev,
   onNext,
@@ -22,9 +43,11 @@ export function useDialog({
   const onCloseRef = useRef(onClose);
   const onPrevRef = useRef(onPrev);
   const onNextRef = useRef(onNext);
+  const returnFocusRefRef = useRef(returnFocusRef);
   onCloseRef.current = onClose;
   onPrevRef.current = onPrev;
   onNextRef.current = onNext;
+  returnFocusRefRef.current = returnFocusRef;
 
   useEffect(() => {
     if (!open) {
@@ -32,13 +55,13 @@ export function useDialog({
     }
 
     const previous = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    lockBodyScroll();
     (initialFocusRef?.current ?? dialogRef.current)?.focus();
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
+        event.stopImmediatePropagation();
         onCloseRef.current();
         return;
       }
@@ -61,10 +84,21 @@ export function useDialog({
       }
       const nodes = Array.from(
         dialog.querySelectorAll<HTMLElement>(FOCUSABLE),
-      ).filter((node) => !node.hasAttribute("disabled"));
+      ).filter(
+        (node) =>
+          !node.hasAttribute("disabled") &&
+          node.tabIndex >= 0 &&
+          !node.closest("[hidden]") &&
+          node.offsetParent !== null,
+      );
       const first = nodes[0];
       const last = nodes[nodes.length - 1];
       if (!first || !last) {
+        return;
+      }
+      if (!dialog.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
         return;
       }
       if (event.shiftKey && document.activeElement === first) {
@@ -79,8 +113,8 @@ export function useDialog({
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previousOverflow;
-      previous?.focus();
+      unlockBodyScroll();
+      (returnFocusRefRef.current?.current ?? previous)?.focus();
     };
   }, [open, dialogRef, initialFocusRef]);
 }

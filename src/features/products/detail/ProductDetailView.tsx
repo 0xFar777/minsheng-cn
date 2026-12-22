@@ -134,7 +134,13 @@ export function ProductDetailView({ pageData }: ProductDetailViewProps) {
       activeEl.offsetLeft -
       container.clientWidth / 2 +
       activeEl.clientWidth / 2;
-    container.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
   }, [activeHref]);
 
   const phoneHref = telHref(site.contact.phones[0]);

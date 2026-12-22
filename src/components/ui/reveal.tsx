@@ -1,5 +1,14 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { cn } from "@/utils/cn";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 type RevealProps = {
   children: ReactNode;
@@ -13,7 +22,7 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>("plain");
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const node = ref.current;
     if (!node) {
       return;
@@ -26,7 +35,10 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
     const rect = node.getBoundingClientRect();
     const inView = rect.bottom > 0 && rect.top < window.innerHeight * 0.9;
     if (inView) {
-      setPhase("show");
+      return;
+    }
+
+    if (typeof IntersectionObserver === "undefined") {
       return;
     }
 
@@ -39,7 +51,7 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
         setPhase("show");
         observer.disconnect();
       },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0.01, rootMargin: "0px 0px -4% 0px" },
     );
     observer.observe(node);
     return () => observer.disconnect();

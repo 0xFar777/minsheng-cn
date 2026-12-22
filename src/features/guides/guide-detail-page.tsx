@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   ChevronLeft,
   Clock,
-  Layers,
   Phone,
   ShieldCheck,
 } from "lucide-react";
@@ -18,12 +17,13 @@ import {
   faqJsonLd,
   PageMeta,
 } from "@/components/seo/page-meta";
+import { CompactLinkList } from "@/components/ui/compact-link-list";
+import { CompactProductLinks } from "@/components/ui/compact-product-links";
 import { ContactModal } from "@/components/ui/contact-modal";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { site } from "@/content/site/company";
 import { GuideCoverVisual } from "@/features/guides/guide-cover-visual";
-import { DetailCardThumb } from "@/features/products/detail/DetailCardThumb";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
 import type { GuidePageData } from "@/types/guide";
@@ -341,11 +341,15 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
 
                 <div className="mt-4 overflow-x-auto rounded-md border border-border">
                   <table className="w-full min-w-[680px] border-collapse text-left text-xs sm:text-sm">
+                    <caption className="sr-only">
+                      {detail.comparisonTable.caption}
+                    </caption>
                     <thead>
                       <tr className="border-b border-border bg-muted">
                         {detail.comparisonTable.columns.map((col, colIdx) => (
                           <th
                             key={col}
+                            scope="col"
                             className={cn(
                               "px-3 py-2.5 font-semibold text-ink sm:px-4 sm:py-3",
                               colIdx === 0 &&
@@ -450,7 +454,7 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
                   <div
                     key={section.id}
                     id={section.id}
-                    className={cn(idx > 0 && "pt-6")}
+                    className={cn("scroll-mt-20", idx > 0 && "pt-6")}
                   >
                     <h2 className="text-lg font-semibold tracking-tight text-ink sm:text-xl">
                       {section.heading}
@@ -607,53 +611,6 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
               </section>
             ) : null}
 
-            {/* 05 / Referenced Products */}
-            {relatedProducts.length > 0 ? (
-              <section
-                aria-labelledby="guide-products-heading"
-                className="rounded-lg border border-border bg-bg p-4 sm:p-7"
-              >
-                <p className="font-mono text-xs font-medium text-accent">
-                  {t("guides.productCount", { count: relatedProducts.length })}
-                </p>
-                <h2
-                  id="guide-products-heading"
-                  className="mt-1.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl"
-                >
-                  {t("guides.relatedProductsHeading")}
-                </h2>
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:mt-5 sm:gap-4 md:grid-cols-2 lg:grid-cols-4">
-                  {relatedProducts.map((product) => (
-                    <Link
-                      key={product.id}
-                      href={localizeHref(locale, `/products/${product.id}`)}
-                      className="group flex flex-col overflow-hidden rounded-md border border-border bg-elevated transition-all duration-ui hover:-translate-y-0.5 hover:border-accent/50 hover:bg-bg hover:shadow-card outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                    >
-                      <DetailCardThumb product={product} />
-                      <div className="flex flex-1 flex-col p-3.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-semibold text-ink group-hover:text-accent">
-                            {product.name}
-                          </span>
-                          <Icon
-                            icon={ArrowUpRight}
-                            className="h-3.5 w-3.5 shrink-0 text-secondary group-hover:text-accent"
-                          />
-                        </div>
-                        <div className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-accent">
-                          <Icon icon={Layers} className="h-3 w-3 shrink-0" />
-                          <span>{product.keySpec}</span>
-                        </div>
-                        <p className="mt-2 line-clamp-2 text-xs leading-5 text-secondary">
-                          {product.shortDesc}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </section>
-            ) : null}
-
             {/* Sample CTA */}
             <section
               aria-labelledby="guide-cta-heading"
@@ -695,44 +652,58 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
               </div>
             </section>
 
-            {/* More Guides */}
-            {otherGuides.length > 0 ? (
-              <section
-                aria-labelledby="more-guides-heading"
-                className="rounded-lg border border-border bg-bg p-4 sm:p-7"
-              >
-                <h2
-                  id="more-guides-heading"
-                  className="text-lg font-semibold tracking-tight text-ink"
-                >
-                  {t("guides.moreGuidesHeading")}
-                </h2>
-                <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                  {otherGuides.map((other) => (
-                    <Link
-                      key={other.slug}
-                      href={localizeHref(locale, `/guides/${other.slug}`)}
-                      className="group flex flex-col justify-between rounded-md border border-border bg-elevated p-4 transition-colors hover:border-accent/50 hover:bg-bg"
-                    >
-                      <div>
-                        <span className="text-[11px] font-semibold text-accent">
-                          {other.topicLabel}
-                        </span>
-                        <h3 className="mt-1 text-sm font-semibold text-ink group-hover:text-accent sm:text-base">
-                          {other.title}
-                        </h3>
-                        <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-secondary">
-                          {other.lead}
-                        </p>
-                      </div>
-                      <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-accent">
-                        {t("guides.readGuide")}
-                        <Icon icon={ArrowRight} className="h-3.5 w-3.5" />
+            {/* Compact Reference Index */}
+            {relatedProducts.length > 0 || otherGuides.length > 0 ? (
+              <div className="rounded-lg border border-border bg-bg p-4 sm:p-6">
+                {relatedProducts.length > 0 ? (
+                  <section aria-labelledby="guide-products-heading">
+                    <div className="flex items-center justify-between gap-2">
+                      <h2
+                        id="guide-products-heading"
+                        className="text-sm font-semibold tracking-tight text-ink sm:text-base"
+                      >
+                        {t("guides.relatedProductsHeading")}
+                      </h2>
+                      <span className="font-mono text-xs text-secondary">
+                        {t("guides.productCount", {
+                          count: relatedProducts.length,
+                        })}
                       </span>
-                    </Link>
-                  ))}
-                </div>
-              </section>
+                    </div>
+                    <CompactProductLinks
+                      products={relatedProducts}
+                      className="mt-3"
+                    />
+                  </section>
+                ) : null}
+
+                {otherGuides.length > 0 ? (
+                  <section
+                    aria-labelledby="more-guides-heading"
+                    className={cn(
+                      relatedProducts.length > 0 &&
+                        "mt-5 border-t border-border pt-5",
+                    )}
+                  >
+                    <h2
+                      id="more-guides-heading"
+                      className="text-sm font-semibold tracking-tight text-ink sm:text-base"
+                    >
+                      {t("guides.moreGuidesHeading")}
+                    </h2>
+                    <CompactLinkList
+                      items={otherGuides.map((other) => ({
+                        key: other.slug,
+                        href: localizeHref(locale, `/guides/${other.slug}`),
+                        eyebrow: other.topicLabel,
+                        title: other.title,
+                      }))}
+                      columns={2}
+                      className="mt-2.5"
+                    />
+                  </section>
+                ) : null}
+              </div>
             ) : null}
           </div>
         </Container>

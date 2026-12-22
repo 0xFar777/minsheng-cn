@@ -25,7 +25,10 @@ import { Icon } from "@/components/ui/icon";
 import { TradeTerms } from "@/components/ui/trade-terms";
 import { factoryMapUrl, getCompanyAddress, site } from "@/content/site/company";
 import { contactSeoByLocale } from "@/content/site/seo";
-import { sampleFreightNote } from "@/content/site/trade";
+import {
+  drawingReviewNoteByLocale,
+  sampleFreightNote,
+} from "@/content/site/trade";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
 import type { ContactPageContent } from "@/types/site-pages";
@@ -56,7 +59,10 @@ export function ContactPage({ content }: { content: ContactPageContent }) {
   }, []);
 
   const copyValue = async (field: CopyField, value: string) => {
-    await copyText(value);
+    const ok = await copyText(value);
+    if (!ok) {
+      return;
+    }
     setCopiedField(field);
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
@@ -156,7 +162,7 @@ export function ContactPage({ content }: { content: ContactPageContent }) {
             className="mt-1.5 inline-flex h-8 items-center gap-1 rounded-sm border border-accent/25 bg-bg px-2.5 text-xs font-medium text-accent transition-colors duration-ui hover:border-accent hover:text-accent-hover sm:mt-0 sm:h-auto sm:border-0 sm:bg-transparent sm:p-0 sm:text-sm"
             href={mapHref}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             {t("contact.openMap")}
             <Icon icon={ArrowUpRight} className="h-3.5 w-3.5" />
@@ -355,7 +361,12 @@ export function ContactPage({ content }: { content: ContactPageContent }) {
                     icon={ShieldCheck}
                     className="mt-0.5 h-4 w-4 shrink-0 text-accent sm:mt-1"
                   />
-                  <p>{content.confidentialityNote}</p>
+                  <div className="space-y-1.5">
+                    <p>{content.confidentialityNote}</p>
+                    <p className="text-xs leading-5 text-secondary">
+                      {drawingReviewNoteByLocale[locale]}
+                    </p>
+                  </div>
                 </div>
               </div>
 

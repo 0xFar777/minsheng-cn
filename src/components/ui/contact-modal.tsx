@@ -90,7 +90,10 @@ export function ContactModal({ subject, onClose }: ContactModalProps) {
   }, []);
 
   const copyValue = async (field: CopyField, value: string) => {
-    await copyText(value);
+    const ok = await copyText(value);
+    if (!ok) {
+      return;
+    }
     setCopiedField(field);
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
@@ -233,6 +236,7 @@ export function ContactModal({ subject, onClose }: ContactModalProps) {
     >
       <button
         type="button"
+        tabIndex={-1}
         className="absolute inset-0 bg-[#2a3140]/45 backdrop-blur-[1px]"
         aria-label={t("productsSection.close")}
         onClick={onClose}
@@ -278,7 +282,7 @@ export function ContactModal({ subject, onClose }: ContactModalProps) {
           aria-label={copy.title}
           className="grid shrink-0 grid-cols-2 gap-1 border-b border-border bg-bg px-5 sm:px-7"
         >
-          {(["contact", "terms"] as const).map((id) => {
+          {(["contact", "terms"] as const).map((id, idx, tabs) => {
             const selected = tab === id;
             return (
               <button
@@ -286,9 +290,32 @@ export function ContactModal({ subject, onClose }: ContactModalProps) {
                 type="button"
                 role="tab"
                 id={`contact-modal-tab-${id}`}
+                tabIndex={selected ? 0 : -1}
                 aria-selected={selected}
-                aria-controls={`contact-modal-panel-${id}`}
+                aria-controls={
+                  selected ? `contact-modal-panel-${id}` : undefined
+                }
                 onClick={() => setTab(id)}
+                onKeyDown={(event) => {
+                  let nextIdx: number | null = null;
+                  if (event.key === "ArrowRight") {
+                    nextIdx = (idx + 1) % tabs.length;
+                  } else if (event.key === "ArrowLeft") {
+                    nextIdx = (idx - 1 + tabs.length) % tabs.length;
+                  } else if (event.key === "Home") {
+                    nextIdx = 0;
+                  } else if (event.key === "End") {
+                    nextIdx = tabs.length - 1;
+                  }
+                  if (nextIdx === null) return;
+                  event.preventDefault();
+                  const nextTab = tabs[nextIdx];
+                  if (!nextTab) return;
+                  setTab(nextTab);
+                  document
+                    .getElementById(`contact-modal-tab-${nextTab}`)
+                    ?.focus();
+                }}
                 className={
                   selected
                     ? "h-9 rounded-sm bg-accent text-sm font-medium text-white"
@@ -321,7 +348,7 @@ export function ContactModal({ subject, onClose }: ContactModalProps) {
                   className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-accent transition-colors duration-ui hover:text-accent-hover"
                   href={factoryMapUrl()}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                 >
                   {t("contact.openMap")}
                   <Icon icon={ArrowUpRight} className="h-3.5 w-3.5" />

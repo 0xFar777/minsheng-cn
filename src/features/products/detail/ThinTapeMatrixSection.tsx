@@ -63,8 +63,7 @@ export function ThinTapeMatrixSection({
 
   useEffect(() => {
     if (!isMobile) return;
-    const syncFromHash = () => {
-      const hash = window.location.hash;
+    const selectByHash = (hash: string) => {
       if (!hash.startsWith("#sub-")) return;
       const targetId = hash.slice("#sub-".length);
       const idx = compatible.findIndex(
@@ -74,9 +73,22 @@ export function ThinTapeMatrixSection({
         setCompatPage(idx + 1);
       }
     };
+    const syncFromHash = () => selectByHash(window.location.hash);
+    const onSubClick = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      const anchor = target?.closest('a[href^="#sub-"]');
+      const href = anchor?.getAttribute("href");
+      if (href) {
+        selectByHash(href);
+      }
+    };
     syncFromHash();
     window.addEventListener("hashchange", syncFromHash);
-    return () => window.removeEventListener("hashchange", syncFromHash);
+    document.addEventListener("click", onSubClick);
+    return () => {
+      window.removeEventListener("hashchange", syncFromHash);
+      document.removeEventListener("click", onSubClick);
+    };
   }, [isMobile, compatible]);
 
   const safeCompatPage = Math.min(compatPage, Math.max(1, compatible.length));

@@ -11,7 +11,10 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/ui/icon";
 import { site } from "@/content/site/company";
-import { sampleFreightNote } from "@/content/site/trade";
+import {
+  drawingReviewNoteByLocale,
+  sampleFreightNote,
+} from "@/content/site/trade";
 import { useLocale } from "@/i18n";
 import type { LocalizedProduct, ProductDetail } from "@/types/product";
 import { cn } from "@/utils/cn";
@@ -58,7 +61,10 @@ export function DetailCtaSection({
   }, []);
 
   const handleCopyWechat = async () => {
-    await copyText(site.contact.wechat);
+    const ok = await copyText(site.contact.wechat);
+    if (!ok) {
+      return;
+    }
     setCopiedWechat(true);
     if (copyTimerRef.current) {
       clearTimeout(copyTimerRef.current);
@@ -118,6 +124,9 @@ export function DetailCtaSection({
 
           <p className="mt-3 text-xs text-secondary sm:mt-4">
             {sampleFreightNote[locale] ?? sampleFreightNote.zh}
+          </p>
+          <p className="mt-1.5 text-xs leading-5 text-secondary">
+            {drawingReviewNoteByLocale[locale]}
           </p>
         </div>
 

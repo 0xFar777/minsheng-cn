@@ -17,8 +17,9 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { getCompanyName } from "@/content/site/company";
-import { localizeHref, unlocalizedPath } from "@/i18n/config";
+import { useDialog } from "@/hooks/use-dialog";
 import { useLocale } from "@/i18n";
+import { localizeHref, unlocalizedPath } from "@/i18n/config";
 import { cn } from "@/utils/cn";
 import { isNavActive } from "@/utils/nav-active";
 
@@ -37,30 +38,45 @@ export function Header() {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const drawerRef = useRef<HTMLElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const path = unlocalizedPath(
     (router.asPath || "/").split("#")[0].split("?")[0] || "/",
   );
 
+  useDialog({
+    open: menuOpen,
+    dialogRef: drawerRef,
+    initialFocusRef: closeButtonRef,
+    returnFocusRef: menuButtonRef,
+    onClose: () => setMenuOpen(false),
+  });
+
   useEffect(() => {
-    if (!menuOpen) {
+    const closeOnRouteChange = () => setMenuOpen(false);
+    router.events.on("routeChangeStart", closeOnRouteChange);
+    return () => {
+      router.events.off("routeChangeStart", closeOnRouteChange);
+    };
+  }, [router.events]);
+
+  useEffect(() => {
+    if (!menuOpen || typeof window === "undefined") {
       return;
     }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    drawerRef.current?.focus();
-
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
         setMenuOpen(false);
-        menuButtonRef.current?.focus();
       }
     };
-    window.addEventListener("keydown", onKey);
+    if (mq.matches) {
+      setMenuOpen(false);
+      return;
+    }
+    mq.addEventListener("change", onChange);
     return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previousOverflow;
+      mq.removeEventListener("change", onChange);
     };
   }, [menuOpen]);
 
@@ -116,7 +132,7 @@ export function Header() {
             className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border"
             aria-label={menuOpen ? t("nav.closeMenu") : t("nav.openMenu")}
             aria-expanded={menuOpen}
-            aria-controls="site-menu"
+            aria-controls={menuOpen ? "site-menu" : undefined}
             onClick={() => setMenuOpen((open) => !open)}
           >
             <Icon icon={menuOpen ? X : Menu} />
@@ -125,20 +141,39 @@ export function Header() {
       </div>
       {menuOpen
         ? createPortal(
-            <div className="fixed inset-x-0 bottom-0 top-14 z-40 md:hidden">
+            <div
+              ref={drawerRef}
+              id="site-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label={t("nav.mobile")}
+              className="fixed inset-0 z-[70] md:hidden"
+            >
               <button
                 type="button"
+                tabIndex={-1}
                 className="absolute inset-0 bg-[#2a3140]/45"
                 aria-label={t("nav.closeMenu")}
                 onClick={closeMenu}
               />
               <nav
-                ref={drawerRef}
-                id="site-menu"
-                tabIndex={-1}
-                className="drawer-in absolute inset-y-0 right-0 flex w-[min(18rem,86vw)] flex-col border-l border-border bg-bg px-4 py-6 shadow-float outline-none"
+                className="drawer-in absolute inset-y-0 right-0 flex w-[min(18rem,86vw)] flex-col border-l border-border bg-bg px-4 py-4 shadow-float outline-none"
                 aria-label={t("nav.mobile")}
               >
+                <div className="mb-3 flex items-center justify-between border-b border-border pb-3">
+                  <span className="truncate text-sm font-semibold text-ink">
+                    {t("nav.mobile")}
+                  </span>
+                  <button
+                    ref={closeButtonRef}
+                    type="button"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-border text-ink"
+                    aria-label={t("nav.closeMenu")}
+                    onClick={closeMenu}
+                  >
+                    <Icon icon={X} className="h-5 w-5" />
+                  </button>
+                </div>
                 <div className="flex flex-col gap-1">
                   {nav.map((item) => (
                     <Link

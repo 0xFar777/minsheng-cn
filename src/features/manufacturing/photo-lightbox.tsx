@@ -4,7 +4,8 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/ui/icon";
 import { useDialog } from "@/hooks/use-dialog";
-import { mediaUrl } from "@/utils/media-url";
+import { useSwipe } from "@/hooks/use-swipe";
+import { webpMediaUrl } from "@/utils/media-url";
 
 export type LightboxSlide = {
   src: string;
@@ -26,6 +27,11 @@ export function PhotoLightbox({
   const closeRef = useRef<HTMLButtonElement>(null);
   const slide = slides[index];
   const last = slides.length - 1;
+  const swipeHandlers = useSwipe({
+    enabled: slides.length > 1,
+    onSwipeLeft: () => setIndex((current) => Math.min(last, current + 1)),
+    onSwipeRight: () => setIndex((current) => Math.max(0, current - 1)),
+  });
 
   useDialog({
     open: true,
@@ -50,15 +56,16 @@ export function PhotoLightbox({
     >
       <button
         type="button"
+        tabIndex={-1}
         className="absolute inset-0 bg-[#1c2230]/80"
         aria-label={t("productsSection.close")}
         onClick={onClose}
       />
       <div className="relative z-10 flex max-h-full w-full max-w-[min(100%,72rem)] flex-col items-center">
-        <div className="relative">
+        <div {...swipeHandlers} className="relative">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={mediaUrl(slide.src)}
+            src={webpMediaUrl(slide.src)}
             alt={slide.alt}
             width={1600}
             height={1600}

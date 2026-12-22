@@ -1,4 +1,11 @@
-import { ArrowRight, ChevronLeft, LayoutGrid } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  ChevronLeft,
+  Factory,
+  LayoutGrid,
+  Send,
+} from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -10,7 +17,12 @@ import {
 } from "@/components/seo/page-meta";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
+import { TOTAL_GUIDES } from "@/content/site/counts";
 import { productsSeoByLocale } from "@/content/site/seo";
+import {
+  drawingReviewNoteByLocale,
+  sampleFreightShortByLocale,
+} from "@/content/site/trade";
 import { ProductCard } from "@/features/products/product-card";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
@@ -90,10 +102,41 @@ export function ProductsPage({ catalog }: ProductsPageProps) {
             <p className="mt-2.5 max-w-3xl text-sm leading-6 text-secondary sm:text-base sm:leading-7">
               {t("productsPage.intro")}
             </p>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <Link
+                href={localizeHref(locale, "/contact")}
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-sm bg-accent px-3.5 py-1.5 text-xs font-medium text-white transition-colors duration-ui hover:bg-accent-hover sm:text-sm"
+              >
+                <Icon icon={Send} className="h-3.5 w-3.5 shrink-0" />
+                <span>{t("productsPage.quickSampleCta")}</span>
+              </Link>
+              <Link
+                href={`${localizeHref(locale, "/capabilities")}#cap-delivery-heading`}
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-border bg-bg px-3 py-1.5 text-xs font-medium text-ink transition-colors duration-ui hover:border-accent/50 hover:text-accent sm:text-sm"
+              >
+                <Icon
+                  icon={Factory}
+                  className="h-3.5 w-3.5 shrink-0 text-accent"
+                />
+                <span>{t("productsPage.quickDeliveryCta")}</span>
+              </Link>
+              <Link
+                href={localizeHref(locale, "/guides")}
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-border bg-bg px-3 py-1.5 text-xs font-medium text-ink transition-colors duration-ui hover:border-accent/50 hover:text-accent sm:text-sm"
+              >
+                <Icon
+                  icon={BookOpen}
+                  className="h-3.5 w-3.5 shrink-0 text-accent"
+                />
+                <span>
+                  {t("productsPage.quickGuidesCta", { count: TOTAL_GUIDES })}
+                </span>
+              </Link>
+            </div>
           </header>
 
           <nav
-            aria-label={t("productDetail.breadcrumbAria")}
+            aria-label={t("productsPage.categoryNavAria")}
             className="mt-5 flex flex-wrap gap-2"
           >
             {catalog.groups.map((group) => {
@@ -160,6 +203,47 @@ export function ProductsPage({ catalog }: ProductsPageProps) {
               );
             })}
           </div>
+
+          <section
+            aria-labelledby="products-rfq-cta-heading"
+            className="mt-12 rounded-lg border border-accent/25 bg-accent-soft/60 p-6 text-center sm:mt-14 sm:p-8"
+          >
+            <p className="font-mono text-xs font-semibold text-accent">
+              {t("productsPage.ctaLabel")}
+            </p>
+            <h2
+              id="products-rfq-cta-heading"
+              className="display-balance mx-auto mt-2 max-w-2xl text-xl font-semibold tracking-tight text-ink sm:text-2xl"
+            >
+              {t("productsPage.ctaHeading")}
+            </h2>
+            <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-secondary">
+              {t("productsPage.ctaSubtitle")}
+            </p>
+            <p className="mx-auto mt-2 text-xs font-medium text-accent">
+              {sampleFreightShortByLocale[locale]}
+            </p>
+            <p className="mx-auto mt-1.5 max-w-2xl text-xs leading-5 text-secondary">
+              {drawingReviewNoteByLocale[locale]}
+            </p>
+            <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row sm:items-center">
+              <Link
+                href={localizeHref(locale, "/contact")}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-sm bg-accent px-5 text-sm font-medium text-white transition-colors duration-ui hover:bg-accent-hover"
+              >
+                <Icon icon={Send} className="h-4 w-4 shrink-0" />
+                <span>{t("productsPage.ctaPrimary")}</span>
+                <Icon icon={ArrowRight} className="h-4 w-4 shrink-0" />
+              </Link>
+              <Link
+                href={localizeHref(locale, "/capabilities")}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-sm border border-border bg-bg px-5 text-sm font-medium text-ink transition-colors duration-ui hover:border-border-hover"
+              >
+                <Icon icon={Factory} className="h-4 w-4 shrink-0 text-accent" />
+                <span>{t("productsPage.ctaSecondary")}</span>
+              </Link>
+            </div>
+          </section>
         </Container>
       </section>
     </>

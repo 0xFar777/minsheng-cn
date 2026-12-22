@@ -140,9 +140,11 @@ function ProductPhotoGallery({
           })}
         </div>
 
-        <span className="pointer-events-none absolute left-2.5 top-2.5 rounded-full bg-black/65 px-2.5 py-0.5 font-mono text-[11px] font-medium text-white backdrop-blur-sm lg:hidden">
-          {activeIndex + 1} / {total}
-        </span>
+        {total > 1 ? (
+          <span className="pointer-events-none absolute left-2.5 top-2.5 rounded-full bg-black/65 px-2.5 py-0.5 font-mono text-[11px] font-medium text-white backdrop-blur-sm lg:hidden">
+            {activeIndex + 1} / {total}
+          </span>
+        ) : null}
         <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-white/90 text-ink shadow-sm backdrop-blur-sm lg:hidden">
           <Icon icon={ZoomIn} className="h-4 w-4" />
         </span>

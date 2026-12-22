@@ -84,11 +84,15 @@ export function FinishedCompareSection({
           </p>
           <div className="overflow-x-auto rounded-md border border-border">
             <table className="w-full min-w-[720px] border-collapse text-left text-xs sm:text-sm">
+              <caption className="sr-only">
+                {detail.comparisonTable.caption}
+              </caption>
               <thead>
                 <tr className="border-b border-border bg-muted">
                   {detail.comparisonTable.columns.map((col, colIdx) => (
                     <th
                       key={col}
+                      scope="col"
                       className={cn(
                         "px-2.5 py-2.5 font-semibold text-ink sm:px-3.5 sm:py-3",
                         colIdx === 0 &&

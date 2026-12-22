@@ -24,6 +24,7 @@ import { Icon } from "@/components/ui/icon";
 import { MediaGrid, MediaGridFrame } from "@/components/ui/media-grid";
 import { manufacturing } from "@/content/site/manufacturing";
 import { capabilitiesSeoByLocale } from "@/content/site/seo";
+import { drawingReviewNoteByLocale } from "@/content/site/trade";
 import {
   PhotoLightbox,
   type LightboxSlide,
@@ -100,7 +101,7 @@ export function CapabilitiesPage({
               ? videoObjectJsonLd({
                   id: proc.id,
                   name: `${content.processesHeading} · ${proc.title}`,
-                  description: content.processesLead,
+                  description: proc.description ?? content.processesLead,
                   contentUrl: proc.video,
                   thumbnailUrl: proc.poster,
                   uploadDate: proc.uploadDate ?? "2026-12-16T09:00:00+08:00",
@@ -258,6 +259,8 @@ export function CapabilitiesPage({
                           controls
                           playsInline
                           preload="metadata"
+                          width={450}
+                          height={800}
                           aria-label={proc.title}
                           className="h-full w-full object-cover"
                         />
@@ -303,7 +306,7 @@ export function CapabilitiesPage({
                 </p>
                 <h2
                   id="cap-delivery-heading"
-                  className="display-balance mt-1.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl"
+                  className="display-balance mt-1.5 scroll-mt-20 text-xl font-semibold tracking-tight text-ink sm:text-2xl"
                 >
                   {content.deliveryHeading}
                 </h2>
@@ -319,6 +322,9 @@ export function CapabilitiesPage({
 
               <div className="mt-2 overflow-x-auto rounded-md border border-border md:mt-6">
                 <table className="w-full min-w-[680px] border-collapse text-left text-xs sm:text-sm">
+                  <caption className="sr-only">
+                    {content.deliveryHeading}
+                  </caption>
                   <colgroup>
                     <col className="w-[22%]" />
                     <col className="w-[28%]" />
@@ -330,6 +336,7 @@ export function CapabilitiesPage({
                       {content.deliveryColumns.map((col, idx) => (
                         <th
                           key={col}
+                          scope="col"
                           className={cn(
                             "px-3 py-2.5 font-semibold text-ink sm:px-4 sm:py-3",
                             idx === 0 &&
@@ -448,9 +455,11 @@ export function CapabilitiesPage({
                   return (
                     <button
                       key={group.id}
+                      id={`cap-tab-${group.id}`}
                       type="button"
                       role="tab"
                       aria-selected={active}
+                      aria-controls={`cap-panel-${group.id}`}
                       onClick={() => setActiveGroup(group.id)}
                       className={cn(
                         "inline-flex items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-center text-xs font-medium transition-colors duration-ui",
@@ -462,7 +471,7 @@ export function CapabilitiesPage({
                       <span
                         className={cn(
                           "font-mono text-[10px]",
-                          active ? "text-white/80" : "text-secondary",
+                          active ? "text-white/85" : "text-secondary",
                         )}
                       >
                         {num}
@@ -484,6 +493,9 @@ export function CapabilitiesPage({
                   return (
                     <div
                       key={group.id}
+                      id={`cap-panel-${group.id}`}
+                      role="tabpanel"
+                      aria-labelledby={`cap-tab-${group.id}`}
                       className={cn(hiddenOnMobile && "hidden md:block")}
                     >
                       <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border pb-2.5">
@@ -600,6 +612,9 @@ export function CapabilitiesPage({
                   </h2>
                   <p className="mt-2 text-sm leading-6 text-secondary">
                     {content.ctaSubtitle}
+                  </p>
+                  <p className="mt-2 text-xs leading-5 text-secondary">
+                    {drawingReviewNoteByLocale[locale]}
                   </p>
                 </div>
 

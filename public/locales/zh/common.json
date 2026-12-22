@@ -67,7 +67,16 @@
   "productsPage": {
     "heading": "全部模切产品目录",
     "intro": "按大类完整列出全系列胶带与模切材料，点击任意产品卡片即可查看技术参数、适用基材与定制方案。",
-    "summary": "共 {{groups}} 大类 · {{total}} 款产品"
+    "summary": "共 {{groups}} 大类 · {{total}} 款产品",
+    "categoryNavAria": "产品大类快捷导航",
+    "quickSampleCta": "3–5 天打样 · 样品免费包邮",
+    "quickDeliveryCta": "4 种交付形态（卷装 / 片装 / 散片 / 分条）",
+    "quickGuidesCta": "{{count}} 篇选型对比指南",
+    "ctaLabel": "来图定制与快速打样",
+    "ctaHeading": "没找到现成规格，或需要多材复胶模切？",
+    "ctaSubtitle": "发来 DXF / DWG / PDF 图纸或旧样，说明贴合基材与耐温工况；深圳厂内直配 3M / tesa / DIC 原厂母卷并复胶冲型，3–5 天打样、常规大货 7 天出货。",
+    "ctaPrimary": "发图纸获取工厂报价",
+    "ctaSecondary": "查看模切与贴合工艺"
   },
   "workshop": {
     "eyebrow": "02 / 工厂",

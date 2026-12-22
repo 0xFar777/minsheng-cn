@@ -62,7 +62,10 @@ export function Contact() {
   }, []);
 
   const copyWechat = async () => {
-    await copyText(wechat);
+    const ok = await copyText(wechat);
+    if (!ok) {
+      return;
+    }
     setCopiedWechat(true);
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
@@ -122,7 +125,7 @@ export function Contact() {
           className="inline-flex items-center gap-1 text-accent hover:text-accent-hover"
           href={mapHref}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           {t("contact.openMap")}
           <Icon icon={ArrowUpRight} className="h-3.5 w-3.5" />

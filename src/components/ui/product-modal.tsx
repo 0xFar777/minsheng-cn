@@ -6,7 +6,7 @@ import { Icon } from "@/components/ui/icon";
 import { useDialog } from "@/hooks/use-dialog";
 import { useSwipe } from "@/hooks/use-swipe";
 import { cn } from "@/utils/cn";
-import { mediaUrl } from "@/utils/media-url";
+import { webpMediaUrl } from "@/utils/media-url";
 
 type ProductModalProps = {
   slides: readonly string[];
@@ -58,6 +58,7 @@ export function ProductModal({
     >
       <button
         type="button"
+        tabIndex={-1}
         className="absolute inset-0 bg-[#2a3140]/45"
         aria-label={t("productsSection.close")}
         onClick={onClose}
@@ -87,7 +88,7 @@ export function ProductModal({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={mediaUrl(cover)}
+              src={webpMediaUrl(cover)}
               alt={
                 alts?.[index] || t("productsSection.photo", { n: index + 1 })
               }

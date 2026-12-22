@@ -202,18 +202,21 @@ export function ProductCategoryPage({ pageData }: ProductCategoryPageProps) {
 
                 <div className="mt-4 overflow-x-auto rounded-md border border-border">
                   <table className="w-full min-w-[680px] border-collapse text-left text-xs sm:text-sm">
+                    <caption className="sr-only">
+                      {t("categoryPage.compareHeading")}
+                    </caption>
                     <thead>
                       <tr className="border-b border-border bg-elevated text-secondary">
-                        <th className="px-3.5 py-2.5 font-semibold">
+                        <th scope="col" className="px-3.5 py-2.5 font-semibold">
                           {t("categoryPage.compareModel")}
                         </th>
-                        <th className="px-3.5 py-2.5 font-semibold">
+                        <th scope="col" className="px-3.5 py-2.5 font-semibold">
                           {t("categoryPage.compareBrand")}
                         </th>
-                        <th className="px-3.5 py-2.5 font-semibold">
+                        <th scope="col" className="px-3.5 py-2.5 font-semibold">
                           {t("categoryPage.compareKeySpec")}
                         </th>
-                        <th className="px-3.5 py-2.5 font-semibold">
+                        <th scope="col" className="px-3.5 py-2.5 font-semibold">
                           {t("categoryPage.compareDetails")}
                         </th>
                       </tr>

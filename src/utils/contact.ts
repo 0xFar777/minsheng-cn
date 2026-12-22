@@ -9,17 +9,29 @@ export function mailtoHref(email: string, subject?: string): string {
     : `mailto:${email}`;
 }
 
-export async function copyText(value: string): Promise<void> {
+export async function copyText(value: string): Promise<boolean> {
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch {
+      // Fall through to execCommand fallback
+    }
+  }
+  if (typeof document === "undefined") {
+    return false;
+  }
+  const textarea = document.createElement("textarea");
+  textarea.value = value;
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
   try {
-    await navigator.clipboard.writeText(value);
-  } catch {
-    const textarea = document.createElement("textarea");
-    textarea.value = value;
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
-    document.body.appendChild(textarea);
     textarea.select();
-    document.execCommand("copy");
+    return Boolean(document.execCommand("copy"));
+  } catch {
+    return false;
+  } finally {
     document.body.removeChild(textarea);
   }
 }

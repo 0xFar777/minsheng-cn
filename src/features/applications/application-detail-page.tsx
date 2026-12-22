@@ -6,7 +6,6 @@ import {
   BookOpen,
   ChevronLeft,
   ClipboardCheck,
-  Layers,
   PackageCheck,
   Phone,
   ShieldAlert,
@@ -21,6 +20,8 @@ import {
   faqJsonLd,
   PageMeta,
 } from "@/components/seo/page-meta";
+import { CompactLinkList } from "@/components/ui/compact-link-list";
+import { CompactProductLinks } from "@/components/ui/compact-product-links";
 import { ContactModal } from "@/components/ui/contact-modal";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
@@ -31,7 +32,6 @@ import {
 } from "@/content/site/trade";
 import { APPLICATION_ICONS } from "@/features/applications/application-icons";
 import { GuideCoverVisual } from "@/features/guides/guide-cover-visual";
-import { DetailCardThumb } from "@/features/products/detail/DetailCardThumb";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
 import type { ApplicationPageData } from "@/types/application";
@@ -247,6 +247,7 @@ export function ApplicationDetailPage({
 
               <div className="mt-2 overflow-x-auto rounded-md border border-border md:mt-6">
                 <table className="w-full min-w-[700px] border-collapse text-left text-xs sm:text-sm">
+                  <caption className="sr-only">{detail.matrixHeading}</caption>
                   <colgroup>
                     <col className="w-[22%]" />
                     <col className="w-[28%]" />
@@ -258,6 +259,7 @@ export function ApplicationDetailPage({
                       {detail.matrixColumns.map((col, idx) => (
                         <th
                           key={col}
+                          scope="col"
                           className={cn(
                             "px-3 py-2.5 font-semibold text-ink sm:px-4 sm:py-3",
                             idx === 0 &&
@@ -470,106 +472,7 @@ export function ApplicationDetailPage({
               </section>
             ) : null}
 
-            {/* Recommended Products */}
-            {relatedProducts.length > 0 ? (
-              <section
-                aria-labelledby="app-products-heading"
-                className="rounded-lg border border-border bg-bg p-5 sm:p-7 lg:p-8"
-              >
-                <div className="mx-auto max-w-3xl text-center">
-                  <p className="font-mono text-xs font-medium text-accent">
-                    {t("applications.productCount", {
-                      count: relatedProducts.length,
-                    })}
-                  </p>
-                  <h2
-                    id="app-products-heading"
-                    className="display-balance mt-1.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl"
-                  >
-                    {t("applications.relatedProductsHeading")}
-                  </h2>
-                </div>
-
-                <div className="mt-6 grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-4">
-                  {relatedProducts.map((product) => (
-                    <Link
-                      key={product.id}
-                      href={localizeHref(locale, `/products/${product.id}`)}
-                      className="group flex flex-col overflow-hidden rounded-md border border-border bg-elevated transition-all duration-ui hover:-translate-y-0.5 hover:border-accent/50 hover:bg-bg hover:shadow-card outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                    >
-                      <DetailCardThumb product={product} />
-                      <div className="flex flex-1 flex-col p-3.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-semibold text-ink group-hover:text-accent">
-                            {product.name}
-                          </span>
-                          <Icon
-                            icon={ArrowUpRight}
-                            className="h-3.5 w-3.5 shrink-0 text-secondary group-hover:text-accent"
-                          />
-                        </div>
-                        <div className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-accent">
-                          <Icon icon={Layers} className="h-3 w-3 shrink-0" />
-                          <span>{product.keySpec}</span>
-                        </div>
-                        <p className="mt-2 line-clamp-2 text-xs leading-5 text-secondary">
-                          {product.shortDesc}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </section>
-            ) : null}
-
-            {/* Related Engineering Guides */}
-            {relatedGuides.length > 0 ? (
-              <section
-                aria-labelledby="app-guides-heading"
-                className="rounded-lg border border-border bg-bg p-5 sm:p-7 lg:p-8"
-              >
-                <div className="mx-auto max-w-3xl text-center">
-                  <p className="inline-flex items-center justify-center gap-1.5 font-mono text-xs font-medium text-accent">
-                    <Icon icon={BookOpen} className="h-3.5 w-3.5" />
-                    <span>{t("nav.guides")}</span>
-                  </p>
-                  <h2
-                    id="app-guides-heading"
-                    className="display-balance mt-1.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl"
-                  >
-                    {t("applications.relatedGuidesHeading")}
-                  </h2>
-                </div>
-
-                <div className="mt-6 grid gap-3 md:grid-cols-3">
-                  {relatedGuides.map((guide) => (
-                    <Link
-                      key={guide.slug}
-                      href={localizeHref(locale, `/guides/${guide.slug}`)}
-                      className="group flex flex-col justify-between rounded-md border border-border bg-elevated p-4 transition-colors hover:border-accent/50 hover:bg-bg sm:p-5"
-                    >
-                      <div>
-                        <span className="text-[11px] font-semibold text-accent">
-                          {guide.topicLabel}
-                        </span>
-                        <h3 className="mt-1 text-sm font-semibold leading-snug text-ink group-hover:text-accent sm:text-base">
-                          {guide.title}
-                        </h3>
-                        <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-secondary">
-                          {guide.lead}
-                        </p>
-                      </div>
-                      <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-accent">
-                        <span>{t("guides.readGuide")}</span>
-                        <Icon icon={ArrowRight} className="h-3.5 w-3.5" />
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </section>
-            ) : null}
-
-            {/* 06 / FAQ */}
+            {/* 05 / FAQ */}
             {detail.faqs.length > 0 ? (
               <section
                 aria-labelledby="app-faq-heading"
@@ -652,53 +555,103 @@ export function ApplicationDetailPage({
               </div>
             </section>
 
-            {/* Other Industry Applications */}
-            {otherApplications.length > 0 ? (
-              <section
-                aria-labelledby="other-apps-heading"
-                className="rounded-lg border border-border bg-bg p-5 sm:p-7 lg:p-8"
-              >
-                <div className="mx-auto max-w-3xl text-center">
-                  <h2
-                    id="other-apps-heading"
-                    className="display-balance text-lg font-semibold tracking-tight text-ink sm:text-xl"
-                  >
-                    {t("applications.otherApplicationsHeading")}
-                  </h2>
-                </div>
-                <div className="mt-5 grid gap-3 md:grid-cols-3">
-                  {otherApplications.map((other) => {
-                    const OtherIcon = APPLICATION_ICONS[other.iconKey];
-                    return (
-                      <Link
-                        key={other.slug}
-                        href={localizeHref(
-                          locale,
-                          `/applications/${other.slug}`,
-                        )}
-                        className="group flex flex-col justify-between rounded-md border border-border bg-elevated p-4 transition-colors hover:border-accent/50 hover:bg-bg sm:p-5"
+            {/* Compact Reference Index */}
+            {relatedProducts.length > 0 ||
+            relatedGuides.length > 0 ||
+            otherApplications.length > 0 ? (
+              <div className="rounded-lg border border-border bg-bg p-4 sm:p-6">
+                {relatedProducts.length > 0 ? (
+                  <section aria-labelledby="app-products-heading">
+                    <div className="flex items-center justify-between gap-2">
+                      <h2
+                        id="app-products-heading"
+                        className="text-sm font-semibold tracking-tight text-ink sm:text-base"
                       >
-                        <div>
-                          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-accent">
-                            <Icon icon={OtherIcon} className="h-3.5 w-3.5" />
-                            <span>{other.shortLabel}</span>
-                          </span>
-                          <h3 className="mt-1.5 text-sm font-semibold leading-snug text-ink group-hover:text-accent sm:text-base">
-                            {other.title}
-                          </h3>
-                          <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-secondary">
-                            {other.lead}
-                          </p>
-                        </div>
-                        <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-accent">
-                          <span>{t("applications.exploreIndustry")}</span>
-                          <Icon icon={ArrowRight} className="h-3.5 w-3.5" />
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </section>
+                        {t("applications.relatedProductsHeading")}
+                      </h2>
+                      <span className="font-mono text-xs text-secondary">
+                        {t("applications.productCount", {
+                          count: relatedProducts.length,
+                        })}
+                      </span>
+                    </div>
+                    <CompactProductLinks
+                      products={relatedProducts}
+                      className="mt-3"
+                    />
+                  </section>
+                ) : null}
+
+                {relatedGuides.length > 0 ? (
+                  <section
+                    aria-labelledby="app-guides-heading"
+                    className={cn(
+                      relatedProducts.length > 0 &&
+                        "mt-5 border-t border-border pt-5",
+                    )}
+                  >
+                    <h2
+                      id="app-guides-heading"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold tracking-tight text-ink sm:text-base"
+                    >
+                      <Icon icon={BookOpen} className="h-4 w-4 text-accent" />
+                      <span>{t("applications.relatedGuidesHeading")}</span>
+                    </h2>
+                    <CompactLinkList
+                      items={relatedGuides.map((guide) => ({
+                        key: guide.slug,
+                        href: localizeHref(locale, `/guides/${guide.slug}`),
+                        eyebrow: guide.topicLabel,
+                        title: guide.title,
+                      }))}
+                      columns={relatedGuides.length === 3 ? 3 : 2}
+                      className="mt-2.5"
+                    />
+                  </section>
+                ) : null}
+
+                {otherApplications.length > 0 ? (
+                  <section
+                    aria-labelledby="other-apps-heading"
+                    className={cn(
+                      (relatedProducts.length > 0 ||
+                        relatedGuides.length > 0) &&
+                        "mt-5 border-t border-border pt-5",
+                    )}
+                  >
+                    <h2
+                      id="other-apps-heading"
+                      className="text-sm font-semibold tracking-tight text-ink sm:text-base"
+                    >
+                      {t("applications.otherApplicationsHeading")}
+                    </h2>
+                    <CompactLinkList
+                      items={otherApplications.map((other) => {
+                        const OtherIcon = APPLICATION_ICONS[other.iconKey];
+                        return {
+                          key: other.slug,
+                          href: localizeHref(
+                            locale,
+                            `/applications/${other.slug}`,
+                          ),
+                          eyebrow: (
+                            <>
+                              <Icon
+                                icon={OtherIcon}
+                                className="h-3 w-3 shrink-0"
+                              />
+                              <span>{other.shortLabel}</span>
+                            </>
+                          ),
+                          title: other.title,
+                        };
+                      })}
+                      columns={2}
+                      className="mt-2.5"
+                    />
+                  </section>
+                ) : null}
+              </div>
             ) : null}
           </div>
         </Container>

@@ -81,7 +81,7 @@ export function Hero({
           <div className="contents lg:relative lg:block lg:h-0 lg:min-h-full lg:min-w-0">
             <div className="contents lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-center">
               <div className="order-1 text-center lg:order-none lg:shrink-0">
-                <div className="motion-in inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-border bg-bg/85 px-3 py-1 shadow-sm backdrop-blur sm:px-3.5 sm:py-1.5">
+                <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-border bg-bg/85 px-3 py-1 shadow-sm backdrop-blur sm:px-3.5 sm:py-1.5">
                   <span className="pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                   <span className="text-xs font-semibold tracking-wide text-ink">
                     {t("site.slogan")}
@@ -97,10 +97,7 @@ export function Hero({
                 </h1>
 
                 {highlights.length > 0 ? (
-                  <ul
-                    className="motion-in mt-3 flex flex-wrap justify-center gap-1.5 lg:hidden"
-                    style={{ animationDelay: "100ms" }}
-                  >
+                  <ul className="mt-3 flex flex-wrap justify-center gap-1.5 lg:hidden">
                     {highlights.map((item) => (
                       <li
                         key={item}
@@ -117,10 +114,7 @@ export function Hero({
                 ) : null}
               </div>
 
-              <div
-                className="detail-scroll motion-in order-5 rounded-lg border border-border bg-bg/80 p-3.5 text-[13px] leading-6 text-secondary shadow-sm backdrop-blur-sm sm:p-5 sm:text-[14.5px] sm:leading-7 lg:order-none lg:mt-5 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain"
-                style={{ animationDelay: "130ms" }}
-              >
+              <div className="detail-scroll order-5 rounded-lg border border-border bg-bg/80 p-3.5 text-[13px] leading-6 text-secondary shadow-sm backdrop-blur-sm sm:p-5 sm:text-[14.5px] sm:leading-7 lg:order-none lg:mt-5 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain">
                 <div className="space-y-2.5 sm:space-y-3">
                   <p
                     className={cn(
@@ -180,17 +174,17 @@ export function Hero({
               </div>
 
               {metrics.length > 0 ? (
-                <dl
-                  className="motion-in order-4 grid grid-cols-3 divide-x divide-border rounded-lg border border-border bg-elevated/90 py-3 text-center sm:divide-x-0 sm:gap-4 sm:rounded-none sm:border-0 sm:border-t sm:bg-transparent sm:py-0 sm:pt-5 sm:text-left lg:hidden"
-                  style={{ animationDelay: "260ms" }}
-                >
+                <dl className="order-4 grid grid-cols-3 divide-x divide-border rounded-lg border border-border bg-elevated/90 py-3 text-center sm:divide-x-0 sm:gap-4 sm:rounded-none sm:border-0 sm:border-t sm:bg-transparent sm:py-0 sm:pt-5 sm:text-left lg:hidden">
                   {metrics.map((item) => (
-                    <div key={item.label} className="min-w-0 px-1.5 sm:px-0">
-                      <dt className="text-lg font-semibold leading-none tracking-[-0.03em] text-ink sm:text-2xl">
-                        {item.value}
-                      </dt>
-                      <dd className="mt-1.5 text-[11px] leading-snug text-secondary sm:text-[13px]">
+                    <div
+                      key={item.label}
+                      className="flex min-w-0 flex-col-reverse px-1.5 sm:px-0"
+                    >
+                      <dt className="mt-1.5 text-[11px] leading-snug text-secondary sm:text-[13px]">
                         {item.label}
+                      </dt>
+                      <dd className="text-lg font-semibold leading-none tracking-[-0.03em] text-ink sm:text-2xl">
+                        {item.value}
                       </dd>
                     </div>
                   ))}
