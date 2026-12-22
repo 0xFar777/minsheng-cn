@@ -517,7 +517,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "料号混淆",
         question: "3M 9471 和 3M 9471LE 可以互相替代吗？",
         answer:
-          "不可以。9471 使用的是 300 胶系，而 9471LE 使用的是低表面能针对的 300LSE 胶系；二者离型纸印字不同、对 PP/PE 剥离表现差距明显，下单务必写全 9471LE。",
+          "不可以。9471 使用的是 300 胶系，而 9471LE 使用的是低表面能专用的 300LSE 胶系；二者离型纸印字不同、对 PP/PE 剥离表现差距明显，下单务必写全 9471LE。",
         keyPoint: "下单与来料须认准 9471LE 与绿色 3M 300LSE 印字",
       },
     ],

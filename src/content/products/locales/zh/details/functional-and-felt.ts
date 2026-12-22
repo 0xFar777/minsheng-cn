@@ -172,7 +172,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
       {
         label: "模切离型硬要求",
         value: "必须覆 50–75 μm 氟素 PET 离型膜",
-        sub: "普通硅油膜会与有机硅胶永久永久粘连",
+        sub: "普通硅油膜会与有机硅胶永久粘连",
       },
     ],
     comparisonTable: buildHighTempCompareTable("pet-amber-high-temp-tape"),

@@ -164,7 +164,7 @@ export function ProductsPage({ catalog }: ProductsPageProps) {
           </nav>
 
           <div className="mt-8 space-y-10 sm:mt-10 sm:space-y-14">
-            {catalog.groups.map((group) => {
+            {catalog.groups.map((group, groupIdx) => {
               const items = productsByGroup.get(group.id) ?? [];
               if (items.length === 0) return null;
               const categoryHref = localizeHref(
@@ -205,7 +205,10 @@ export function ProductsPage({ catalog }: ProductsPageProps) {
                       <ProductCard
                         key={product.id}
                         product={product}
-                        loading={idx < 4 ? "eager" : "lazy"}
+                        loading={groupIdx === 0 && idx < 4 ? "eager" : "lazy"}
+                        fetchPriority={
+                          groupIdx === 0 && idx === 0 ? "high" : undefined
+                        }
                       />
                     ))}
                   </div>

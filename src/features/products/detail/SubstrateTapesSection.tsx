@@ -76,6 +76,8 @@ export function SubstrateTapesSection({
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const safePage = Math.min(currentPage, totalPages);
 
+  const firstVisibleTapeId = filtered[(safePage - 1) * pageSize]?.tape.id;
+
   const visibleTapeIds = useMemo(() => {
     const start = (safePage - 1) * pageSize;
     return new Set(
@@ -220,8 +222,12 @@ export function SubstrateTapesSection({
               key={tape.id}
               href={localizeHref(locale, `/products/${tape.id}`)}
               className={cn(
-                "group flex flex-col overflow-hidden rounded-md border border-border bg-elevated transition-all duration-ui hover:-translate-y-0.5 hover:border-accent/50 hover:bg-bg hover:shadow-card outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
-                !isVisible && "hidden",
+                "group flex-col overflow-hidden rounded-md border border-border bg-elevated transition-all duration-ui hover:-translate-y-0.5 hover:border-accent/50 hover:bg-bg hover:shadow-card outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
+                !isVisible
+                  ? "hidden"
+                  : !isMobile && tape.id !== firstVisibleTapeId
+                    ? "hidden md:flex"
+                    : "flex",
               )}
             >
               <DetailCardThumb

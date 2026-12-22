@@ -159,7 +159,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "260°C 回流焊与低表面能限制",
         question: "tesa 4972 能过 260°C 无铅回流焊或重载粘接 PP/PE 外壳吗？",
         answer:
-          "不能。4972 短期耐温上限为 200°C（长期 100°C），不满足 260°C 过炉制程；对 PP/PE 的 14 天剥离为 4.8 / 3.5 N/cm（非 LSE 针对胶）。过 260°C 回流焊请选 tesa 8853，难粘 PP/PE 外壳请选 3M 9495LE。",
+          "不能。4972 短期耐温上限为 200°C（长期 100°C），不满足 260°C 过炉制程；对 PP/PE 的 14 天剥离为 4.8 / 3.5 N/cm（非 LSE 专用胶）。过 260°C 回流焊请选 tesa 8853，难粘 PP/PE 外壳请选 3M 9495LE。",
         keyPoint: "260°C 回流焊 → tesa 8853 · 难粘 PP/PE → 3M 9495LE",
         relatedProductId: "tesa-8853",
         relatedProductLabel: "查看 tesa 8853",

@@ -204,7 +204,7 @@ export const CATALOG_LOCALE_ZH: ProductCatalogLocale = {
       name: "3M VHB 5952 系列（黑粉体涂装）",
       shortDesc:
         "0.4 / 0.6 / 1.1 / 1.6 mm 黑色极服帖改性丙烯酸胶带（5915 / 5925 / 5952 / 5962），针对喷粉件与中低表面能塑料",
-      keySpec: "0.4–1.6 mm · 5915–5962 黑色喷粉针对",
+      keySpec: "0.4–1.6 mm · 5915–5962 黑色喷粉专用",
     },
     "nano-gel-tape": {
       name: "纳米胶",

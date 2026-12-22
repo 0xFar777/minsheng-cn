@@ -648,7 +648,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     highlights: [
       {
         title: "0.125 mm 即达 13 kV 击穿，防潮耐湿热极稳",
-        body: "24h 吸水率低于 0.6%，体积电阻率高达 10¹⁶–10¹⁸ Ω·cm，在高湿海运与电源安规耐压测试中零性能波动。",
+        body: "24h 吸水率低于 0.6%，体积电阻率高达 10¹⁶–10¹⁸ Ω·cm，在高湿储运与电源安规耐压测试中零性能波动。",
       },
       {
         title: "圆头压痕刀精制 3D L/U 型电源绝缘罩",
