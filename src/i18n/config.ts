@@ -60,7 +60,7 @@ export function localizeHref(locale: Locale, href: string): string {
   const query = queryIndex >= 0 ? beforeHash.slice(queryIndex) : "";
   const rawPath =
     queryIndex >= 0 ? beforeHash.slice(0, queryIndex) : beforeHash;
-  const normalizedPath = normalizePathname(rawPath || "/");
+  const normalizedPath = unlocalizedPath(rawPath || "/");
   const prefix = locale === defaultLocale() ? "" : `/${locale}`;
 
   const localizedPath =

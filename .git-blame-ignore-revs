@@ -1,0 +1,2 @@
+# Bulk formatting-only commits ignored by `git blame` and `scripts/generate-seo.mjs` `<lastmod>` calculation.
+# Add full 40-character commit SHAs below (one per line).

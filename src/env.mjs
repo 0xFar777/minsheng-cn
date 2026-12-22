@@ -29,5 +29,7 @@ export const env = createEnv({
       process.env.NEXT_PUBLIC_BING_VERIFICATION,
     ),
   },
-  skipValidation: !!process.env.SKIP_ENV_VALIDATION,
+  skipValidation: ["1", "true"].includes(
+    (process.env.SKIP_ENV_VALIDATION ?? "").trim().toLowerCase(),
+  ),
 });

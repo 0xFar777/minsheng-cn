@@ -113,44 +113,6 @@ function localizePath(locale, defaultLocale, barePath) {
   return `${prefix}${clean}`;
 }
 
-function routeMeta(barePath) {
-  const clean = ensureTrailingSlash(barePath);
-  if (clean === "/") {
-    return { changefreq: "weekly", priority: "1.0" };
-  }
-  if (clean === "/products/") {
-    return { changefreq: "weekly", priority: "0.95" };
-  }
-  if (clean.startsWith("/products/category/")) {
-    return { changefreq: "weekly", priority: "0.9" };
-  }
-  if (clean === "/guides/") {
-    return { changefreq: "weekly", priority: "0.85" };
-  }
-  if (clean.startsWith("/guides/")) {
-    return { changefreq: "monthly", priority: "0.85" };
-  }
-  if (clean === "/applications/") {
-    return { changefreq: "weekly", priority: "0.9" };
-  }
-  if (clean.startsWith("/applications/")) {
-    return { changefreq: "monthly", priority: "0.85" };
-  }
-  if (clean === "/capabilities/") {
-    return { changefreq: "monthly", priority: "0.9" };
-  }
-  if (clean === "/about/") {
-    return { changefreq: "monthly", priority: "0.85" };
-  }
-  if (clean === "/contact/") {
-    return { changefreq: "monthly", priority: "0.8" };
-  }
-  if (clean === "/privacy/") {
-    return { changefreq: "yearly", priority: "0.3" };
-  }
-  return { changefreq: "monthly", priority: "0.9" };
-}
-
 function escapeXml(value) {
   return value
     .replace(/&/g, "&amp;")
@@ -263,12 +225,12 @@ function checkCatalogSync(
 
   if (staleProducts.length > 0) {
     console.warn(
-      `[seo][warn] Stale product paths in out/ not in src/catalog.ts (${staleProducts.length}): ${staleProducts.join(", ")}. Rebuild clean out/ (and configure 301 redirects if already indexed).`,
+      `[seo][warn] Stale product paths in out/ not in src/content/products/catalog.ts (${staleProducts.length}): ${staleProducts.join(", ")}. Rebuild clean out/ (and configure 301 redirects if already indexed).`,
     );
   }
   if (missingProducts.length > 0) {
     console.warn(
-      `[seo][warn] Product IDs in src/catalog.ts missing from out/ (${missingProducts.length}): ${missingProducts.join(", ")}. Run \`pnpm build\` to sync out/.`,
+      `[seo][warn] Product IDs in src/content/products/catalog.ts missing from out/ (${missingProducts.length}): ${missingProducts.join(", ")}. Run \`pnpm build\` to sync out/.`,
     );
   }
   if (staleCategories.length > 0) {
@@ -283,27 +245,46 @@ function checkCatalogSync(
   }
   if (staleGuides.length > 0) {
     console.warn(
-      `[seo][warn] Stale guide paths in out/ not in src/guides/catalog.ts (${staleGuides.length}): ${staleGuides.join(", ")}.`,
+      `[seo][warn] Stale guide paths in out/ not in src/content/guides/catalog.ts (${staleGuides.length}): ${staleGuides.join(", ")}.`,
     );
   }
   if (missingGuides.length > 0) {
     console.warn(
-      `[seo][warn] Guide slugs in src/guides/catalog.ts missing from out/ (${missingGuides.length}): ${missingGuides.join(", ")}. Run \`pnpm build\` to sync out/.`,
+      `[seo][warn] Guide slugs in src/content/guides/catalog.ts missing from out/ (${missingGuides.length}): ${missingGuides.join(", ")}. Run \`pnpm build\` to sync out/.`,
     );
   }
   if (staleApplications.length > 0) {
     console.warn(
-      `[seo][warn] Stale application paths in out/ not in src/applications/catalog.ts (${staleApplications.length}): ${staleApplications.join(", ")}.`,
+      `[seo][warn] Stale application paths in out/ not in src/content/applications/catalog.ts (${staleApplications.length}): ${staleApplications.join(", ")}.`,
     );
   }
   if (missingApplications.length > 0) {
     console.warn(
-      `[seo][warn] Application slugs in src/applications/catalog.ts missing from out/ (${missingApplications.length}): ${missingApplications.join(", ")}. Run \`pnpm build\` to sync out/.`,
+      `[seo][warn] Application slugs in src/content/applications/catalog.ts missing from out/ (${missingApplications.length}): ${missingApplications.join(", ")}. Run \`pnpm build\` to sync out/.`,
     );
   }
 }
 
-function buildGitDateMap() {
+const IGNORE_REVS_FILE = ".git-blame-ignore-revs";
+const IGNORE_REVS_PATH = path.join(ROOT, IGNORE_REVS_FILE);
+
+function loadIgnoredRevs() {
+  const ignored = new Set();
+  if (!fs.existsSync(IGNORE_REVS_PATH)) return ignored;
+  for (const rawLine of fs
+    .readFileSync(IGNORE_REVS_PATH, "utf8")
+    .split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    const sha = line.split(/\s+/)[0].toLowerCase();
+    if (/^[0-9a-f]{40}$/.test(sha)) {
+      ignored.add(sha);
+    }
+  }
+  return ignored;
+}
+
+function buildGitDateMap(ignoredRevs = new Set()) {
   const fileDates = new Map();
   try {
     const out = execFileSync(
@@ -313,15 +294,19 @@ function buildGitDateMap() {
         `safe.directory=${ROOT_POSIX}`,
         "log",
         "--name-only",
-        "--format=DATE:%cs",
+        "--format=COMMIT:%H %cs",
       ],
       { cwd: ROOT, encoding: "utf8", maxBuffer: 20 * 1024 * 1024 },
     );
     let currentDate = "";
     for (const line of out.split(/\r?\n/)) {
-      if (line.startsWith("DATE:")) {
-        const parsed = line.slice(5).trim();
-        currentDate = /^\d{4}-\d{2}-\d{2}$/.test(parsed) ? parsed : "";
+      if (line.startsWith("COMMIT:")) {
+        const [sha, date] = line.slice(7).trim().split(/\s+/);
+        if (sha && ignoredRevs.has(sha.toLowerCase())) {
+          currentDate = "";
+        } else {
+          currentDate = date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : "";
+        }
       } else {
         const trimmed = line.trim();
         if (trimmed && currentDate && !fileDates.has(trimmed)) {
@@ -440,9 +425,9 @@ function resolveLastMod(barePath, locale, jsonLdBlocks, ctx) {
     if (
       article &&
       typeof article.dateModified === "string" &&
-      /^\d{4}-\d{2}-\d{2}$/.test(article.dateModified)
+      /^\d{4}-\d{2}-\d{2}/.test(article.dateModified)
     ) {
-      return article.dateModified;
+      return article.dateModified.slice(0, 10);
     }
     return latestGitDate(fileDates, [
       `src/content/guides/locales/${locale}/`,
@@ -579,7 +564,9 @@ function extractPageImages(barePath, html, jsonLdBlocks, imageOrigin) {
     barePath !== "/products/" &&
     !barePath.startsWith("/products/category/")
   ) {
-    const productLd = jsonLdBlocks.find((b) => hasType(b, "Product"));
+    const productLd = jsonLdBlocks.find(
+      (b) => hasType(b, "ItemPage") || hasType(b, "Product"),
+    );
     if (!productLd || !productLd.image) {
       return [];
     }
@@ -1034,7 +1021,8 @@ function main() {
     "utf8",
   );
 
-  const fileDates = buildGitDateMap();
+  const ignoredRevs = loadIgnoredRevs();
+  const fileDates = buildGitDateMap(ignoredRevs);
   const detailFileIndex = buildProductDetailFileIndex(locales, srcProductIds);
   const ctx = {
     fileDates,
@@ -1051,7 +1039,6 @@ function main() {
     for (const locale of locales) {
       const routePath = localizePath(locale, defaultLocale, barePath);
       const loc = `${origin}${routePath}`;
-      const { changefreq, priority } = routeMeta(barePath);
       const html = readOutHtml(routePath);
       const jsonLdBlocks = parseJsonLdBlocks(html);
 
@@ -1070,10 +1057,6 @@ function main() {
       if (lastmod) {
         lines.push(`    <lastmod>${lastmod}</lastmod>`);
       }
-      lines.push(
-        `    <changefreq>${changefreq}</changefreq>`,
-        `    <priority>${priority}</priority>`,
-      );
       for (const imgUrl of images) {
         lines.push(
           "    <image:image>",
