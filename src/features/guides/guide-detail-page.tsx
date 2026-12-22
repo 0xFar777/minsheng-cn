@@ -24,6 +24,7 @@ import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { site } from "@/content/site/company";
 import { GuideCoverVisual } from "@/features/guides/guide-cover-visual";
+import { createGuideInlineLinker } from "@/features/guides/guide-linked-text";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
 import type { GuidePageData } from "@/types/guide";
@@ -48,10 +49,19 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
     officialRefPrefix = "",
   } = pageData;
   const [contactOpen, setContactOpen] = useState(false);
+  const linkInline = createGuideInlineLinker(relatedProducts, locale);
 
   const pagePath = localizeHref(locale, `/guides/${guide.slug}`);
   const guidesIndexPath = localizeHref(locale, "/guides");
   const phoneHref = telHref(site.contact.phones[0]);
+  const primaryCount = Math.min(2, relatedProducts.length);
+  const toRef = (item: GuidePageData["relatedProducts"][number]) => ({
+    id: item.id,
+    name: item.name,
+    description: item.keySpec,
+  });
+  const aboutProducts = relatedProducts.slice(0, primaryCount).map(toRef);
+  const mentionedProducts = relatedProducts.slice(primaryCount).map(toRef);
 
   return (
     <>
@@ -72,6 +82,8 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
             dateModified: guide.updatedAt,
             locale,
             citations: officialReferences.map((ref) => ref.url),
+            aboutProducts,
+            mentionedProducts,
           }),
           breadcrumbJsonLd([
             { name: t("nav.home"), path: localizeHref(locale, "/") },
@@ -461,7 +473,7 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
                     </h2>
                     <div className="mt-2.5 space-y-3 text-sm leading-7 text-secondary">
                       {section.paragraphs.map((p, pIdx) => (
-                        <p key={pIdx}>{p}</p>
+                        <p key={pIdx}>{linkInline(p)}</p>
                       ))}
                     </div>
                     {section.bullets && section.bullets.length > 0 ? (
@@ -472,7 +484,7 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
                               icon={CheckCircle2}
                               className="mt-1 h-3.5 w-3.5 shrink-0 text-accent"
                             />
-                            <span>{bullet}</span>
+                            <span>{linkInline(bullet)}</span>
                           </li>
                         ))}
                       </ul>

@@ -109,6 +109,61 @@ body {
   }
 }
 
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.industry-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.industry-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.industry-marquee-left {
+  animation: marquee-left 30s linear infinite;
+}
+
+.industry-marquee-right {
+  animation: marquee-right 34s linear infinite;
+}
+
+.industry-marquee:hover .industry-marquee-track,
+.industry-marquee:active .industry-marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-grid,
   .hero-glow,
@@ -121,6 +176,23 @@ body {
   .reveal-wait {
     opacity: 1;
     transform: none;
+  }
+
+  .industry-marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+    padding-inline: 1rem;
+  }
+
+  .industry-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    gap: 0.375rem;
+  }
+
+  .industry-marquee [data-marquee-clone="true"] {
+    display: none;
   }
 }
 

@@ -1,7 +1,11 @@
 import { Shield } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { breadcrumbJsonLd, PageMeta } from "@/components/seo/page-meta";
+import {
+  breadcrumbJsonLd,
+  PageMeta,
+  webPageJsonLd,
+} from "@/components/seo/page-meta";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { privacySeoByLocale } from "@/content/site/seo";
@@ -88,10 +92,18 @@ export function PrivacyPage() {
         description={intlSeo.description}
         keywords={intlSeo.keywords}
         path={pagePath}
-        jsonLd={breadcrumbJsonLd([
-          { name: t("nav.home"), path: localizeHref(locale, "/") },
-          { name: t("privacy.heading"), path: pagePath },
-        ])}
+        jsonLd={[
+          webPageJsonLd({
+            name: t("privacy.heading"),
+            description: intlSeo.description,
+            path: pagePath,
+            locale,
+          }),
+          breadcrumbJsonLd([
+            { name: t("nav.home"), path: localizeHref(locale, "/") },
+            { name: t("privacy.heading"), path: pagePath },
+          ]),
+        ]}
       />
       <Container wide>
         <header className="grid gap-4 border-b border-border pb-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-x-12">

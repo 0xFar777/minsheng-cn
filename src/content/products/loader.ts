@@ -22,6 +22,10 @@ import {
   COMPATIBILITY_MATRIX_RELATIONS,
   type MatrixRelationCell,
 } from "@/content/products/matrix";
+import {
+  getProductOfficialReferences,
+  officialRefUiByLocale,
+} from "@/content/site/official-references";
 import type { Locale } from "@/i18n/config";
 import {
   SUBSTRATE_IDS,
@@ -260,11 +264,18 @@ export function loadProductPageData(
   const { siblingIds: _siblingIds, ...clientDetail } = resolvedDetail;
   void _siblingIds;
 
+  const officialReferences = getProductOfficialReferences(base.id, locale);
   const payload: ProductPageData = {
     product,
     group,
     totalProducts,
     detail: clientDetail,
+    ...(officialReferences.length > 0
+      ? {
+          officialReferences,
+          officialRefPrefix: officialRefUiByLocale[locale].productPrefix,
+        }
+      : {}),
   };
 
   if (base.template === "thin-tape") {

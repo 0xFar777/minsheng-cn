@@ -1,12 +1,11 @@
 import {
   ArrowRight,
-  ArrowRightLeft,
   Camera,
   ChevronLeft,
+  Cpu,
   Factory,
   MessageCircle,
   Video,
-  ZoomIn,
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -21,22 +20,19 @@ import {
 import { ContactModal } from "@/components/ui/contact-modal";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
-import { MediaGrid, MediaGridFrame } from "@/components/ui/media-grid";
-import { manufacturing } from "@/content/site/manufacturing";
+import type { DeliveryMatrixContent } from "@/content/site/delivery-matrix";
 import { capabilitiesSeoByLocale } from "@/content/site/seo";
 import { drawingReviewNoteByLocale } from "@/content/site/trade";
-import {
-  PhotoLightbox,
-  type LightboxSlide,
-} from "@/features/manufacturing/photo-lightbox";
+import { APPLICATION_ICONS } from "@/features/applications/application-icons";
+import { DeliveryMatrixCard } from "@/features/capabilities/delivery-matrix-card";
+import { WorkshopPhotoGallery } from "@/features/manufacturing/workshop-gallery";
 import {
   readWorkshopStats,
-  WORKSHOP_PHOTO_GROUP_ICONS,
   WORKSHOP_STAT_ICONS,
 } from "@/features/manufacturing/workshop-meta";
 import { useLocale } from "@/i18n";
 import { localeHtmlLang, localizeHref } from "@/i18n/config";
-import type { PhotoGroupId } from "@/types/manufacturing";
+import type { CapabilitiesCasePreview } from "@/types/application";
 import type { CapabilitiesPageContent } from "@/types/site-pages";
 import { cn } from "@/utils/cn";
 import { mediaUrl, webpMediaUrl } from "@/utils/media-url";
@@ -44,37 +40,19 @@ import { splitStepLabel } from "@/utils/step-label";
 
 export function CapabilitiesPage({
   content,
+  deliveryMatrix,
+  casePreviews,
 }: {
   content: CapabilitiesPageContent;
+  deliveryMatrix: DeliveryMatrixContent;
+  casePreviews: readonly CapabilitiesCasePreview[];
 }) {
   const { t } = useTranslation("common");
   const locale = useLocale();
   const seo = capabilitiesSeoByLocale[locale];
   const pagePath = localizeHref(locale, "/capabilities");
   const stats = readWorkshopStats(t("workshop.stats", { returnObjects: true }));
-  const [opened, setOpened] = useState<number | null>(null);
-  const [activeGroup, setActiveGroup] = useState<PhotoGroupId>(
-    manufacturing.photoGroups[0].id,
-  );
   const [contactOpen, setContactOpen] = useState(false);
-
-  const slides: LightboxSlide[] = manufacturing.photoGroups.flatMap((group) => {
-    const groupLabel = t(`workshop.groups.${group.id}`);
-    return group.photos.map((photo) => {
-      const caption = t(`workshop.captions.${photo.captionKey}`);
-      return {
-        src: photo.src,
-        alt: `${groupLabel} · ${caption}`,
-      };
-    });
-  });
-
-  const openAt = (src: string) => {
-    const index = slides.findIndex((slide) => slide.src === src);
-    if (index >= 0) {
-      setOpened(index);
-    }
-  };
 
   return (
     <>
@@ -89,7 +67,7 @@ export function CapabilitiesPage({
             description: seo.description,
             path: pagePath,
             locale,
-            serviceTypes: content.deliveryRows.map((row) => row.format),
+            serviceTypes: deliveryMatrix.rows.map((row) => row.format),
           }),
           breadcrumbJsonLd([
             { name: t("nav.home"), path: localizeHref(locale, "/") },
@@ -295,7 +273,7 @@ export function CapabilitiesPage({
               </div>
             </section>
 
-            {/* 02 / Delivery Formats Table */}
+            {/* 02 / Delivery Formats Matrix */}
             <section
               aria-labelledby="cap-delivery-heading"
               className="rounded-lg border border-border bg-bg p-5 sm:p-7 lg:p-8"
@@ -315,65 +293,7 @@ export function CapabilitiesPage({
                 </p>
               </div>
 
-              <p className="mt-4 mb-2 flex items-center justify-end gap-1.5 text-[11px] text-secondary md:hidden">
-                <Icon icon={ArrowRightLeft} className="h-3 w-3 text-accent" />
-                <span>{t("productDetail.tableScrollHint")}</span>
-              </p>
-
-              <div className="mt-2 overflow-x-auto rounded-md border border-border md:mt-6">
-                <table className="w-full min-w-[680px] border-collapse text-left text-xs sm:text-sm">
-                  <caption className="sr-only">
-                    {content.deliveryHeading}
-                  </caption>
-                  <colgroup>
-                    <col className="w-[22%]" />
-                    <col className="w-[28%]" />
-                    <col className="w-[30%]" />
-                    <col className="w-[20%]" />
-                  </colgroup>
-                  <thead>
-                    <tr className="border-b border-border bg-muted">
-                      {content.deliveryColumns.map((col, idx) => (
-                        <th
-                          key={col}
-                          scope="col"
-                          className={cn(
-                            "px-3 py-2.5 font-semibold text-ink sm:px-4 sm:py-3",
-                            idx === 0 &&
-                              "sticky left-0 z-10 border-r border-border bg-muted",
-                          )}
-                        >
-                          {col}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {content.deliveryRows.map((row) => (
-                      <tr
-                        key={row.format}
-                        className="group transition-colors duration-ui hover:bg-elevated/80"
-                      >
-                        <th
-                          scope="row"
-                          className="sticky left-0 z-10 border-r border-border bg-bg px-3 py-3 align-top font-semibold leading-5 text-ink transition-colors duration-ui group-hover:bg-elevated sm:px-4 sm:py-3.5 sm:leading-6"
-                        >
-                          {row.format}
-                        </th>
-                        <td className="px-3 py-3 align-top leading-5 text-secondary sm:px-4 sm:py-3.5 sm:leading-6">
-                          {row.bestFor}
-                        </td>
-                        <td className="px-3 py-3 align-top leading-5 text-ink sm:px-4 sm:py-3.5 sm:leading-6">
-                          {row.details}
-                        </td>
-                        <td className="px-3 py-3 align-top font-mono text-xs font-medium leading-5 text-accent tabular-nums sm:px-4 sm:py-3.5 sm:leading-6">
-                          {row.leadTime}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <DeliveryMatrixCard content={deliveryMatrix} />
             </section>
 
             {/* 03 / Closed-Loop Workflow */}
@@ -444,124 +364,69 @@ export function CapabilitiesPage({
                 </p>
               </div>
 
-              <div
-                role="tablist"
-                aria-label={t("workshop.photos")}
-                className="mt-5 grid grid-cols-2 gap-2 md:hidden"
-              >
-                {manufacturing.photoGroups.map((group, index) => {
-                  const active = group.id === activeGroup;
-                  const num = String(index + 1).padStart(2, "0");
-                  return (
-                    <button
-                      key={group.id}
-                      id={`cap-tab-${group.id}`}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      aria-controls={`cap-panel-${group.id}`}
-                      onClick={() => setActiveGroup(group.id)}
-                      className={cn(
-                        "inline-flex items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-center text-xs font-medium transition-colors duration-ui",
-                        active
-                          ? "border-accent bg-accent text-white shadow-sm"
-                          : "border-border bg-elevated text-ink hover:border-border-hover",
-                      )}
-                    >
-                      <span
-                        className={cn(
-                          "font-mono text-[10px]",
-                          active ? "text-white/85" : "text-secondary",
-                        )}
-                      >
-                        {num}
-                      </span>
-                      <span className="truncate">
-                        {t(`workshop.groups.${group.id}`)}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-6 space-y-8">
-                {manufacturing.photoGroups.map((group, groupIndex) => {
-                  const groupLabel = t(`workshop.groups.${group.id}`);
-                  const groupDesc = t(`workshop.groupDescs.${group.id}`);
-                  const hiddenOnMobile = group.id !== activeGroup;
-                  const num = String(groupIndex + 1).padStart(2, "0");
-                  return (
-                    <div
-                      key={group.id}
-                      id={`cap-panel-${group.id}`}
-                      role="tabpanel"
-                      aria-labelledby={`cap-tab-${group.id}`}
-                      className={cn(hiddenOnMobile && "hidden md:block")}
-                    >
-                      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border pb-2.5">
-                        <h3 className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
-                          <span className="font-mono text-xs font-medium text-secondary">
-                            {num}
-                          </span>
-                          <Icon
-                            icon={WORKSHOP_PHOTO_GROUP_ICONS[group.id]}
-                            className="h-4 w-4 shrink-0 text-accent"
-                          />
-                          {groupLabel}
-                        </h3>
-                        <p className="text-xs text-secondary">{groupDesc}</p>
-                      </div>
-                      <MediaGrid
-                        columnsDesktop={4}
-                        className="gap-2.5 sm:gap-4"
-                      >
-                        {group.photos.map((photo) => {
-                          const caption = t(
-                            `workshop.captions.${photo.captionKey}`,
-                          );
-                          const alt = `${groupLabel} · ${caption}`;
-                          return (
-                            <button
-                              key={photo.src}
-                              type="button"
-                              aria-label={alt}
-                              onClick={() => openAt(photo.src)}
-                              className="group block w-full rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                            >
-                              <MediaGridFrame className="bg-muted shadow-none">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                  src={webpMediaUrl(photo.src)}
-                                  alt={alt}
-                                  width={1200}
-                                  height={1200}
-                                  loading="lazy"
-                                  decoding="async"
-                                  className="media-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
-                                />
-                                <span
-                                  aria-hidden="true"
-                                  className="pointer-events-none absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-bg/85 text-ink opacity-0 shadow-sm backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
-                                >
-                                  <Icon icon={ZoomIn} className="h-3.5 w-3.5" />
-                                </span>
-                                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0f1419]/80 via-[#0f1419]/35 to-transparent px-2.5 pb-2 pt-7 sm:px-3 sm:pb-2.5 sm:pt-8">
-                                  <span className="block truncate text-[11px] font-medium leading-snug text-white drop-shadow-sm sm:text-xs">
-                                    {caption}
-                                  </span>
-                                </span>
-                              </MediaGridFrame>
-                            </button>
-                          );
-                        })}
-                      </MediaGrid>
-                    </div>
-                  );
-                })}
-              </div>
+              <WorkshopPhotoGallery variant="capabilities" />
             </section>
 
-            {/* 05 / FAQ */}
+            {/* 05 / Industry Case Previews */}
+            {casePreviews.length > 0 ? (
+              <section
+                aria-labelledby="cap-cases-heading"
+                className="rounded-lg border border-border bg-bg p-5 sm:p-7 lg:p-8"
+              >
+                <div className="mx-auto max-w-3xl text-center">
+                  <p className="inline-flex items-center justify-center gap-1.5 font-mono text-xs font-medium text-accent">
+                    <Icon icon={Cpu} className="h-3.5 w-3.5" />
+                    {t("applications.capabilitiesCasesLabel")}
+                  </p>
+                  <h2
+                    id="cap-cases-heading"
+                    className="display-balance mt-1.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl"
+                  >
+                    {t("applications.capabilitiesCasesHeading")}
+                  </h2>
+                  <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-secondary">
+                    {t("applications.capabilitiesCasesLead")}
+                  </p>
+                </div>
+
+                <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {casePreviews.map((item) => {
+                    const AppIcon = APPLICATION_ICONS[item.iconKey];
+                    return (
+                      <Link
+                        key={item.slug}
+                        href={`${localizeHref(locale, `/applications/${item.slug}`)}#case-study`}
+                        className="group flex flex-col justify-between rounded-md border border-border bg-elevated p-4 transition-colors duration-ui hover:border-accent/50 hover:bg-bg sm:p-5"
+                      >
+                        <div>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
+                              <Icon icon={AppIcon} className="h-3.5 w-3.5" />
+                              <span>{item.shortLabel}</span>
+                            </span>
+                            <span className="rounded-sm border border-border bg-bg px-2 py-0.5 text-[11px] font-medium text-secondary">
+                              {item.marketTag}
+                            </span>
+                          </div>
+                          <h3 className="mt-2.5 text-sm font-semibold leading-snug text-ink group-hover:text-accent sm:text-base">
+                            {item.title}
+                          </h3>
+                          <p className="mt-2 line-clamp-3 text-xs leading-6 text-secondary sm:text-sm">
+                            {item.summary}
+                          </p>
+                        </div>
+                        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-accent">
+                          <span>{t("applications.capabilitiesCaseLink")}</span>
+                          <Icon icon={ArrowRight} className="h-3.5 w-3.5" />
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </section>
+            ) : null}
+
+            {/* 06 / FAQ */}
             <section
               aria-labelledby="cap-faq-heading"
               className="rounded-lg border border-border bg-bg p-5 sm:p-7 lg:p-8"
@@ -640,14 +505,6 @@ export function CapabilitiesPage({
           </div>
         </Container>
       </article>
-
-      {opened !== null ? (
-        <PhotoLightbox
-          slides={slides}
-          initialIndex={opened}
-          onClose={() => setOpened(null)}
-        />
-      ) : null}
 
       {contactOpen ? (
         <ContactModal

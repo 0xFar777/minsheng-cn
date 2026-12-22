@@ -95,6 +95,15 @@ export type ApplicationCardLink = {
   lead: string;
 };
 
+export type CapabilitiesCasePreview = {
+  slug: string;
+  iconKey: ApplicationIconKey;
+  shortLabel: string;
+  marketTag: string;
+  title: string;
+  summary: string;
+};
+
 export type LocalizedApplicationSummary = {
   slug: string;
   iconKey: ApplicationIconKey;

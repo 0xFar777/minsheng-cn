@@ -179,6 +179,7 @@ export function websiteJsonLd(
   const data: JsonLdBlock = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${origin}/#website`,
     name,
     url: `${origin}${path}`,
   };
@@ -292,6 +293,10 @@ export function collectionPageJsonLd({
     description,
     url: canonicalUrl,
     inLanguage: localeHtmlLang(locale),
+    isPartOf: {
+      "@type": "WebSite",
+      "@id": `${origin}/#website`,
+    },
   };
 
   if (items.length > 0) {
@@ -337,12 +342,14 @@ export function productJsonLd({
   detail,
   locale,
   path,
+  citations,
 }: {
   product: LocalizedProduct;
   group: LocalizedProductGroup;
   detail: ProductDetail;
   locale: Locale;
   path: string;
+  citations?: readonly string[];
 }): JsonLdBlock {
   const origin = configuredOrigin();
   const canonicalPath = localizeHref(
@@ -453,6 +460,9 @@ export function productJsonLd({
   if (keywords.length > 0) {
     data.keywords = keywords.join(", ");
   }
+  if (citations && citations.length > 0) {
+    data.isBasedOn = [...citations];
+  }
 
   return data;
 }
@@ -464,6 +474,28 @@ function normalizeIsoDateTime(value: string): string {
     : trimmed;
 }
 
+export type ArticleProductRef = {
+  id: string;
+  name: string;
+  description?: string;
+};
+
+function toProductEntityRef(
+  item: ArticleProductRef,
+  origin: string,
+  locale: Locale,
+): JsonLdBlock {
+  const canonicalPath = localizeHref(locale, `/products/${item.id}`);
+  const canonicalUrl = `${origin}${canonicalPath}`;
+  return {
+    "@type": "Service",
+    "@id": `${canonicalUrl}#converting-service`,
+    name: item.name,
+    url: canonicalUrl,
+    ...(item.description ? { description: item.description } : {}),
+  };
+}
+
 export function articleJsonLd({
   headline,
   description,
@@ -473,6 +505,8 @@ export function articleJsonLd({
   dateModified,
   locale,
   citations,
+  aboutProducts,
+  mentionedProducts,
 }: {
   headline: string;
   description: string;
@@ -482,6 +516,8 @@ export function articleJsonLd({
   dateModified: string;
   locale: Locale;
   citations?: readonly string[];
+  aboutProducts?: readonly ArticleProductRef[];
+  mentionedProducts?: readonly ArticleProductRef[];
 }): JsonLdBlock {
   const origin = configuredOrigin();
   const canonicalPath = localizeHref(
@@ -531,6 +567,16 @@ export function articleJsonLd({
   if (citations && citations.length > 0) {
     data.citation = [...citations];
   }
+  if (origin && aboutProducts && aboutProducts.length > 0) {
+    data.about = aboutProducts.map((item) =>
+      toProductEntityRef(item, origin, locale),
+    );
+  }
+  if (origin && mentionedProducts && mentionedProducts.length > 0) {
+    data.mentions = mentionedProducts.map((item) =>
+      toProductEntityRef(item, origin, locale),
+    );
+  }
 
   return data;
 }
@@ -566,12 +612,52 @@ export function serviceJsonLd({
     description,
     url: canonicalUrl,
     serviceType: [...serviceTypes],
-    areaServed: "Worldwide",
+    areaServed: site.areaServed
+      ? Array.isArray(site.areaServed)
+        ? [...site.areaServed]
+        : site.areaServed
+      : "CN",
     provider: {
       "@type": "Organization",
       "@id": `${origin}/#organization`,
       name: getCompanyName(locale),
       url: `${origin}/`,
+    },
+  };
+}
+
+export function webPageJsonLd({
+  name,
+  description,
+  path,
+  locale,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  locale: Locale;
+}): JsonLdBlock | undefined {
+  const origin = configuredOrigin();
+  if (!origin) {
+    return undefined;
+  }
+  const canonicalPath = localizeHref(
+    locale,
+    unlocalizedPath(path.split("#")[0] || "/"),
+  );
+  const canonicalUrl = `${origin}${canonicalPath}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${canonicalUrl}#webpage`,
+    name,
+    description,
+    url: canonicalUrl,
+    inLanguage: localeHtmlLang(locale),
+    isPartOf: {
+      "@type": "WebSite",
+      "@id": `${origin}/#website`,
     },
   };
 }
@@ -605,6 +691,10 @@ export function aboutPageJsonLd({
     description,
     url: canonicalUrl,
     inLanguage: localeHtmlLang(locale),
+    isPartOf: {
+      "@type": "WebSite",
+      "@id": `${origin}/#website`,
+    },
     mainEntity: buildOrganizationEntity(description, locale),
   };
 }
@@ -638,6 +728,10 @@ export function contactPageJsonLd({
     description,
     url: canonicalUrl,
     inLanguage: localeHtmlLang(locale),
+    isPartOf: {
+      "@type": "WebSite",
+      "@id": `${origin}/#website`,
+    },
     mainEntity: buildOrganizationEntity(description, locale),
   };
 }

@@ -3,10 +3,7 @@ import type { Locale } from "@/i18n/config";
 
 export type Messages = typeof zh;
 
-export type BaseShellMessages = Pick<
-  Messages,
-  "nav" | "footer" | "language"
-> & {
+export type BaseShellMessages = Pick<Messages, "nav" | "footer"> & {
   site: Pick<Messages["site"], "slogan">;
   productsSection: Pick<Messages["productsSection"], "close">;
 };
@@ -21,27 +18,33 @@ export type HomeMessages = Pick<
   | "site"
   | "nav"
   | "footer"
-  | "language"
   | "hero"
   | "productsSection"
   | "workshop"
   | "contact"
 >;
 
-export type NotFoundMessages = BaseShellMessages & {
-  notFound: Pick<Messages["notFound"], "heading">;
-};
+export type NotFoundMessages = BaseShellMessages &
+  Pick<Messages, "notFound"> & {
+    productsPage: Pick<Messages["productsPage"], "heading">;
+  };
 
 export type ProductsIndexMessages = Omit<BaseShellMessages, "productsSection"> &
   Pick<Messages, "productsPage"> & {
-    productsSection: Pick<Messages["productsSection"], "close">;
+    productsSection: Pick<
+      Messages["productsSection"],
+      "close" | "cardPhotoAlt"
+    >;
     categoryPage: Pick<Messages["categoryPage"], "viewCategory">;
     productDetail: Pick<Messages["productDetail"], "productCenter">;
   };
 
 export type CategoryPageMessages = Omit<BaseShellMessages, "productsSection"> &
   Pick<Messages, "categoryPage"> & {
-    productsSection: Pick<Messages["productsSection"], "close">;
+    productsSection: Pick<
+      Messages["productsSection"],
+      "close" | "cardPhotoAlt"
+    >;
     productsPage: Pick<Messages["productsPage"], "heading">;
     productDetail: Pick<Messages["productDetail"], "breadcrumbAria">;
     guides: Pick<Messages["guides"], "readGuide">;
@@ -160,9 +163,16 @@ export type CapabilitiesMessages = Omit<BaseShellMessages, "productsSection"> & 
     Messages["workshop"],
     "stats" | "photos" | "groups" | "groupDescs" | "captions"
   >;
+  applications: Pick<
+    Messages["applications"],
+    | "capabilitiesCaseLink"
+    | "capabilitiesCasesHeading"
+    | "capabilitiesCasesLabel"
+    | "capabilitiesCasesLead"
+  >;
   productDetail: Pick<
     Messages["productDetail"],
-    "breadcrumbAria" | "ctaOpenContact" | "tableScrollHint"
+    "breadcrumbAria" | "ctaOpenContact"
   >;
   contact: ContactModalFields;
 };

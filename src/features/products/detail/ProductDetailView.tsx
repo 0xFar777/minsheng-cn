@@ -35,6 +35,8 @@ export function ProductDetailView({ pageData }: ProductDetailViewProps) {
     siblingProducts,
     relatedGuides,
     relatedApplications,
+    officialReferences = [],
+    officialRefPrefix = "",
   } = pageData;
   const [photoIndex, setPhotoIndex] = useState<number | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
@@ -192,6 +194,8 @@ export function ProductDetailView({ pageData }: ProductDetailViewProps) {
         detail={detail}
         highlightsNumber={highlightsNumber}
         pitfallsNumber={pitfallsNumber}
+        officialReferences={officialReferences}
+        officialRefPrefix={officialRefPrefix}
       />
 
       {product.template === "thin-tape" && thinTapeMatrix ? (

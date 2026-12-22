@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import {
   breadcrumbJsonLd,
-  itemListJsonLd,
+  collectionPageJsonLd,
   PageMeta,
 } from "@/components/seo/page-meta";
 import { Container } from "@/components/ui/container";
@@ -42,7 +42,13 @@ export function GuidesIndexPage({ indexData }: GuidesIndexPageProps) {
             { name: t("nav.home"), path: localizeHref(locale, "/") },
             { name: t("nav.guides"), path: pagePath },
           ]),
-          itemListJsonLd(t("guides.heading"), listItems),
+          collectionPageJsonLd({
+            name: t("guides.heading"),
+            description: seo.description,
+            path: pagePath,
+            locale,
+            items: listItems,
+          }),
         ]}
       />
       <section className="border-b border-border bg-muted pb-12 pt-5 sm:py-12">

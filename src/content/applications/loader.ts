@@ -14,6 +14,7 @@ import type {
   ApplicationCardLink,
   ApplicationIndexData,
   ApplicationPageData,
+  CapabilitiesCasePreview,
   CompactApplicationLink,
   LocalizedApplicationSummary,
 } from "@/types/application";
@@ -208,4 +209,24 @@ export function loadApplicationsForProducts(
     return link ? [link] : [];
   });
   return typeof limit === "number" ? matched.slice(0, limit) : matched;
+}
+
+export function loadApplicationCasePreviews(
+  locale: Locale,
+): CapabilitiesCasePreview[] {
+  const bundle = APPLICATIONS_BY_LOCALE[locale];
+  return APPLICATION_BASES.flatMap((base) => {
+    const detail = bundle[base.slug] ?? APPLICATIONS_LOCALE_ZH[base.slug];
+    if (!detail?.caseStudy) return [];
+    return [
+      {
+        slug: base.slug,
+        iconKey: base.iconKey,
+        shortLabel: detail.shortLabel,
+        marketTag: detail.caseStudy.marketTag,
+        title: detail.caseStudy.title,
+        summary: detail.caseStudy.summary,
+      },
+    ];
+  });
 }

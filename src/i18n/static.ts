@@ -1,6 +1,7 @@
 import { loadAboutContent } from "@/content/about/loader";
 import { getApplicationIds } from "@/content/applications/catalog";
 import {
+  loadApplicationCasePreviews,
   loadApplicationPageData,
   loadApplicationsForProduct,
   loadApplicationsForProducts,
@@ -9,6 +10,7 @@ import {
 } from "@/content/applications/loader";
 import { loadCapabilitiesContent } from "@/content/capabilities/loader";
 import { loadContactContent } from "@/content/contact/loader";
+import { deliveryMatrixByLocale } from "@/content/site/delivery-matrix";
 import { getGuideIds } from "@/content/guides/catalog";
 import {
   loadGuidePageData,
@@ -50,7 +52,6 @@ function pickBaseShell(m: Messages): BaseShellMessages {
     site: { slogan: m.site.slogan },
     nav: m.nav,
     footer: m.footer,
-    language: m.language,
     productsSection: { close: m.productsSection.close },
   };
 }
@@ -70,7 +71,6 @@ function pickHomeMessages(m: Messages): HomeMessages {
     site: m.site,
     nav: m.nav,
     footer: m.footer,
-    language: m.language,
     hero: m.hero,
     productsSection: m.productsSection,
     workshop: m.workshop,
@@ -81,7 +81,8 @@ function pickHomeMessages(m: Messages): HomeMessages {
 function pickNotFoundMessages(m: Messages): NotFoundMessages {
   return {
     ...pickBaseShell(m),
-    notFound: { heading: m.notFound.heading },
+    notFound: m.notFound,
+    productsPage: { heading: m.productsPage.heading },
   };
 }
 
@@ -101,7 +102,10 @@ function pickPrivacyMessages(m: Messages): PrivacyMessages {
 function pickProductsIndexMessages(m: Messages): ProductsIndexMessages {
   return {
     ...pickBaseShell(m),
-    productsSection: { close: m.productsSection.close },
+    productsSection: {
+      close: m.productsSection.close,
+      cardPhotoAlt: m.productsSection.cardPhotoAlt,
+    },
     productsPage: m.productsPage,
     categoryPage: { viewCategory: m.categoryPage.viewCategory },
     productDetail: { productCenter: m.productDetail.productCenter },
@@ -111,7 +115,10 @@ function pickProductsIndexMessages(m: Messages): ProductsIndexMessages {
 function pickCategoryMessages(m: Messages): CategoryPageMessages {
   return {
     ...pickBaseShell(m),
-    productsSection: { close: m.productsSection.close },
+    productsSection: {
+      close: m.productsSection.close,
+      cardPhotoAlt: m.productsSection.cardPhotoAlt,
+    },
     categoryPage: m.categoryPage,
     productsPage: { heading: m.productsPage.heading },
     productDetail: { breadcrumbAria: m.productDetail.breadcrumbAria },
@@ -387,10 +394,15 @@ function pickCapabilitiesMessages(m: Messages): CapabilitiesMessages {
       groupDescs: m.workshop.groupDescs,
       captions: m.workshop.captions,
     },
+    applications: {
+      capabilitiesCaseLink: m.applications.capabilitiesCaseLink,
+      capabilitiesCasesHeading: m.applications.capabilitiesCasesHeading,
+      capabilitiesCasesLabel: m.applications.capabilitiesCasesLabel,
+      capabilitiesCasesLead: m.applications.capabilitiesCasesLead,
+    },
     productDetail: {
       breadcrumbAria: m.productDetail.breadcrumbAria,
       ctaOpenContact: m.productDetail.ctaOpenContact,
-      tableScrollHint: m.productDetail.tableScrollHint,
     },
     contact: pickContactModal(m),
   };
@@ -488,6 +500,8 @@ export function capabilitiesDefaultStaticProps() {
       locale,
       messages: pickCapabilitiesMessages(messagesFor(locale)),
       content: loadCapabilitiesContent(locale),
+      deliveryMatrix: deliveryMatrixByLocale[locale],
+      casePreviews: loadApplicationCasePreviews(locale),
     },
   };
 }

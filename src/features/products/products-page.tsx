@@ -11,7 +11,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import {
   breadcrumbJsonLd,
-  itemListJsonLd,
+  collectionPageJsonLd,
   PageMeta,
   pageTitle,
 } from "@/components/seo/page-meta";
@@ -70,7 +70,13 @@ export function ProductsPage({ catalog }: ProductsPageProps) {
             { name: t("nav.home"), path: localizeHref(locale, "/") },
             { name: t("productsPage.heading"), path: pagePath },
           ]),
-          itemListJsonLd(t("productsPage.heading"), listItems),
+          collectionPageJsonLd({
+            name: t("productsPage.heading"),
+            description: seo.description,
+            path: pagePath,
+            locale,
+            items: listItems,
+          }),
         ]}
       />
       <section className="border-b border-border bg-muted pb-12 pt-5 sm:py-12">

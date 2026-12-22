@@ -1,3 +1,4 @@
+import type { OfficialReferenceItem } from "@/content/site/official-references";
 import type { ApplicationCardLink } from "@/types/application";
 import type { GuideCardLink } from "@/types/guide";
 
@@ -260,6 +261,9 @@ export type ProductPageData = {
   relatedGuides?: readonly GuideCardLink[];
   /** Industry application pages featuring this product */
   relatedApplications?: readonly ApplicationCardLink[];
+  /** Official manufacturer/standard reference links */
+  officialReferences?: readonly OfficialReferenceItem[];
+  officialRefPrefix?: string;
 };
 
 export type ProductCategoryFaq = {

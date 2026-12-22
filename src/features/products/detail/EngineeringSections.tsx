@@ -15,6 +15,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/ui/icon";
 import { getCompanyName } from "@/content/site/company";
+import type { OfficialReferenceItem } from "@/content/site/official-references";
 import { brandNameByLocale } from "@/content/site/seo";
 import { useIsMobile } from "@/hooks/use-is-mobile";
 import { useLocale } from "@/i18n";
@@ -30,6 +31,8 @@ type EngineeringSectionsProps = {
   detail: ProductDetail;
   highlightsNumber: string;
   pitfallsNumber: string;
+  officialReferences?: readonly OfficialReferenceItem[];
+  officialRefPrefix?: string;
 };
 
 export function EngineeringSections({
@@ -37,6 +40,8 @@ export function EngineeringSections({
   detail,
   highlightsNumber,
   pitfallsNumber,
+  officialReferences = [],
+  officialRefPrefix = "",
 }: EngineeringSectionsProps) {
   const { t } = useTranslation("common");
   const locale = useLocale();
@@ -160,6 +165,23 @@ export function EngineeringSections({
               name: product.name,
             })}
           </p>
+          {officialReferences.length > 0 ? (
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border/70 pt-2.5 text-xs">
+              <span className="text-secondary">{officialRefPrefix}</span>
+              {officialReferences.map((ref) => (
+                <a
+                  key={ref.url}
+                  href={ref.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-7 items-center gap-1 font-medium text-accent hover:underline"
+                >
+                  <span>{ref.label}</span>
+                  <Icon icon={ArrowUpRight} className="h-3 w-3 shrink-0" />
+                </a>
+              ))}
+            </div>
+          ) : null}
         </div>
       </section>
 

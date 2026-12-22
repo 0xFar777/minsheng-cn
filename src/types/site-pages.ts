@@ -8,13 +8,6 @@ export type CapabilityProcessItem = {
   uploadDate?: string;
 };
 
-export type DeliveryFormatRow = {
-  format: string;
-  bestFor: string;
-  details: string;
-  leadTime: string;
-};
-
 export type WorkflowStepItem = {
   step: string;
   detail: string;
@@ -38,8 +31,6 @@ export type CapabilitiesPageContent = {
   deliveryLabel: string;
   deliveryHeading: string;
   deliveryLead: string;
-  deliveryColumns: readonly [string, string, string, string];
-  deliveryRows: readonly DeliveryFormatRow[];
   workflowLabel: string;
   workflowHeading: string;
   workflowSteps: readonly WorkflowStepItem[];

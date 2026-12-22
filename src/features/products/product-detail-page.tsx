@@ -30,7 +30,16 @@ export function ProductDetailPage({ pageData }: { pageData: ProductPageData }) {
         path={pagePath}
         image={product.images[0]}
         jsonLd={[
-          productJsonLd({ product, group, detail, locale, path: pagePath }),
+          productJsonLd({
+            product,
+            group,
+            detail,
+            locale,
+            path: pagePath,
+            citations: (pageData.officialReferences ?? []).map(
+              (ref) => ref.url,
+            ),
+          }),
           breadcrumbJsonLd([
             { name: t("nav.home"), path: localizeHref(locale, "/") },
             {

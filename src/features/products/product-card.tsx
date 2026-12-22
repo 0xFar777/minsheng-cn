@@ -1,5 +1,6 @@
 import { ArrowUpRight, Layers } from "lucide-react";
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/ui/icon";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
@@ -11,6 +12,7 @@ type ProductCardProps = {
 };
 
 export function ProductCard({ product }: ProductCardProps) {
+  const { t } = useTranslation("common");
   const locale = useLocale();
   const cover = product.images[0];
 
@@ -24,7 +26,10 @@ export function ProductCard({ product }: ProductCardProps) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={webpMediaUrl(cover)}
-            alt={product.name}
+            alt={t("productsSection.cardPhotoAlt", {
+              name: product.name,
+              keySpec: product.keySpec,
+            })}
             width={800}
             height={800}
             loading="lazy"
