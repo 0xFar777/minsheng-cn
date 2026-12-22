@@ -32,6 +32,6 @@ export default function NotFoundPage() {
 }
 
 export async function getStaticProps() {
-  const { defaultStaticProps } = await import("@/i18n/static");
-  return defaultStaticProps();
+  const { notFoundDefaultStaticProps } = await import("@/i18n/static");
+  return notFoundDefaultStaticProps();
 }

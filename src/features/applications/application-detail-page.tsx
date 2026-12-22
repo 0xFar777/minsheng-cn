@@ -66,7 +66,7 @@ export function ApplicationDetailPage({
   const collectionItems = relatedProducts.map((product) => ({
     name: product.name,
     path: localizeHref(locale, `/products/${product.id}`),
-    image: product.images[0],
+    image: product.coverImage,
   }));
 
   return (

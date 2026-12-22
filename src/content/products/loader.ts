@@ -27,16 +27,17 @@ import {
   SUBSTRATE_IDS,
   type CategoryCompareRow,
   type CategoryPageData,
-  type HomeCatalogData,
   type HomeFeaturedProduct,
   type HomePageCatalogData,
   type LocalizedProduct,
   type LocalizedProductGroup,
   type ProductBase,
+  type ProductCatalogCard,
   type ProductCategoryEditorial,
   type ProductDetail,
   type ProductGroupId,
   type ProductPageData,
+  type ProductsCatalogData,
   type ProductSeoCopy,
   type ProductSummary,
   type ResolvedAltLink,
@@ -115,7 +116,7 @@ function toSummary(product: LocalizedProduct, locale: Locale): ProductSummary {
     brandLabel: product.brandLabel,
     shortDesc: product.shortDesc,
     keySpec: product.keySpec,
-    images: [...product.images],
+    images: product.images.slice(0, 1),
     groupShortName: groupCopy.shortName,
   };
 }
@@ -202,21 +203,24 @@ export function loadHomePageCatalog(locale: Locale): HomePageCatalogData {
   };
 }
 
-/** Single-locale catalog payload for HomePage (Hero + FeaturedProductsGrid + JSON-LD) */
-export function loadHomeCatalog(locale: Locale): HomeCatalogData {
+/** Compact single-locale catalog payload for /products directory */
+export function loadProductsCatalog(locale: Locale): ProductsCatalogData {
   const groups = PRODUCT_GROUP_BASES.map((g) => resolveGroup(g.id, locale));
-  const products = PRODUCT_BASES.map((p) => resolveProduct(p, locale));
-  const productMap = new Map(products.map((p) => [p.id, p]));
-
-  const hotItems = HERO_HOT_PRODUCT_SPECS.flatMap((spec) => {
-    const product = productMap.get(spec.id);
-    if (!product) return [];
-    const photo = product.images[spec.photoIndex] ?? product.images[0];
-    if (!photo) return [];
-    return [{ id: product.id, name: product.name, photo }];
+  const products: ProductCatalogCard[] = PRODUCT_BASES.map((base) => {
+    const p = resolveProduct(base, locale);
+    return {
+      id: p.id,
+      group: p.group,
+      brand: p.brand,
+      brandLabel: p.brandLabel,
+      name: p.name,
+      shortDesc: p.shortDesc,
+      keySpec: p.keySpec,
+      images: p.images.slice(0, 1),
+    };
   });
 
-  return { groups, products, hotItems };
+  return { groups, products };
 }
 
 /** Single-locale compact summary for cross-linking from guides or related cards */
@@ -253,12 +257,14 @@ export function loadProductPageData(
   const product = resolveProduct(base, locale);
   const group = resolveGroup(base.group, locale);
   const totalProducts = PRODUCT_BASES.length;
+  const { siblingIds: _siblingIds, ...clientDetail } = resolvedDetail;
+  void _siblingIds;
 
   const payload: ProductPageData = {
     product,
     group,
     totalProducts,
-    detail: resolvedDetail,
+    detail: clientDetail,
   };
 
   if (base.template === "thin-tape") {
@@ -339,9 +345,19 @@ export function loadCategoryPageData(
     CATEGORY_EDITORIAL_ZH[groupId];
 
   const groupBases = PRODUCT_BASES.filter((p) => p.group === groupId);
-  const products = groupBases.map((p) => resolveProduct(p, locale));
+  const fullProducts = groupBases.map((p) => resolveProduct(p, locale));
+  const products: ProductCatalogCard[] = fullProducts.map((p) => ({
+    id: p.id,
+    group: p.group,
+    brand: p.brand,
+    brandLabel: p.brandLabel,
+    name: p.name,
+    shortDesc: p.shortDesc,
+    keySpec: p.keySpec,
+    images: p.images.slice(0, 1),
+  }));
 
-  const compareRows: CategoryCompareRow[] = products.map((product) => {
+  const compareRows: CategoryCompareRow[] = fullProducts.map((product) => {
     const detail =
       DETAILS_BY_LOCALE[locale]?.[product.id] ?? PRODUCT_DETAILS_ZH[product.id];
     return {
@@ -350,7 +366,10 @@ export function loadCategoryPageData(
       brandLabel: product.brandLabel,
       keySpec: product.keySpec,
       shortDesc: product.shortDesc,
-      specs: detail?.quickSpecs.slice(0, 3) ?? [],
+      specs: (detail?.quickSpecs.slice(0, 3) ?? []).map(({ label, value }) => ({
+        label,
+        value,
+      })),
     };
   });
 

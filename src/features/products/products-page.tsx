@@ -27,13 +27,13 @@ import { ProductCard } from "@/features/products/product-card";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
 import type {
-  HomeCatalogData,
-  LocalizedProduct,
+  ProductCatalogCard,
   ProductGroupId,
+  ProductsCatalogData,
 } from "@/types/product";
 
 type ProductsPageProps = {
-  catalog: HomeCatalogData;
+  catalog: ProductsCatalogData;
 };
 
 export function ProductsPage({ catalog }: ProductsPageProps) {
@@ -43,7 +43,7 @@ export function ProductsPage({ catalog }: ProductsPageProps) {
   const pagePath = localizeHref(locale, "/products");
 
   const productsByGroup = useMemo(() => {
-    const grouped = new Map<ProductGroupId, LocalizedProduct[]>();
+    const grouped = new Map<ProductGroupId, ProductCatalogCard[]>();
     for (const product of catalog.products) {
       const list = grouped.get(product.group) ?? [];
       list.push(product);

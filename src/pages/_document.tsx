@@ -1,30 +1,10 @@
-import Document, {
-  Head,
-  Html,
-  Main,
-  NextScript,
-  type DocumentContext,
-  type DocumentInitialProps,
-} from "next/document";
+import Document, { Head, Html, Main, NextScript } from "next/document";
 import { defaultLocale, localeHtmlLang } from "@/i18n/config";
 
-type DocumentProps = DocumentInitialProps & { lang: string };
-
-export default class AppDocument extends Document<DocumentProps> {
-  static async getInitialProps(ctx: DocumentContext): Promise<DocumentProps> {
-    const initialProps = await Document.getInitialProps(ctx);
-    const matched = initialProps.html.match(
-      /document\.documentElement\.lang="([^"]+)"/,
-    );
-    return {
-      ...initialProps,
-      lang: matched?.[1] ?? localeHtmlLang(defaultLocale()),
-    };
-  }
-
+export default class AppDocument extends Document {
   render() {
     return (
-      <Html lang={this.props.lang}>
+      <Html lang={localeHtmlLang(defaultLocale())}>
         <Head>
           <link rel="icon" href="/favicon.ico" sizes="32x32" />
           <link

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/ui/icon";
-import { PRODUCT_BASES } from "@/content/products/catalog";
+import { TOTAL_THIN_TAPES } from "@/content/site/counts";
 import { DetailCardThumb } from "@/features/products/detail/DetailCardThumb";
 import { DetailPaginationBar } from "@/features/products/detail/DetailPaginationBar";
 import { useIsMobile } from "@/hooks/use-is-mobile";
@@ -19,9 +19,7 @@ import { cn } from "@/utils/cn";
 
 const DESKTOP_PAGE_SIZE = 6;
 const MOBILE_PAGE_SIZE = 1;
-const THIN_TAPE_COUNT = PRODUCT_BASES.filter(
-  (item) => item.template === "thin-tape",
-).length;
+const THIN_TAPE_COUNT = TOTAL_THIN_TAPES;
 
 type SubstrateTapesSectionProps = {
   product: LocalizedProduct;

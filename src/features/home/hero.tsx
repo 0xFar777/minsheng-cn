@@ -16,14 +16,13 @@ import { Button } from "@/components/ui/button";
 import { ContactModal } from "@/components/ui/contact-modal";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
-import { getProductIds } from "@/content/products/catalog";
+import { TOTAL_PRODUCTS } from "@/content/site/counts";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
 import { cn } from "@/utils/cn";
 import { webpMediaUrl } from "@/utils/media-url";
 
 export const HERO_FACTORY_PHOTO = "/media/manufacturing/photos/reception.jpg";
-const TOTAL_PRODUCTS = getProductIds().length;
 
 type HeroHotItem = {
   id: string;

@@ -1,6 +1,4 @@
-import { Layers } from "lucide-react";
 import type { ReactNode } from "react";
-import { Icon } from "@/components/ui/icon";
 import type {
   GuideCoverSide,
   ResolvedGuideCoverPair,
@@ -30,71 +28,33 @@ function CoverHalf({
   isLeft: boolean;
   compact?: boolean;
 }) {
-  if (side.image) {
-    return (
-      <div className="relative h-full w-full overflow-hidden bg-muted">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={webpMediaUrl(side.image)}
-          alt={side.name}
-          width={640}
-          height={compact ? 360 : 720}
-          loading={priority ? "eager" : "lazy"}
-          fetchPriority={priority && isLeft ? "high" : undefined}
-          decoding="async"
-          className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
-        />
+  return (
+    <div className="relative h-full w-full overflow-hidden bg-muted">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={webpMediaUrl(side.image)}
+        alt={side.name}
+        width={640}
+        height={compact ? 360 : 720}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority && isLeft ? "high" : undefined}
+        decoding="async"
+        className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+      />
+      <span
+        className={cn(
+          "pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0f1419]/85 via-[#0f1419]/40 to-transparent",
+          compact ? "px-2 pb-1.5 pt-5" : "px-2.5 pb-2 pt-7",
+        )}
+      >
         <span
           className={cn(
-            "pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0f1419]/85 via-[#0f1419]/40 to-transparent",
-            compact ? "px-2 pb-1.5 pt-5" : "px-2.5 pb-2 pt-7",
+            "block truncate font-semibold leading-tight text-white drop-shadow-sm",
+            compact ? "text-[10px] sm:text-[11px]" : "text-[11px] sm:text-xs",
           )}
         >
-          <span
-            className={cn(
-              "block truncate font-semibold leading-tight text-white drop-shadow-sm",
-              compact ? "text-[10px] sm:text-[11px]" : "text-[11px] sm:text-xs",
-            )}
-          >
-            {side.name}
-          </span>
+          {side.name}
         </span>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className={cn(
-        "fine-dots relative flex h-full w-full flex-col items-center justify-center bg-elevated text-center",
-        compact ? "px-2" : "px-3",
-      )}
-    >
-      {side.brandLabel ? (
-        <span className="rounded border border-border bg-bg/90 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-secondary sm:text-[10px]">
-          {side.brandLabel}
-        </span>
-      ) : null}
-      <span
-        className={cn(
-          "font-semibold text-ink",
-          compact
-            ? "mt-1 line-clamp-1 text-xs sm:text-sm"
-            : "mt-2 text-sm sm:text-base",
-        )}
-      >
-        {side.name}
-      </span>
-      <span
-        className={cn(
-          "inline-flex max-w-full items-center gap-1 rounded-full border border-accent/20 bg-accent-soft/80 font-medium text-accent",
-          compact
-            ? "mt-1 px-2 py-0.5 text-[9px] sm:text-[10px]"
-            : "mt-1.5 px-2.5 py-0.5 text-[10px] sm:text-[11px]",
-        )}
-      >
-        <Icon icon={Layers} className="h-3 w-3 shrink-0" />
-        <span className="truncate">{side.keySpec}</span>
       </span>
     </div>
   );

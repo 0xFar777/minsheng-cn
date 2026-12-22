@@ -1,8 +1,5 @@
-import type {
-  LocalizedGuideSummary,
-  ResolvedGuideCoverQuad,
-} from "@/types/guide";
-import type { ProductSummary } from "@/types/product";
+import type { CompactGuideLink, ResolvedGuideCoverQuad } from "@/types/guide";
+import type { CompactProductLink } from "@/types/product";
 
 export type ApplicationIconKey =
   | "battery"
@@ -83,9 +80,23 @@ export type ApplicationDetail = {
   ctaSubtitle: string;
 };
 
+export type CompactApplicationLink = {
+  slug: string;
+  iconKey: ApplicationIconKey;
+  shortLabel: string;
+  title: string;
+};
+
+export type ApplicationCardLink = {
+  slug: string;
+  iconKey: ApplicationIconKey;
+  shortLabel: string;
+  title: string;
+  lead: string;
+};
+
 export type LocalizedApplicationSummary = {
   slug: string;
-  sort: number;
   iconKey: ApplicationIconKey;
   shortLabel: string;
   title: string;
@@ -109,7 +120,7 @@ export type ApplicationPageData = {
   };
   detail: ApplicationDetail;
   coverQuad?: ResolvedGuideCoverQuad;
-  relatedProducts: readonly ProductSummary[];
-  relatedGuides: readonly LocalizedGuideSummary[];
-  otherApplications: readonly LocalizedApplicationSummary[];
+  relatedProducts: readonly CompactProductLink[];
+  relatedGuides: readonly CompactGuideLink[];
+  otherApplications: readonly CompactApplicationLink[];
 };

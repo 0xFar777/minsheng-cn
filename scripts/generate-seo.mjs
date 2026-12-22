@@ -614,6 +614,7 @@ function extractPageImages(barePath, html, jsonLdBlocks, imageOrigin) {
 function checkMediaWebpPairs() {
   const mediaRoot = path.join(ROOT, "public/media");
   if (!fs.existsSync(mediaRoot)) return;
+  const skipFiles = new Set(["og-default.jpg"]);
   const missing = [];
   function walk(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -621,6 +622,8 @@ function checkMediaWebpPairs() {
       if (entry.isDirectory()) {
         walk(fullPath);
       } else if (entry.isFile() && /\.(jpe?g)$/i.test(entry.name)) {
+        const relMedia = path.relative(mediaRoot, fullPath).replace(/\\/g, "/").toLowerCase();
+        if (skipFiles.has(relMedia)) continue;
         const webpPath = fullPath.replace(/\.jpe?g$/i, ".webp");
         if (!fs.existsSync(webpPath)) {
           missing.push(path.relative(ROOT, fullPath).replace(/\\/g, "/"));

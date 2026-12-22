@@ -50,14 +50,7 @@ export function I18nProvider({
 
   return (
     <LocaleContext.Provider value={locale}>
-      <I18nextProvider i18n={instance}>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `document.documentElement.lang=${JSON.stringify(localeHtmlLang(locale))}`,
-          }}
-        />
-        {children}
-      </I18nextProvider>
+      <I18nextProvider i18n={instance}>{children}</I18nextProvider>
     </LocaleContext.Provider>
   );
 }

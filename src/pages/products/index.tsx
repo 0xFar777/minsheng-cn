@@ -1,8 +1,8 @@
 import { ProductsPage } from "@/features/products/products-page";
-import type { HomeCatalogData } from "@/types/product";
+import type { ProductsCatalogData } from "@/types/product";
 
 type PageProps = {
-  catalog: HomeCatalogData;
+  catalog: ProductsCatalogData;
 };
 
 export default function Page({ catalog }: PageProps) {

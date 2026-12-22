@@ -27,7 +27,7 @@ public/
   locales/zh/common.json                    全站中文界面与隐私政策文案
   media/manufacturing/{photos,videos}/      16 张工厂实拍 + 4 条产线实况视频及封面图
   media/products/<slug>/{1..4}.{jpg,webp}   38 款产品实拍图（含 WebP 展示图）
-  media/og-default.{jpg,webp}               1200×630 中文官网分享图
+  media/og-default.jpg                      1200×630 中文官网分享图
 scripts/
   generate-seo.mjs                          构建后校验目录同步并生成 robots.txt / sitemap.xml / 404.html
   generate-webp.py                          生成与校验产品/工厂图片 800px WebP 伴生图

@@ -10,6 +10,7 @@ from PIL import Image, ImageOps
 
 MEDIA_ROOT = Path(__file__).resolve().parent.parent / "public" / "media"
 JPG_EXTS = {".jpg", ".jpeg"}
+SKIP_FILES = {"og-default.jpg"}
 
 
 def collect_media_files() -> tuple[list[Path], list[Path]]:
@@ -17,6 +18,9 @@ def collect_media_files() -> tuple[list[Path], list[Path]]:
     webps: list[Path] = []
     for path in sorted(MEDIA_ROOT.rglob("*")):
         if not path.is_file():
+            continue
+        rel = path.relative_to(MEDIA_ROOT).as_posix().lower()
+        if rel in SKIP_FILES:
             continue
         suffix = path.suffix.lower()
         if suffix in JPG_EXTS:

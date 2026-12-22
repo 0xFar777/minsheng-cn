@@ -14,7 +14,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
-import { getProductIds } from "@/content/products/catalog";
+import { TOTAL_PRODUCTS } from "@/content/site/counts";
 import { getCompanyName, site } from "@/content/site/company";
 import {
   footerCategoriesByLocale,
@@ -24,8 +24,6 @@ import {
 import { localizeHref } from "@/i18n/config";
 import { useLocale } from "@/i18n";
 import { cn } from "@/utils/cn";
-
-const TOTAL_PRODUCTS = getProductIds().length;
 
 type FooterGroupKey = "categories" | "popular" | "guides";
 

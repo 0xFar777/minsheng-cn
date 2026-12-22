@@ -5,6 +5,6 @@ export default function Page() {
 }
 
 export async function getStaticProps() {
-  const { defaultStaticProps } = await import("@/i18n/static");
-  return defaultStaticProps();
+  const { privacyDefaultStaticProps } = await import("@/i18n/static");
+  return privacyDefaultStaticProps();
 }

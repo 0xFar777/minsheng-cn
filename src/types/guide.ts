@@ -1,5 +1,5 @@
 import type { OfficialReferenceItem } from "@/content/site/official-references";
-import type { MultiColumnTable, ProductSummary } from "@/types/product";
+import type { CompactProductLink, MultiColumnTable } from "@/types/product";
 
 export type GuideTopic = "comparison" | "bonding" | "converting";
 
@@ -18,9 +18,7 @@ export type GuideCoverQuadDef = {
 
 export type GuideCoverSide = {
   name: string;
-  keySpec: string;
-  brandLabel?: string;
-  image?: string;
+  image: string;
 };
 
 export type ResolvedGuideCoverPair = {
@@ -92,10 +90,21 @@ export type GuideDetail = {
   ctaSubtitle: string;
 };
 
+export type CompactGuideLink = {
+  slug: string;
+  topicLabel: string;
+  title: string;
+};
+
+export type GuideCardLink = {
+  slug: string;
+  topicLabel: string;
+  title: string;
+  lead: string;
+};
+
 export type LocalizedGuideSummary = {
   slug: string;
-  sort: number;
-  topic: GuideTopic;
   topicLabel: string;
   title: string;
   lead: string;
@@ -119,10 +128,10 @@ export type GuidePageData = {
   detail: GuideDetail;
   coverPair?: ResolvedGuideCoverPair;
   coverQuad?: ResolvedGuideCoverQuad;
-  relatedProducts: readonly ProductSummary[];
+  relatedProducts: readonly CompactProductLink[];
   furtherReading: readonly GuideFurtherReadingLink[];
   relatedApplications?: readonly GuideFurtherReadingLink[];
-  otherGuides: readonly LocalizedGuideSummary[];
+  otherGuides: readonly CompactGuideLink[];
   officialReferences?: readonly OfficialReferenceItem[];
   officialRefPrefix?: string;
 };

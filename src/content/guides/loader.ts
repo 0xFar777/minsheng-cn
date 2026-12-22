@@ -10,7 +10,9 @@ import {
 } from "@/content/site/official-references";
 import type { Locale } from "@/i18n/config";
 import type {
+  CompactGuideLink,
   GuideBase,
+  GuideCardLink,
   GuideCoverSide,
   GuideFurtherReadingLink,
   GuideIndexData,
@@ -19,6 +21,7 @@ import type {
   ResolvedGuideCoverPair,
   ResolvedGuideCoverQuad,
 } from "@/types/guide";
+import type { CompactProductLink } from "@/types/product";
 
 const GUIDES_BY_LOCALE: Record<Locale, GuideLocaleBundle> = {
   zh: GUIDES_LOCALE_ZH,
@@ -29,18 +32,12 @@ function toCoverSide(
   locale: Locale,
 ): GuideCoverSide | undefined {
   const summary = loadProductSummary(productId, locale);
-  if (!summary) return undefined;
-  const side: GuideCoverSide = {
+  const image = summary?.images[0];
+  if (!summary || !image) return undefined;
+  return {
     name: summary.name,
-    keySpec: summary.keySpec,
+    image,
   };
-  if (summary.brand !== "die-cut") {
-    side.brandLabel = summary.brandLabel;
-  }
-  if (summary.images[0]) {
-    side.image = summary.images[0];
-  }
-  return side;
 }
 
 function resolveCoverPair(
@@ -86,8 +83,6 @@ function toGuideSummary(
   const coverQuad = resolveCoverQuad(base, locale);
   return {
     slug: base.slug,
-    sort: base.sort,
-    topic: base.topic,
     topicLabel: bundle.topicLabels[base.topic],
     title: detail.title,
     lead: detail.lead,
@@ -96,7 +91,21 @@ function toGuideSummary(
     coverImage: base.coverImage,
     ...(coverPair ? { coverPair } : {}),
     ...(coverQuad ? { coverQuad } : {}),
-    badges: detail.badges,
+    badges: detail.badges.slice(0, 3),
+  };
+}
+
+function toGuideCardLink(
+  base: GuideBase,
+  bundle: GuideLocaleBundle,
+): GuideCardLink | undefined {
+  const detail = bundle.guides[base.slug] ?? GUIDES_LOCALE_ZH.guides[base.slug];
+  if (!detail) return undefined;
+  return {
+    slug: base.slug,
+    topicLabel: bundle.topicLabels[base.topic],
+    title: detail.title,
+    lead: detail.lead,
   };
 }
 
@@ -109,6 +118,27 @@ export function loadGuidesIndex(locale: Locale): GuideIndexData {
   return {
     guides,
   };
+}
+
+export function loadCompactGuideLinks(
+  slugs: readonly string[],
+  locale: Locale,
+): readonly CompactGuideLink[] {
+  const bundle = GUIDES_BY_LOCALE[locale];
+  return slugs.flatMap((targetSlug) => {
+    const targetBase = getGuideBase(targetSlug);
+    if (!targetBase) return [];
+    const targetDetail =
+      bundle.guides[targetSlug] ?? GUIDES_LOCALE_ZH.guides[targetSlug];
+    if (!targetDetail) return [];
+    return [
+      {
+        slug: targetBase.slug,
+        topicLabel: bundle.topicLabels[targetBase.topic],
+        title: targetDetail.title,
+      },
+    ];
+  });
 }
 
 export function loadGuidePageData(
@@ -125,10 +155,20 @@ export function loadGuidePageData(
   const coverPair = resolveCoverPair(base, locale);
   const coverQuad = resolveCoverQuad(base, locale);
 
-  const relatedProducts = base.relatedProductIds.flatMap((id) => {
-    const summary = loadProductSummary(id, locale);
-    return summary ? [summary] : [];
-  });
+  const relatedProducts: CompactProductLink[] = base.relatedProductIds.flatMap(
+    (id) => {
+      const summary = loadProductSummary(id, locale);
+      if (!summary) return [];
+      return [
+        {
+          id: summary.id,
+          name: summary.name,
+          keySpec: summary.keySpec,
+          ...(summary.images[0] ? { coverImage: summary.images[0] } : {}),
+        },
+      ];
+    },
+  );
 
   const furtherReading: GuideFurtherReadingLink[] = (
     base.relatedGuideSlugs ?? []
@@ -147,12 +187,20 @@ export function loadGuidePageData(
     ];
   });
 
-  const otherGuides = GUIDE_BASES.filter((item) => item.slug !== slug).flatMap(
-    (item) => {
-      const summary = toGuideSummary(item, bundle, locale);
-      return summary ? [summary] : [];
-    },
-  );
+  const otherGuides: CompactGuideLink[] = GUIDE_BASES.filter(
+    (item) => item.slug !== slug,
+  ).flatMap((item) => {
+    const itemDetail =
+      bundle.guides[item.slug] ?? GUIDES_LOCALE_ZH.guides[item.slug];
+    if (!itemDetail) return [];
+    return [
+      {
+        slug: item.slug,
+        topicLabel: bundle.topicLabels[item.topic],
+        title: itemDetail.title,
+      },
+    ];
+  });
 
   const officialRefs = getGuideOfficialReferences(base.slug, locale);
 
@@ -183,13 +231,13 @@ export function loadGuidePageData(
 export function loadGuidesForProduct(
   productId: string,
   locale: Locale,
-): LocalizedGuideSummary[] {
+): GuideCardLink[] {
   const bundle = GUIDES_BY_LOCALE[locale];
   return GUIDE_BASES.filter((base) =>
     base.relatedProductIds.includes(productId),
   ).flatMap((base) => {
-    const summary = toGuideSummary(base, bundle, locale);
-    return summary ? [summary] : [];
+    const link = toGuideCardLink(base, bundle);
+    return link ? [link] : [];
   });
 }
 
@@ -197,14 +245,14 @@ export function loadGuidesForProducts(
   productIds: readonly string[],
   locale: Locale,
   limit?: number,
-): LocalizedGuideSummary[] {
+): GuideCardLink[] {
   const idSet = new Set(productIds);
   const bundle = GUIDES_BY_LOCALE[locale];
   const matched = GUIDE_BASES.filter((base) =>
     base.relatedProductIds.some((id) => idSet.has(id)),
   ).flatMap((base) => {
-    const summary = toGuideSummary(base, bundle, locale);
-    return summary ? [summary] : [];
+    const link = toGuideCardLink(base, bundle);
+    return link ? [link] : [];
   });
   return typeof limit === "number" ? matched.slice(0, limit) : matched;
 }

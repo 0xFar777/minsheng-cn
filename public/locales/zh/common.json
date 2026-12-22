@@ -260,7 +260,6 @@
   "productDetail": {
     "productCenter": "产品中心",
     "breadcrumbAria": "面包屑导航",
-    "photoPending": "产品实拍图待补充 · 支持免费寄送实物样片查看外观与试贴",
     "photoAltLead": "{{name}}（{{keySpec}}）精密模切定制实拍",
     "photoAlt": "{{name}} {{group}} 模切定制实拍 {{n}}",
     "prevPhoto": "上一张",
@@ -290,7 +289,6 @@
     "matrixSectionLabel": "7 类基材适配对照",
     "matrixHeading": "{{name}} 适用与不适用模切基材一览",
     "matrixLead": "按表面能与基材耐油/耐温特性划分，第一行为适用复胶基材，第二行为不建议直贴基材及替代方案。",
-    "photoPendingShort": "实拍图待补充",
     "badgeCompatible": "适用",
     "badgeIncompatible": "不适用直贴",
     "badgePrimerOk": "预处理后可配",

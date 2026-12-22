@@ -44,10 +44,6 @@ body {
   animation: glow-drift 16s ease-in-out infinite;
 }
 
-.motion-in {
-  animation: rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
 .pulse-dot {
   animation: pulse-dot 2.4s ease-in-out infinite;
 }
@@ -116,14 +112,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .page-grid,
   .hero-glow,
-  .motion-in,
   .pulse-dot,
   .reveal-in,
   .drawer-in {
     animation: none;
   }
 
-  .motion-in,
   .reveal-wait {
     opacity: 1;
     transform: none;

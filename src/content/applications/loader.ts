@@ -6,13 +6,15 @@ import {
   APPLICATIONS_LOCALE_ZH,
   type ApplicationLocaleBundle,
 } from "@/content/applications/locales/zh";
-import { loadGuidesIndex } from "@/content/guides/loader";
+import { loadCompactGuideLinks } from "@/content/guides/loader";
 import { loadProductSummary } from "@/content/products/loader";
 import type { Locale } from "@/i18n/config";
 import type {
   ApplicationBase,
+  ApplicationCardLink,
   ApplicationIndexData,
   ApplicationPageData,
+  CompactApplicationLink,
   LocalizedApplicationSummary,
 } from "@/types/application";
 import type {
@@ -20,6 +22,7 @@ import type {
   GuideFurtherReadingLink,
   ResolvedGuideCoverQuad,
 } from "@/types/guide";
+import type { CompactProductLink } from "@/types/product";
 
 const APPLICATIONS_BY_LOCALE: Record<Locale, ApplicationLocaleBundle> = {
   zh: APPLICATIONS_LOCALE_ZH,
@@ -30,18 +33,12 @@ function toCoverSide(
   locale: Locale,
 ): GuideCoverSide | undefined {
   const summary = loadProductSummary(productId, locale);
-  if (!summary) return undefined;
-  const side: GuideCoverSide = {
+  const image = summary?.images[0];
+  if (!summary || !image) return undefined;
+  return {
     name: summary.name,
-    keySpec: summary.keySpec,
+    image,
   };
-  if (summary.brand !== "die-cut") {
-    side.brandLabel = summary.brandLabel;
-  }
-  if (summary.images[0]) {
-    side.image = summary.images[0];
-  }
-  return side;
 }
 
 function resolveCoverQuad(
@@ -69,15 +66,29 @@ function toApplicationSummary(
   const coverQuad = resolveCoverQuad(base, locale);
   return {
     slug: base.slug,
-    sort: base.sort,
     iconKey: base.iconKey,
     shortLabel: detail.shortLabel,
     title: detail.title,
     lead: detail.lead,
     coverImage: base.coverImage,
     ...(coverQuad ? { coverQuad } : {}),
-    badges: detail.badges,
+    badges: detail.badges.slice(0, 3),
     productCount: base.relatedProductIds.length,
+  };
+}
+
+function toApplicationCardLink(
+  base: ApplicationBase,
+  bundle: ApplicationLocaleBundle,
+): ApplicationCardLink | undefined {
+  const detail = bundle[base.slug] ?? APPLICATIONS_LOCALE_ZH[base.slug];
+  if (!detail) return undefined;
+  return {
+    slug: base.slug,
+    iconKey: base.iconKey,
+    shortLabel: detail.shortLabel,
+    title: detail.title,
+    lead: detail.lead,
   };
 }
 
@@ -105,23 +116,36 @@ export function loadApplicationPageData(
 
   const coverQuad = resolveCoverQuad(base, locale);
 
-  const relatedProducts = base.relatedProductIds.flatMap((id) => {
-    const summary = loadProductSummary(id, locale);
-    return summary ? [summary] : [];
-  });
+  const relatedProducts: CompactProductLink[] = base.relatedProductIds.flatMap(
+    (id) => {
+      const summary = loadProductSummary(id, locale);
+      if (!summary) return [];
+      return [
+        {
+          id: summary.id,
+          name: summary.name,
+          keySpec: summary.keySpec,
+          ...(summary.images[0] ? { coverImage: summary.images[0] } : {}),
+        },
+      ];
+    },
+  );
 
-  const { guides } = loadGuidesIndex(locale);
-  const guideBySlug = new Map(guides.map((g) => [g.slug, g]));
-  const relatedGuides = base.relatedGuideSlugs.flatMap((guideSlug) => {
-    const item = guideBySlug.get(guideSlug);
-    return item ? [item] : [];
-  });
+  const relatedGuides = loadCompactGuideLinks(base.relatedGuideSlugs, locale);
 
-  const otherApplications = APPLICATION_BASES.filter(
+  const otherApplications: CompactApplicationLink[] = APPLICATION_BASES.filter(
     (item) => item.slug !== slug,
   ).flatMap((item) => {
-    const summary = toApplicationSummary(item, bundle, locale);
-    return summary ? [summary] : [];
+    const itemDetail = bundle[item.slug] ?? APPLICATIONS_LOCALE_ZH[item.slug];
+    if (!itemDetail) return [];
+    return [
+      {
+        slug: item.slug,
+        iconKey: item.iconKey,
+        shortLabel: itemDetail.shortLabel,
+        title: itemDetail.title,
+      },
+    ];
   });
 
   return {
@@ -160,13 +184,13 @@ export function loadCompactApplicationsForGuide(
 export function loadApplicationsForProduct(
   productId: string,
   locale: Locale,
-): LocalizedApplicationSummary[] {
+): ApplicationCardLink[] {
   const bundle = APPLICATIONS_BY_LOCALE[locale];
   return APPLICATION_BASES.filter((base) =>
     base.relatedProductIds.includes(productId),
   ).flatMap((base) => {
-    const summary = toApplicationSummary(base, bundle, locale);
-    return summary ? [summary] : [];
+    const link = toApplicationCardLink(base, bundle);
+    return link ? [link] : [];
   });
 }
 
@@ -174,14 +198,14 @@ export function loadApplicationsForProducts(
   productIds: readonly string[],
   locale: Locale,
   limit?: number,
-): LocalizedApplicationSummary[] {
+): ApplicationCardLink[] {
   const idSet = new Set(productIds);
   const bundle = APPLICATIONS_BY_LOCALE[locale];
   const matched = APPLICATION_BASES.filter((base) =>
     base.relatedProductIds.some((id) => idSet.has(id)),
   ).flatMap((base) => {
-    const summary = toApplicationSummary(base, bundle, locale);
-    return summary ? [summary] : [];
+    const link = toApplicationCardLink(base, bundle);
+    return link ? [link] : [];
   });
   return typeof limit === "number" ? matched.slice(0, limit) : matched;
 }

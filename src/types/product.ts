@@ -1,5 +1,5 @@
-import type { LocalizedApplicationSummary } from "@/types/application";
-import type { LocalizedGuideSummary } from "@/types/guide";
+import type { ApplicationCardLink } from "@/types/application";
+import type { GuideCardLink } from "@/types/guide";
 
 export type ProductGroupId =
   | "tissue-nonwoven-tapes"
@@ -204,6 +204,27 @@ export type HomeFeaturedProduct = Pick<
   "id" | "brand" | "brandLabel" | "name" | "shortDesc" | "keySpec" | "images"
 >;
 
+/** Compact product card item used on /products and /products/category/[group] */
+export type ProductCatalogCard = Pick<
+  LocalizedProduct,
+  | "id"
+  | "group"
+  | "brand"
+  | "brandLabel"
+  | "name"
+  | "shortDesc"
+  | "keySpec"
+  | "images"
+>;
+
+/** Minimal product link used in compact guide/application bottom reference lists */
+export type CompactProductLink = {
+  id: string;
+  name: string;
+  keySpec: string;
+  coverImage?: string;
+};
+
 /** Compact single-locale homepage catalog payload injected via getStaticProps */
 export type HomePageCatalogData = {
   totalProducts: number;
@@ -212,10 +233,9 @@ export type HomePageCatalogData = {
 };
 
 /** Single-locale catalog payload injected via getStaticProps for /products */
-export type HomeCatalogData = {
+export type ProductsCatalogData = {
   groups: readonly LocalizedProductGroup[];
-  products: readonly LocalizedProduct[];
-  hotItems: ReadonlyArray<{ id: string; name: string; photo: string }>;
+  products: readonly ProductCatalogCard[];
 };
 
 /** Single-locale product detail page payload injected via getStaticProps */
@@ -237,9 +257,9 @@ export type ProductPageData = {
   /** Template C: sibling models in same series/group */
   siblingProducts?: readonly ProductSummary[];
   /** Selection & comparison guides referencing this product */
-  relatedGuides?: readonly LocalizedGuideSummary[];
+  relatedGuides?: readonly GuideCardLink[];
   /** Industry application pages featuring this product */
-  relatedApplications?: readonly LocalizedApplicationSummary[];
+  relatedApplications?: readonly ApplicationCardLink[];
 };
 
 export type ProductCategoryFaq = {
@@ -263,14 +283,14 @@ export type CategoryCompareRow = {
   brandLabel: string;
   keySpec: string;
   shortDesc: string;
-  specs: readonly QuickSpecRow[];
+  specs: ReadonlyArray<{ label: string; value: string }>;
 };
 
 /** Single-locale category landing page payload injected via getStaticProps */
 export type CategoryPageData = {
   group: LocalizedProductGroup;
   editorial: ProductCategoryEditorial;
-  products: readonly LocalizedProduct[];
+  products: readonly ProductCatalogCard[];
   compareRows: readonly CategoryCompareRow[];
   otherGroups: ReadonlyArray<{
     id: ProductGroupId;
@@ -278,6 +298,6 @@ export type CategoryPageData = {
     shortName: string;
     count: number;
   }>;
-  relatedGuides?: readonly LocalizedGuideSummary[];
-  relatedApplications?: readonly LocalizedApplicationSummary[];
+  relatedGuides?: readonly GuideCardLink[];
+  relatedApplications?: readonly ApplicationCardLink[];
 };

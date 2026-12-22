@@ -3,7 +3,6 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  ImageOff,
   Layers,
   Phone,
   ZoomIn,
@@ -34,36 +33,6 @@ type ProductHeroProps = {
   onOpenPhoto: (index: number) => void;
   onOpenContact: () => void;
 };
-
-function EmptyPhotoPlaceholder({
-  product,
-  groupName,
-}: {
-  product: LocalizedProduct;
-  groupName: string;
-}) {
-  const { t } = useTranslation("common");
-  return (
-    <div className="fine-dots flex aspect-[4/3] w-full flex-col items-center justify-center rounded-md border border-dashed border-border-hover bg-muted/80 p-6 text-center lg:aspect-auto lg:h-full lg:min-h-[420px]">
-      <div className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-border bg-bg text-secondary shadow-sm">
-        <Icon icon={ImageOff} className="h-5 w-5" />
-      </div>
-      <p className="mt-4 font-mono text-[11px] font-medium uppercase tracking-wider text-secondary">
-        {groupName} · #{String(product.catalogNo).padStart(2, "0")}
-      </p>
-      <p className="mt-1.5 text-lg font-semibold tracking-tight text-ink">
-        {product.name}
-      </p>
-      <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent-soft/75 px-3 py-1 text-xs font-medium text-accent">
-        <Icon icon={Layers} className="h-3.5 w-3.5" />
-        {product.keySpec}
-      </span>
-      <p className="mt-4 text-xs text-secondary">
-        {t("productDetail.photoPending")}
-      </p>
-    </div>
-  );
-}
 
 function ProductPhotoGallery({
   product,
@@ -228,9 +197,7 @@ export function ProductHero({
             photoAlts={detail.photoAlts}
             onOpenPhoto={onOpenPhoto}
           />
-        ) : (
-          <EmptyPhotoPlaceholder product={product} groupName={group.name} />
-        )}
+        ) : null}
       </div>
 
       {/* Right Scrollable Spec & CTA Column */}
