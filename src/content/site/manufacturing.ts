@@ -6,8 +6,11 @@ export const manufacturing: ManufacturingSection = {
       id: "overview",
       photos: [
         {
-          src: "/media/manufacturing/photos/overview-1.jpg",
+          src: "/media/manufacturing/photos/reception.jpg",
           captionKey: "overview1",
+          width: 866,
+          height: 484,
+          objectPosition: "8% center",
         },
         {
           src: "/media/manufacturing/photos/overview-2.jpg",

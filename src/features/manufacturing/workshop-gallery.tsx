@@ -163,10 +163,15 @@ export function WorkshopPhotoGallery({
                         <img
                           src={webpMediaUrl(photo.src)}
                           alt={alt}
-                          width={1200}
-                          height={1200}
+                          width={photo.width ?? 1200}
+                          height={photo.height ?? 1200}
                           loading="lazy"
                           decoding="async"
+                          style={
+                            photo.objectPosition
+                              ? { objectPosition: photo.objectPosition }
+                              : undefined
+                          }
                           className="media-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
                         />
                         <span
