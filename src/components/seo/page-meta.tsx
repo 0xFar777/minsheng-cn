@@ -341,6 +341,8 @@ export function productJsonLd({
   locale,
   path,
   citations,
+  serviceName,
+  converterSummary,
 }: {
   product: LocalizedProduct;
   group: LocalizedProductGroup;
@@ -348,6 +350,8 @@ export function productJsonLd({
   locale: Locale;
   path: string;
   citations?: readonly string[];
+  serviceName?: string;
+  converterSummary?: string;
 }): JsonLdBlock {
   const origin = configuredOrigin();
   const canonicalPath = localizeHref(
@@ -366,10 +370,16 @@ export function productJsonLd({
     { "@type": "PropertyValue", propertyID: "MPN", value: mpn },
   ];
 
+  const baseDescription = detail.lead || product.shortDesc || product.name;
+  const resolvedName = serviceName || detail.title;
+  const serviceDescription = converterSummary
+    ? `${converterSummary} ${baseDescription}`
+    : baseDescription;
+
   const mainEntity: JsonLdBlock = {
     "@type": "Service",
-    name: detail.title,
-    description: detail.lead || product.shortDesc || product.name,
+    name: resolvedName,
+    description: serviceDescription,
     category: group.name,
     serviceType:
       detail.dieCutForms.length > 0
@@ -396,7 +406,7 @@ export function productJsonLd({
         : site.areaServed
       : "CN",
   };
-  if (detail.officialName && detail.officialName !== detail.title) {
+  if (detail.officialName && detail.officialName !== mainEntity.name) {
     mainEntity.alternateName = detail.officialName;
   }
   if (images.length > 0) {
@@ -428,8 +438,8 @@ export function productJsonLd({
   const data: JsonLdBlock = {
     "@context": "https://schema.org",
     "@type": "ItemPage",
-    name: detail.title,
-    description: detail.lead || product.shortDesc || product.name,
+    name: resolvedName,
+    description: baseDescription,
     inLanguage: localeHtmlLang(locale),
     mainEntity,
     publisher: {

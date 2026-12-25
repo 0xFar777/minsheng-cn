@@ -140,16 +140,28 @@ function pickProductDetailMessages(
   const pd = m.productDetail;
   const bindingBody =
     product.template === "thin-tape"
-      ? { factoryBindingBodyThinTape: pd.factoryBindingBodyThinTape }
+      ? {
+          heroConverterLineThinTape: pd.heroConverterLineThinTape,
+          factoryBindingBodyThinTape: pd.factoryBindingBodyThinTape,
+        }
       : product.id === "silicone-pad"
-        ? { factoryBindingBodySilicone: pd.factoryBindingBodySilicone }
+        ? {
+            heroConverterLineSilicone: pd.heroConverterLineSilicone,
+            factoryBindingBodySilicone: pd.factoryBindingBodySilicone,
+          }
         : product.template === "substrate"
-          ? { factoryBindingBodySubstrate: pd.factoryBindingBodySubstrate }
+          ? {
+              heroConverterLineSubstrate: pd.heroConverterLineSubstrate,
+              factoryBindingBodySubstrate: pd.factoryBindingBodySubstrate,
+            }
           : product.brand !== "die-cut"
             ? {
+                heroConverterLineFinishedOem: pd.heroConverterLineFinishedOem,
                 factoryBindingBodyFinishedOem: pd.factoryBindingBodyFinishedOem,
               }
             : {
+                heroConverterLineFinishedCustom:
+                  pd.heroConverterLineFinishedCustom,
                 factoryBindingBodyFinishedCustom:
                   pd.factoryBindingBodyFinishedCustom,
               };
@@ -255,6 +267,7 @@ function pickProductDetailMessages(
       viewCapabilitiesLink: pd.viewCapabilitiesLink,
       pitfallsSectionLabel: pd.pitfallsSectionLabel,
       viewAltFallback: pd.viewAltFallback,
+      oemHeadingFormat: pd.oemHeadingFormat,
       factoryBindingHeading: pd.factoryBindingHeading,
       ...bindingBody,
       ctaSectionLabel: pd.ctaSectionLabel,
@@ -303,6 +316,10 @@ function pickGuidesIndexMessages(m: Messages): GuidesIndexMessages {
 function pickGuideDetailMessages(m: Messages): GuideDetailMessages {
   return {
     ...pickBaseShell(m),
+    productsSection: {
+      close: m.productsSection.close,
+      cardPhotoAlt: m.productsSection.cardPhotoAlt,
+    },
     guides: {
       analysisLabel: m.guides.analysisLabel,
       authorBylinePrefix: m.guides.authorBylinePrefix,
@@ -356,6 +373,10 @@ function pickApplicationsIndexMessages(m: Messages): ApplicationsIndexMessages {
 function pickApplicationDetailMessages(m: Messages): ApplicationDetailMessages {
   return {
     ...pickBaseShell(m),
+    productsSection: {
+      close: m.productsSection.close,
+      cardPhotoAlt: m.productsSection.cardPhotoAlt,
+    },
     applications: {
       backToApplications: m.applications.backToApplications,
       boundariesLabel: m.applications.boundariesLabel,

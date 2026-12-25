@@ -73,7 +73,11 @@ export type GuidesIndexMessages = BaseShellMessages & {
   >;
 };
 
-export type GuideDetailMessages = BaseShellMessages & {
+export type GuideDetailMessages = Omit<
+  BaseShellMessages,
+  "productsSection"
+> & {
+  productsSection: Pick<Messages["productsSection"], "close" | "cardPhotoAlt">;
   guides: Pick<
     Messages["guides"],
     | "analysisLabel"
@@ -121,7 +125,11 @@ export type ApplicationsIndexMessages = BaseShellMessages & {
   >;
 };
 
-export type ApplicationDetailMessages = BaseShellMessages & {
+export type ApplicationDetailMessages = Omit<
+  BaseShellMessages,
+  "productsSection"
+> & {
+  productsSection: Pick<Messages["productsSection"], "close" | "cardPhotoAlt">;
   applications: Pick<
     Messages["applications"],
     | "backToApplications"

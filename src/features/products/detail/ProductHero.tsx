@@ -3,6 +3,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Factory,
   Layers,
   Phone,
   ZoomIn,
@@ -12,6 +13,10 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/ui/icon";
 import { MediaGridFrame } from "@/components/ui/media-grid";
 import { site, trustItemsByLocale } from "@/content/site/company";
+import {
+  buildHeroConverterLine,
+  formatProductHeading,
+} from "@/features/products/detail/converter-copy";
 import { useSwipe } from "@/hooks/use-swipe";
 import { useLocale } from "@/i18n";
 import type {
@@ -180,11 +185,13 @@ export function ProductHero({
   const locale = useLocale();
   const hasPhotos = product.images.length > 0;
   const trustItems = trustItemsByLocale[locale] ?? trustItemsByLocale.zh;
+  const displayHeading = formatProductHeading(product, detail, t);
+  const heroConverterLine = buildHeroConverterLine(product, locale, t);
   const phoneHref = telHref(site.contact.phones[0]);
 
   return (
     <section
-      aria-label={detail.title}
+      aria-label={displayHeading}
       className="grid overflow-hidden rounded-lg border border-border bg-bg lg:grid-cols-[1fr_1.05fr]"
     >
       {/* Left Media Column */}
@@ -221,7 +228,7 @@ export function ProductHero({
             {/* Title & Lead */}
             <div>
               <h1 className="display-balance text-2xl font-semibold leading-tight tracking-[-0.03em] text-ink sm:text-[1.75rem]">
-                {detail.title}
+                {displayHeading}
               </h1>
               {detail.officialName ? (
                 <p className="mt-1 font-mono text-xs text-secondary">
@@ -230,6 +237,13 @@ export function ProductHero({
               ) : null}
               <p className="mt-2 text-sm leading-6 text-secondary sm:mt-2.5">
                 {detail.lead}
+              </p>
+              <p className="mt-2.5 flex items-start gap-2 rounded-sm border-l-2 border-accent/60 bg-elevated/80 px-2.5 py-2 text-xs leading-5 text-ink/90">
+                <Icon
+                  icon={Factory}
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent"
+                />
+                <span>{heroConverterLine}</span>
               </p>
             </div>
 

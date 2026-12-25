@@ -17,6 +17,7 @@ import { Icon } from "@/components/ui/icon";
 import { getCompanyName } from "@/content/site/company";
 import type { OfficialReferenceItem } from "@/content/site/official-references";
 import { brandNameByLocale } from "@/content/site/seo";
+import { getFactoryBindingVariant } from "@/features/products/detail/converter-copy";
 import { useIsMobile } from "@/hooks/use-is-mobile";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
@@ -47,16 +48,7 @@ export function EngineeringSections({
   const locale = useLocale();
   const isMobile = useIsMobile();
   const [openPitfallIndex, setOpenPitfallIndex] = useState<number | null>(0);
-  const bindingBodyKey =
-    product.template === "thin-tape"
-      ? "productDetail.factoryBindingBodyThinTape"
-      : product.id === "silicone-pad"
-        ? "productDetail.factoryBindingBodySilicone"
-        : product.template === "substrate"
-          ? "productDetail.factoryBindingBodySubstrate"
-          : product.brand !== "die-cut"
-            ? "productDetail.factoryBindingBodyFinishedOem"
-            : "productDetail.factoryBindingBodyFinishedCustom";
+  const bindingBodyKey = `productDetail.factoryBindingBody${getFactoryBindingVariant(product)}`;
 
   return (
     <>

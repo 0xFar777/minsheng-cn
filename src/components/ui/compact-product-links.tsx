@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/ui/icon";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
@@ -23,6 +24,7 @@ export function CompactProductLinks({
   products,
   className,
 }: CompactProductLinksProps) {
+  const { t } = useTranslation("common");
   const locale = useLocale();
 
   if (products.length === 0) return null;
@@ -47,7 +49,10 @@ export function CompactProductLinks({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={webpMediaUrl(cover)}
-                  alt=""
+                  alt={t("productsSection.cardPhotoAlt", {
+                    name: product.name,
+                    keySpec: product.keySpec,
+                  })}
                   width={44}
                   height={44}
                   loading="lazy"

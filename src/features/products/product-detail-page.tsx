@@ -10,6 +10,10 @@ import {
 } from "@/components/seo/page-meta";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
+import {
+  buildHeroConverterLine,
+  formatProductHeading,
+} from "@/features/products/detail/converter-copy";
 import { ProductDetailView } from "@/features/products/detail/ProductDetailView";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
@@ -39,6 +43,8 @@ export function ProductDetailPage({ pageData }: { pageData: ProductPageData }) {
             citations: (pageData.officialReferences ?? []).map(
               (ref) => ref.url,
             ),
+            serviceName: formatProductHeading(product, detail, t),
+            converterSummary: buildHeroConverterLine(product, locale, t),
           }),
           breadcrumbJsonLd([
             { name: t("nav.home"), path: localizeHref(locale, "/") },
