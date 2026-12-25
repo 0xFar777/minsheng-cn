@@ -958,29 +958,35 @@ function ensureRootNotFoundHtml() {
   fs.copyFileSync(nested404, root404);
 }
 
-const AI_AND_SEARCH_USER_AGENTS = [
+const DOMESTIC_SEARCH_AND_AI_USER_AGENTS = [
   "Baiduspider",
   "Bytespider",
   "Sogou web spider",
   "YisouSpider",
   "360Spider",
+];
+
+const BLOCKED_OVERSEAS_USER_AGENTS = [
+  "Googlebot",
+  "Google-Extended",
   "OAI-SearchBot",
   "GPTBot",
-  "ChatGPT-User",
   "PerplexityBot",
-  "Perplexity-User",
-  "ClaudeBot",
   "Claude-SearchBot",
+  "ClaudeBot",
   "Claude-User",
-  "Google-Extended",
   "Applebot-Extended",
 ];
 
 function buildRobotsTxt(origin) {
   const sections = [
     [
-      ...AI_AND_SEARCH_USER_AGENTS.map((agent) => `User-agent: ${agent}`),
+      ...DOMESTIC_SEARCH_AND_AI_USER_AGENTS.map((agent) => `User-agent: ${agent}`),
       "Allow: /",
+    ].join("\n"),
+    [
+      ...BLOCKED_OVERSEAS_USER_AGENTS.map((agent) => `User-agent: ${agent}`),
+      "Disallow: /",
     ].join("\n"),
     ["User-agent: *", "Allow: /"].join("\n"),
   ];
