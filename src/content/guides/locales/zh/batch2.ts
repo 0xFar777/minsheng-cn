@@ -2,9 +2,9 @@ import type { GuideDetail } from "@/types/guide";
 
 export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
   "3m-9471le-vs-9472le": {
-    seoTitle: "3M 9471LE 与 9472LE 选型对比（2 mil vs 5 mil） - 闽盛科技",
+    seoTitle: "3M 9471LE vs 9472LE：300LSE 选型 - 闽盛科技",
     seoDescription:
-      "对比 3M 9471LE（0.058 mm）与 9472LE（0.132 mm）300LSE 转移胶：PP/PE 与喷粉烤漆剥离力、GMW14892 湿热保持力与模切要点。",
+      "对比 3M 300LSE 转移胶 9471LE（0.058 mm，PP 8.1 N/cm）与 9472LE（0.132 mm，14.9 N/cm）：湿热保持力与 3–5 天打样。",
     title: "3M 9471LE vs 9472LE：2 mil 与 5 mil 300LSE 转移胶怎么选？",
     lead: "3M 9471LE（0.058 mm）与 3M 9472LE（0.132 mm）采用完全相同的 300LSE 低表面能改性丙烯酸胶系（短期耐温 149°C / 长期 93°C），连绿色印字的 3M 300LSE 离型纸也几乎一致——但胶厚从 2 mil 增加到 5 mil 后，PP 与粗糙喷粉烤漆面上的 72 小时剥离力接近翻倍。",
     readingMinutes: 5,
@@ -66,7 +66,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
             "149°C / 93°C",
             "8.1 N/cm（90°）",
             "8.2 N/cm（90°）",
-            "超薄占位、15 min PP 7.5 N/cm、细微模切",
+            "超薄厚度、15 min PP 7.5 N/cm、细微模切",
           ],
         },
         {
@@ -107,7 +107,8 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
         heading: "2. 采购与选材中最易混淆的三个误区",
         paragraphs: [
           "第一，3M 9471LE 与 9472LE 共用外观几乎一模一样的 58# 棕黄防潮牛皮离型纸（0.102 mm vs 0.107 mm），印字均为绿色 “3M 300LSE”。混放的卷材或模切件切勿凭离型纸颜色区分，必须用千分尺实测总厚再扣除约 0.105 mm 离型纸厚度。",
-          "第二，9471LE/9472LE（300LSE 丙烯酸）与不带 LE 后缀的 3M 9471/9472（普通 300 丙烯酸）完全不同，在未处理 PP/PE 上的粘接可靠性远高于普通 300 体系。第三，无基材 9471LE / 9472LE 严禁直接复合开孔 PU 海绵（胶层会渗入泡孔失粘），PU 海绵必须改用带 PET 载体的 3M 9495LE。",
+          "第二，9471LE 和 9472LE 属于 300LSE 丙烯酸体系，与不带 LE 后缀的普通 300 体系（3M 9471/9472）完全不同，在未处理 PP/PE 上的粘接可靠性要高得多。",
+          "第三，无基材的 9471LE、9472LE 严禁直接复合开孔 PU 海绵——胶层会渗入泡孔导致失粘；贴 PU 海绵必须改用带 PET 载体的 3M 9495LE。",
         ],
         bullets: [
           "全部 300LSE 胶带最低贴合温度为 ≥10°C，额定工作温度 -40°C 至 +93°C 长期（149°C 短期峰值）。",
@@ -126,7 +127,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
         id: "when-9495le",
         heading: "4. 5 mil 溢胶管控、包装方式与何时升级 PET 载体（9495LE）",
         paragraphs: [
-          "较软的 5 mil 无基材 9472LE 对模切和包装要求较高：细长窄边框与多孔喇叭网框人工撕贴易拉长变形，夏季高温仓储与物流堆叠也容易出现边缘溢胶，出货建议采用平张隔垫离型纸包装并严格执行先进先出（FIFO）。",
+          "较软的 5 mil 无基材 9472LE 对模切和包装要求较高：细长窄边框与多孔喇叭网框人工撕贴易拉长变形，夏季高温物流堆叠也容易出现边缘溢胶，出货建议采用平张隔垫离型纸包装并严格执行先进先出（FIFO）。",
           "当边框极窄或操作员需大跨度手工揭膜时，升级至 0.17 mm 3M 9495LE（在非对称 2.8/3.4 mil 300LSE 胶层间嵌入 0.5 mil PET 载体）可大幅抑制拉伸并同步提供 7,100 V 击穿保护。",
         ],
       },
@@ -324,9 +325,9 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
   },
 
   "foam-double-sided-tapes-comparison": {
-    seoTitle: "3M 1600T、tesa 4952 与 3M 4026 泡棉双面胶对比 - 闽盛科技",
+    seoTitle: "3M 1600T/tesa 4952/4026 泡棉胶对比 - 闽盛科技",
     seoDescription:
-      "对比闭孔 PE 泡棉胶 3M 1600T/tesa 4952 与耐 193°C 开孔 PU 泡棉胶 3M 4026 及 VHB：防水性、LGA 镜面认证、真实静剪与模切要点。",
+      "PE/PU 泡棉胶同级替代对比：3M 1600T（0.8/1.1 mm）、tesa 4952（LGA 80°C）、3M 4026（1.6 mm）与 VHB 防水耐温及 3–5 天模切打样。",
     title:
       "3M 1600T vs tesa 4952 vs 3M 4026：闭孔 PE 与耐高温 PU 泡棉胶怎么选？",
     lead: "预涂胶泡棉双面胶卷材外观相近，但芯材分工极清晰：3M 1600T 与 tesa 4952 为防水闭孔 PE 泡棉（上限 70–80°C），而 3M 4026 采用高密度开孔 PU 泡棉配 3M 100 号丙烯酸胶，93°C 下仍保持 750 g 静剪（短期 193°C）——但严禁户外遇水。",
@@ -357,7 +358,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
         scenario: "室内垂直重标牌或发热壳体（93–104°C 长期 / 193°C 峰值）",
         recommendation: "选 3M 4026（1.6 mm 开孔 PU 泡棉）",
         reason:
-          "290 kg/m³ 高密 PU 泡棉配 100 号胶系，23°C 静剪 2,000 g、93°C 仍达 750 g——仅限干燥室内环境。",
+          "290 kg/m³ 高密度 PU 泡棉配 100 号胶系，23°C 静剪 2,000 g、93°C 仍达 750 g——仅限干燥室内环境。",
         productId: "3m-4026",
       },
       {
@@ -590,7 +591,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
         heading: "1. CAD / PDF 图纸准备规范（或寄送实物样品）",
         paragraphs: [
           "请以毫米（mm）为单位按真实 1:1 比例导出 DWG 或 DXF 文件，确保所有轮廓为闭合多段线，避免断开缺口、重叠双线或缩放图框导致切割尺寸失真。发往自动剥标机的卷装半断件，务必在图中注明出标方向（胶面朝外/朝内、先导边方向）、步距与 76 mm 纸芯内径。",
-          "建议用不同颜色或图层区分：(a) 全断外轮廓刀线，(b) 保留底纸的半断刀线，(c) 背切或压痕折弯线（3D 折弯麦拉片/青稞纸必备），以及 (d) 无胶易撕拉耳或局部遮蔽区。暂无 CAD 时，标注尺寸的 PDF 草图或寄送实物样件亦可评估报价。",
+          "建议用不同颜色或图层区分四类线条：全断外轮廓刀线、保留底纸的半断刀线、背切或压痕折弯线（3D 折弯麦拉片和青稞纸必备），以及无胶易撕拉耳或局部遮蔽区。暂无 CAD 时，标注尺寸的 PDF 草图或寄送实物样件也可以评估报价。",
         ],
       },
       {

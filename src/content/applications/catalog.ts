@@ -58,6 +58,7 @@ export const APPLICATION_BASES: readonly ApplicationBase[] = [
       "eva-vs-pe-vs-pu-vs-epdm-foam",
       "3m-9448a-vs-9080a",
       "how-to-bond-silicone-rubber",
+      "3m-tesa-tape-equivalents-cost-down-guide",
     ],
   },
   {
@@ -140,8 +141,10 @@ export const APPLICATION_BASES: readonly ApplicationBase[] = [
     ],
     relatedGuideSlugs: [
       "high-temp-masking-tapes-guide",
+      "die-cut-masking-dots-powder-coating-pcb-guide",
       "3m-467mp-vs-468mp",
       "3m-9471le-vs-9472le",
+      "3m-tesa-tape-equivalents-cost-down-guide",
     ],
   },
 ];

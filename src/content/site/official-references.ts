@@ -258,6 +258,13 @@ const GUIDE_REF_KEYS: Readonly<Record<string, readonly OfficialRefKey[]>> = {
   "die-cut-cad-drawing-delivery-guide": ["3m-9448a", "3m-467mp", "iec-60667"],
   "tesa-8853-vs-8854": ["tesa-8853", "tesa-8854", "tesa-4972"],
   "fish-paper-vs-mylar-pet-insulation": ["iec-60667", "astm-d710"],
+  "die-cut-masking-dots-powder-coating-pcb-guide": ["3m-8992", "astm-d1000"],
+  "3m-tesa-tape-equivalents-cost-down-guide": [
+    "3m-9448a",
+    "tesa-4965",
+    "3m-1600t",
+    "tesa-4952",
+  ],
 };
 
 function resolveRefs(

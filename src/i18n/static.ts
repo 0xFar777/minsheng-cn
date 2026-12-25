@@ -341,6 +341,7 @@ function pickGuideDetailMessages(m: Messages): GuideDetailMessages {
       relatedProductsHeading: m.guides.relatedProductsHeading,
       updatedLabel: m.guides.updatedLabel,
       verdictLabel: m.guides.verdictLabel,
+      verdictProductCta: m.guides.verdictProductCta,
     },
     productDetail: {
       breadcrumbAria: m.productDetail.breadcrumbAria,

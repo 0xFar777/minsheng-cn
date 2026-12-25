@@ -379,6 +379,7 @@
     "readingTime": "约 {{minutes}} 分钟",
     "updatedLabel": "更新于 {{date}}",
     "verdictLabel": "01 / 快速结论",
+    "verdictProductCta": "查看 {{product}} 参数",
     "compareLabel": "02 / 核心参数对比",
     "analysisLabel": "03 / 工程深度拆解",
     "faqLabel": "04 / 选型常见问答",

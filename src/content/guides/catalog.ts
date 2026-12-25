@@ -93,7 +93,11 @@ export const GUIDE_BASES: readonly GuideBase[] = [
       "tesa-8853",
       "tesa-8854",
     ],
-    relatedGuideSlugs: ["3m-9495le-vs-tesa-4965", "tesa-8853-vs-8854"],
+    relatedGuideSlugs: [
+      "3m-9495le-vs-tesa-4965",
+      "tesa-8853-vs-8854",
+      "3m-tesa-tape-equivalents-cost-down-guide",
+    ],
   },
   {
     slug: "3m-vhb-selection-guide",
@@ -201,6 +205,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     relatedGuideSlugs: [
       "tesa-8853-vs-8854",
       "die-cut-cad-drawing-delivery-guide",
+      "die-cut-masking-dots-powder-coating-pcb-guide",
     ],
   },
   {
@@ -225,6 +230,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     relatedGuideSlugs: [
       "3m-vhb-selection-guide",
       "eva-vs-pe-vs-pu-vs-epdm-foam",
+      "3m-tesa-tape-equivalents-cost-down-guide",
     ],
   },
   {
@@ -287,7 +293,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     sort: 12,
     topic: "comparison",
     publishedAt: "2026-12-21",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-25",
     coverImage: "/media/products/fish-paper/1.jpg",
     coverPair: {
       leftProductId: "fish-paper",
@@ -307,6 +313,60 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     relatedGuideSlugs: [
       "3m-467mp-vs-468mp",
       "die-cut-cad-drawing-delivery-guide",
+    ],
+  },
+  {
+    slug: "die-cut-masking-dots-powder-coating-pcb-guide",
+    sort: 13,
+    topic: "converting",
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    coverImage: "/media/products/pet-green-high-temp-tape/1.jpg",
+    coverPair: {
+      leftProductId: "pet-green-high-temp-tape",
+      rightProductId: "masking-tape",
+      badge: "+",
+    },
+    relatedProductIds: [
+      "pet-green-high-temp-tape",
+      "3m-8992",
+      "masking-tape",
+      "pet-amber-high-temp-tape",
+    ],
+    relatedGuideSlugs: [
+      "high-temp-masking-tapes-guide",
+      "die-cut-cad-drawing-delivery-guide",
+    ],
+  },
+  {
+    slug: "3m-tesa-tape-equivalents-cost-down-guide",
+    sort: 14,
+    topic: "comparison",
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    coverImage: "/media/products/3m-9448a/1.jpg",
+    coverQuad: {
+      productIds: ["3m-9448a", "tesa-4965", "crown-ds613", "3m-1600t"],
+      badge: "VS",
+    },
+    relatedProductIds: [
+      "3m-9448a",
+      "3m-9080a",
+      "crown-ds511",
+      "crown-ds613",
+      "3m-9495le",
+      "tesa-4965",
+      "dic-8800ch",
+      "3m-1600t",
+      "tesa-4952",
+      "3m-vhb-white",
+      "3m-8992",
+      "pet-green-high-temp-tape",
+    ],
+    relatedGuideSlugs: [
+      "3m-9448a-vs-9080a",
+      "foam-double-sided-tapes-comparison",
+      "3m-9495le-vs-tesa-4965",
     ],
   },
 ];

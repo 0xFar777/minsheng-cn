@@ -100,6 +100,7 @@ export type GuideDetailMessages = Omit<
     | "relatedProductsHeading"
     | "updatedLabel"
     | "verdictLabel"
+    | "verdictProductCta"
   >;
   productDetail: Pick<
     Messages["productDetail"],

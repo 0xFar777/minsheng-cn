@@ -187,20 +187,10 @@ export function loadGuidePageData(
     ];
   });
 
-  const otherGuides: CompactGuideLink[] = GUIDE_BASES.filter(
-    (item) => item.slug !== slug,
-  ).flatMap((item) => {
-    const itemDetail =
-      bundle.guides[item.slug] ?? GUIDES_LOCALE_ZH.guides[item.slug];
-    if (!itemDetail) return [];
-    return [
-      {
-        slug: item.slug,
-        topicLabel: bundle.topicLabels[item.topic],
-        title: itemDetail.title,
-      },
-    ];
-  });
+  const otherGuides: readonly CompactGuideLink[] = loadCompactGuideLinks(
+    (base.relatedGuideSlugs ?? []).filter((targetSlug) => targetSlug !== slug),
+    locale,
+  );
 
   const officialRefs = getGuideOfficialReferences(base.slug, locale);
 
