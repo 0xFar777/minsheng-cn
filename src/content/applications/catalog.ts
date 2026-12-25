@@ -6,7 +6,7 @@ export const APPLICATION_BASES: readonly ApplicationBase[] = [
     sort: 1,
     iconKey: "battery",
     publishedAt: "2026-12-16",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-25",
     coverImage: "/media/products/fish-paper/1.jpg",
     coverQuadProductIds: [
       "fish-paper",
@@ -36,7 +36,7 @@ export const APPLICATION_BASES: readonly ApplicationBase[] = [
     sort: 2,
     iconKey: "electronics",
     publishedAt: "2026-12-16",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-25",
     coverImage: "/media/products/silicone-pad/1.jpg",
     coverQuadProductIds: ["eva-foam", "pu-foam", "silicone-pad", "tesa-8853"],
     relatedProductIds: [
@@ -66,7 +66,7 @@ export const APPLICATION_BASES: readonly ApplicationBase[] = [
     sort: 3,
     iconKey: "automotive",
     publishedAt: "2026-12-16",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-25",
     coverImage: "/media/products/epdm-foam/1.jpg",
     coverQuadProductIds: [
       "epdm-foam",
@@ -121,7 +121,7 @@ export const APPLICATION_BASES: readonly ApplicationBase[] = [
     sort: 5,
     iconKey: "masking",
     publishedAt: "2026-12-22",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-25",
     coverImage: "/media/products/pet-green-high-temp-tape/1.jpg",
     coverQuadProductIds: [
       "3m-467mp",

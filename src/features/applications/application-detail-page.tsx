@@ -68,6 +68,10 @@ export function ApplicationDetailPage({
     path: localizeHref(locale, `/products/${product.id}`),
     image: product.coverImage,
   }));
+  const hasReferenceIndex =
+    relatedProducts.length > 0 ||
+    relatedGuides.length > 0 ||
+    otherApplications.length > 0;
 
   return (
     <>
@@ -84,6 +88,13 @@ export function ApplicationDetailPage({
             path: pagePath,
             locale,
             items: collectionItems,
+            datePublished: application.publishedAt,
+            dateModified: application.updatedAt,
+            aboutService: {
+              name: detail.title,
+              description: detail.seoDescription,
+              serviceType: application.shortLabel,
+            },
           }),
           breadcrumbJsonLd([
             { name: t("nav.home"), path: localizeHref(locale, "/") },
@@ -94,7 +105,14 @@ export function ApplicationDetailPage({
         ]}
       />
 
-      <article className="border-b border-border bg-muted pb-12 pt-4 sm:py-10">
+      <article
+        className={cn(
+          "bg-muted pt-4 sm:pt-10",
+          hasReferenceIndex
+            ? "pb-6 sm:pb-8"
+            : "border-b border-border pb-12 sm:pb-10",
+        )}
+      >
         <Container wide>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
@@ -554,13 +572,19 @@ export function ApplicationDetailPage({
                 </div>
               </div>
             </section>
+          </div>
+        </Container>
+      </article>
 
-            {/* Compact Reference Index */}
-            {relatedProducts.length > 0 ||
-            relatedGuides.length > 0 ||
-            otherApplications.length > 0 ? (
-              <div className="rounded-lg border border-border bg-bg p-4 sm:p-6">
-                {relatedProducts.length > 0 ? (
+      {/* Compact Reference Index */}
+      {hasReferenceIndex ? (
+        <aside
+          aria-label={t("applications.otherApplicationsHeading")}
+          className="border-b border-border bg-muted pb-12 pt-0 sm:pb-10"
+        >
+          <Container wide>
+            <div className="rounded-lg border border-border bg-bg p-4 sm:p-6">
+              {relatedProducts.length > 0 ? (
                   <section aria-labelledby="app-products-heading">
                     <div className="flex items-center justify-between gap-2">
                       <h2
@@ -619,12 +643,21 @@ export function ApplicationDetailPage({
                         "mt-5 border-t border-border pt-5",
                     )}
                   >
-                    <h2
-                      id="other-apps-heading"
-                      className="text-sm font-semibold tracking-tight text-ink sm:text-base"
-                    >
-                      {t("applications.otherApplicationsHeading")}
-                    </h2>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h2
+                        id="other-apps-heading"
+                        className="text-sm font-semibold tracking-tight text-ink sm:text-base"
+                      >
+                        {t("applications.otherApplicationsHeading")}
+                      </h2>
+                      <Link
+                        href={indexPath}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline"
+                      >
+                        <span>{t("footer.allApplications")}</span>
+                        <Icon icon={ArrowRight} className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
                     <CompactLinkList
                       items={otherApplications.map((other) => {
                         const OtherIcon = APPLICATION_ICONS[other.iconKey];
@@ -652,10 +685,9 @@ export function ApplicationDetailPage({
                   </section>
                 ) : null}
               </div>
-            ) : null}
-          </div>
-        </Container>
-      </article>
+            </Container>
+          </aside>
+        ) : null}
 
       {contactOpen ? (
         <ContactModal

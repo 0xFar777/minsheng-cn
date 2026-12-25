@@ -266,12 +266,22 @@ export function collectionPageJsonLd({
   path,
   locale,
   items,
+  datePublished,
+  dateModified,
+  aboutService,
 }: {
   name: string;
   description: string;
   path: string;
   locale: Locale;
   items: ReadonlyArray<{ name: string; path: string; image?: string }>;
+  datePublished?: string;
+  dateModified?: string;
+  aboutService?: {
+    name: string;
+    description?: string;
+    serviceType?: string;
+  };
 }): JsonLdBlock | undefined {
   const origin = configuredOrigin();
   if (!origin) {
@@ -282,6 +292,10 @@ export function collectionPageJsonLd({
     unlocalizedPath(path.split("#")[0] || "/"),
   );
   const canonicalUrl = `${origin}${canonicalPath}`;
+  const orgRef: JsonLdBlock = {
+    "@type": "Organization",
+    "@id": `${origin}/#organization`,
+  };
 
   const data: JsonLdBlock = {
     "@context": "https://schema.org",
@@ -291,11 +305,34 @@ export function collectionPageJsonLd({
     description,
     url: canonicalUrl,
     inLanguage: localeHtmlLang(locale),
+    publisher: orgRef,
     isPartOf: {
       "@type": "WebSite",
       "@id": `${origin}/#website`,
     },
   };
+
+  if (datePublished) {
+    data.datePublished = normalizeIsoDateTime(datePublished);
+  }
+  if (dateModified) {
+    data.dateModified = normalizeIsoDateTime(dateModified);
+  }
+  if (aboutService) {
+    const serviceNode: JsonLdBlock = {
+      "@type": "Service",
+      "@id": `${canonicalUrl}#converting-service`,
+      name: aboutService.name,
+      provider: orgRef,
+    };
+    if (aboutService.description) {
+      serviceNode.description = aboutService.description;
+    }
+    if (aboutService.serviceType) {
+      serviceNode.serviceType = aboutService.serviceType;
+    }
+    data.about = serviceNode;
+  }
 
   if (items.length > 0) {
     data.mainEntity = {

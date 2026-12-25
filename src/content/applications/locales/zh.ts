@@ -6,7 +6,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
   "battery-pack-insulation": {
     seoTitle: "锂电池模组与电源绝缘模切方案 - 闽盛科技",
     seoDescription:
-      "提供青稞纸电芯垫片、13 kV 麦拉绝缘片、茶色 PET 高温胶带、EVA/PE 泡棉缓冲垫及 PP 支架 300LSE 背胶方案，支持卷装自动贴片与 3–5 天打样。",
+      "提供青稞纸电芯垫片、13 kV 麦拉绝缘片、琥珀色 PET 高温胶带、EVA/PE 泡棉缓冲垫及 PP 支架 300LSE 背胶方案，支持卷装自动贴片与 3–5 天打样。",
     shortLabel: "电池与电源",
     title: "锂电池 Pack 与开关电源绝缘隔离模切方案",
     lead: "围绕 18650/21700 圆柱电芯、软包/方壳模组及开关电源，自主模切耐电焊飞溅青稞纸面垫、13 kV 3D 折弯麦拉绝缘片、PP 塑胶支架专用 300LSE 背胶及电芯缓冲隔垫。",
@@ -36,7 +36,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         label: "PP 支架防翘边",
         value: "300LSE 低能胶系",
-        note: "PP 塑胶电芯支架表面能低，须配 3M 9495LE（耐压 7.1 kV，不含底纸总厚 0.17 mm）或皇冠 DS613。",
+        note: "PP 塑胶电芯支架表面能低，常规首选 3M 9495LE（耐压 7.1 kV，不含底纸总厚 0.17 mm）；无 UL 要求的降本项目，经实测目标 PP 剥离力后可选皇冠 DS613（120°C）。",
       },
     ],
     matrixHeading: "各部位绝缘、固定与缓冲选型矩阵",
@@ -62,7 +62,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         recommendedModel: "3M 9495LE",
         productId: "3m-9495le",
         backingOrForm:
-          "总厚 0.17 mm（不含底纸），内含约 12 μm PET 基材及非对称 300LSE 涂胶（面胶 2.8 mil / 底胶 3.4 mil，单道复胶时面胶贴绝缘片、底胶贴 PP 支架）",
+          "0.17 mm（不含底纸，约 12 μm PET 夹芯）；非对称 300LSE 涂胶，2.8 mil 面贴绝缘片、3.4 mil 侧贴 PP 支架",
       },
       {
         position: "开关电源 / 适配器 3D 隔离罩",
@@ -75,13 +75,13 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         position: "电芯捆扎固定与线圈层间绝缘",
         requirement: "≤200°C 烘烤洁净撕除、4.5–8.0 kV 绝缘耐压、综合成本更优",
-        recommendedModel: "PET 茶色高温胶带（琥珀色）",
+        recommendedModel: "琥珀色 PET 高温胶带",
         productId: "pet-amber-high-temp-tape",
         backingOrForm: "0.05–0.08 mm 氟素 PET 离型膜模切圆点/条贴或分条卷",
       },
       {
         position: "电芯侧向缓冲与防震隔垫",
-        requirement: "闭孔防震压缩回弹，可选上游原材 UL 94 HF-1 阻燃泡棉等级",
+        requirement: "闭孔防震压缩回弹，可选阻燃泡棉（原材达 UL 94 HF-1）",
         recommendedModel: "EVA 泡棉 / PE 泡棉",
         productId: "eva-foam",
         backingOrForm:
@@ -100,17 +100,17 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         title: "青稞纸好贴，但另一面贴在 PP 支架上会翘边",
         detail:
-          "青稞纸表面能高（>45 mN/m）几乎能配所有薄胶，但 PP 电池支架属低表面能难粘材质，若仍用普通棉纸胶极易脱胶。贴 PP/PE 支架务必指定 3M 9495LE 或 120°C 皇冠 DS613。",
+          "青稞纸表面能高（>45 mN/m）几乎能配所有薄胶，但 PP 电池支架属低表面能难粘材质，若仍用普通棉纸胶极易脱胶。贴 PP/PE 支架常规首选 3M 9495LE；无 UL 要求的降本项目，经目标 PP 来样实测剥离力后可选皇冠 DS613（120°C）。",
       },
       {
         title: "忽略青稞纸温湿度储存、折弯丝向与耐水限制",
         detail:
-          "青稞纸环境湿度 >70% RH 易吸湿翘曲且电阻率大幅下降，<25% RH 折弯易脆裂。应密封保存在 40–60% RH，90° 折弯须垂直于（横跨）MD 丝向；高湿闷热或 >10 kV 工况请直接升级为麦拉片（BOPET）。",
+          "青稞纸环境湿度 >70% RH 易吸湿翘曲且电阻率大幅下降，<25% RH 折弯易脆裂。应密封保存在 40–60% RH，90° 折弯须垂直于纤维纵向（MD）；高湿闷热或 >10 kV 工况请直接升级为麦拉片（BOPET）。",
       },
       {
-        title: "把 200°C 茶色 PET 高温胶带当成 260°C 聚酰亚胺（PI）使用",
+        title: "把 200°C 琥珀色 PET 高温胶带当成 260°C 聚酰亚胺（PI）使用",
         detail:
-          "PET 茶色高温胶带成本比 PI 低 65–75%，非常适合电芯固定与 ≤200°C 烘烤线圈绝缘，但 BOPET 基材在 250–260°C 会熔融缩边，严禁直接进 260°C 波峰焊或回流焊炉。",
+          "琥珀色 PET 高温胶带成本比 PI 低 65–75%，非常适合电芯固定与 ≤200°C 烘烤线圈绝缘，但 BOPET 基材在 250–260°C 会熔融缩边，严禁直接进 260°C 波峰焊或回流焊炉。",
       },
     ],
     caseStudy: {
@@ -118,11 +118,11 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       marketTag: "新能源 · 锂电 Pack 产线",
       title: "高速自动贴垫机用青稞纸绝缘环与 3D 折弯阻燃麦拉片",
       summary:
-        "降低 Pack 产线机贴断底纸、步距漂移与高湿环境吸湿翘边风险——常备可选 UL 94 V-0 原材青稞纸/FR-PET 麦拉与 ≥80 gsm 抗撕裂格拉辛底纸卷装。",
+        "降低 Pack 产线机贴断底纸、步距漂移与高湿环境吸湿翘边风险——常备 UL 94 V-0 原材青稞纸/FR-PET 麦拉，配 ≥80 gsm 抗撕裂格拉辛底纸卷装。",
       challenge:
-        "华南、华东高湿地区及沿海动力与储能电池 Pack 产线，使用普通卷料上高速自动贴垫机时，常出现底纸拉断、步距漂移卡机与切边毛刺风险；梅雨季及车间环境湿度长期高于 70% RH，常规青稞纸易吸湿翘边、绝缘电阻下降，存在刺穿隔膜隐患。",
+        "华南、华东高湿地区及沿海动力与储能电池 Pack 产线，使用普通卷料上高速自动贴垫机时，常出现底纸拉断、步距漂移卡机和切边毛刺等问题；梅雨季及车间环境湿度长期高于 70% RH，常规青稞纸容易吸湿翘边、绝缘电阻下降，带来正极边缘短路或自动贴片卡机隐患。",
       stackSolution:
-        "依托深圳供应链常备的上游可选 UL 94 V-0 青稞纸（≥0.20 mm）或无卤阻燃 FR-PET 麦拉（VTM-0 / V-0，13 kV 级），厂内多轴复合 3M 9495LE（总厚 0.17 mm 不含底纸，约 12 μm PET 防拉伸夹芯 + 非对称 300LSE 涂胶），贴合低表面能 PP 电芯支架以降低翘边风险。",
+        "选用深圳常备的青稞纸（≥0.20 mm，原材可选 UL 94 V-0）或无卤阻燃 FR-PET 麦拉（13 kV 级，原材 VTM-0 / V-0），厂内复贴 3M 9495LE（0.17 mm PET 夹芯 300LSE 双面胶），确保在低表面能 PP 电芯支架上不易翘边。",
       convertingDelivery:
         "采用硬质精磨刀模冲切并控制切边毛刺，复 ≥80 gsm 抗撕裂格拉辛底纸交付 3 英寸机贴半断卷装（麦拉片可加做压痕折弯片装）。3–5 天出样，样品免费包邮寄出。",
       qcAndBoundary:
@@ -139,7 +139,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         question: "是否可以提供符合 UL 94 V-0 或 VTM-0 的阻燃绝缘片？",
         answer:
-          "可以。厂内常备可选上游原材 UL 94 V-0 青稞纸（≥0.20 mm）、无卤阻燃 FR-PET 麦拉（0.05–0.20 mm 达 VTM-0 / ≥0.25 mm 达 V-0）以及 UL 94 HF-1 阻燃 EVA/PE 泡棉（阻燃等级均属原厂基材认证，非成品模切组件认证）。",
+          "可以。厂内常备阻燃原材包括青稞纸（≥0.20 mm，UL 94 V-0）、无卤 FR-PET 麦拉（0.05–0.20 mm 为 VTM-0 / ≥0.25 mm 为 V-0）以及 EVA/PE 泡棉（UL 94 HF-1）；以上等级均属原厂基材认证，非成品模切组件认证。",
       },
       {
         question: "L 型或 U 型 3D 折弯麦拉绝缘片如何保证折痕处耐压不击穿？",
@@ -153,7 +153,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
   },
 
   "electronics-cushioning-fpc": {
-    seoTitle: "消费电子缓冲泡棉、硅胶垫与FPC回流焊模切 - 闽盛科技",
+    seoTitle: "消费电子泡棉模切、硅胶脚垫与 FPC 回流焊 - 闽盛科技",
     seoDescription:
       "定制精密 EVA/PU 泡棉垫、防滑硅胶脚垫（专用处理剂/AB 或 S/S 方案）、tesa 8853/8854 260°C 回流焊 FPC 胶带及 PET 保护膜，3–5 天打样。",
     shortLabel: "消费电子与 FPC",
@@ -170,12 +170,12 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         label: "FPC 回流焊耐温",
         value: "260°C 无铅回流",
-        note: "tesa 8853（50 μm）与 8854（100 μm）配耐高温格拉辛底纸，在额定 260°C 短期回流焊窗口内洁净剥离不易残胶。",
+        note: "tesa 8853（50 μm）与 8854（100 μm）配耐高温格拉辛底纸，在额定 260°C 短期回流焊过程中洁净剥离不易残胶。",
       },
       {
         label: "超薄紧凑间隙",
         value: "48–50 μm",
-        note: "tesa 4972（48 μm 超薄透明 PET）与 tesa 8853 适合超薄间隙的 LCD 反射膜与补强片。",
+        note: "tesa 4972（48 μm 透明 PET）适合超薄间隙 LCD 反射膜，tesa 8853（50 μm）适合过回流焊的 FPC 补强片。",
       },
       {
         label: "硫化硅胶表面能",
@@ -281,7 +281,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
     ],
     caseStudy: {
       statusBadge: "标准工程工况案例",
-      marketTag: "电子制造 · EMS 回流焊",
+      marketTag: "消费电子 · SMT 回流焊",
       title: "260°C 无铅回流焊 FPC 补强与超薄模组固定（tesa 8853 / 8854）",
       summary:
         "解决小批量采购 tesa 8853/8854 交期 4–6 周、需整支母卷压货难题——深圳按需分条模切配耐高温底纸交付。",
@@ -319,7 +319,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
   },
 
   "automotive-outdoor-sealing": {
-    seoTitle: "汽车内饰与户外机柜防水密封模切方案 - 闽盛科技",
+    seoTitle: "汽车内饰、EPDM/IXPE 防水密封与 VHB 方案 - 闽盛科技",
     seoDescription:
       "定制耐候耐臭氧 EPDM 泡棉、IXPE/XPE 闭孔 PE 泡棉、低 VOC tesa 4965、3M 9495LE 及 3M VHB 5952/4941 结构泡棉胶，3–5 天打样。",
     shortLabel: "汽车与户外",
@@ -382,7 +382,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       },
       {
         position: "EPDM 胶条背胶与车内低散发装饰条",
-        requirement: "VDA 278 低 VOC、耐增塑剂与短时 200°C 工艺耐受",
+        requirement: "VDA 278 低 VOC、耐增塑剂，长期 100°C / 短时 200°C",
         recommendedModel: "tesa 4965",
         productId: "tesa-4965",
         backingOrForm: "205 μm 红膜 PV0 便于撕膜，圆刀精细件可选纸底 PV1/PV4",
@@ -394,7 +394,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         recommendedModel: "3M 9495LE",
         productId: "3m-9495le",
         backingOrForm:
-          "总厚 0.17 mm（不含底纸），内含约 12 μm PET 基材及非对称 300LSE 涂胶（面胶 2.8 mil / 底胶 3.4 mil，较厚 3.4 mil 侧更利于填充粗面 PP/喷粉面）",
+          "0.17 mm（不含底纸，PET 夹芯），3.4 mil 较厚胶层更利于填充粗面 PP 与喷粉面",
       },
       {
         position: "喷粉金属框架、烤漆饰板与支架固定",
@@ -441,14 +441,14 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
     ],
     caseStudy: {
       statusBadge: "标准工程工况案例",
-      marketTag: "户外充电桩与车用密封",
+      marketTag: "高温高湿高 UV · 户外与车用",
       title: "高温高湿强 UV 户外机柜 EPDM 密封与 VHB 结构粘接方案",
       summary:
         "针对高温高湿强 UV 导致 PP/喷粉外壳泡棉数月内脱胶翘边的失效问题——闭孔 EPDM 复合 3M 9495LE/tesa 4965 与 VHB 5952。",
       challenge:
         "在常年高温高湿、强紫外线暴露工况下，户外充电桩、光伏机柜与车用饰条上的普通棉纸背胶泡棉垫片，往往数月内就会翘边脱胶。原因在于普通胶系既挡不住 EPDM 析油迁移，也无法长期拉住 PP 与磨砂喷粉等低表面能外壳。",
       stackSolution:
-        "闭孔 EPDM 泡棉厂内多轴复合 3M 9495LE（总厚 0.17 mm 不含底纸，约 12 μm PET 防拉伸夹芯 + 非对称 300LSE 涂胶，适用于 PP/喷粉面）或 tesa 4965（短期 200°C、抗增塑剂）；刚性结构支架搭配 3M VHB 5952 系列黑色改性丙烯酸直贴已固化喷粉面。",
+        "闭孔 EPDM 泡棉厂内多轴复合 3M 9495LE（0.17 mm PET 夹芯 300LSE，适配 PP/喷粉面）或 tesa 4965（短时 200°C、抗增塑剂）；刚性结构支架搭配 3M VHB 5952 系列黑色改性丙烯酸直贴已固化喷粉面。",
       convertingDelivery:
         "交付带离型膜背切易撕线或加长易撕拉耳的半断密封框，方便一线戴手套快速贴装，配套防护装箱与外箱批次标；常规大货确认样品后 7 天内交货。",
       qcAndBoundary:
@@ -468,9 +468,9 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
           "我们在冲型前先为软质 EPDM 复合带 PET 薄膜支撑层的背胶（如 tesa 4965 / 9495LE），在保证粘性的同时大幅提升尺寸稳定性，避免装配时对位偏移。",
       },
       {
-        question: "定制 3M VHB 结构胶贴片和大型密封垫片的打样与交期多久？",
+        question: "定制 3M VHB 结构胶与 EPDM 密封框的最小边宽和交期是多少？",
         answer:
-          "常规规格 3–5 天内完成打样寄出，标准批量订单在深圳宝安工厂 7 天内交货（样品免费，常规包邮寄出）。",
+          "常规规格 3–5 天打样寄出，标准批量订单在深圳宝安工厂 7 天内交货（样品免费，常规包邮寄出）。闭孔泡棉或 VHB 边框的常规最小边宽一般为 2.5–3 mm（视厚度与底纸挺度而定），发来 DXF/DWG 图纸即可由工程评估并确认首件。",
       },
     ],
     ctaHeading: "发来户外密封框图或材质信息，匹配寄样",
@@ -484,7 +484,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       "定制 0.8–1.5 W/m·K 无硅玻纤导热双面胶（5–25 mm 窄卷/带拉耳片装）、透明 VHB 4905/4910 透镜粘接、FR-PET 绝缘与黑色遮光条，3–5 天打样。",
     shortLabel: "LED 导热散热",
     title: "LED 导热贴装与铝基散热管理模切方案",
-    lead: "聚焦 LED 灯条、铝基板/散热器导热固定、电源驱动 IC 散热垫、透镜透明 VHB 粘接及窄边遮光条，厂内提供 5–25 mm 精密分条卷与双层 PET 带拉耳片装交付。",
+    lead: "面向 LED 灯条、铝基板与电源驱动散热，我们提供 5–25 mm 精密分条导热胶卷、双层 PET 带拉耳 IC 散热垫，以及透镜透明 VHB 粘接和窄边遮光条模切方案。",
     badges: [
       "0.8–1.5 W/m·K（可选 V-0 原材）",
       "3–5 kV 耐压 · 无硅防起雾",
@@ -501,7 +501,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         label: "电气绝缘与无硅",
         value: "3–5 kV / 防起雾",
-        note: "0.25 mm 玻纤增强结构耐压 3–5 kV，可选上游原材 UL 94 V-0，无环状硅氧烷挥发防灯珠透镜起雾。",
+        note: "0.25 mm 玻纤增强结构耐压 3–5 kV（原材可选 UL 94 V-0），无环状硅氧烷挥发，避免灯珠透镜起雾。",
       },
       {
         label: "垂直载荷与温区",
@@ -589,14 +589,14 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
     ],
     caseStudy: {
       statusBadge: "标准工程工况案例",
-      marketTag: "LED 照明与电源",
+      marketTag: "LED 照明 · 铝基板散热",
       title: "5–25 mm 玻纤导热窄幅分切卷与双膜带拉耳散热垫片",
       summary:
         "替代手工裁剪与繁琐打螺丝工艺——无硅 0.8–1.5 W/m·K 玻纤导热窄卷配合双层 PET 易撕散热方块。",
       challenge:
         "线性 LED 灯具与电源模块产线若依赖锁螺丝、涂导热硅脂或手工剪胶，节拍慢且接触压力不均；部分低价高标导热胶在冷热循环后易干裂脱胶，影响整灯散热可靠性。",
       stackSolution:
-        "选用无硅 0.8–1.5 W/m·K 玻纤增强导热双面胶（可选上游 UL 94 V-0 原材，0.25 mm 耐压 3–5 kV），既防返工拉断，又避免密闭灯罩内硅氧烷起雾。",
+        "选用无硅 0.8–1.5 W/m·K 玻纤增强导热双面胶（0.25 mm 耐压 3–5 kV，原材可选 UL 94 V-0），既防返工拉断，又避免密闭灯罩内硅氧烷起雾。",
       convertingDelivery:
         "厂内按铝基板宽度精密分切 5–25 mm 窄幅卷装，同时用硬质刀模冲切双层 PET 离型膜散热方块并预留 3–5 mm 无胶易撕拉耳，方便一线戴手套快速贴装。",
       qcAndBoundary:
@@ -627,12 +627,12 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
   },
 
   "nameplate-bonding-coating-masking": {
-    seoTitle: "金属铭牌背胶与高温烤漆遮蔽模切方案 - 闽盛科技",
+    seoTitle: "金属铭牌背胶与喷粉遮蔽圆点方案 - 闽盛科技",
     seoDescription:
       "定制 3M 467MP/468MP 金属铭牌背胶、3M 9472LE 塑壳标牌胶、200–220°C 绿色 PET 与 3M 8992L 烤漆遮蔽圆点及无硅美纹纸卷装，3–5 天打样。",
     shortLabel: "铭牌与涂装遮蔽",
     title: "金属铭牌背胶与高温烤漆/阳极遮蔽方案",
-    lead: "聚焦光滑/拉丝金属铭牌 200MP 转移背胶、咬花 PP/PE 塑壳标牌 300LSE 配胶，以及静电喷粉、阳极氧化氟素膜绿色 PET / 3M 8992L 遮蔽圆点与无硅液态喷漆美纹纸。",
+    lead: "面向光滑或拉丝金属铭牌，提供 200MP 转移背胶；面向咬花 PP/PE 塑壳标牌，匹配 300LSE 胶系；并供应静电喷粉与阳极氧化用的氟素膜绿色 PET / 3M 8992L 遮蔽圆点，以及无硅液态喷漆美纹纸。",
     badges: [
       "3M 467MP / 468MP（长期 149°C）",
       "3M 9472LE 300LSE 标牌胶",
@@ -720,7 +720,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         requirement: "无硅配方帮助减少缩孔鱼眼，单次烘烤约 ≤30 min",
         recommendedModel: "美纹纸遮蔽圆点/异形贴",
         productId: "masking-tape",
-        backingOrForm: "Ø3–Ø100 mm 多排自动供料机卷装（80/120/180°C 三档）",
+        backingOrForm: "Ø3–Ø150 mm 多排自动供料机卷装（80/120/180°C 三档）",
       },
     ],
     pitfallsHeading: "金属铭牌与涂装遮蔽 3 个常见选型误区",
@@ -743,7 +743,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
     ],
     caseStudy: {
       statusBadge: "标准工程工况案例",
-      marketTag: "金属表面处理与 OEM",
+      marketTag: "金属涂装 · 喷粉与铭牌 OEM",
       title: "200°C 喷粉绿色 PET 氟素膜遮蔽圆点与预复胶金属铭牌整版",
       summary:
         "替代手工剪胶、美纹纸过炉炭化与底膜锁死问题——氟素离型膜绿色 PET 圆点配无胶拉耳，同步交付 200MP 预贴铭牌板材。",
