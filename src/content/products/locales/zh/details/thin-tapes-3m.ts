@@ -49,7 +49,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     highlights: [
       {
         title: "150 μm 棉纸芯防拉伸，模切排废爽利",
-        body: "无纺棉纸载体在泡棉整卷复胶与平刀/圆刀模切时可锁住尺寸、防止回弹变形，同时避免开孔海绵直接渗胶，排废利落不拉丝。",
+        body: "无纺棉纸载体在泡棉整卷复胶与精密平刀模切时可锁住尺寸、防止回弹变形，同时避免开孔海绵直接渗胶，排废利落不拉丝。",
       },
       {
         title: "高表面能材料 15–30 分钟快速起粘",

@@ -14,7 +14,7 @@ type TradeTermsContent = {
 };
 
 export const sampleFreightNote: Record<Locale, string> = {
-  zh: "常备原材试贴小样及现有公模规格免费寄出；来图非标异形需新开刀模（激光/雕刻/蚀刻/圆刀）或专采冷门料时，开模前透明报价，大货达到约定数量可抵扣或退还。",
+  zh: "常备原材试贴小样及现有公模规格免费寄出；来图非标异形需新开刀模（激光/雕刻/蚀刻）或专采冷门料时，开模前透明报价，大货达到约定数量可抵扣或退还。",
 };
 
 export const drawingReviewNoteByLocale: Record<Locale, string> = {

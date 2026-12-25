@@ -56,7 +56,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "即贴即用高初粘，短期可扛 200°C 制程",
-        body: "对 PC、PVC、ABS、PP、PE 与金属均提供高初始剥离，红膜 PV0 易撕拉，高速圆刀亦可切换纸衬版本 PV1 / PV4。",
+        body: "对 PC、PVC、ABS、PP、PE 与金属均提供高初始剥离，红膜 PV0 易撕拉，精密高速模切亦可切换纸衬版本 PV1 / PV4。",
       },
     ],
     pitfallsHeading: "tesa 4965 选型注意事项与对照",
@@ -73,10 +73,10 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         tag: "离型层选型",
-        question: "模切厂高速圆刀一定要用红膜 PV0 吗？",
+        question: "精密高速模切一定要用红膜 PV0 吗？",
         answer:
-          "红膜 PV0（80 μm MOPP）手撕拉耳非常醒目且抗撕裂，适合人工产线撕膜；若遇到超小异形件高速圆刀模切、担心红膜弹跳移位，可按订单要求切换格拉辛纸 PV1/PV2 或白淋膜纸 PV4。",
-        keyPoint: "人工手撕选红膜 PV0；精密高速圆刀可选纸衬 PV1 / PV4",
+          "红膜 PV0（80 μm MOPP）手撕拉耳非常醒目且抗撕裂，适合人工产线撕膜；若遇到超小异形件精密高速模切、担心红膜弹跳移位，可按订单要求切换格拉辛纸 PV1/PV2 或白淋膜纸 PV4。",
+        keyPoint: "人工手撕选红膜 PV0；精密高速模切可选纸衬 PV1 / PV4",
       },
     ],
     dieCutForms: [
@@ -136,7 +136,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "200°C/100°C 耐温 + 耐湿 Very Good + PET 精密排废",
-        body: "PET 薄膜骨架提供 20 N/cm 拉伸强度，高速圆刀/平刀半断排废不拉伸不断带，且耐高湿老化表现优异。",
+        body: "PET 薄膜骨架提供 20 N/cm 拉伸强度，精密平刀高速半断排废不拉伸不断带，且耐高湿老化表现优异。",
       },
       {
         title: "UL 969（MH18055）出口合规，多款 PV 离型层适配全自动工艺",

@@ -134,7 +134,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         question: "18650 / 21700 电芯青稞纸面垫能做卷装适配自动贴垫机吗？",
         answer:
-          "可以。我们用耐磨钢刀模或五金连续模加工，搭配 ≥80 gsm 抗撕裂格拉辛底纸或 PET 离型膜按指定步距排废收卷，直接适配客户产线自动贴青稞纸机。",
+          "可以。我们用高硬度 CNC 雕刻钢模或耐磨平刀钢模加工，搭配 ≥80 gsm 抗撕裂格拉辛底纸或 PET 离型膜按指定步距排废收卷，直接适配客户产线自动贴青稞纸机。",
       },
       {
         question: "是否可以提供符合 UL 94 V-0 或 VTM-0 的阻燃绝缘片？",
@@ -385,7 +385,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         requirement: "VDA 278 低 VOC、耐增塑剂，长期 100°C / 短时 200°C",
         recommendedModel: "tesa 4965",
         productId: "tesa-4965",
-        backingOrForm: "205 μm 红膜 PV0 便于撕膜，圆刀精细件可选纸底 PV1/PV4",
+        backingOrForm: "205 μm 红膜 PV0 便于撕膜，精密小件可选纸底 PV1/PV4",
       },
       {
         position: "未处理 PP/PE 塑壳、保险杠配件与喷粉面",

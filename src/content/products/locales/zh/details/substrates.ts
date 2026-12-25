@@ -188,7 +188,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "头号模切难点：防拉伸回缩变形",
-        body: "高张力复胶会使 IXPE 纵向拉长，冲切后回缩 1–3% 导致圆孔变椭圆。工厂须微张力放卷、优先复配 PET 载体双面胶并静置 24 h 精冲；0.15–0.5 mm 超薄防水框配 50–75 μm PET 离型膜圆刀半断。",
+        body: "高张力复胶会使 IXPE 纵向拉长，冲切后回缩 1–3% 导致圆孔变椭圆。工厂须微张力放卷、优先复配 PET 载体双面胶并静置 24 h 精冲；0.15–0.5 mm 超薄防水框配 50–75 μm PET 离型膜精密平刀半断。",
       },
     ],
     pitfallsHeading: "PE 泡棉选型与模切注意事项",
@@ -556,7 +556,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "无论是经济型预涂背胶高速贴面垫卷料，还是搭配 3M 9495MP（7.8 kV）/ 9495LE（7.1 kV 粘 PP 电池壳），均可牢固复合。",
       },
       {
-        title: "高硬度圆刀 / 五金冲模 + 不断带格拉辛底纸",
+        title: "高硬度 CNC 雕刻钢模 / 耐磨平刀钢模 + 不断带格拉辛底纸",
         body: "大批量 18650/21700 面垫配 ≥80g 格拉辛或 PET 离型底纸，无缝对接客户高速自动贴面垫机，不断带不偏孔。",
       },
     ],
@@ -571,7 +571,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "耐磨刀模与顺纹折弯",
-        body: "钢纸硬度高、磨损普通刀模快，大批量须用高硬度圆刀模或五金冲模；有 90° 折弯压痕线时须垂直于纤维纵向（横跨 MD 纹路）并配合 40–60% RH 调湿防外弯开裂。",
+        body: "钢纸硬度高、磨损普通刀模快，大批量须用高硬度 CNC 雕刻钢模或耐磨平刀钢模；有 90° 折弯压痕线时须垂直于纤维纵向（横跨 MD 纹路）并配合 40–60% RH 调湿防外弯开裂。",
       },
     ],
     pitfallsHeading: "青稞纸选型与模切注意事项",
@@ -670,7 +670,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "高硬度模具与除静电防尘",
-        body: "乳白 TiO₂ 与阻燃厚麦拉较磨刀，批量 >5 万片须用高硬度雕刻/蚀刻刀模或五金连续冲模，配离子风棒防吸尘叠粘。",
+        body: "乳白 TiO₂ 与阻燃厚麦拉较磨刀，批量 >5 万片须用高硬度 CNC 雕刻钢模或蚀刻刀模，配离子风棒防吸尘叠粘。",
       },
     ],
     pitfallsHeading: "麦拉片选型与背胶注意事项",
@@ -700,7 +700,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       "适配器/PCB 绝缘底衬（局部背胶）",
       "UL 94 VTM-0 无卤阻燃片",
       "光学哑黑遮光麦拉片",
-      "五金连续冲模大批量多孔垫片",
+      "高精度雕刻/蚀刻模大批量多孔垫片",
     ],
   },
 };
