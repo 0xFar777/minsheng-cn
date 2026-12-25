@@ -968,7 +968,9 @@ const DOMESTIC_SEARCH_AND_AI_USER_AGENTS = [
 
 const BLOCKED_OVERSEAS_USER_AGENTS = [
   "Googlebot",
+  "GoogleOther",
   "Google-Extended",
+  "Google-CloudVertexBot",
   "OAI-SearchBot",
   "GPTBot",
   "PerplexityBot",
@@ -976,6 +978,11 @@ const BLOCKED_OVERSEAS_USER_AGENTS = [
   "ClaudeBot",
   "Claude-User",
   "Applebot-Extended",
+  "CCBot",
+  "Meta-ExternalAgent",
+  "cohere-ai",
+  "Amazonbot",
+  "DuckAssistBot",
 ];
 
 function buildRobotsTxt(origin) {
@@ -1226,7 +1233,7 @@ function buildLlmsTxt({
     `- 打样与大货交期：${tradeFacts.leadTime}；${tradeFacts.sampleNote}`,
     `- 交付与开票合规：${tradeFacts.delivery}；${tradeFacts.payment}；${tradeFacts.documents}`,
     `- 联系方式：电话 \`${phone}\` · 微信 \`${wechat}\` · 邮箱 \`${email}\``,
-    ...(sameAs.length > 0 ? [`- 官方国际站：${sameAs.join("、")}`] : []),
+    ...(sameAs.length > 0 ? [`- 官方档案：${sameAs.join("、")}`] : []),
     "",
     "## 核心栏目入口",
     `- [首页](${origin}/)：深圳闽盛源头模切厂概览、主推胶带与模切基材展示、车间实况与快速联系`,

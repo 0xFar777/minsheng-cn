@@ -18,8 +18,8 @@ export const site: SiteContent = {
     latitude: 22.7486042,
     longitude: 113.8158442,
   },
-  // 外部权威档案链接（默认关联官方国际站；后续补充 1688、百度商家档案等后追加至数组，将自动写入 Organization JSON-LD 的 sameAs）
-  sameAs: ["https://minsheng.io/"],
+  // 外部权威档案链接（后续补充 1688、百度商家档案、企查查等国内平台后追加至数组，将自动写入 Organization JSON-LD 的 sameAs）
+  sameAs: [],
   areaServed: ["CN", "中国大陆"],
   knowsAbout: [
     "精密模切加工",
