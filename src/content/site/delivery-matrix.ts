@@ -42,7 +42,7 @@ export const deliveryMatrixByLocale: Record<Locale, DeliveryMatrixContent> = {
         icon: "clock",
         label: "打样周期",
         value: "3–5 天",
-        note: "样品免费，常规包邮寄出",
+        note: "常备料样免费试贴 · 定制按图核价",
       },
       {
         icon: "truck",

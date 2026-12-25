@@ -28,7 +28,6 @@ import { Icon } from "@/components/ui/icon";
 import { site } from "@/content/site/company";
 import {
   drawingReviewNoteByLocale,
-  sampleFreightShortByLocale,
 } from "@/content/site/trade";
 import { APPLICATION_ICONS } from "@/features/applications/application-icons";
 import { GuideCoverVisual } from "@/features/guides/guide-cover-visual";
@@ -544,9 +543,6 @@ export function ApplicationDetailPage({
                   </h2>
                   <p className="mt-2 text-sm leading-6 text-secondary">
                     {detail.ctaSubtitle}
-                  </p>
-                  <p className="mt-1.5 text-xs font-medium text-accent">
-                    {sampleFreightShortByLocale[locale]}
                   </p>
                   <p className="mt-1.5 text-xs leading-5 text-secondary">
                     {drawingReviewNoteByLocale[locale]}

@@ -124,7 +124,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       stackSolution:
         "选用深圳常备的青稞纸（≥0.20 mm，原材可选 UL 94 V-0）或无卤阻燃 FR-PET 麦拉（13 kV 级，原材 VTM-0 / V-0），厂内复贴 3M 9495LE（0.17 mm PET 夹芯 300LSE 双面胶），确保在低表面能 PP 电芯支架上不易翘边。",
       convertingDelivery:
-        "采用硬质精磨刀模冲切并控制切边毛刺，复 ≥80 gsm 抗撕裂格拉辛底纸交付 3 英寸机贴半断卷装（麦拉片可加做压痕折弯片装）。3–5 天出样，样品免费包邮寄出。",
+        "采用硬质精磨刀模冲切并控制切边毛刺，复 ≥80 gsm 抗撕裂格拉辛底纸交付 3 英寸机贴半断卷装（麦拉片可加做压痕折弯片装），常规 3–5 天出样。",
       qcAndBoundary:
         "首件核验同心度、孔位与半断切穿深度，外箱贴附生产批次标签追溯。青稞纸需密封存于 40–60% RH 环境；若产线长期湿度 >70% RH 或耐压需求 >10 kV，直接升级为阻燃 FR-PET 麦拉。",
       primaryProductId: "fish-paper",
@@ -470,7 +470,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         question: "定制 3M VHB 结构胶与 EPDM 密封框的最小边宽和交期是多少？",
         answer:
-          "常规规格 3–5 天打样寄出，标准批量订单在深圳宝安工厂 7 天内交货（样品免费，常规包邮寄出）。闭孔泡棉或 VHB 边框的常规最小边宽一般为 2.5–3 mm（视厚度与底纸挺度而定），发来 DXF/DWG 图纸即可由工程评估并确认首件。",
+          "常规规格 3–5 天打样寄出，标准批量订单在深圳宝安工厂 7 天内交货。闭孔泡棉或 VHB 边框的常规最小边宽一般为 2.5–3 mm（视厚度与底纸挺度而定），发来 DXF/DWG 图纸即可由工程评估并确认首件。",
       },
     ],
     ctaHeading: "发来户外密封框图或材质信息，匹配寄样",

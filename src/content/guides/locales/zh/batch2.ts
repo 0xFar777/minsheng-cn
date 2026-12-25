@@ -157,7 +157,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
     ],
     ctaHeading: "在实际塑胶外壳上并排测试 3M 9471LE、9472LE 与 9495LE",
     ctaSubtitle:
-      "提供您的 PP/PE、喷粉烤漆实样或 CAD 轮廓，3–5 天内发出对照模切样片。样品免费，常规包邮寄出。",
+      "提供您的 PP/PE、喷粉烤漆实样或 CAD 轮廓，3–5 天内发出对照模切样片。",
   },
 
   "high-temp-masking-tapes-guide": {
@@ -321,7 +321,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
     ],
     ctaHeading: "定制高温遮蔽圆点与异形模切试样",
     ctaSubtitle:
-      "提供螺丝孔径、烘烤温曲线或阳极工艺说明，3–5 天内发出氟素膜底 PET 或美纹纸对照样。样品免费，常规包邮寄出。",
+      "提供螺丝孔径、烘烤温曲线或阳极工艺说明，3–5 天内发出氟素膜底 PET 或美纹纸对照样。",
   },
 
   "foam-double-sided-tapes-comparison": {
@@ -485,7 +485,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
     ],
     ctaHeading: "并排测试 1600T、tesa 4952、4026 与 VHB 模切样片",
     ctaSubtitle:
-      "提供负载重量、室内外湿度与最高工作温度，3–5 天内发出匹配对照样片。样品免费，常规包邮寄出。",
+      "提供负载重量、室内外湿度与最高工作温度，3–5 天内发出匹配对照样片。",
   },
 
   "die-cut-cad-drawing-delivery-guide": {
@@ -616,7 +616,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
         id: "sampling-terms",
         heading: "4. 打样政策、图纸保密与交付说明",
         paragraphs: [
-          "深圳宝安工厂 3–5 天内制作并寄出实物打样（样品免费，常规包邮寄出）。",
+          "深圳宝安工厂 3–5 天内制作并寄出实物打样：常备原材试贴小样及现有公模规格免费寄出；来图非标异形需新开刀模（激光/雕刻/蚀刻/圆刀）或专采冷门料时，开模前透明报价，大货达到约定数量可抵扣或退还。",
           "所有 CAD/PDF 图纸与客户实样均在车间内部严格保密。常规库存材料标准批量通常 5–7 天出货（定制硬质圆刀/五金模或非库存进口母卷交期另行确认），珠三角支持送货或快递直达，全国常规快递 / 物流发货，支持开具增值税专用 / 普通发票，常规标准材料可按需提供上游 TDS/RoHS 文件。",
         ],
       },
@@ -643,8 +643,8 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
           "支持。加长易撕拉耳、底纸背切、仅边缘涂胶的口字框防尘/减震垫，以及麦拉/铜铝箔/泡棉/双面胶多层复合均可厂内一站式加工。",
       },
     ],
-    ctaHeading: "发送 CAD 图纸或样品规格，深圳工厂工程师直接评估并打样",
+    ctaHeading: "发送 CAD 图纸或样品规格，深圳工厂工程师直接评估核价与打样",
     ctaSubtitle:
-      "提供 DWG/DXF/PDF 尺寸、交付形态（卷/片/散/分条）与预估用量，3–5 天内发出实测打样。样品免费，常规包邮寄出。",
+      "提供 DWG/DXF/PDF 尺寸、交付形态（卷/片/散/分条）与预估用量，3–5 天内发出实测打样。",
   },
 };

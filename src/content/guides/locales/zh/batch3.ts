@@ -154,7 +154,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
     ],
     ctaHeading: "申请 tesa 8853 与 8854 模切对照样片进行过炉实测",
     ctaSubtitle:
-      "发来 FPC 补强图纸（DXF/DWG/STEP/PDF）与被粘基材，3–5 天内寄出 50 μm 8853、100 μm 8854 及 48 μm 4972 对照样。样品免费，常规包邮寄出。",
+      "发来 FPC 补强图纸（DXF/DWG/STEP/PDF）与被粘基材，3–5 天内寄出 50 μm 8853、100 μm 8854 及 48 μm 4972 对照样。",
   },
 
   "fish-paper-vs-mylar-pet-insulation": {
@@ -320,7 +320,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
     ],
     ctaHeading: "申请青稞纸与 FR-PET 麦拉片对照样片",
     ctaSubtitle:
-      "提供您的 CAD 图纸、目标厚度、湿度/耐压要求及对贴外壳材质，3–5 天内发出裸片或背胶对照样。样品免费，常规包邮寄出。",
+      "提供您的 CAD 图纸、目标厚度、湿度/耐压要求及对贴外壳材质，3–5 天内发出裸片或背胶对照样。",
   },
 
   "die-cut-masking-dots-powder-coating-pcb-guide": {
@@ -448,7 +448,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
         id: "rfq-sample-checklist",
         heading: "4. 发这 5 项信息，3–5 天拿到准确打样",
         paragraphs: [
-          "我们不生产原膜和母卷，而是在深圳宝安车间从常备上游母卷按图模切。询价时一次发齐这五项，可以省掉来回确认直接出样：",
+          "我们不生产原膜和母卷，而是在深圳宝安车间从常备上游母卷按图模切。询价时一次发齐这五项，可以省掉来回确认、更快核价出样：",
         ],
         bullets: [
           "孔径清单或 1:1 闭合 DXF/DWG/PDF 图纸（有易撕耳请标明朝向）。",
@@ -483,7 +483,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
     ],
     ctaHeading: "发孔径或图纸，3–5 天定制遮蔽圆点样品",
     ctaSubtitle:
-      "提供孔径/DXF、烘烤曲线、工艺介质以及片装或卷装要求，3–5 天内发出定制样片（常备大货通常 5–7 天交付）。样品免费，常规包邮寄出。",
+      "提供孔径/DXF、烘烤曲线、工艺介质以及片装或卷装要求，3–5 天内发出定制样片（常备大货通常 5–7 天交付）。",
   },
 
   "3m-tesa-tape-equivalents-cost-down-guide": {
@@ -657,6 +657,6 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
     ],
     ctaHeading: "把候选替代胶直接贴到您的基材上对比测试",
     ctaSubtitle:
-      "发来目前胶带型号、对贴基材、工作温度与认证要求，我们会给出可落地的替代建议并在 3–5 天内寄出对照样片。样品免费，常规包邮寄出。",
+      "发来目前胶带型号、对贴基材、工作温度与认证要求，我们会给出可落地的替代建议并在 3–5 天内寄出对照样片。",
   },
 };

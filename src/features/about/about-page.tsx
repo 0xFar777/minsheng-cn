@@ -31,7 +31,6 @@ import {
 } from "@/content/site/company";
 import { manufacturing } from "@/content/site/manufacturing";
 import { aboutSeoByLocale } from "@/content/site/seo";
-import { sampleFreightShortByLocale } from "@/content/site/trade";
 import {
   readWorkshopStats,
   WORKSHOP_STAT_ICONS,
@@ -163,9 +162,6 @@ export function AboutPage({ content }: { content: AboutPageContent }) {
                       {content.ctaSecondary}
                     </Link>
                   </div>
-                  <p className="mt-3 text-xs leading-5 text-secondary">
-                    {sampleFreightShortByLocale[locale]}
-                  </p>
                 </div>
 
                 <div className="space-y-3">

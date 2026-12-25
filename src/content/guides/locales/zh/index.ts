@@ -168,7 +168,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
       ],
       ctaHeading: "申请 3M 467MP 与 468MP 对照模切试样",
       ctaSubtitle:
-        "告知基材材质、表面工艺或提供 CAD 图纸，3–5 天内发出 467MP、468MP 与 9495MP 对照样片。样品免费，常规包邮寄出。",
+        "告知基材材质、表面工艺或提供 CAD 图纸，3–5 天内发出 467MP、468MP 与 9495MP 对照样片。",
     },
 
     "3m-9495le-vs-tesa-4965": {
@@ -330,7 +330,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
       ],
       ctaHeading: "申请 3M 9495LE 与 tesa 4965 实样复胶对照样片",
       ctaSubtitle:
-        "可将 PP 塑壳、EPDM 或磁铁实样寄至我司，3–5 天内完成两款胶带复胶并寄回供您自行验证 72h 剥离与热老化。样品免费，常规包邮寄出。",
+        "可将 PP 塑壳、EPDM 或磁铁实样寄至我司，3–5 天内完成两款胶带复胶并寄回供您自行验证 72h 剥离与热老化。",
     },
 
     "how-to-bond-silicone-rubber": {
@@ -502,7 +502,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
       ],
       ctaHeading: "申请底涂硅胶垫与 AB 胶实测样片",
       ctaSubtitle:
-        "提供您的硅胶硬度（30°–70°）、厚度、使用温度及终端壳体材质，3–5 天内发出已背胶对照样片。样品免费，常规包邮寄出。",
+        "提供您的硅胶硬度（30°–70°）、厚度、使用温度及终端壳体材质，3–5 天内发出已背胶对照样片。",
     },
 
     "3m-9448a-vs-9080a": {
@@ -672,7 +672,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
       ],
       ctaHeading: "申请 9448A / 9080A / 皇冠 DS613 对照样片",
       ctaSubtitle:
-        "告知您的工作温度与被粘基材材质，3–5 天内发出 9448A、9080A、55236 与皇冠 DS613 实物样片。样品免费，常规包邮寄出。",
+        "告知您的工作温度与被粘基材材质，3–5 天内发出 9448A、9080A、55236 与皇冠 DS613 实物样片。",
     },
 
     "3m-vhb-selection-guide": {
@@ -839,7 +839,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
       ],
       ctaHeading: "申请 3M VHB 四大系列选型评估与模切试样",
       ctaSubtitle:
-        "告知两面基材、跨度与温差、间隙厚度（0.4–1.6 mm）或 CAD 图纸，3–5 天内发出 4910 / 4950 / 4941 / 5952 对照样片。样品免费，常规包邮寄出。",
+        "告知两面基材、跨度与温差、间隙厚度（0.4–1.6 mm）或 CAD 图纸，3–5 天内发出 4910 / 4950 / 4941 / 5952 对照样片。",
     },
 
     "eva-vs-pe-vs-pu-vs-epdm-foam": {
@@ -1006,7 +1006,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
       ],
       ctaHeading: "申请 EVA / IXPE / PU / EPDM 四类泡棉实样卡",
       ctaSubtitle:
-        "告知工况温度、厚度与压缩密封要求，3–5 天内发出四种基材的裸片与背胶对照样片。样品免费，常规包邮寄出。",
+        "告知工况温度、厚度与压缩密封要求，3–5 天内发出四种基材的裸片与背胶对照样片。",
     },
     ...GUIDES_BATCH2_ZH,
     ...GUIDES_BATCH3_ZH,

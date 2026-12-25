@@ -11,10 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/ui/icon";
 import { site } from "@/content/site/company";
-import {
-  drawingReviewNoteByLocale,
-  sampleFreightNote,
-} from "@/content/site/trade";
+import { drawingReviewNoteByLocale } from "@/content/site/trade";
 import { useLocale } from "@/i18n";
 import type { LocalizedProduct, ProductDetail } from "@/types/product";
 import { cn } from "@/utils/cn";
@@ -122,10 +119,7 @@ export function DetailCtaSection({
             ))}
           </ol>
 
-          <p className="mt-3 text-xs text-secondary sm:mt-4">
-            {sampleFreightNote[locale] ?? sampleFreightNote.zh}
-          </p>
-          <p className="mt-1.5 text-xs leading-5 text-secondary">
+          <p className="mt-3 text-xs leading-5 text-secondary sm:mt-4">
             {drawingReviewNoteByLocale[locale]}
           </p>
         </div>

@@ -22,9 +22,9 @@
     "mobileHighlights": [
       "深圳宝安源头厂",
       "厂内全工序闭环",
-      "样品免费包邮"
+      "3–5 天快速打样"
     ],
-    "introLead": "深圳市闽盛科技有限公司专注工业胶带与电子辅料精密模切，立足深圳宝安电子制造核心区，厂内配备 10 台设备、5 条自动化产线，日产 80 万件。常备 3M、tesa、DIC、皇冠等原厂母卷，厂内闭环完成复胶贴合、窄幅分条与精密模切冲型，支持来图来样异形定制，常规 3–5 天打样（样品免费，常规包邮）、7 天内大货交付。",
+    "introLead": "深圳市闽盛科技有限公司专注工业胶带与电子辅料精密模切，立足深圳宝安电子制造核心区，厂内配备 10 台设备、5 条自动化产线，日产 80 万件。常备 3M、tesa、DIC、皇冠等原厂母卷，厂内闭环完成复胶贴合、窄幅分条与精密模切冲型，支持来图来样异形定制，常规 3–5 天打样、7 天内大货交付。",
     "industriesLabel": "重点服务行业",
     "industries": [
       "锂电池 PACK 与储能",
@@ -39,7 +39,7 @@
       "打印与办公设备 (OA)"
     ],
     "explore": "查看全部产品",
-    "sampleCta": "发规格免费打样",
+    "sampleCta": "发图核价与申样",
     "capability": "工厂实力",
     "metrics": [
       {
@@ -80,7 +80,7 @@
     "intro": "按大类完整列出全系列胶带与模切材料，点击任意产品卡片即可查看技术参数、适用基材与定制方案。",
     "summary": "共 {{groups}} 大类 · {{total}} 款产品",
     "categoryNavAria": "产品大类快捷导航",
-    "quickSampleCta": "3–5 天打样 · 样品免费包邮",
+    "quickSampleCta": "3–5 天打样 · 打样政策与核价",
     "quickDeliveryCta": "4 种交付形态（卷装 / 片装 / 散片 / 分条）",
     "quickGuidesCta": "{{count}} 篇选型对比指南",
     "ctaLabel": "来图定制与快速打样",
@@ -173,7 +173,7 @@
       },
       {
         "title": "3–5 天打样",
-        "detail": "样品免费，常规包邮寄出。"
+        "detail": "常备料样免费试贴，来图定制按图核价。"
       },
       {
         "title": "寄样确认",
@@ -277,7 +277,7 @@
     "primerSubstratesLabel": "经硅胶处理剂预处理后推荐搭配（{{count}} 款 · 丙烯酸不可直贴）",
     "applicableTapesLabel": "适用薄双面胶搭配（{{count}} 款，点击查看下方明细）",
     "allCountLink": "全部 {{count}} 款 ↓",
-    "heroCtaButton": "发规格免费打样",
+    "heroCtaButton": "发图核价与申样",
     "quickNavAria": "详情页快捷导航",
     "navHighlights": "工艺",
     "navPitfalls": "选型要点",
@@ -336,7 +336,7 @@
     "siblingsHeading": "同大类其他型号快速切换",
     "ctaSectionLabel": "打样与工程咨询",
     "ctaDefaultHeading": "申请 {{name}} 样片与模切报价（3–5 天打样）",
-    "ctaDefaultSubtitle": "深圳源头模切厂直供（10 台设备 · 5 条产线），发来图纸或目标粘接材质，工程师协助选型并在 3–5 天内安排免费打样。",
+    "ctaDefaultSubtitle": "深圳源头模切厂直供（10 台设备 · 5 条产线），发来图纸或目标粘接材质，工程师协助选胶核价并安排试贴打样。",
     "ctaDefaultSteps": [
       {
         "title": "发送图纸或规格",
@@ -344,7 +344,7 @@
       },
       {
         "title": "选胶确认与打样",
-        "detail": "按表面能与耐温边界核对方案，常规 3–5 天寄出实物样片（样品免费，常规包邮）。"
+        "detail": "按表面能与耐温边界核对方案，常规 3–5 天寄出实物样片供试贴。"
       },
       {
         "title": "试贴通过后批量排产",
@@ -359,11 +359,11 @@
     "heroConverterLineFinishedOem": "源头模切加工：{{company}}（深圳宝安自有工厂）常备 {{name}} 原厂母卷，厂内按图完成窄幅分条、整版带拉耳半断排废或全断冲切——日产 80 万件，3–5 天打样。",
     "heroConverterLineFinishedCustom": "源头模切加工：{{company}}（深圳宝安自有工厂）常备 {{name}} 上游卷材原料，厂内按图完成窄幅分条、半断排废或全断冲切——日产 80 万件，3–5 天打样。",
     "factoryBindingHeading": "{{brand}}厂内模切加工与批量交付说明 · {{name}}",
-    "factoryBindingBodyThinTape": "依托 10 台设备、5 条自动化模切产线完成最窄 3 mm 精密分条、多轴泡棉/薄膜复胶贴合与按图半断/全断模切。支持 DXF、DWG、STEP、PDF 来图保密报价（可签 NDA），样品免费、常规包邮，7 天内常规大货交付，珠三角送货/全国快递物流直达，可开具增值税专用/普通发票并提供上游原材料 TDS/RoHS 资料。",
-    "factoryBindingBodySilicone": "依托 10 台设备、5 条自动化模切产线按图精密冲切裸片，或经硅胶专用处理剂预处理后厂内复合 3M、tesa、DIC、皇冠原厂单/双面胶（亦可按需提供免底涂硅胶 AB 胶）。支持 DXF、DWG、STEP、PDF 来图保密报价（可签 NDA），样品免费、常规包邮，7 天内常规大货交付，珠三角送货/全国快递物流直达，可开具增值税专用/普通发票及提供上游原材料 TDS/RoHS 资料。",
-    "factoryBindingBodySubstrate": "依托 10 台设备、5 条自动化模切产线按图精密冲切裸片或厂内复合 3M、tesa、DIC、皇冠原厂单/双面胶。支持 DXF、DWG、STEP、PDF 来图保密报价（可签 NDA），样品免费、常规包邮，7 天内常规大货交付，珠三角送货/全国快递物流直达，可开具增值税专用/普通发票及提供上游原材料 TDS/RoHS 资料。",
-    "factoryBindingBodyFinishedOem": "依托 10 台设备、5 条自动化模切产线按图完成窄幅精密分条、整版带拉耳半断排废或全断散片冲切。支持 DXF、DWG、STEP、PDF 来图保密报价（可签 NDA），样品免费、常规包邮，7 天内常规大货交付，珠三角送货/全国快递物流直达，可开具增值税专用/普通发票及提供上游原材料 TDS/RoHS 资料。",
-    "factoryBindingBodyFinishedCustom": "依托 10 台设备、5 条自动化模切产线按图完成窄幅精密分条、整版带拉耳半断排废或全断散片冲切。支持 DXF、DWG、STEP、PDF 来图保密报价（可签 NDA），样品免费、常规包邮，7 天内常规大货交付，珠三角送货/全国快递物流直达，可开具增值税专用/普通发票及提供上游原材料 TDS/RoHS 资料。",
+    "factoryBindingBodyThinTape": "依托 10 台设备、5 条自动化模切产线完成最窄 3 mm 精密分条、多轴泡棉/薄膜复胶贴合与按图半断/全断模切。支持 DXF、DWG、STEP、PDF 来图保密报价（可签 NDA），7 天内常规大货交付，珠三角送货/全国快递物流直达，可开具增值税专用/普通发票并提供上游原材料 TDS/RoHS 资料。",
+    "factoryBindingBodySilicone": "依托 10 台设备、5 条自动化模切产线按图精密冲切裸片，或经硅胶专用处理剂预处理后厂内复合 3M、tesa、DIC、皇冠原厂单/双面胶（亦可按需提供免底涂硅胶 AB 胶）。支持 DXF、DWG、STEP、PDF 来图保密报价（可签 NDA），7 天内常规大货交付，珠三角送货/全国快递物流直达，可开具增值税专用/普通发票及提供上游原材料 TDS/RoHS 资料。",
+    "factoryBindingBodySubstrate": "依托 10 台设备、5 条自动化模切产线按图精密冲切裸片或厂内复合 3M、tesa、DIC、皇冠原厂单/双面胶。支持 DXF、DWG、STEP、PDF 来图保密报价（可签 NDA），7 天内常规大货交付，珠三角送货/全国快递物流直达，可开具增值税专用/普通发票及提供上游原材料 TDS/RoHS 资料。",
+    "factoryBindingBodyFinishedOem": "依托 10 台设备、5 条自动化模切产线按图完成窄幅精密分条、整版带拉耳半断排废或全断散片冲切。支持 DXF、DWG、STEP、PDF 来图保密报价（可签 NDA），7 天内常规大货交付，珠三角送货/全国快递物流直达，可开具增值税专用/普通发票及提供上游原材料 TDS/RoHS 资料。",
+    "factoryBindingBodyFinishedCustom": "依托 10 台设备、5 条自动化模切产线按图完成窄幅精密分条、整版带拉耳半断排废或全断散片冲切。支持 DXF、DWG、STEP、PDF 来图保密报价（可签 NDA），7 天内常规大货交付，珠三角送货/全国快递物流直达，可开具增值税专用/普通发票及提供上游原材料 TDS/RoHS 资料。",
     "ctaOpenContact": "打开联系方式 / 复制微信号",
     "ctaWechatLabel": "微信号",
     "ctaPhoneLabel": "电话",
@@ -429,7 +429,7 @@
     "ctaButton": "申请行业样品与报价",
     "ctaCapabilities": "查看厂内模切工艺",
     "indexCtaLabel": "非标复合与定制",
-    "indexCtaHeading": "未找到您的细分工位？发来图纸直接配胶打样",
+    "indexCtaHeading": "未找到您的细分工位？发来图纸配胶核价与打样",
     "indexCtaSubtitle": "告知耐温、绝缘耐压及两端贴合基材，工程师协助选胶并在 3–5 天内安排样品寄出。",
     "productDetailSectionLabel": "行业应用场景",
     "productDetailHeading": "{{name}} 适用的核心行业方案"
@@ -450,7 +450,7 @@
     "relatedAppsHeading": "相关行业应用方案",
     "otherCategoriesHeading": "浏览其他产品品类",
     "ctaTitle": "需要该品类的异形模切定制或窄幅分条？",
-    "ctaSubtitle": "发送 CAD/PDF 图纸或告知贴合基材，工程师协助选胶并在 3–5 天内安排打样（样品免费，常规包邮）。",
+    "ctaSubtitle": "发送 CAD/PDF 图纸或告知贴合基材，工程师协助选胶并在 3–5 天内安排打样。",
     "ctaPhone": "电话联系工程",
     "ctaContact": "申请样品与报价"
   }

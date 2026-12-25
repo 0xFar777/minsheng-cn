@@ -21,7 +21,6 @@ import { TOTAL_GUIDES } from "@/content/site/counts";
 import { productsSeoByLocale } from "@/content/site/seo";
 import {
   drawingReviewNoteByLocale,
-  sampleFreightShortByLocale,
 } from "@/content/site/trade";
 import { ProductCard } from "@/features/products/product-card";
 import { useLocale } from "@/i18n";
@@ -232,9 +231,6 @@ export function ProductsPage({ catalog }: ProductsPageProps) {
             </h2>
             <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-secondary">
               {t("productsPage.ctaSubtitle")}
-            </p>
-            <p className="mx-auto mt-2 text-xs font-medium text-accent">
-              {sampleFreightShortByLocale[locale]}
             </p>
             <p className="mx-auto mt-1.5 max-w-2xl text-xs leading-5 text-secondary">
               {drawingReviewNoteByLocale[locale]}

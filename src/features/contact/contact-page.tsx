@@ -331,7 +331,7 @@ export function ContactPage({ content }: { content: ContactPageContent }) {
               </div>
             </section>
 
-            {/* 03 / Free Sample Policy, Confidentiality & Export Terms */}
+            {/* 03 / Sample Policy, Confidentiality & Domestic Terms */}
             <section
               aria-labelledby="contact-policy-heading"
               className="rounded-lg border border-border bg-bg p-4 sm:p-7 lg:p-8"

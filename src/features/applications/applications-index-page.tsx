@@ -9,7 +9,6 @@ import {
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { applicationsSeoByLocale } from "@/content/site/seo";
-import { sampleFreightShortByLocale } from "@/content/site/trade";
 import { APPLICATION_ICONS } from "@/features/applications/application-icons";
 import { GuideCoverVisual } from "@/features/guides/guide-cover-visual";
 import { useLocale } from "@/i18n";
@@ -170,9 +169,6 @@ export function ApplicationsIndexPage({
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-secondary">
                   {t("applications.indexCtaSubtitle")}
-                </p>
-                <p className="mt-1.5 text-xs font-medium text-accent">
-                  {sampleFreightShortByLocale[locale]}
                 </p>
               </div>
 
