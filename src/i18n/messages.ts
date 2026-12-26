@@ -85,7 +85,6 @@ export type GuideDetailMessages = Omit<
     | "authorTeamName"
     | "backToGuides"
     | "compareLabel"
-    | "ctaButton"
     | "ctaLabel"
     | "faqLabel"
     | "furtherReadingLabel"
@@ -102,6 +101,7 @@ export type GuideDetailMessages = Omit<
     | "verdictLabel"
     | "verdictProductCta"
   >;
+  dualCta: Messages["dualCta"];
   productDetail: Pick<
     Messages["productDetail"],
     "breadcrumbAria" | "tableScrollHint" | "viewAltFallback"
@@ -141,7 +141,6 @@ export type ApplicationDetailMessages = Omit<
     | "caseRfqCta"
     | "caseSolutionLabel"
     | "caseStudyLabel"
-    | "ctaButton"
     | "ctaCapabilities"
     | "ctaLabel"
     | "faqLabel"
@@ -152,6 +151,7 @@ export type ApplicationDetailMessages = Omit<
     | "relatedGuidesHeading"
     | "relatedProductsHeading"
   >;
+  dualCta: Messages["dualCta"];
   productDetail: Pick<
     Messages["productDetail"],
     "breadcrumbAria" | "tableScrollHint"

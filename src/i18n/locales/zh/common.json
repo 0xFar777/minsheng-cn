@@ -387,7 +387,6 @@
     "productCount": "涉及 {{count}} 款产品",
     "moreGuidesHeading": "更多选型指南",
     "ctaLabel": "对照试样与选型评估",
-    "ctaButton": "申请对照试样与报价",
     "backToGuides": "全部选型指南",
     "productDetailSectionLabel": "相关工程选型指南",
     "productDetailHeading": "涉及 {{name}} 的对比与工艺指南",
@@ -453,5 +452,16 @@
     "ctaSubtitle": "发送 CAD/PDF 图纸或告知贴合基材，工程师协助选胶并在 3–5 天内安排打样。",
     "ctaPhone": "电话联系工程",
     "ctaContact": "申请样品与报价"
+  },
+  "dualCta": {
+    "swatchEyebrow": "还没画好 CAD？先拿小样试贴",
+    "swatchTitle": "申领对比测试样卡",
+    "swatchIncludesPrefix": "本页推荐样卡：",
+    "swatchPolicyShort": "常备原材小样与现有公模规格可寄样试贴 · 来图非标开模按图核价、大货达量可抵扣。",
+    "swatchButton": "申领测试样卡",
+    "cadEyebrow": "已有图纸或明确尺寸？",
+    "cadTitle": "发 CAD 图纸获取工厂报价",
+    "cadNote": "支持 DXF、DWG、STEP、PDF 图纸，3–5 天安排来图打样并给出阶梯报价，支持开具增值税专票。",
+    "cadButton": "发 CAD / 询价"
   }
 }

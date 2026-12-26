@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ClipboardCheck,
   Copy,
+  Layers,
   Mail,
   MapPin,
   MessageCircle,
@@ -13,6 +14,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -22,9 +24,14 @@ import {
 } from "@/components/seo/page-meta";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
+import { SwatchKitPanel } from "@/components/ui/swatch-kit-panel";
 import { TradeTerms } from "@/components/ui/trade-terms";
 import { factoryMapUrl, getCompanyAddress, site } from "@/content/site/company";
 import { contactSeoByLocale } from "@/content/site/seo";
+import {
+  isSwatchKitId,
+  type SwatchKitId,
+} from "@/content/site/swatch-kits";
 import {
   drawingReviewNoteByLocale,
   sampleFreightNote,
@@ -47,8 +54,19 @@ export function ContactPage({ content }: { content: ContactPageContent }) {
   const address = getCompanyAddress(locale);
   const mapHref = factoryMapUrl();
 
+  const router = useRouter();
   const [copiedField, setCopiedField] = useState<CopyField | null>(null);
+  const [urlKitId, setUrlKitId] = useState<SwatchKitId>("custom-mix");
   const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const search = router.isReady
+      ? (router.asPath.split("#")[0]?.split("?")[1] ?? "")
+      : window.location.search;
+    const kitParam = new URLSearchParams(search).get("kit")?.trim().toLowerCase() ?? "";
+    setUrlKitId(isSwatchKitId(kitParam) ? kitParam : "custom-mix");
+  }, [router.asPath, router.isReady]);
 
   useEffect(() => {
     return () => {
@@ -328,6 +346,33 @@ export function ContactPage({ content }: { content: ContactPageContent }) {
                     </article>
                   );
                 })}
+              </div>
+            </section>
+
+            {/* 常备对比样卡快速申领 */}
+            <section
+              id="swatch"
+              aria-labelledby="contact-swatch-heading"
+              className="scroll-mt-20 rounded-lg border border-border bg-bg p-4 sm:p-7 lg:p-8"
+            >
+              <div className="mx-auto max-w-3xl text-center">
+                <p className="inline-flex items-center justify-center gap-1.5 font-mono text-xs font-medium text-accent">
+                  <Icon icon={Layers} className="h-3.5 w-3.5" />
+                  <span>常备对比样卡快速申领</span>
+                </p>
+                <h2
+                  id="contact-swatch-heading"
+                  className="display-balance mt-1.5 text-lg font-semibold tracking-tight text-ink sm:text-2xl"
+                >
+                  还没画好 CAD？先选样卡清单，一键复制加微信寄样
+                </h2>
+                <p className="mx-auto mt-2 max-w-2xl text-[13px] leading-6 text-secondary sm:text-sm">
+                  选好常备样卡包与待贴合材质，自动生成申领话术，复制发送给工厂微信或一键发起邮件即可安排试贴。
+                </p>
+              </div>
+
+              <div className="mx-auto mt-5 max-w-3xl sm:mt-6">
+                <SwatchKitPanel variant="full" defaultSwatchKitId={urlKitId} />
               </div>
             </section>
 

@@ -6,9 +6,11 @@ import {
   BookOpen,
   ChevronLeft,
   ClipboardCheck,
+  Layers,
   PackageCheck,
   Phone,
   ShieldAlert,
+  UploadCloud,
   Wrench,
 } from "lucide-react";
 import Link from "next/link";
@@ -26,6 +28,10 @@ import { ContactModal } from "@/components/ui/contact-modal";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { site } from "@/content/site/company";
+import {
+  getApplicationSwatchKitId,
+  getSwatchKit,
+} from "@/content/site/swatch-kits";
 import {
   drawingReviewNoteByLocale,
 } from "@/content/site/trade";
@@ -55,7 +61,11 @@ export function ApplicationDetailPage({
     relatedGuides,
     otherApplications,
   } = pageData;
-  const [contactOpen, setContactOpen] = useState(false);
+  const [contactModalMode, setContactModalMode] = useState<
+    "contact" | "swatch" | null
+  >(null);
+  const swatchKitId = getApplicationSwatchKitId(application.slug);
+  const swatchKit = getSwatchKit(swatchKitId);
 
   const AppIcon = APPLICATION_ICONS[application.iconKey];
   const pagePath = localizeHref(locale, `/applications/${application.slug}`);
@@ -174,10 +184,10 @@ export function ApplicationDetailPage({
                 <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                   <button
                     type="button"
-                    onClick={() => setContactOpen(true)}
+                    onClick={() => setContactModalMode("swatch")}
                     className="inline-flex h-11 items-center justify-center gap-2 rounded-sm bg-accent px-5 text-sm font-medium text-white transition-colors duration-ui hover:bg-accent-hover"
                   >
-                    <span>{t("applications.ctaButton")}</span>
+                    <span>{t("dualCta.swatchTitle")}</span>
                     <Icon icon={ArrowRight} className="h-4 w-4" />
                   </button>
                   <Link
@@ -479,7 +489,7 @@ export function ApplicationDetailPage({
                 <div className="mt-5 flex justify-center sm:justify-end">
                   <button
                     type="button"
-                    onClick={() => setContactOpen(true)}
+                    onClick={() => setContactModalMode("contact")}
                     className="inline-flex h-10 items-center justify-center gap-2 rounded-sm border border-accent/30 bg-accent-soft px-4 text-xs font-semibold text-accent transition-colors duration-ui hover:border-accent hover:bg-accent hover:text-white sm:text-sm"
                   >
                     <span>{t("applications.caseRfqCta")}</span>
@@ -525,46 +535,87 @@ export function ApplicationDetailPage({
               </section>
             ) : null}
 
-            {/* Sample CTA */}
+            {/* 2-Tier CTA: Light Evaluation Swatch Kit vs Heavy CAD Quote */}
             <section
               aria-labelledby="app-cta-heading"
               className="rounded-lg border border-border bg-bg p-5 sm:p-7 lg:p-8"
             >
-              <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
-                <div className="max-w-2xl">
-                  <p className="font-mono text-xs font-medium text-accent">
-                    {t("applications.ctaLabel")}
+              <div className="max-w-3xl">
+                <p className="font-mono text-xs font-medium text-accent">
+                  {t("applications.ctaLabel")}
+                </p>
+                <h2
+                  id="app-cta-heading"
+                  className="mt-1.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl"
+                >
+                  {detail.ctaHeading}
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-secondary">
+                  {detail.ctaSubtitle}
+                </p>
+              </div>
+
+              <div className="mt-5 grid gap-3.5 md:grid-cols-2">
+                <div className="flex flex-col rounded-md border border-accent/25 bg-accent-soft/45 p-4 sm:p-5">
+                  <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-accent-text">
+                    <Icon icon={Layers} className="h-3.5 w-3.5 shrink-0" />
+                    <span>{t("dualCta.swatchEyebrow")}</span>
                   </p>
-                  <h2
-                    id="app-cta-heading"
-                    className="mt-1.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl"
-                  >
-                    {detail.ctaHeading}
-                  </h2>
-                  <p className="mt-2 text-sm leading-6 text-secondary">
-                    {detail.ctaSubtitle}
+                  <h3 className="mt-1.5 text-base font-semibold tracking-tight text-ink">
+                    {t("dualCta.swatchTitle")}
+                  </h3>
+                  <p className="mt-2 rounded-sm border border-accent/15 bg-bg/85 px-3 py-2 text-xs leading-5 text-ink">
+                    <span className="font-medium text-secondary">
+                      {t("dualCta.swatchIncludesPrefix")}
+                    </span>
+                    {swatchKit.itemsSummary}
                   </p>
-                  <p className="mt-1.5 text-xs leading-5 text-secondary">
-                    {drawingReviewNoteByLocale[locale]}
+                  <p className="mt-2.5 flex-1 text-xs leading-5 text-secondary">
+                    {t("dualCta.swatchPolicyShort")}
                   </p>
+                  <div className="mt-4">
+                    <button
+                      type="button"
+                      onClick={() => setContactModalMode("swatch")}
+                      className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-sm border border-accent/40 bg-bg px-4 text-sm font-medium text-accent-text transition-colors duration-ui hover:border-accent hover:bg-accent hover:text-white sm:w-auto sm:px-5"
+                    >
+                      <Icon icon={Layers} className="h-4 w-4 shrink-0" />
+                      <span>{t("dualCta.swatchButton")}</span>
+                    </button>
+                  </div>
                 </div>
 
-                <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setContactOpen(true)}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-sm bg-accent px-5 text-sm font-medium text-white transition-colors duration-ui hover:bg-accent-hover"
-                  >
-                    <span>{t("applications.ctaButton")}</span>
-                    <Icon icon={ArrowRight} className="h-4 w-4" />
-                  </button>
-                  <a
-                    href={phoneHref}
-                    className="inline-flex h-11 items-center justify-center gap-1.5 rounded-sm border border-border bg-elevated px-4 text-sm font-medium text-ink transition-colors duration-ui hover:border-border-hover"
-                  >
-                    <Icon icon={Phone} className="h-4 w-4 text-accent" />
-                    <span>电话咨询</span>
-                  </a>
+                <div className="flex flex-col rounded-md border border-border bg-elevated p-4 sm:p-5">
+                  <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-accent">
+                    <Icon icon={UploadCloud} className="h-3.5 w-3.5 shrink-0" />
+                    <span>{t("dualCta.cadEyebrow")}</span>
+                  </p>
+                  <h3 className="mt-1.5 text-base font-semibold tracking-tight text-ink">
+                    {t("dualCta.cadTitle")}
+                  </h3>
+                  <p className="mt-2 text-xs leading-6 text-secondary sm:text-sm">
+                    {t("dualCta.cadNote")}
+                  </p>
+                  <p className="mt-2 flex-1 text-xs leading-5 text-secondary">
+                    {drawingReviewNoteByLocale[locale]}
+                  </p>
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setContactModalMode("contact")}
+                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-sm bg-accent px-4 text-sm font-medium text-white transition-colors duration-ui hover:bg-accent-hover sm:flex-none sm:px-5"
+                    >
+                      <span>{t("dualCta.cadButton")}</span>
+                      <Icon icon={ArrowRight} className="h-4 w-4 shrink-0" />
+                    </button>
+                    <a
+                      href={phoneHref}
+                      className="inline-flex h-11 items-center justify-center gap-1.5 rounded-sm border border-border bg-bg px-4 text-sm font-medium text-ink transition-colors duration-ui hover:border-border-hover"
+                    >
+                      <Icon icon={Phone} className="h-4 w-4 text-accent" />
+                      <span>电话咨询</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </section>
@@ -685,10 +736,12 @@ export function ApplicationDetailPage({
           </aside>
         ) : null}
 
-      {contactOpen ? (
+      {contactModalMode ? (
         <ContactModal
           subject={detail.title}
-          onClose={() => setContactOpen(false)}
+          initialMode={contactModalMode}
+          defaultSwatchKitId={swatchKitId}
+          onClose={() => setContactModalMode(null)}
         />
       ) : null}
     </>

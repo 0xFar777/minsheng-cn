@@ -326,7 +326,6 @@ function pickGuideDetailMessages(m: Messages): GuideDetailMessages {
       authorTeamName: m.guides.authorTeamName,
       backToGuides: m.guides.backToGuides,
       compareLabel: m.guides.compareLabel,
-      ctaButton: m.guides.ctaButton,
       ctaLabel: m.guides.ctaLabel,
       faqLabel: m.guides.faqLabel,
       furtherReadingLabel: m.guides.furtherReadingLabel,
@@ -343,6 +342,7 @@ function pickGuideDetailMessages(m: Messages): GuideDetailMessages {
       verdictLabel: m.guides.verdictLabel,
       verdictProductCta: m.guides.verdictProductCta,
     },
+    dualCta: m.dualCta,
     productDetail: {
       breadcrumbAria: m.productDetail.breadcrumbAria,
       tableScrollHint: m.productDetail.tableScrollHint,
@@ -387,7 +387,6 @@ function pickApplicationDetailMessages(m: Messages): ApplicationDetailMessages {
       caseRfqCta: m.applications.caseRfqCta,
       caseSolutionLabel: m.applications.caseSolutionLabel,
       caseStudyLabel: m.applications.caseStudyLabel,
-      ctaButton: m.applications.ctaButton,
       ctaCapabilities: m.applications.ctaCapabilities,
       ctaLabel: m.applications.ctaLabel,
       faqLabel: m.applications.faqLabel,
@@ -398,6 +397,7 @@ function pickApplicationDetailMessages(m: Messages): ApplicationDetailMessages {
       relatedGuidesHeading: m.applications.relatedGuidesHeading,
       relatedProductsHeading: m.applications.relatedProductsHeading,
     },
+    dualCta: m.dualCta,
     productDetail: {
       breadcrumbAria: m.productDetail.breadcrumbAria,
       tableScrollHint: m.productDetail.tableScrollHint,
