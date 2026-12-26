@@ -22,7 +22,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "总厚度（不含纸）",
-        value: "0.150 mm（150 μm）",
+        value: "0.15 mm（150 μm）",
         sub: "对称涂胶 0.075 / 0.075 mm（含浸透棉纸芯）",
       },
       {
@@ -33,7 +33,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
       {
         label: "离型纸",
         value: "白色 120 g PCK 淋膜纸",
-        sub: "厚 0.140 mm，印蓝色 3M 9448A 标志",
+        sub: "厚 0.14 mm，印蓝色 3M 9448A 标志",
       },
       {
         label: "SUS 72h 剥离",
@@ -159,7 +159,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "型号混料",
         question: "市场上 9080A 和 9080HL 是一回事吗？",
         answer:
-          "不是。9080A 为 0.15 mm、短期 150°C、24 个月保质期的标准工业款；欧洲接驳版 9080HL 厚度 0.160 mm、短期仅 120°C 且保质期仅 12 个月，采购与来料检验须认准 9080A。",
+          "不是。9080A 为 0.15 mm、短期 150°C、24 个月保质期的标准工业款；欧洲接驳版 9080HL 厚度 0.16 mm、短期仅 120°C 且保质期仅 12 个月，采购与来料检验须认准 9080A。",
         keyPoint: "认准 9080A，勿与短期 120°C 的 9080HL 混料",
       },
       {
@@ -267,11 +267,11 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
   "3m-467mp": {
     officialName: "3M™ Adhesive Transfer Tape 467MP",
     title: "3M 467MP 无基材 200MP 转移胶（2 mil）",
-    lead: "行业公认的金属铭牌与薄膜开关黄金标准：0.06 mm 纯 200MP 丙烯酸转移胶膜，长期 149°C / 短期 204°C、击穿电压 2,200 V、UL 969/746C 双认证、无卤耐溶剂。",
+    lead: "行业公认的金属铭牌与薄膜开关黄金标准：0.06 mm 纯 200MP 丙烯酸转移胶膜，长期 149°C / 短期 204°C、击穿电压 2.2 kV、UL 969/746C 双认证、无卤耐溶剂。",
     badges: [
       "2 mil 无基材 200MP",
       "短期 204°C / 长期 149°C",
-      "击穿 2,200 V",
+      "击穿 2.2 kV",
       "UL 969 / 746C / 无卤",
     ],
     quickSpecs: [
@@ -297,7 +297,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "电气绝缘",
-        value: "击穿 2,200 V · 导热 0.158 W/m·K",
+        value: "击穿 2.2 kV · 导热 0.158 W/m·K",
         sub: "绝缘电阻 >1.72×10¹³ Ω",
       },
       {
@@ -316,7 +316,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "初贴 PC/PET 面板时允许微调对位，压实后终粘强度迅速攀升，且双面硅化 58# PCK 防潮纸在潮湿车间不易起皱。",
       },
       {
-        title: "2,200 V 击穿 + UL 969/746C + 无卤合规",
+        title: "2.2 kV 击穿 + UL 969/746C + 无卤合规",
         body: "兼备高绝缘电阻与完整北美/欧盟出口认证，广泛用于逆变器、工业仪表、医疗与新能源高要求铭牌及青稞纸/麦拉粘贴。",
       },
     ],
@@ -335,7 +335,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "大面积防溢胶",
         question: "大尺寸面板模切排废时怕纯胶拉丝溢胶怎么选？",
         answer:
-          "无基材转移胶在模切堆叠时需严格控压防溢胶。如果工况需要尺寸极稳、大面积排废不拉丝且更高击穿耐压（7,800 V），可选带 PET 载体的 3M 9495MP。",
+          "无基材转移胶在模切堆叠时需严格控压防溢胶。如果工况需要尺寸极稳、大面积排废不拉丝且更高击穿耐压（7.8 kV），可选带 PET 载体的 3M 9495MP。",
         keyPoint: "大面积防溢胶/高耐压 → 选带 PET 载体的 3M 9495MP",
         relatedProductId: "3m-9495mp",
         relatedProductLabel: "查看 3M 9495MP",
@@ -364,10 +364,10 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
   "3m-468mp": {
     officialName: "3M™ Adhesive Transfer Tape 468MP",
     title: "3M 468MP 加厚无基材 200MP 转移胶（5 mil）",
-    lead: "0.13 mm（5 mil）加厚纯 200MP 转移胶膜，180° 不锈钢 72h 剥离高达 15.1 N/cm、击穿电压 4,500 V，专为磨砂铝、压铸金属、纹理面板及高压电气绝缘件打造。",
+    lead: "0.13 mm（5 mil）加厚纯 200MP 转移胶膜，180° 不锈钢 72h 剥离高达 15.1 N/cm、击穿电压 4.5 kV，专为磨砂铝、压铸金属、纹理面板及高压电气绝缘件打造。",
     badges: [
       "5 mil 加厚 200MP",
-      "击穿 4,500 V",
+      "击穿 4.5 kV",
       "短期 204°C / 长期 149°C",
       "保质期 18 个月",
     ],
@@ -394,7 +394,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "电学与导热",
-        value: "击穿 4,500 V · 导热 0.19 W/m·K",
+        value: "击穿 4.5 kV · 导热 0.19 W/m·K",
         sub: "绝缘电阻 >1.3×10¹⁵ Ω",
       },
       {
@@ -410,7 +410,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "0.13 mm 厚度轻松润湿磨砂铝、压铸壳体、拉丝不锈钢与青稞纸纤维表层，180° 剥离达 15.1 N/cm，彻底避免薄胶虚贴。",
       },
       {
-        title: "4,500 V 击穿耐压 + 204°C 短期耐热",
+        title: "4.5 kV 击穿耐压 + 204°C 短期耐热",
         body: "耐压达 467MP 两倍以上，配合 >1.3×10¹⁵ Ω 高绝缘电阻与 UL 969/746C/无卤认证，胜任高压开关电源与工业变频器绝缘固定。",
       },
       {
@@ -534,11 +534,11 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
   "3m-9495le": {
     officialName: "3M™ Double Coated Tape 9495LE",
     title: "3M 9495LE PET 基材 300LSE 双面胶",
-    lead: "模切厂覆盖面最广的全能高强度双面胶：0.17 mm 厚双面非对称 300LSE + 0.5 mil PET 芯层，兼备防拉伸、7,100 V 高耐压与无卤认证，针对 PP/PE、喷粉外壳、强磁铁贴合及泡棉复胶。",
+    lead: "模切厂覆盖面最广的全能高强度双面胶：0.17 mm 厚双面非对称 300LSE + 0.5 mil PET 芯层，兼备防拉伸、7.1 kV 高耐压与无卤认证，针对 PP/PE、喷粉外壳、强磁铁贴合及泡棉复胶。",
     badges: [
       "170 μm PET + 300LSE",
       "PP 72h 13.7 N/cm",
-      "击穿 7,100 V",
+      "击穿 7.1 kV",
       "UL 969 / 无卤",
     ],
     quickSpecs: [
@@ -562,7 +562,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         value: "PC 14.2 / PP 13.7 / ABS 12.0 N/cm",
         sub: "玻璃 10.4 / SUS 9.9 N/cm",
       },
-      { label: "静剪与耐压", value: "23°C & 70°C >10,000 min · 击穿 7,100 V" },
+      { label: "静剪与耐压", value: "23°C & 70°C >10,000 min · 击穿 7.1 kV" },
       {
         label: "合规认证",
         value: "UL Recognized / UL 969 · RoHS · 无卤 IEC 61249-2-21",
@@ -579,7 +579,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "300LSE 可耐电镀镍层表面微油，PET 芯层让小圆片/方片高速冲切排废不拉丝、堆叠不粘连，是磁铁背胶高可靠方案。",
       },
       {
-        title: "7,100 V 击穿 + 无卤认证，电池与户外稳用",
+        title: "7.1 kV 击穿 + 无卤认证，电池与户外稳用",
         body: "兼顾高绝缘耐压与 65°C/90%RH 湿热循环稳定性，覆盖动力/储能电池包青稞纸、汽车 PP 塑件及工业喷粉机箱。",
       },
     ],
@@ -619,10 +619,10 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName:
       "3M™ Double Coated Tape 9495MP（黑膜 9495B / PET 衬 9495MPF）",
     title: "3M 9495MP PET 基材 200MP 双面胶",
-    lead: "0.14 mm 高尺寸稳定性 200MP 薄膜双面胶，长期耐温 121°C、击穿电压高达 7,800 V、耐 UV 与耐湿热满分，专为金属、视窗、LED 透镜与高压电气绝缘件打造。",
+    lead: "0.14 mm 高尺寸稳定性 200MP 薄膜双面胶，长期耐温 121°C、击穿电压高达 7.8 kV、耐 UV 与耐湿热满分，专为金属、视窗、LED 透镜与高压电气绝缘件打造。",
     badges: [
       "140 μm PET + 200MP",
-      "击穿 7,800 V（3M 薄胶最高）",
+      "击穿 7.8 kV（3M 薄胶最高）",
       "长期 121°C / 短期 149°C",
       "UL / 无卤",
     ],
@@ -649,7 +649,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "电气绝缘",
-        value: "击穿 7,800 V · 介电 1,373 V/mil",
+        value: "击穿 7.8 kV · 介电 1,373 V/mil",
         sub: "在 3M 薄双面胶系列中耐压最高",
       },
       {
@@ -660,7 +660,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     highlightsHeading: "为什么高压绝缘、面板视窗与金属结构选 3M 9495MP",
     highlights: [
       {
-        title: "7,800 V 击穿耐压 + 121°C 长期耐温",
+        title: "7.8 kV 击穿耐压 + 121°C 长期耐温",
         body: "PET 载体叠加 200MP 高纯丙烯酸，在 3M 薄双面胶系列中具备最高的电气击穿保护，适合开关电源、逆变器与大尺寸青稞纸/麦拉绝缘罩。",
       },
       {

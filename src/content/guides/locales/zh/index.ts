@@ -24,7 +24,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
       badges: [
         "200MP 丙烯酸",
         "0.06 mm vs 0.13 mm",
-        "2,200 V vs 4,500 V",
+        "2.2 kV vs 4.5 kV",
         "金属与高能面",
       ],
       verdictHeading: "200MP 胶层厚度按表面粗糙度与负载速选",
@@ -40,14 +40,14 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           scenario: "拉丝/喷砂/压铸金属、哑光面与高压绝缘",
           recommendation: "选 3M 468MP（5 mil / 0.13 mm）",
           reason:
-            "胶层厚度翻倍以上，填平表面微纹凹谷（90° 11.8 N/cm / 180° 15.1 N/cm 不锈钢剥离），击穿电压翻倍至 4,500 V。",
+            "胶层厚度翻倍以上，填平表面微纹凹谷（90° 11.8 N/cm / 180° 15.1 N/cm 不锈钢剥离），击穿电压翻倍至 4.5 kV。",
           productId: "3m-468mp",
         },
         {
-          scenario: "大面积视窗框、防拉伸或需 7,800 V 耐压",
+          scenario: "大面积视窗框、防拉伸或需 7.8 kV 耐压",
           recommendation: "升级 3M 9495MP（带 PET 基材 200MP）",
           reason:
-            "内置 0.5 mil PET 载体锁死尺寸防拉伸、大幅减少堆叠溢胶，击穿电压提升至 7,800 V（长期耐温 121°C）。",
+            "内置 0.5 mil PET 载体锁死尺寸防拉伸、大幅减少堆叠溢胶，击穿电压提升至 7.8 kV（长期耐温 121°C）。",
           productId: "3m-9495mp",
         },
         {
@@ -78,7 +78,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
               "0.06 mm（2.3 mil）无基材纯 200MP",
               "204°C / 149°C",
               "90° 10.0 N/cm",
-              "2,200 V",
+              "2.2 kV",
               "光滑金属铭牌、薄膜开关、超薄贴合",
             ],
           },
@@ -89,7 +89,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
               "0.13 mm（5.2 mil）无基材纯 200MP",
               "204°C / 149°C",
               "90° 11.8 N/cm（180° 15.1 N/cm）",
-              "4,500 V",
+              "4.5 kV",
               "拉丝/压铸金属、哑光面、高压绝缘垫片",
             ],
           },
@@ -100,7 +100,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
               "0.14 mm（0.5 mil PET + 200MP）",
               "149°C / 121°C",
               "180° 10.9 N/cm",
-              "7,800 V",
+              "7.8 kV",
               "大面积边框防溢胶、7.8 kV 电源绝缘",
             ],
           },
@@ -131,8 +131,8 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           id: "dielectric",
           heading: "3. 高压绝缘与耐温上限怎么权衡",
           paragraphs: [
-            "在开关电源、变频器和新能源高压盒中，200MP 常与青稞纸或麦拉片复合使用。468MP 将绝缘击穿电压从 467MP 的 2,200 V 翻倍至 4,500 V（绝缘电阻 >1.3×10¹⁵ Ω），同时保持 149°C 长期 / 204°C 短期耐温。",
-            "若需要高达 7,800 V 的击穿电压或大框防拉伸，可升级带 0.5 mil PET 载体的 3M 9495MP；但需要注意，受限于 PET 基材，9495MP 的短期耐温峰值会从 204°C 降到 149°C（长期 121°C）。",
+            "在开关电源、变频器和新能源高压盒中，200MP 常与青稞纸或麦拉片复合使用。468MP 将绝缘击穿电压从 467MP 的 2.2 kV 翻倍至 4.5 kV（绝缘电阻 >1.3×10¹⁵ Ω），同时保持 149°C 长期 / 204°C 短期耐温。",
+            "若需要高达 7.8 kV 的击穿电压或大框防拉伸，可升级带 0.5 mil PET 载体的 3M 9495MP；但需要注意，受限于 PET 基材，9495MP 的短期耐温峰值会从 204°C 降到 149°C（长期 121°C）。",
           ],
         },
         {
@@ -158,7 +158,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
         {
           question: "什么时候应该将 468MP 改用带 PET 基材的 3M 9495MP？",
           answer:
-            "当模切件属于大面积细窄边框（人工贴合易拉长）、要求显著降低堆叠溢胶风险，或需要 7,800 V 耐压且工况长期温度 ≤121°C（短期 ≤149°C）时，9495MP 是更稳妥的工程方案。",
+            "当模切件属于大面积细窄边框（人工贴合易拉长）、要求显著降低堆叠溢胶风险，或需要 7.8 kV 耐压且工况长期温度 ≤121°C（短期 ≤149°C）时，9495MP 是更稳妥的工程方案。",
         },
         {
           question: "出货离型纸可以怎么配合产线自动化贴合？",
@@ -190,7 +190,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           scenario: "未处理 PP/PE 塑壳、喷粉烤漆件与电镀钕铁硼磁铁",
           recommendation: "首选 3M 9495LE（170 μm 300LSE）",
           reason:
-            "PP 72h 剥离高达 13.7 N/cm，耐磁铁电镀残留微量油渍；非对称 2.8/3.4 mil 涂胶设计并具备 7,100 V 耐压。",
+            "PP 72h 剥离高达 13.7 N/cm，耐磁铁电镀残留微量油渍；非对称 2.8/3.4 mil 涂胶设计并具备 7.1 kV 耐压。",
           productId: "3m-9495le",
         },
         {
@@ -211,7 +211,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           scenario: "高能金属/玻璃且需 >100°C 长期耐温（最高 121°C）",
           recommendation: "切换 3M 9495MP（200MP PET）",
           reason:
-            "不含 LSE 塑胶时，9495MP 长期耐温（121°C）与击穿电压（7,800 V）均高于前两款。",
+            "不含 LSE 塑胶时，9495MP 长期耐温（121°C）与击穿电压（7.8 kV）均高于前两款。",
           productId: "3m-9495mp",
         },
       ],
@@ -265,7 +265,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           {
             cells: [
               "核心认证矩阵",
-              "UL 969 · RoHS · 无卤 · 7,100 V",
+              "UL 969 · RoHS · 无卤 · 7.1 kV",
               "UL 969 · VDA 278 低 VOC · EN 45545-2 · ISO 10993",
               "4965 可支持汽车内饰、轨交与皮肤接触合规审核",
             ],
@@ -286,7 +286,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           heading: "2. 耐温峰值、湿热稳定与合规文档差异",
           paragraphs: [
             "若装配需经过 160–200°C 短期烘烤或要求长期 100°C 稳定工作，tesa 4965 优于 9495LE（短期 149°C / 长期 93°C）。同时 tesa 4965 Original Next Gen 具备 VDA 278 低 VOC、轨道交通 EN 45545-2 与 ISO 10993 生物相容性资料（两款均具 UL 969），可支持汽车内饰、轨交与穿戴产品合规审核。",
-            "若项目重点在电池青稞纸/麦拉片绝缘或电源内部结构粘接，3M 9495LE 明确标定 7,100 V 击穿电压、IEC 无卤认证及良好的 65°C / 90% RH 湿热稳定性。",
+            "若项目重点在电池青稞纸/麦拉片绝缘或电源内部结构粘接，3M 9495LE 明确标定 7.1 kV 击穿电压、IEC 无卤认证及良好的 65°C / 90% RH 湿热稳定性。",
           ],
         },
         {
@@ -301,7 +301,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           id: "switching-boundaries",
           heading: "4. 两款 PET 胶都不适用时该转哪款（9472LE vs 9495MP）",
           paragraphs: [
-            "两种边界场景建议切换其他体系：深咬花 PP 塑壳或强磁吸合冲击大时，PET 膜偏硬不够缓冲，改用无基材 5 mil 3M 9472LE（PP 剥离 14.9 N/cm）；不含低能塑胶、但需在光滑金属或玻璃上长期 >100°C（最高 121°C）且要求高击穿电压时，升级至 200MP 体系的 3M 9495MP（7,800 V）。",
+            "两种边界场景建议切换其他体系：深咬花 PP 塑壳或强磁吸合冲击大时，PET 膜偏硬不够缓冲，改用无基材 5 mil 3M 9472LE（PP 剥离 14.9 N/cm）；不含低能塑胶、但需在光滑金属或玻璃上长期 >100°C（最高 121°C）且要求高击穿电压时，升级至 200MP 体系的 3M 9495MP（7.8 kV）。",
           ],
         },
       ],
@@ -715,7 +715,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
         },
         {
           scenario: "玻璃、透明亚克力 PMMA 与导光板隐形粘接",
-          recommendation: "3M VHB 4910 系列（4905 / 4910 · 0.5–1.0 mm）",
+          recommendation: "3M VHB 4910 系列（4905 / 4910 · 0.5 / 1.0 mm）",
           reason:
             "960 kg/m³ 实心无泡孔丙烯酸（常规库存外观：透明），消除泡沫白边与散光，户外耐 UV、击穿强度 25 V/μm 且具 UL 746C。",
           productId: "3m-vhb-clear",

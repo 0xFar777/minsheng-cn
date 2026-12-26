@@ -11,7 +11,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
     title: "锂电池 Pack 与开关电源绝缘隔离模切方案",
     lead: "围绕 18650/21700 圆柱电芯、软包/方壳模组及开关电源，自主模切耐电焊飞溅青稞纸面垫、13 kV 3D 折弯麦拉绝缘片、PP 塑胶支架专用 300LSE 背胶及电芯缓冲隔垫。",
     badges: [
-      "青稞纸 4–6 kV · 麦拉 ~13 kV",
+      "青稞纸 1.5–2.5 kV · 麦拉 ~13 kV",
       "可选原材 UL 94 V-0 / VTM-0",
       "PP 支架专用 300LSE 背胶",
       "18650/21700 卷装自动贴片",
@@ -20,8 +20,8 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
     boundaries: [
       {
         label: "击穿耐压边界",
-        value: "4–6 kV / ~13 kV",
-        note: "0.25 mm 青稞纸干态击穿 4–6 kV；0.125 mm 麦拉（BOPET）击穿约 13 kV。",
+        value: "1.5–2.5 kV / ~13 kV",
+        note: "0.25 mm 青稞纸干态击穿 1.5–2.5 kV（ASTM D710）；0.125 mm 麦拉（BOPET）击穿约 13 kV。",
       },
       {
         label: "耐温与防潮等级",
@@ -89,7 +89,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       },
       {
         position: "金属散热板 / 电源外壳高温固定",
-        requirement: "长期 149°C（短时 204°C）纯丙烯酸稳固粘接，耐压 2,200 V",
+        requirement: "长期 149°C（短时 204°C）纯丙烯酸稳固粘接，耐压 2.2 kV",
         recommendedModel: "3M 467MP",
         productId: "3m-467mp",
         backingOrForm: "0.06 mm 200MP 纯胶膜复合麦拉或金属标识板冲型",
@@ -551,7 +551,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         requirement: "高透无气泡粘接 + 缓冲热胀冷缩应力",
         recommendedModel: "3M VHB 4905 / 4910 透明系列",
         productId: "3m-vhb-clear",
-        backingOrForm: "0.5–1.0 mm 透明无泡孔实心丙烯酸胶带条贴或边框模切",
+        backingOrForm: "0.5 / 1.0 mm 透明无泡孔实心丙烯酸胶带条贴或边框模切",
       },
       {
         position: "LED 指示灯与灯带窄边遮光条",
@@ -644,7 +644,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         label: "200MP 金属胶膜厚度",
         value: "0.06 vs 0.13 mm",
-        note: "3M 467MP 适用于光滑阳极铝/不锈钢；拉丝、喷砂及压花凹凸金属面须升级至 3M 468MP（耐压 4,500 V，长期 149°C）。",
+        note: "3M 467MP 适用于光滑阳极铝/不锈钢；拉丝、喷砂及压花凹凸金属面须升级至 3M 468MP（耐压 4.5 kV，长期 149°C）。",
       },
       {
         label: "咬花低表面能标牌",
@@ -681,7 +681,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       },
       {
         position: "拉丝、喷砂及压花凹凸金属铭牌",
-        requirement: "加厚一倍胶层填平微纹理空隙，耐击穿电压达 4,500 V",
+        requirement: "加厚一倍胶层填平微纹理空隙，耐击穿电压达 4.5 kV",
         recommendedModel: "3M 468MP",
         productId: "3m-468mp",
         backingOrForm: "0.13 mm 200MP 纯胶膜预贴金属板后整体冲型",
@@ -720,7 +720,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         requirement: "无硅配方帮助减少缩孔鱼眼，单次烘烤约 ≤30 min",
         recommendedModel: "美纹纸遮蔽圆点/异形贴",
         productId: "masking-tape",
-        backingOrForm: "Ø3–Ø150 mm 多排自动供料机卷装（80/120/180°C 三档）",
+        backingOrForm: "Ø3–Ø100 mm 多排自动供料机卷装（80/120/180°C 三档）",
       },
     ],
     pitfallsHeading: "金属铭牌与涂装遮蔽 3 个常见选型误区",

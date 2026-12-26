@@ -34,7 +34,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
         scenario: "大面积窄边框防拉伸或需 7.1 kV 绝缘隔离",
         recommendation: "升级 3M 9495LE（带 PET 基材 300LSE）",
         reason:
-          "0.17 mm 总厚内嵌 0.5 mil PET 薄膜载体，显著抑制人工贴合拉伸变形，同时提供 7,100 V 击穿电压。",
+          "0.17 mm 总厚内嵌 0.5 mil PET 薄膜载体，显著抑制人工贴合拉伸变形，同时提供 7.1 kV 击穿电压。",
         productId: "3m-9495le",
       },
       {
@@ -88,7 +88,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
             "149°C / 93°C",
             "13.7 N/cm（180°）",
             "9.9 N/cm（180°）",
-            "窄边框抗拉伸、7,100 V 击穿耐压",
+            "窄边框抗拉伸、7.1 kV 击穿耐压",
           ],
         },
       ],
@@ -128,7 +128,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
         heading: "4. 5 mil 溢胶管控、包装方式与何时升级 PET 载体（9495LE）",
         paragraphs: [
           "较软的 5 mil 无基材 9472LE 对模切和包装要求较高：细长窄边框与多孔喇叭网框人工撕贴易拉长变形，夏季高温物流堆叠也容易出现边缘溢胶，出货建议采用平张隔垫离型纸包装并严格执行先进先出（FIFO）。",
-          "当边框极窄或操作员需大跨度手工揭膜时，升级至 0.17 mm 3M 9495LE（在非对称 2.8/3.4 mil 300LSE 胶层间嵌入 0.5 mil PET 载体）可大幅抑制拉伸并同步提供 7,100 V 击穿保护。",
+          "当边框极窄或操作员需大跨度手工揭膜时，升级至 0.17 mm 3M 9495LE（在非对称 2.8/3.4 mil 300LSE 胶层间嵌入 0.5 mil PET 载体）可大幅抑制拉伸并同步提供 7.1 kV 击穿保护。",
         ],
       },
     ],
@@ -186,7 +186,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
         scenario: "OEM 阳极氧化、复材成型与厚固化环氧粉末拉除",
         recommendation: "选 3M 8992 / 带底膜 8992L（0.082 mm）",
         reason:
-          "适用于 -50°C 至 +204°C 烘烤、阳极与热压罐周期，抗拉 99.8 N/cm、延伸率 148%，穿透厚涂层整片剥离不断裂；模切须指定 8992L。",
+          "适用于 -50~204°C 烘烤、阳极与热压罐周期，抗拉 99.8 N/cm、延伸率 148%，穿透厚涂层整片剥离不断裂；模切须指定 8992L。",
         productId: "3m-8992",
       },
       {
@@ -233,7 +233,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
             "3M 8992 / 8992L",
             "深绿 PET + 硅胶 PSA",
             "0.082 mm（3.2 mil）",
-            "-50°C 至 +204°C（工艺周期）",
+            "-50~204°C（工艺周期）",
             "抗拉 99.8 N/cm；延伸 148%",
             "厚环氧粉末、OEM 阳极、复材工装",
           ],

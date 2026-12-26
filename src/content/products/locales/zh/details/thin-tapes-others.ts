@@ -188,7 +188,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     quickSpecs: [
       {
         label: "总厚度（不含纸）",
-        value: "50 μm（0.050 mm / 1.97 mils）",
+        value: "50 μm（0.05 mm / 1.97 mils）",
         sub: "超薄无纺布 + 耐高温增粘丙烯酸",
       },
       {
@@ -267,7 +267,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     quickSpecs: [
       {
         label: "总厚度（不含纸）",
-        value: "100 μm（0.100 mm / 3.94 mils）",
+        value: "100 μm（0.10 mm / 3.94 mils）",
         sub: "tesa 8853 的双倍厚度，服帖更强",
       },
       {
@@ -418,7 +418,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     quickSpecs: [
       {
         label: "使用层厚度",
-        value: "120 μm（0.120 mm）",
+        value: "120 μm（0.12 mm）",
         sub: "半透明棉纸 + 高性能油性丙烯酸胶",
       },
       {
@@ -501,7 +501,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
     quickSpecs: [
       {
         label: "使用层厚度",
-        value: "160 μm（0.160 mm）",
+        value: "160 μm（0.16 mm）",
         sub: "半透明棉纸 + 耐温 LSE 丙烯酸胶",
       },
       {

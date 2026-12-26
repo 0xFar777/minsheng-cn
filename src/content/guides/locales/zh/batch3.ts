@@ -21,7 +21,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
         scenario: "超薄 FPC、光滑 PI 补强与严苛 Z 轴间隙",
         recommendation: "选 tesa 8853（50 μm）",
         reason:
-          "总厚仅 0.050 mm，超低溢胶且边缘毛刺少；14 天剥离力达 PI 6.0 / SUS 6.5 N/cm，搭配 PV41 耐热格拉辛离型纸过炉后干净离型。",
+          "总厚仅 0.05 mm，超低溢胶且边缘毛刺少；14 天剥离力达 PI 6.0 / SUS 6.5 N/cm，搭配 PV41 耐热格拉辛离型纸过炉后干净离型。",
         productId: "tesa-8853",
       },
       {
@@ -62,7 +62,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
           productId: "tesa-8853",
           cells: [
             "tesa 8853",
-            "50 μm（0.050 mm）半透明无纺布",
+            "50 μm（0.05 mm）半透明无纺布",
             "PV41 白色格拉辛（86 μm / 100 g）",
             "最高 260°C 无铅回流焊",
             "PC 6.9 / SUS 6.5 / PI 6.0 / PET 5.4",
@@ -73,7 +73,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
           productId: "tesa-8854",
           cells: [
             "tesa 8854",
-            "100 μm（0.100 mm）半透明无纺布",
+            "100 μm（0.10 mm）半透明无纺布",
             "棕色耐热格拉辛（71 μm）",
             "260°C 回流焊 / 80°C 长期",
             "PC 10.0 / 玻璃 9.8 / SUS 9.4 / ABS 8.2（PE 3.8）",
@@ -160,13 +160,13 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
   "fish-paper-vs-mylar-pet-insulation": {
     seoTitle: "青稞纸（快巴纸）vs 阻燃麦拉片选型 - 闽盛科技",
     seoDescription:
-      "对比青稞纸（快巴纸）定制垫片与阻燃麦拉片（FR-PET）：>70% RH 湿热、4–6 kV 与 13 kV 耐压、UL 94 VTM-0 及 3–5 天打样。",
+      "对比青稞纸（快巴纸）定制垫片与阻燃麦拉片（FR-PET）：>70% RH 湿热、1.5–2.5 kV 与 13 kV 耐压、UL 94 VTM-0 及 3–5 天打样。",
     title: "锂电池与电源绝缘选型：青稞纸 vs 阻燃麦拉片（FR-PET）",
     lead: "青稞纸与阻燃麦拉片都是锂电池模组和开关电源的主力绝缘片，但两者在湿热环境、尖锐焊渣穿刺和 3D 折弯上各有分工。选错材料，轻则耐压击穿返工，重则受潮膨胀翘曲。",
     readingMinutes: 5,
     badges: [
       "青稞纸 vs BOPET / FR-PET",
-      "4–6 kV vs ~13 kV 耐压",
+      "1.5–2.5 kV vs ~13 kV 耐压",
       "湿度边界 >70% RH",
       "自动贴片卷 · 3D 压痕折弯",
     ],
@@ -190,14 +190,14 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
         scenario: "青稞纸贴 PP 电池支架，或 3D 折弯麦拉片防弹翘",
         recommendation: "搭配 3M 9495LE（7.1 kV LSE PET）",
         reason:
-          "两种绝缘基材本身均易粘接（>42 mN/m），真正的脱胶难点在 PP 支架或折弯回弹力。3M 9495LE 兼备 PP 13.7 N/cm 剥离力与 7,100 V 击穿耐压。",
+          "两种绝缘基材本身均易粘接（>42 mN/m），真正的脱胶难点在 PP 支架或折弯回弹力。3M 9495LE 兼备 PP 13.7 N/cm 剥离力与 7.1 kV 击穿耐压。",
         productId: "3m-9495le",
       },
       {
         scenario: "121–149°C 长期高温金属电源壳体绝缘贴合",
         recommendation: "搭配 3M 468MP（4.5 kV）或 9495MP（7.8 kV）",
         reason:
-          "光滑或轻微粗糙的金属壳体需更高耐温耐压时，3M 468MP 长期耐温 149°C（4,500 V），带 PET 载体的 9495MP 耐压达 7,800 V（长期 121°C）。",
+          "光滑或轻微粗糙的金属壳体需更高耐温耐压时，3M 468MP 长期耐温 149°C（4.5 kV），带 PET 载体的 9495MP 耐压达 7.8 kV（长期 121°C）。",
         productId: "3m-9495mp",
       },
     ],
@@ -215,7 +215,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
           productId: "fish-paper",
           cells: [
             "常备厚度",
-            "0.13 / 0.18 / 0.20 / 0.25 / 0.30 / 0.35 / 0.50 mm",
+            "0.13 / 0.18 / 0.20 / 0.25 / 0.30 / 0.38 / 0.50 mm",
             "0.050 / 0.075 / 0.100 / 0.125 / 0.188 / 0.250 / 0.350 mm",
             "麦拉片覆盖更薄狭小间隙，青稞纸覆盖较厚缓冲隔离",
           ],
@@ -224,7 +224,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
           productId: "mylar-pet-film",
           cells: [
             "交流击穿电压",
-            "0.20 mm：3–5 kV · 0.25 mm：4–6 kV（干燥态）",
+            "0.25 mm：1.5–2.5 kV（ASTM D710 干燥态）",
             "0.05 mm：7–8 kV · 0.125 mm：~13 kV · 0.25 mm：19 kV",
             "同耐压下麦拉片厚度减半，绝缘裕度更高",
           ],
@@ -269,7 +269,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
         heading: "1. 湿热环境（>70% RH）、击穿电压与耐温等级分水岭",
         paragraphs: [
           "青稞纸与麦拉片最本质的差异在于耐湿稳定性。青稞纸属于致密纤维素材料，在 15–30°C、40–60% RH 密封保存条件下表现稳定（UL A 级 105°C / 短期 120°C）。一旦长期处于 >70% RH 的高湿环境（如华南梅雨季或沿海无除湿仓库），零件会吸水膨胀、卷翘，电阻率下降 2–3 个数量级；而低于 25% RH 时折弯又容易发脆。",
-          "相比之下，BOPET 麦拉片吸水率低于 0.6%，体积电阻率高达 10¹⁶–10¹⁸ Ω·cm，耐温提升至 IEC B 级（130°C）。电气强度更是拉开差距：0.125 mm 麦拉片击穿电压约 13 kV，0.25 mm 达 19 kV，远高于 0.25 mm 青稞纸（干燥态 4–6 kV）。",
+          "相比之下，BOPET 麦拉片吸水率低于 0.6%，体积电阻率高达 10¹⁶–10¹⁸ Ω·cm，耐温提升至 IEC B 级（130°C）。电气强度更是拉开差距：0.125 mm 麦拉片击穿电压约 13 kV，0.25 mm 达 19 kV，远高于 0.25 mm 青稞纸（ASTM D710 干燥态 1.5–2.5 kV）。",
         ],
       },
       {
@@ -304,7 +304,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
       {
         question: "为什么带背胶的青稞纸贴在 PP 电池支架上容易翘边脱落？",
         answer:
-          "问题出在对贴面：青稞纸面（>45–50 mN/m）很好粘，但 PP 塑料支架属于低表面能材质。需改用 3M 9495LE（7,100 V 耐压、PP 剥离 13.7 N/cm）或 3M 9472LE。",
+          "问题出在对贴面：青稞纸面（>45–50 mN/m）很好粘，但 PP 塑料支架属于低表面能材质。需改用 3M 9495LE（7.1 kV 耐压、PP 剥离 13.7 N/cm）或 3M 9472LE。",
       },
       {
         question:
@@ -642,7 +642,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
       {
         question: "3M 9495LE 和 tesa 4965 能直接当双供型号互换吗？",
         answer:
-          "多数要求 UL 969 的 ABS、PC 或金属件可以在实测剥离后做双供。两者的侧重略有不同：9495LE 在未处理 PP 上剥离更强且给出 7,100 V 击穿耐压；tesa 4965 在 200°C 短期耐温、低 VOC 与含油 EPDM 耐受上更稳。",
+          "多数要求 UL 969 的 ABS、PC 或金属件可以在实测剥离后做双供。两者的侧重略有不同：9495LE 在未处理 PP 上剥离更强且给出 7.1 kV 击穿耐压；tesa 4965 在 200°C 短期耐温、低 VOC 与含油 EPDM 耐受上更稳。",
       },
       {
         question: "3M 1600T 或 tesa 4952 能不能替代 3M VHB 结构胶带？",

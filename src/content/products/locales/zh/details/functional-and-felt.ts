@@ -301,10 +301,10 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName:
       "3M™ Polyester Tape 8992（无衬自卷）/ 8992L（带 3.0 mil PET 离型膜模切版）",
     title: "3M 8992 / 8992L 暗绿色耐高温 PET 硅胶遮蔽胶带",
-    lead: "3M 原厂航空与高端工业高温遮蔽标杆：0.082 mm 强韧暗绿 PET（拉伸高达 99.8 N/cm、伸长 148%）配有机硅胶，耐 -50 ~ +204°C，专为严苛粉末喷涂、OEM 阳极氧化与复材固化隔离（Flashbreaker）打造。",
+    lead: "3M 原厂航空与高端工业高温遮蔽标杆：0.082 mm 强韧暗绿 PET（拉伸高达 99.8 N/cm、伸长 148%）配有机硅胶，耐 -50~204°C，专为严苛粉末喷涂、OEM 阳极氧化与复材固化隔离（Flashbreaker）打造。",
     badges: [
       "0.082 mm 暗绿 PET 硅胶",
-      "耐温 -50 ~ +204°C",
+      "耐温 -50~204°C",
       "拉伸 99.8 N/cm / 伸长 148%",
       "8992L 带 3 mil 离型膜",
     ],
@@ -321,7 +321,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "工作温度",
-        value: "-50°C 至 +204°C（-60°F 至 400°F）",
+        value: "-50~204°C（-60°F 至 400°F）",
         sub: "烘烤及制程周期短时耐温上限可达 204°C",
       },
       {
@@ -567,7 +567,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "克重与厚度",
-        value: "150–600 g/m²（高密环至 1000+）· 厚 1.0–5.0 mm",
+        value: "150–600 g/m²（高密环至 1000+）· 厚 1–5 mm",
       },
       {
         label: "吸油倍率（5W-30）",

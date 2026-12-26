@@ -129,7 +129,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     lead: "供应无背胶、单面背胶、双面背胶全形态，极低吸水率（<0.01 g/cm²），从 0.15 mm 超薄电子 IP67/IP68 防水密封框到 10 mm 暖通/汽车保温缓冲垫全覆盖。",
     badges: [
       "IXPE 0.15–10 mm / XPE 2–10 mm",
-      "5–30 倍发泡（25–200 kg/m³）",
+      "5–30 倍发泡（25–230 kg/m³）",
       "吸水率 <0.01 g/cm²",
       "可选 UL 94 HF-1 / ESD",
     ],
@@ -139,7 +139,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       {
         label: "两大工艺档位",
         value: "IXPE（电子束超细孔）/ XPE（化学交联）",
-        sub: "IXPE 可至 0.15 mm 超薄防水；XPE 2–10 mm 经济保温",
+        sub: "IXPE 0.15–10 mm 超薄防水；XPE 2–10 mm 经济保温",
       },
       {
         label: "常用发泡倍率",
@@ -230,16 +230,20 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName:
       "工业开孔 / 爆破网状过滤 / 高密度聚氨酯海绵模切件（不含 PORON）",
     title: "PU 泡棉 / 工业海绵模切件（防尘 / 吸音 / 过滤）",
-    lead: "供应无背胶、单面背胶、双面背胶全形态，覆盖聚醚/聚酯开孔海绵、10–80 PPI 爆破网状过滤棉与 45–80 kg/m³ 高密度海绵，可选 UL 94 HF-1 阻燃与导电防静电（明确不含 PORON）。",
+    lead: "供应无背胶、单面背胶、双面背胶全形态（常备厚度 1–10 mm），覆盖聚醚/聚酯开孔海绵、10–80 PPI 爆破网状过滤棉与 45–80 kg/m³ 高密度海绵，可选 UL 94 HF-1 阻燃与导电防静电（明确不含 PORON）。",
     badges: [
-      "密度 18–80 kg/m³",
+      "1–10 mm · 密度 18–80 kg/m³",
       "网状滤棉 10–80 PPI",
       "吸音 NRC 0.40–0.85",
       "专配带载体防渗胶背胶",
     ],
     supplyModes: ["无背胶裸片", "单面背胶", "双面背胶"],
     quickSpecs: [
-      { label: "供应形态", value: "无背胶 / 单面背胶 / 双面背胶" },
+      {
+        label: "供应形态",
+        value: "无背胶 / 单面背胶 / 双面背胶",
+        sub: "常备厚度 1–10 mm（1–5 mm 低角刀模 · 5–10 mm CNC 振动刀）",
+      },
       {
         label: "材质细分",
         value: "聚醚型（耐水解）/ 聚酯型（细孔耐油）",
@@ -340,7 +344,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         value: "ASTM D1056 2A1（软）至 2A5（硬）",
         sub: "25% 压缩负荷 14–172 kPa，密度 65–350 kg/m³",
       },
-      { label: "厚度范围", value: "常规 1.0–10 mm（卷材剖片）" },
+      { label: "厚度范围", value: "常规 1–10 mm（卷材剖片）" },
       {
         label: "宽温与户外耐候",
         value: "-40 ~ +120°C（瞬时 130–150°C）",
@@ -438,7 +442,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         value: "无背胶 / 处理剂预处理背胶 / 按需定制 AB 胶",
       },
       { label: "常规硬度", value: "Shore A 30°–70°（常备 40° / 50° / 60°）" },
-      { label: "常规厚度", value: "0.3–10.0 mm" },
+      { label: "常规厚度", value: "0.3–10 mm" },
       { label: "宽温极限", value: "-60 ~ +200°C（瞬时 +230–250°C）" },
       {
         label: "电气绝缘",
@@ -514,10 +518,10 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName:
       "电气级硫化纤维纸 / 绝缘钢纸（青稞纸 / Fishpaper · IEC 60667 / ASTM D710）",
     title: "青稞纸绝缘垫片（锂电正极面垫与电池包绝缘隔片）",
-    lead: "供应无背胶、单面背胶、双面背胶全形态，0.13–0.50 mm 多厚现货，UL Class A 105°C、0.25 mm 击穿 4–6 kV，可选 UL 94 V-0 阻燃与低氯电池级，抗刺穿耐焊点毛刺。",
+    lead: "供应无背胶、单面背胶、双面背胶全形态，0.13–0.50 mm 多厚现货，UL Class A 105°C、0.25 mm 击穿 1.5–2.5 kV（ASTM D710），可选 UL 94 V-0 阻燃与低氯电池级，抗刺穿耐焊点毛刺。",
     badges: [
       "0.13–0.50 mm 现货多厚",
-      "0.25 mm 击穿 4–6 kV",
+      "0.25 mm 击穿 1.5–2.5 kV",
       "UL Class A 105°C",
       "可选 UL 94 V-0 & 自动贴面垫卷料",
     ],
@@ -530,7 +534,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "常用厚度",
-        value: "0.13 / 0.18 / 0.20 / 0.25 / 0.30 / 0.35 / 0.50 mm",
+        value: "0.13 / 0.18 / 0.20 / 0.25 / 0.30 / 0.38 / 0.50 mm",
       },
       {
         label: "颜色与阻燃",
@@ -539,7 +543,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "击穿电压（干态）",
-        value: "0.20 mm：3–5 kV · 0.25 mm：4–6 kV",
+        value: "0.25 mm：1.5–2.5 kV（ASTM D710 · 150–250 V/mil）",
         sub: "耐电弧 75–125 s · CTI 400–599 V（PLC 1）",
       },
       { label: "耐热等级", value: "UL Class A（105°C）· 短期 120°C" },
