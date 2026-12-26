@@ -25,10 +25,7 @@ import { ContactModal } from "@/components/ui/contact-modal";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { site } from "@/content/site/company";
-import {
-  getGuideSwatchKitId,
-  getSwatchKit,
-} from "@/content/site/swatch-kits";
+import { getSwatchKitForGuide } from "@/content/site/swatch-kits";
 import { GuideCoverVisual } from "@/features/guides/guide-cover-visual";
 import { createGuideInlineLinker } from "@/features/guides/guide-linked-text";
 import { useLocale } from "@/i18n";
@@ -57,8 +54,7 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
   const [contactModalMode, setContactModalMode] = useState<
     "contact" | "swatch" | null
   >(null);
-  const swatchKitId = getGuideSwatchKitId(guide.slug);
-  const swatchKit = getSwatchKit(swatchKitId);
+  const swatchKit = getSwatchKitForGuide(guide.slug);
   const linkInline = createGuideInlineLinker(relatedProducts, locale);
   const productNameById = new Map(relatedProducts.map((p) => [p.id, p.name]));
   const hasReferenceIndex =
@@ -710,9 +706,16 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
 
       {contactModalMode ? (
         <ContactModal
-          subject={detail.title}
-          initialMode={contactModalMode}
-          defaultSwatchKitId={swatchKitId}
+          subject={
+            contactModalMode === "swatch"
+              ? `申领测试样卡 · ${swatchKit.title}`
+              : detail.title
+          }
+          subtitle={
+            contactModalMode === "swatch"
+              ? `推荐小样：${swatchKit.itemsSummary}。直接加微信、致电或发邮件告知需试贴型号（可按需增减）、贴合材质与收样地址即可安排寄样。`
+              : undefined
+          }
           onClose={() => setContactModalMode(null)}
         />
       ) : null}

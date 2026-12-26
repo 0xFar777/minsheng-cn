@@ -2,22 +2,10 @@ export function telHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }
 
-export function mailtoHref(
-  email: string,
-  subject?: string,
-  body?: string,
-): string {
-  const params: string[] = [];
-  const trimmedSubject = subject?.trim();
-  const trimmedBody = body?.trim();
-  if (trimmedSubject) {
-    params.push(`subject=${encodeURIComponent(trimmedSubject)}`);
-  }
-  if (trimmedBody) {
-    params.push(`body=${encodeURIComponent(trimmedBody)}`);
-  }
-  return params.length > 0
-    ? `mailto:${email}?${params.join("&")}`
+export function mailtoHref(email: string, subject?: string): string {
+  const trimmed = subject?.trim();
+  return trimmed
+    ? `mailto:${email}?subject=${encodeURIComponent(trimmed)}`
     : `mailto:${email}`;
 }
 

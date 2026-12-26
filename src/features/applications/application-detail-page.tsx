@@ -28,10 +28,7 @@ import { ContactModal } from "@/components/ui/contact-modal";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { site } from "@/content/site/company";
-import {
-  getApplicationSwatchKitId,
-  getSwatchKit,
-} from "@/content/site/swatch-kits";
+import { getSwatchKitForApplication } from "@/content/site/swatch-kits";
 import {
   drawingReviewNoteByLocale,
 } from "@/content/site/trade";
@@ -64,8 +61,7 @@ export function ApplicationDetailPage({
   const [contactModalMode, setContactModalMode] = useState<
     "contact" | "swatch" | null
   >(null);
-  const swatchKitId = getApplicationSwatchKitId(application.slug);
-  const swatchKit = getSwatchKit(swatchKitId);
+  const swatchKit = getSwatchKitForApplication(application.slug);
 
   const AppIcon = APPLICATION_ICONS[application.iconKey];
   const pagePath = localizeHref(locale, `/applications/${application.slug}`);
@@ -738,9 +734,16 @@ export function ApplicationDetailPage({
 
       {contactModalMode ? (
         <ContactModal
-          subject={detail.title}
-          initialMode={contactModalMode}
-          defaultSwatchKitId={swatchKitId}
+          subject={
+            contactModalMode === "swatch"
+              ? `申领测试样卡 · ${swatchKit.title}`
+              : detail.title
+          }
+          subtitle={
+            contactModalMode === "swatch"
+              ? `推荐小样：${swatchKit.itemsSummary}。直接加微信、致电或发邮件告知需试贴型号（可按需增减）、贴合材质与收样地址即可安排寄样。`
+              : undefined
+          }
           onClose={() => setContactModalMode(null)}
         />
       ) : null}
