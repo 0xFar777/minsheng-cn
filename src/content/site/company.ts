@@ -32,7 +32,7 @@ export const site: SiteContent = {
     "半断出卷、带抓手切片与全断散片定制",
   ],
   icpBeian: "粤ICP备2026208176号",
-  gonganBeian: "",
+  gonganBeian: "粤公网安备44030002021760号",
   copyrightYear: 2026,
 };
 

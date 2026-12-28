@@ -307,7 +307,18 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-ink"
               >
-                {site.gonganBeian}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/gongan-beian.png"
+                  alt=""
+                  aria-hidden="true"
+                  width={62}
+                  height={67}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-4 w-auto shrink-0 object-contain"
+                />
+                <span>{site.gonganBeian}</span>
               </a>
             ) : null}
           </div>
