@@ -89,7 +89,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       },
       {
         position: "金属散热板 / 电源外壳高温固定",
-        requirement: "长期 149°C（短时 204°C）纯丙烯酸稳固粘接，耐压 2.2 kV",
+        requirement: "长期 149°C（短时 204°C）纯丙烯酸稳固粘接，耐压 1.8 kV",
         recommendedModel: "3M 467MP",
         productId: "3m-467mp",
         backingOrForm: "0.06 mm 200MP 纯胶膜复合麦拉或金属标识板冲型",
@@ -644,7 +644,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         label: "200MP 金属胶膜厚度",
         value: "0.06 vs 0.13 mm",
-        note: "3M 467MP 适用于光滑阳极铝/不锈钢；拉丝、喷砂及压花凹凸金属面须升级至 3M 468MP（耐压 4.5 kV，长期 149°C）。",
+        note: "3M 467MP 适用于光滑阳极铝/不锈钢；拉丝、喷砂及压花凹凸金属面须升级至 3M 468MP（耐压 3.0 kV，长期 149°C）。",
       },
       {
         label: "咬花低表面能标牌",
@@ -681,7 +681,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       },
       {
         position: "拉丝、喷砂及压花凹凸金属铭牌",
-        requirement: "加厚一倍胶层填平微纹理空隙，耐击穿电压达 4.5 kV",
+        requirement: "加厚一倍胶层填平微纹理空隙，耐击穿电压达 3.0 kV",
         recommendedModel: "3M 468MP",
         productId: "3m-468mp",
         backingOrForm: "0.13 mm 200MP 纯胶膜预贴金属板后整体冲型",

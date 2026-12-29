@@ -179,7 +179,7 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "pu-foam": {
     seoTitle: "开孔 PU 泡棉过滤吸音垫模切定制 - 闽盛科技",
     seoDescription:
-      "1–10 mm 工业开孔 PU 海绵模切定制（10–80 PPI 爆破网孔/高密度，区别于 PORON），针对防尘过滤与吸音缓冲，可供裸片或背胶。3–5 天打样。",
+      "1–10 mm 工业开孔 PU 海绵模切定制（10–80 PPI 爆破网孔/高密度，非微孔聚氨酯泡棉），针对防尘过滤与吸音缓冲，可供裸片或背胶。3–5 天打样。",
   },
   "epdm-foam": {
     seoTitle: "EPDM 耐候橡胶泡棉密封条模切 - 闽盛科技",

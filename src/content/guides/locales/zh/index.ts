@@ -24,7 +24,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
       badges: [
         "200MP 丙烯酸",
         "0.06 mm vs 0.13 mm",
-        "2.2 kV vs 4.5 kV",
+        "1.8 kV vs 3.0 kV",
         "金属与高能面",
       ],
       verdictHeading: "200MP 胶层厚度按表面粗糙度与负载速选",
@@ -40,7 +40,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           scenario: "拉丝/喷砂/压铸金属、哑光面与高压绝缘",
           recommendation: "选 3M 468MP（5 mil / 0.13 mm）",
           reason:
-            "胶层厚度翻倍以上，填平表面微纹凹谷（90° 11.8 N/cm / 180° 15.1 N/cm 不锈钢剥离），击穿电压翻倍至 4.5 kV。",
+            "胶层厚度翻倍以上，填平表面微纹凹谷（90° 11.8 N/cm / 180° 15.1 N/cm 不锈钢剥离），击穿电压同步提升至 3.0 kV。",
           productId: "3m-468mp",
         },
         {
@@ -78,7 +78,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
               "0.06 mm（2.3 mil）无基材纯 200MP",
               "204°C / 149°C",
               "90° 10.0 N/cm",
-              "2.2 kV",
+              "1.8 kV",
               "光滑金属铭牌、薄膜开关、超薄贴合",
             ],
           },
@@ -89,7 +89,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
               "0.13 mm（5.2 mil）无基材纯 200MP",
               "204°C / 149°C",
               "90° 11.8 N/cm（180° 15.1 N/cm）",
-              "4.5 kV",
+              "3.0 kV",
               "拉丝/压铸金属、哑光面、高压绝缘垫片",
             ],
           },
@@ -131,7 +131,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           id: "dielectric",
           heading: "3. 高压绝缘与耐温上限怎么权衡",
           paragraphs: [
-            "在开关电源、变频器和新能源高压盒中，200MP 常与青稞纸或麦拉片复合使用。468MP 将绝缘击穿电压从 467MP 的 2.2 kV 翻倍至 4.5 kV（绝缘电阻 >1.3×10¹⁵ Ω），同时保持 149°C 长期 / 204°C 短期耐温。",
+            "在开关电源、变频器和新能源高压盒中，200MP 常与青稞纸或麦拉片复合使用。468MP 将绝缘击穿电压从 467MP 的 1.8 kV 提升至 3.0 kV（绝缘电阻 >1.3×10¹⁵ Ω），同时保持 149°C 长期 / 204°C 短期耐温。",
             "若需要高达 7.8 kV 的击穿电压或大框防拉伸，可升级带 0.5 mil PET 载体的 3M 9495MP；但需要注意，受限于 PET 基材，9495MP 的短期耐温峰值会从 204°C 降到 149°C（长期 121°C）。",
           ],
         },
@@ -599,7 +599,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
             cells: [
               "皇冠 DS613",
               "0.16 mm 耐高温棉纸",
-              "长期 120°C",
+              "标称耐温 120°C",
               "—",
               "≥10°C",
               "120°C 高性价比主力，适配泡棉与 LSE",
@@ -920,7 +920,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           {
             productId: "pu-foam",
             cells: [
-              "PU 泡棉（非 PORON）",
+              "开孔 PU 海绵",
               "开孔 · 1–10 mm（10–80 PPI）",
               "-40 ~ +90/100°C（室内）",
               "97% 开孔过滤防尘、声学吸音、极柔软",

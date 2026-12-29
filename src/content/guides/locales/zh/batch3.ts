@@ -195,9 +195,9 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
       },
       {
         scenario: "121–149°C 长期高温金属电源壳体绝缘贴合",
-        recommendation: "搭配 3M 468MP（4.5 kV）或 9495MP（7.8 kV）",
+        recommendation: "搭配 3M 468MP（3.0 kV）或 9495MP（7.8 kV）",
         reason:
-          "光滑或轻微粗糙的金属壳体需更高耐温耐压时，3M 468MP 长期耐温 149°C（4.5 kV），带 PET 载体的 9495MP 耐压达 7.8 kV（长期 121°C）。",
+          "光滑或轻微粗糙的金属壳体需更高耐温耐压时，3M 468MP 长期耐温 149°C（3.0 kV），带 PET 载体的 9495MP 耐压达 7.8 kV（长期 121°C）。",
         productId: "3m-9495mp",
       },
     ],

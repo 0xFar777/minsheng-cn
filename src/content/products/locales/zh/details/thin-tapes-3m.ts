@@ -267,11 +267,11 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
   "3m-467mp": {
     officialName: "3M™ Adhesive Transfer Tape 467MP",
     title: "3M 467MP 无基材 200MP 转移胶（2 mil）",
-    lead: "行业公认的金属铭牌与薄膜开关黄金标准：0.06 mm 纯 200MP 丙烯酸转移胶膜，长期 149°C / 短期 204°C、击穿电压 2.2 kV、UL 969/746C 双认证、无卤耐溶剂。",
+    lead: "行业公认的金属铭牌与薄膜开关黄金标准：0.06 mm 纯 200MP 丙烯酸转移胶膜，长期 149°C / 短期 204°C、击穿电压 1.8 kV、UL 969/746C 双认证、无卤耐溶剂。",
     badges: [
       "2 mil 无基材 200MP",
       "短期 204°C / 长期 149°C",
-      "击穿 2.2 kV",
+      "击穿 1.8 kV",
       "UL 969 / 746C / 无卤",
     ],
     quickSpecs: [
@@ -297,7 +297,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "电气绝缘",
-        value: "击穿 2.2 kV · 导热 0.158 W/m·K",
+        value: "击穿 1.8 kV · 导热 0.18 W/m·K",
         sub: "绝缘电阻 >1.72×10¹³ Ω",
       },
       {
@@ -316,7 +316,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "初贴 PC/PET 面板时允许微调对位，压实后终粘强度迅速攀升，且双面硅化 58# PCK 防潮纸在潮湿车间不易起皱。",
       },
       {
-        title: "2.2 kV 击穿 + UL 969/746C + 无卤合规",
+        title: "1.8 kV 击穿 + UL 969/746C + 无卤合规",
         body: "兼备高绝缘电阻与完整北美/欧盟出口认证，广泛用于逆变器、工业仪表、医疗与新能源高要求铭牌及青稞纸/麦拉粘贴。",
       },
     ],
@@ -364,10 +364,10 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
   "3m-468mp": {
     officialName: "3M™ Adhesive Transfer Tape 468MP",
     title: "3M 468MP 加厚无基材 200MP 转移胶（5 mil）",
-    lead: "0.13 mm（5 mil）加厚纯 200MP 转移胶膜，180° 不锈钢 72h 剥离高达 15.1 N/cm、击穿电压 4.5 kV，专为磨砂铝、压铸金属、纹理面板及高压电气绝缘件打造。",
+    lead: "0.13 mm（5 mil）加厚纯 200MP 转移胶膜，180° 不锈钢 72h 剥离高达 15.1 N/cm、击穿电压 3.0 kV，专为磨砂铝、压铸金属、纹理面板及高压电气绝缘件打造。",
     badges: [
       "5 mil 加厚 200MP",
-      "击穿 4.5 kV",
+      "击穿 3.0 kV",
       "短期 204°C / 长期 149°C",
       "保质期 18 个月",
     ],
@@ -394,7 +394,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "电学与导热",
-        value: "击穿 4.5 kV · 导热 0.19 W/m·K",
+        value: "击穿 3.0 kV · 导热 0.19 W/m·K",
         sub: "绝缘电阻 >1.3×10¹⁵ Ω",
       },
       {
@@ -410,8 +410,8 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "0.13 mm 厚度轻松润湿磨砂铝、压铸壳体、拉丝不锈钢与青稞纸纤维表层，180° 剥离达 15.1 N/cm，彻底避免薄胶虚贴。",
       },
       {
-        title: "4.5 kV 击穿耐压 + 204°C 短期耐热",
-        body: "耐压达 467MP 两倍以上，配合 >1.3×10¹⁵ Ω 高绝缘电阻与 UL 969/746C/无卤认证，胜任高压开关电源与工业变频器绝缘固定。",
+        title: "3.0 kV 击穿耐压 + 204°C 短期耐热",
+        body: "击穿耐压较 467MP（1.8 kV）提升约 67%，配合 >1.3×10¹⁵ Ω 高绝缘电阻与 UL 969/746C/无卤认证，胜任高压开关电源与工业变频器绝缘固定。",
       },
       {
         title: "全天候耐湿热与耐 UV 满分表现",
@@ -480,7 +480,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         value: "ABS 8.6 / PP 8.1 / SUS 8.2 N/cm",
         sub: "15 min 即达 PP 7.5 N/cm",
       },
-      { label: "静态剪切", value: "室温 9,258 min / 70°C 10,000+ min" },
+      { label: "静态剪切", value: "室温 9,258 min（1,000 g）/ 70°C 10,000+ min（500 g）" },
       {
         label: "合规与耐环境",
         value: "UL 969 · RoHS · REACH · FDA 175.105",

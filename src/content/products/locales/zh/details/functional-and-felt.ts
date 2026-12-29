@@ -306,7 +306,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
       "0.082 mm 暗绿 PET 硅胶",
       "耐温 -50~204°C",
       "拉伸 99.8 N/cm / 伸长 148%",
-      "8992L 带 3 mil 离型膜",
+      "8992L 带 3.0 mil 离型膜",
     ],
     quickSpecs: [
       {
@@ -316,7 +316,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "8992 vs 8992L",
-        value: "8992 无离型膜自卷 / 8992L 自带 3 mil PET 膜",
+        value: "8992 无离型膜自卷 / 8992L 自带 3.0 mil（0.075 mm）PET 膜",
         sub: "异形精密模切优先选带膜版 8992L",
       },
       {
@@ -347,7 +347,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "面对高厚度工业环氧喷粉与复合固化树脂溢出边（Flashbreaker），一拉到底不碎裂、省去耗时刮胶返工。",
       },
       {
-        title: "8992L 自带 3 mil PET 离型膜，精密模切零永久粘连",
+        title: "8992L 自带 3.0 mil（0.075 mm）PET 离型膜，精密模切零永久粘连",
         body: "无需二次换膜即可直接冲型高端异形阳极氧化与喷粉遮蔽片，边缘洁净无毛刺。",
       },
       {
