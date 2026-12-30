@@ -74,12 +74,12 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "3m-9495mp": {
     seoTitle: "3M 9495MP 200MP PET 双面胶模切 - 闽盛科技",
     seoDescription:
-      "3M 9495MP 0.14 mm PET 载体 200MP 双面胶模切冲型，具备 7.8 kV 高击穿耐压、长期耐温 121°C 与高尺寸稳定性。3–5 天打样。",
+      "3M 9495MP 0.145 mm PET 载体 200MP 双面胶模切冲型，具备 7.8 kV 高击穿耐压、长期耐温 121°C 与高尺寸稳定性。3–5 天打样。",
   },
   "tesa-4965": {
     seoTitle: "tesa 4965 红膜 PET 双面胶模切定制 - 闽盛科技",
     seoDescription:
-      "德莎 tesa 4965 0.205 mm 红膜 PET 增粘双面胶（UL 969、低 VOC、EN 45545，200°C/100°C）源头模切定制，EPDM 与难粘面主力，来图打样。",
+      "德莎 tesa 4965 0.205 mm 红膜 PET 增粘双面胶（UL 969、低 VOC、EN 45545-2，200°C/100°C）源头模切定制，EPDM 与难粘面主力，来图打样。",
   },
   "tesa-4972": {
     seoTitle: "tesa 4972 超薄 PET 双面胶模切 - 闽盛科技",
@@ -101,7 +101,7 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "3m-4026": {
     seoTitle: "3M 4026 耐高温 PU 泡棉双面胶模切 - 闽盛科技",
     seoDescription:
-      "3M 4026 1.6 mm 开孔聚氨酯泡棉高温双面胶模切定制（短期 193°C，93°C 静剪 750 g），室内高剪切重荷挂装优选，来图打样。",
+      "3M 4026 1.6 mm 开孔聚氨酯泡棉高温高剪切双面胶模切定制（短期 193°C，93°C 100 h 实验室静剪 750 g），限室内或遮蔽环境，来图打样。",
   },
 
   // 5. VHB 结构胶带 (4)
@@ -118,12 +118,12 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "3m-vhb-gray": {
     seoTitle: "3M VHB 4941 系列（4926–4956）模切 - 闽盛科技",
     seoDescription:
-      "3M VHB 4941 系列服帖结构胶（4926/4936/4941/4956，0.4–1.6 mm）来图模切，核心抗软质 PVC 增塑剂（UL 746C/EN 45545），来图打样。",
+      "3M VHB 4941 系列服帖结构胶（4926/4936/4941/4956，0.4–1.6 mm）来图模切，核心抗软质 PVC 增塑剂（UL 746C/EN 45545-2），来图打样。",
   },
   "3m-vhb-black": {
     seoTitle: "3M VHB 5952 系列（5915–5962）模切 - 闽盛科技",
     seoDescription:
-      "3M VHB 5952 系列改性丙烯酸结构胶（5915/5925/5952/5962，0.4–1.6 mm）模切，针对喷粉壳体与中低表面能塑料，3–5 天打样。",
+      "3M VHB 5952 系列改性丙烯酸结构胶（5915/5925/5952/5962，0.4–1.6 mm）模切，针对喷粉壳体与中表面能（MSE）塑料（PP/PE 需底涂），3–5 天打样。",
   },
 
   // 6. 可移凝胶胶带 (1)
@@ -204,6 +204,6 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "oil-absorbing-felt": {
     seoTitle: "工业吸油棉与电机储油环模切定制 - 闽盛科技",
     seoDescription:
-      "1–5 mm 疏水熔喷 PP 吸油片（12–20 倍吸油）与耐 150°C 不掉毛针刺 PET 电机储油环来图模切冲型，支持来图定制与打样。",
+      "1–5 mm 疏水熔喷 PP 吸油片（12–20 倍吸油）与不掉毛针刺 PET 电机储油环（长期 120–130°C，峰值 150°C）来图模切冲型，支持来图定制与打样。",
   },
 };

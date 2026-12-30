@@ -208,7 +208,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         position: "高剥离力回流焊 / 细孔泡棉贴合",
         requirement:
-          "260°C 回流焊峰值（长期 80°C），9.4–10.0 N/cm 剥离（SUS/PC，180°，14 天，AFERA 5001）",
+          "260°C 回流焊峰值（长期 80°C），9.4–10.0 N/cm 剥离（SUS/PC，180°，14 天，ISO 29862 / AFERA 5001）",
         recommendedModel: "tesa 8854",
         productId: "tesa-8854",
         backingOrForm: "100 μm 无纺布基材 + 71 μm 耐高温格拉辛底纸",
@@ -241,7 +241,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         position: "LCD 背光反射片与窄边框固定",
         requirement:
-          "48 μm 超薄 PET 抗拉伸不变形，钢面 9.6 N/cm（180°，14 天，AFERA 5001）与上游原材 UL 969",
+          "48 μm 超薄 PET 抗拉伸不变形，钢面 9.6 N/cm（180°，14 天，ISO 29862 / AFERA 5001）与上游原材 UL 969",
         recommendedModel: "tesa 4972",
         productId: "tesa-4972",
         backingOrForm: "0.048 mm 透明 PET 双面胶整版片装或卷装半断",
@@ -336,7 +336,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         label: "户外耐 UV 与臭氧",
         value: "-40 至 +120°C",
-        note: "真 EPDM 闭孔发泡长期耐日晒、臭氧与雨水达 120°C（短时 130–150°C）；但遇矿物油、汽柴油及芳烃溶剂会迅速溶胀，涉油/燃油工况请改选硅胶、NBR 或氟胶 FKM。",
+        note: "真 EPDM 闭孔发泡长期耐日晒、臭氧与雨水达 120°C（短时 130–150°C）；但遇矿物油、汽柴油及芳烃溶剂会迅速溶胀，涉油/燃油工况请改选丁腈 NBR、氢化丁腈 HNBR、氟胶 FKM 或氟硅胶 FVMQ（常规 VMQ 硅胶遇柴油与矿物油仍会溶胀）。",
       },
       {
         label: "车载低 VOC 与阻燃",
@@ -487,7 +487,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
     lead: "面向 LED 灯条、铝基板与电源驱动散热，我们提供 5–25 mm 精密分条导热胶卷、双层 PET 带拉耳 IC 散热垫，以及透镜透明 VHB 粘接和窄边遮光条模切方案。",
     badges: [
       "0.8–1.5 W/m·K（可选 V-0 原材）",
-      "3–5 kV 耐压 · 无硅防起雾",
+      "≥3 kV（典型 3–4 kV） 耐压 · 无硅防起雾",
       "5–25 mm LED 窄幅分切卷",
       "VHB 4905/4910 透明透镜胶",
     ],
@@ -500,8 +500,8 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       },
       {
         label: "电气绝缘与无硅",
-        value: "3–5 kV / 防起雾",
-        note: "0.25 mm 玻纤增强结构耐压 3–5 kV（原材可选 UL 94 V-0），无环状硅氧烷挥发，避免灯珠透镜起雾。",
+        value: "≥3 kV（典型 3–4 kV） / 防起雾",
+        note: "0.25 mm 玻纤增强结构耐压 ≥3 kV（典型 3–4 kV）（原材可选 UL 94 V-0），无环状硅氧烷挥发，避免灯珠透镜起雾。",
       },
       {
         label: "垂直载荷与温区",
@@ -526,7 +526,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
     matrixRows: [
       {
         position: "LED 灯条与铝基板/散热片",
-        requirement: "低热阻导热 + 3–5 kV 绝缘 + 无硅挥发防灯珠起雾",
+        requirement: "低热阻导热 + ≥3 kV（典型 3–4 kV） 绝缘 + 无硅挥发防灯珠起雾",
         recommendedModel: "导热双面胶带",
         productId: "thermal-tape",
         backingOrForm: "5–25 mm 精密分条卷装，或双层 PET 离型膜片装附拉耳",
@@ -596,7 +596,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       challenge:
         "线性 LED 灯具与电源模块产线若依赖锁螺丝、涂导热硅脂或手工剪胶，节拍慢且接触压力不均；部分低价高标导热胶在冷热循环后易干裂脱胶，影响整灯散热可靠性。",
       stackSolution:
-        "选用无硅 0.8–1.5 W/m·K 玻纤增强导热双面胶（0.25 mm 耐压 3–5 kV，原材可选 UL 94 V-0），既防返工拉断，又避免密闭灯罩内硅氧烷起雾。",
+        "选用无硅 0.8–1.5 W/m·K 玻纤增强导热双面胶（0.25 mm 耐压 ≥3 kV（典型 3–4 kV），原材可选 UL 94 V-0），既防返工拉断，又避免密闭灯罩内硅氧烷起雾。",
       convertingDelivery:
         "厂内按铝基板宽度精密分切 5–25 mm 窄幅卷装，同时用硬质刀模冲切双层 PET 离型膜散热方块并预留 3–5 mm 无胶易撕拉耳，方便一线戴手套快速贴装。",
       qcAndBoundary:

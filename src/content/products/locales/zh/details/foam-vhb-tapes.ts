@@ -1,13 +1,13 @@
 import type { MultiColumnTable, ProductDetail } from "@/types/product";
 
 const COMPARE_VHB_CLEAR: MultiColumnTable = {
-  caption: "3M VHB 透明实心系列各厚度型号对照（4905 / 4910）",
+  caption: "3M VHB 透明实心系列各厚度型号对照（4905 / 4910 · 960 kg/m³）",
   source: "3M 4905 / 4910 US TDS（2020–2025）",
   columns: [
     "型号",
     "厚度",
     "芯层与离型膜",
-    "90° 剥离 / 正拉",
+    "90° 剥离 / 正拉 / 动剪",
     "短期 / 长期耐温",
     "适用间隙与定位",
   ],
@@ -17,8 +17,8 @@ const COMPARE_VHB_CLEAR: MultiColumnTable = {
         "3M VHB 4905",
         "0.5 mm (20 mil)",
         "透明实心丙烯酸 · 0.13 mm 红 PE 膜",
-        "21 N/cm / 690 kPa",
-        "149°C / 93°C",
+        "21 N/cm / 690 kPa / 480 kPa",
+        "149°C / 93°C · UL 746C",
         "超薄紧凑间隙，精密导光条与窄边框隐形粘接",
       ],
     },
@@ -28,8 +28,8 @@ const COMPARE_VHB_CLEAR: MultiColumnTable = {
         "3M VHB 4910（主力）",
         "1.0 mm (40 mil)",
         "透明实心丙烯酸 · 0.13 mm 红 PE 膜",
-        "26 N/cm / 690 kPa",
-        "149°C / 93°C",
+        "26 N/cm / 690 kPa / 480 kPa",
+        "149°C / 93°C · UL 746C",
         "标准间隙通用主力，玻璃/亚克力结构承载与防尘密封",
       ],
     },
@@ -37,14 +37,14 @@ const COMPARE_VHB_CLEAR: MultiColumnTable = {
 };
 
 const COMPARE_VHB_WHITE: MultiColumnTable = {
-  caption: "3M VHB 白色硬质泡棉系列各厚度型号对照（4920 / 4930 / 4950）",
+  caption: "3M VHB 白色硬质泡棉系列各厚度型号对照（4920 / 4930 / 4950 · 800 kg/m³）",
   source: "3M 4920 / 4930 / 4950 TDS（2020–2024）",
   columns: [
     "型号",
     "厚度",
     "芯层与离型层",
-    "90° 剥离 / 正拉",
-    "短期 / 长期耐温",
+    "90° 剥离 / 正拉 / 动剪",
+    "短期 / 长期耐温 / 认证",
     "适用间隙与定位",
   ],
   rows: [
@@ -53,8 +53,8 @@ const COMPARE_VHB_WHITE: MultiColumnTable = {
         "3M VHB 4920",
         "0.4 mm (15 mil)",
         "白色硬质泡棉 · 0.08 mm 白 DK 纸（F 款红膜）",
-        "26 N/cm / 1,100 kPa",
-        "149°C / 93°C",
+        "26 N/cm / 1,100 kPa / 690 kPa",
+        "149°C / 93°C · UL 746C",
         "极限超薄 0.4 mm 间隙，平整精密电子/仪表粘接",
       ],
     },
@@ -63,9 +63,9 @@ const COMPARE_VHB_WHITE: MultiColumnTable = {
         "3M VHB 4930",
         "0.6 mm (25 mil)",
         "白色硬质泡棉 · 0.08 mm 白 DK 纸（4930F 红膜）",
-        "35 N/cm / 1,100 kPa",
-        "149°C / 93°C",
-        "薄间隙刚性主力（动剪 690 kPa）+ NASA 航天低释气",
+        "35 N/cm / 1,100 kPa / 690 kPa",
+        "149°C / 93°C · UL 746C · NASA 低释气",
+        "薄间隙刚性主力 + NASA 航天低释气",
       ],
     },
     {
@@ -74,8 +74,8 @@ const COMPARE_VHB_WHITE: MultiColumnTable = {
         "3M VHB 4950（主力）",
         "1.1 mm (45 mil)",
         "白色硬质泡棉 · 0.08 mm 白 DK 纸（4950F 红膜）",
-        "44 N/cm / 970 kPa",
-        "149°C / 93°C",
+        "44 N/cm / 970 kPa / 550 kPa",
+        "149°C / 93°C · UL 746C · WVTR 14 g/m²·24h",
         "通用旗舰，补偿装配间隙起伏，高剥离 + 低 WVTR 替代铆焊",
       ],
     },
@@ -84,14 +84,14 @@ const COMPARE_VHB_WHITE: MultiColumnTable = {
 
 const COMPARE_VHB_GRAY: MultiColumnTable = {
   caption:
-    "3M VHB 灰色服帖抗增塑剂系列各厚度型号对照（4926 / 4936 / 4941 / 4956）",
-  source: "3M 4941 Family Master TDS（2018–2024）",
+    "3M VHB 灰色服帖抗增塑剂系列各厚度型号对照（4926 / 4936 / 4941 / 4956 · 720 kg/m³）",
+  source: "3M 4941 Family US TDS（2024 2366460O）",
   columns: [
     "型号",
     "厚度",
     "离型层可选",
-    "90° 剥离 / 正拉",
-    "短期 / 长期耐温",
+    "90° 剥离 / 正拉 / 动剪",
+    "短期 / 长期耐温 / 认证",
     "适用间隙与定位",
   ],
   rows: [
@@ -100,7 +100,7 @@ const COMPARE_VHB_GRAY: MultiColumnTable = {
         "3M VHB 4926",
         "0.4 mm (15 mil)",
         "白 DK 纸 / 红 PE 膜",
-        "25 N/cm / 660 kPa",
+        "25 N/cm / 660 kPa / 620 kPa",
         "149°C / 93°C（施工≥15°C）",
         "极薄间隙软质 PVC 密封条、小间隙塑料装饰条",
       ],
@@ -110,7 +110,7 @@ const COMPARE_VHB_GRAY: MultiColumnTable = {
         "3M VHB 4936",
         "0.6 mm (25 mil)",
         "白 DK 纸 / 4936F 红膜",
-        "30 N/cm / 620 kPa",
+        "30 N/cm / 620 kPa / 550 kPa",
         "149°C / 93°C（施工≥15°C）",
         "薄间隙异质材料混粘、紧凑金属/软质 PVC 接缝",
       ],
@@ -121,9 +121,9 @@ const COMPARE_VHB_GRAY: MultiColumnTable = {
         "3M VHB 4941（主力）",
         "1.1 mm (45 mil)",
         "0.08 mm 白 DK 纸 / 4941F 红膜",
-        "39 N/cm / 590 kPa",
-        "149°C / 93°C（施工≥15°C）",
-        "经典主力厚度，抗软质 PVC 增塑剂 + UL 879 / EN 45545",
+        "39 N/cm / 590 kPa / 480 kPa",
+        "149°C / 93°C（施工≥15°C）· UL 746C/879 · EN 45545 · GREENGUARD",
+        "经典主力厚度，抗软质 PVC 增塑剂（施工≥15°C）",
       ],
     },
     {
@@ -131,7 +131,7 @@ const COMPARE_VHB_GRAY: MultiColumnTable = {
         "3M VHB 4956",
         "1.6 mm (62 mil)",
         "白 DK 纸 / 4956F 红膜",
-        "39 N/cm / 585 kPa",
+        "39 N/cm / 550 kPa / 480 kPa",
         "149°C / 93°C（施工≥15°C）",
         "加厚 1.6 mm 大缝隙填补、门窗型材与大间隙缓冲",
       ],
@@ -140,14 +140,14 @@ const COMPARE_VHB_GRAY: MultiColumnTable = {
 };
 
 const COMPARE_VHB_BLACK: MultiColumnTable = {
-  caption: "3M VHB 黑色喷粉专用系列各厚度型号对照（5915 / 5925 / 5952 / 5962）",
+  caption: "3M VHB 黑色喷粉专用系列各厚度型号对照（5915 / 5925 / 5952 / 5962 · 590 kg/m³；5915: 690 kg/m³）",
   source: "3M 5952 Family & 2022–2024 最新单品 TDS",
   columns: [
     "型号",
     "厚度",
     "离型膜 / 纸衬版",
-    "90° 剥离 / 正拉",
-    "短期 / 长期耐温",
+    "90° 剥离 / 正拉 / 动剪",
+    "短期 / 长期耐温 / 认证",
     "适用间隙与定位",
   ],
   rows: [
@@ -156,8 +156,8 @@ const COMPARE_VHB_BLACK: MultiColumnTable = {
         "3M VHB 5915",
         "0.4 mm (16 mil)",
         "红 PE 膜 / 5915P 白纸",
-        "25 N/cm / 620 kPa",
-        "149°C / 93°C",
+        "25 N/cm / 620 kPa / 620 kPa",
+        "149°C / 93°C（施工≥10°C）",
         "超薄 0.4 mm 窄缝，消费电子黑框、摄像头与传感器固定",
       ],
     },
@@ -166,8 +166,8 @@ const COMPARE_VHB_BLACK: MultiColumnTable = {
         "3M VHB 5925",
         "0.6 mm (25 mil)",
         "红 PE 膜 / 5925P 白纸",
-        "30 N/cm / 620 kPa",
-        "149°C / 93°C",
+        "30 N/cm / 515 kPa / 620 kPa",
+        "149°C / 93°C（施工≥10°C）",
         "薄间隙喷粉钣金与 ABS/PC 中框，平衡减薄与服帖润湿",
       ],
     },
@@ -177,9 +177,9 @@ const COMPARE_VHB_BLACK: MultiColumnTable = {
         "3M VHB 5952（主力）",
         "1.1 mm (45 mil)",
         "0.13 mm 红 PE 膜 / 5952P 白纸",
-        "39 N/cm / 480 kPa",
-        "149°C / 93°C",
-        "喷粉件通用主力，填充细纹磨砂，UL 746C / UL 879",
+        "39 N/cm / 480 kPa / 550 kPa",
+        "149°C / 93°C（施工≥10°C）· UL 746C / UL 879",
+        "喷粉件通用主力，填充细纹磨砂",
       ],
     },
     {
@@ -187,8 +187,8 @@ const COMPARE_VHB_BLACK: MultiColumnTable = {
         "3M VHB 5962",
         "1.6 mm (62 mil)",
         "红 PE 膜 / 5962P 白纸",
-        "39 N/cm / 480 kPa",
-        "149°C / 93°C",
+        "39 N/cm / 480 kPa / 550 kPa",
+        "149°C / 93°C（施工≥10°C）",
         "1.6 mm 大间隙与粗纹喷粉铸件、大型户外黑框填缝",
       ],
     },
@@ -227,7 +227,7 @@ const buildFoamTapesCompareTable = (currentId: string): MultiColumnTable => ({
         "闭孔 PE 泡棉（白/灰）",
         "1.1 mm / 0.8 mm",
         "82°C / 70°C",
-        "室内外通用",
+        "室内 / 轻度户外",
         "高性价比挂钩、铭牌与减震填充",
       ],
     },
@@ -240,7 +240,7 @@ const buildFoamTapesCompareTable = (currentId: string): MultiColumnTable => ({
         "1.6 mm",
         "193°C / 104°C",
         "限室内或遮蔽环境",
-        "高温高剪切重荷垂直挂装",
+        "室内高温高剪切垂直挂装（永久承重须降额）",
       ],
     },
   ],
@@ -248,16 +248,16 @@ const buildFoamTapesCompareTable = (currentId: string): MultiColumnTable => ({
 
 const VHB_PROCESS_NOTES = [
   {
-    title: "标准表面清洁与滚压（3M VHB Design Guide）",
-    body: "50:50（或 70:30）异丙醇/水擦拭除油；贴合后须施加 ≥15 psi（100 kPa）压力滚压确保充分润湿。",
+    title: "标准表面清洁、回温与滚压（3M VHB Design Guide）",
+    body: "施工前将胶卷与基材在 ≥10°C（4941 系列 ≥15°C）环境中静置回温 24–48 h；50:50（或 70:30）异丙醇/水擦拭除油；贴合后须施加 ≥15 psi（100 kPa）压力滚压确保充分润湿。",
   },
   {
     title: "室温停放强度增长曲线",
-    body: "20 分钟达 ~50% → 1 小时 ~74%（若 ≥66°C 烘烤 1 小时可达 ~100%）→ 24 小时 ~90% → 72 小时 100%。",
+    body: "20 分钟达 ~50% → 24 小时 ~90% → 72 小时 100%（加速固化：66°C 烘烤 1 小时可达 ~100%）。",
   },
   {
     title: "静载经验值与热膨胀位移吸收",
-    body: "静态承载参考约 57 cm²/kg（4 in²/lb）；动态参考 85 kPa；剪切方向可吸收高达胶带厚度 3 倍的热胀冷缩位移。",
+    body: "静态承载参考约 57–60 cm²/kg（4 in²/lb）；动态参考 85 kPa；剪切方向可吸收高达胶带厚度 3 倍的热胀冷缩位移（按有效半跨距 L 计算，如 2 m 对称板取 L = 1 m）。",
   },
 ] as const;
 
@@ -268,7 +268,7 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
   "tesa-4952": {
     officialName: "tesa® 4952 — 1150 µm / 45.3 mils double sided PE foam tape",
     title: "tesa 4952 1.15 mm 白色闭孔 PE 泡棉双面胶带",
-    lead: "德莎户外级镜面与饰条固定主力闭孔 PE 泡棉双面胶，通过 LGA 家具镜安装与 ISO 10993 皮肤接触认证，对金属、玻璃、ABS、PC 贴合即达泡棉内聚撕裂强度。",
+    lead: "德莎户外级镜面与饰条固定主力闭孔 PE 泡棉双面胶，通过德国 LGA 家具镜安装认证（玻璃/镜面）与 ISO 10993 皮肤接触认证，14 天后对钢、铝、ABS、PC 与硬质 PVC 达 8.0 N/cm 泡棉内聚撕裂强度（初始剥离：钢 6.5 / 铝·ABS·PC·PVC 5.0 N/cm，未处理 PE 仅 2.7–2.8 N/cm）。",
     badges: [
       "1.15 mm 闭孔 PE 泡棉",
       "长/短期均 80°C",
@@ -289,8 +289,8 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "14 天剥离（N/cm）",
-        value: "SUS / Al / ABS / PC / PVC 均 8.0",
-        sub: "金属与硬塑基材均达泡棉内聚撕裂",
+        value: "SUS / Al / ABS / PC / PVC 均 8.0 · PP 5.5",
+        sub: "金属与硬塑基材均达泡棉内聚撕裂；未处理 PE 仅 2.7–2.8 N/cm",
       },
       {
         label: "力学与耐候",
@@ -307,7 +307,7 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
     highlights: [
       {
         title: "通过德国 LGA 家具镜安装认证，高湿卫浴稳固承重",
-        body: "耐湿评级 Very Good，对玻璃、不锈钢、铝材与硬质塑料均在初始及 14 天测试中直接拉至泡棉内聚撕裂。",
+        body: "持德国 LGA 报告（IWQ FSG 329 1189）家具镜安装认证（玻璃/镜面）。TDS 独立耐候评级：耐湿 Very Good，14 天剥离对不锈钢、铝材、ABS、PC 与硬质 PVC 达 8.0 N/cm 泡棉内聚撕裂。",
       },
       {
         title: "1.15 mm 柔顺闭孔 PE 芯，补偿不同材质热胀冷缩",
@@ -331,14 +331,24 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
         relatedProductLabel: "对比 3M 1600T",
       },
       {
-        tag: "重载与 PE 表面限制",
-        question: "tesa 4952 能用于 >80°C 结构重载或粘未处理 PE 塑壳吗？",
+        tag: "重载与 >80°C 上限",
+        question: "tesa 4952 能用于户外结构重载或 >80°C 持续高温吗？",
         answer:
-          "不能。4952 耐温上限为 80°C 且实测对 PE 仅 2.7–2.8 N/cm。户外结构重载或 >80°C 请升级 3M VHB 4950 系列（白）或 5952 系列（黑）。",
+          "不能。4952 耐温上限为 80°C。户外结构重载或 >80°C 请升级 3M VHB 4950 系列（白）或 5952 系列（黑）。",
         keyPoint:
           "结构重载/>80°C → 升级 3M VHB 4950 系列（白）或 5952 系列（黑）",
         relatedProductId: "3m-vhb-white",
         relatedProductLabel: "查看 3M VHB 4950 系列（白）",
+      },
+      {
+        tag: "未处理 PE / 低表面能限制",
+        question: "tesa 4952 能直接粘接未处理的 PE 塑壳或低表面能塑料吗？",
+        answer:
+          "不能。实测对未处理 PE 仅 2.7–2.8 N/cm（14 天 PP 为 5.5 N/cm）。请改选 300LSE 胶系（3M 9495LE / 9472LE）或搭配底涂改用 3M VHB LSE 系列。",
+        keyPoint:
+          "未处理 PE / LSE → 切换 3M 9495LE / 9472LE 或底涂 + VHB LSE",
+        relatedProductId: "3m-9495le",
+        relatedProductLabel: "对比 3M 9495LE",
       },
     ],
     dieCutForms: [
@@ -387,8 +397,8 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "剥离与拉剪",
-        value: "90° SUS 4–5 kg/in · 正拉 32 kg/in²",
-        sub: "动剪 30 kg/in² · 实验室静剪（0.5 in²）：22°C 1,000 g / 70°C 200 g",
+        value: "90° SUS 4–5 kg/in（~15.4–19.3 N/cm）· 正拉 70 psi / 32 kg/in²（~483 kPa）",
+        sub: "动剪 65 psi / 30 kg/in²（~448 kPa）· 实验室静剪（0.5 in²，10,000 min，ASTM D3654，非永久承重）：22°C 1,000 g / 50°C 500 g / 70°C 200 g",
       },
       {
         label: "合规与保质期",
@@ -446,7 +456,7 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
   "3m-4026": {
     officialName: "3M™ Double Coated Urethane Foam Tape 4026",
     title: "3M 4026 1.6 mm 高温高剪切开孔聚氨酯泡棉双面胶",
-    lead: "搭载 3M 100 号高温高剪切丙烯酸胶，短期耐 193°C / 长期 104°C，23°C 静剪 2,000 g、93°C 高温静剪仍达 750 g，专为室内热环境垂直挂装与金属标牌打造。",
+    lead: "搭载 3M 100 号高温高剪切丙烯酸胶，短期耐 193°C / 长期 104°C，100 h ASTM D3654 实验室静剪达 23°C 2,000 g / 93°C 750 g，适合室内热环境垂直挂装与金属标牌（永久承重须大幅降额）。",
     badges: [
       "1.6 mm 开孔 PU 泡棉",
       "短期 193°C / 长期 104°C",
@@ -466,15 +476,15 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
         sub: "低温弯折 -30°C 无开裂；施工 ≥10°C",
       },
       {
-        label: "高剪切性能",
+        label: "实验室静剪（100 h，0.5 in²）",
         value: "23°C 2,000 g · 66°C 1,000 g · 93°C 750 g",
-        sub: "0.5 in² 100 h 静剪；T 型正拉 275 kPa",
+        sub: "ASTM D3654 100 h 筛查值（非永久承重，长期垂直挂装须大幅降额并按最高温验证）· T 型正拉 275 kPa",
       },
       { label: "电学与导热", value: "介电 8–12 V/μm · 导热 0.062 W/m·K" },
       {
-        label: "环境边界",
+        label: "环境边界与保质期",
         value: "开孔结构不防水 · 严禁户外直晒淋雨",
-        sub: "日晒自然微泛黄但不降机械粘力",
+        sub: "UV 可致泡棉轻微泛黄（户外严禁用系开孔吸水）· 保质期 24 个月（21°C / 50% RH）",
       },
     ],
     comparisonTable: buildFoamTapesCompareTable("3m-4026"),
@@ -485,8 +495,8 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "PE 泡棉胶（1600T/4952）耐温止步 70–82°C，而 4026 凭借 3M 100 号胶轻松应对近 200°C 短期热源与 104°C 长期运行。",
       },
       {
-        title: "23°C 静剪 2,000 g / 93°C 750 g，垂直挂装不下滑",
-        body: "290 kg/m³ 高密开孔聚氨酯芯刚性十足，适合室内金属标牌、吸音板、配电线夹与壁挂器具重荷固定。",
+        title: "高实验室静剪抗滑移（永久垂直挂装须降额）",
+        body: "290 kg/m³ 高密开孔聚氨酯芯在 100 h ASTM D3654 测试中达 23°C 2,000 g / 93°C 750 g；长期永久垂直挂装务必留足安全系数并实测验证。",
       },
       {
         title: "绿格子 DK 高密离型纸，模切排废平整好撕",
@@ -542,12 +552,13 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
       { label: "耐温与施工温", value: "短期 149°C / 长期 93°C · 施工 ≥10°C" },
       {
         label: "72h 力学性能",
-        value: "正拉 690 kPa · 动剪 480 kPa · 剥离 21–26 N/cm",
-        sub: "23°C 静剪 1,000 g / 93°C 500 g",
+        value: "正拉 690 kPa · 动剪 480 kPa · 剥离 21 / 26 N/cm",
+        sub: "静剪（0.5 in²，10,000 min）：23°C 1,000 g / 66°C & 93°C 500 g",
       },
       {
         label: "电学与认证",
         value: "介电 25 V/μm · 导热 0.16 W/m·K · UL 746C",
+        sub: "卷长：4905 为 65.8 m / 4910 为 32.9 m · 保质期 24 个月",
       },
     ],
     comparisonTable: COMPARE_VHB_CLEAR,
@@ -581,7 +592,7 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "VHB vs 纳米胶",
         question: "透明 VHB（4905/4910）和普通透明纳米胶有什么区别？",
         answer:
-          "VHB 透明系列是工业级永久结构胶（长期 93°C、户外耐 UV 防水、不可水洗重复贴）；纳米胶是室内可水洗可移凝胶（长期限 60–80°C、不承户外重载）。永久结构件务必选 VHB 透明系列。",
+          "VHB 透明系列是工业级永久结构胶（长期 93°C、户外耐 UV 防水、不可水洗重复贴）；纳米胶是室内可水洗可移凝胶（室内长期 ≤50–60°C；仅丙烯酸款无载短期约 80°C；不承户外重载）。永久结构件务必选 VHB 透明系列。",
         keyPoint: "永久户外结构选 VHB 透明系列；室内可移复贴选纳米胶",
         relatedProductId: "nano-gel-tape",
         relatedProductLabel: "对比纳米胶",
@@ -637,12 +648,12 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
       {
         label: "72h 核心力学",
         value: "剥离 26–44 N/cm · 正拉 970–1,100 kPa · 动剪 550–690 kPa",
-        sub: "4930 正拉 1,100 kPa 最高 · 4950 剥离 44 N/cm 最高",
+        sub: "4920/4930 并列最高正拉 1,100 kPa · 4950 剥离 44 N/cm · 静剪（0.5 in²，10,000 min）：23°C 1,500 g / 66°C & 93°C 500 g",
       },
       {
         label: "专项认证",
         value: "NASA %VCM 0.01%（4930）· WVTR 14 g/m²·24h（4950）",
-        sub: "UL 746C（金属/玻璃最高 120°C）· UL 879 · 保质期 24 个月",
+        sub: "UL 746C：110°C（金属/金属），玻璃/金属（铝、镀锌钢）最高 120°C · UL 879 · 保质期 24 个月",
       },
     ],
     comparisonTable: COMPARE_VHB_WHITE,
@@ -675,14 +686,23 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
           "超薄 4920（0.4）· 窄缝低释气 4930（0.6）· 重载通用 4950（1.1）",
       },
       {
-        tag: "喷粉件与软 PVC 边界",
+        tag: "喷粉件与平整度限制",
         question:
-          "白色 VHB（4930/4950）能直接贴喷粉钣金件或软质 PVC 密封条吗？",
+          "白色 VHB（4930/4950）能直接贴喷粉钣金件或有起伏的板材吗？",
         answer:
-          "都不适合。白色通用丙烯酸面对哑光粉末喷涂漆面润湿不足，请改选 5952 系列（黑）；接触软质 PVC 会被增塑剂软化脱粘，请改选抗增塑剂迁移的 4941 系列（灰）。",
-        keyPoint: "喷粉面 → 5952 系列（黑）；软质 PVC → 4941 系列（灰）",
+          "不适合。白色通用丙烯酸面对哑光粉末喷涂漆面润湿不足，请改选极服帖的 5952 系列（黑）。",
+        keyPoint: "喷粉面或间隙起伏 → 5952 系列（黑）",
         relatedProductId: "3m-vhb-black",
         relatedProductLabel: "对比 3M VHB 5952 系列（黑）",
+      },
+      {
+        tag: "软质 PVC 警示",
+        question: "白色 VHB 能直接贴软质 PVC 密封条或挤出饰条吗？",
+        answer:
+          "不可以。通用丙烯酸接触软质 PVC 会被增塑剂迁移软化脱粘，请务必改选抗增塑剂的 4941 系列（灰）。",
+        keyPoint: "软质 PVC → 必须改选 4941 系列（灰）",
+        relatedProductId: "3m-vhb-gray",
+        relatedProductLabel: "查看 3M VHB 4941 系列（灰）",
       },
     ],
     dieCutForms: [
@@ -695,13 +715,13 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
   },
 
   // -------------------------------------------------------------------------
-  // 3M VHB 4941 系列（灰服贴抗塑）
+  // 3M VHB 4941 系列（灰服帖抗塑）
   // -------------------------------------------------------------------------
   "3m-vhb-gray": {
     officialName:
       "3M™ VHB™ Tape 4941 系列（灰色抗增塑剂：4926 0.4 / 4936 0.6 / 4941 1.1 / 4956 1.6 mm）",
     title: "3M VHB 4941 系列（灰色抗增塑剂结构胶带 · 0.4–1.6 mm）",
-    lead: "全系唯一明确具备抗软质 PVC 增塑剂迁移能力的灰色服帖闭孔丙烯酸泡棉系列（720 kg/m³），涵盖 0.4 / 0.6 / 1.1 / 1.6 mm 四档全厚度，带 UL 746C、UL 879、GREENGUARD Gold 与轨交 EN 45545 测试背书。",
+    lead: "四大常备 VHB 胶系中唯一明确具备抗软质 PVC 增塑剂迁移能力的灰色服帖闭孔丙烯酸泡棉系列（720 kg/m³），涵盖 0.4 / 0.6 / 1.1 / 1.6 mm 四档全厚度，带 UL 746C、UL 879、GREENGUARD Gold 与轨交 EN 45545 测试背书。",
     badges: [
       "0.4 / 0.6 / 1.1 / 1.6 mm 四厚",
       "专抗软质 PVC 增塑剂",
@@ -717,7 +737,7 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
       {
         label: "核心专长",
         value: "多用途丙烯酸 · 抗软质 PVC 增塑剂迁移",
-        sub: "VHB 全系唯一明确抗软质 PVC 增塑剂型号",
+        sub: "四大常备 VHB 系列中唯一明确抗软质 PVC 增塑剂系列",
       },
       {
         label: "芯层与密度",
@@ -727,6 +747,7 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
       {
         label: "离型层",
         value: "0.08 mm 白色 DK 纸 / 0.13 mm 红色 PE 膜（F 版）",
+        sub: "卷长：4941/4956 为 32.9 m（4926/4936 可供 65.8 m）· 保质期 24 个月",
       },
       {
         label: "耐温与施工边界",
@@ -736,7 +757,7 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
       {
         label: "72h 力学与认证",
         value: "4941 剥离 39 N/cm · 正拉 590 kPa · 动剪 480 kPa",
-        sub: "UL 746C · UL 879 · GREENGUARD Gold · EN 45545",
+        sub: "静剪（0.5 in²，10,000 min）：23°C 1,000 g / 66°C & 93°C 500 g · UL 746C/879 · GREENGUARD Gold · EN 45545",
       },
     ],
     comparisonTable: COMPARE_VHB_GRAY,
@@ -772,7 +793,7 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "灰系 4941 vs 黑系 5952",
         question: "粘软质 PVC 可以用更服帖的黑色 5952 替代灰色 4941 系列吗？",
         answer:
-          "不可使用。3M 5952 系列不适用于含增塑剂软质 PVC。凡涉及软质 PVC 粘接必须用 4941 系列（灰）；粉末喷涂件或中低表面能硬塑才选 5952 系列（黑）。",
+          "不可使用。3M 5952 系列不适用于含增塑剂软质 PVC。凡涉及软质 PVC 粘接必须用 4941 系列（灰）；粉末喷涂件或中表面能硬质塑料（ABS/PC/尼龙/硬质 PVC）才选 5952 系列（黑），未处理 PP/PE 仍需底涂或改选 VHB LSE 系列。",
         keyPoint: "软质 PVC 必选 4941 系列（灰）；喷粉件与黑缝选 5952 系列（黑）",
         relatedProductId: "3m-vhb-black",
         relatedProductLabel: "对比 3M VHB 5952 系列（黑）",
@@ -794,11 +815,11 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName:
       "3M™ VHB™ Tape 5952 系列（黑色喷粉与塑料：5915 0.4 / 5925 0.6 / 5952 1.1 / 5962 1.6 mm）",
     title: "3M VHB 5952 系列（黑色喷粉与塑料结构胶带 · 0.4–1.6 mm）",
-    lead: "专为已喷塑/粉末涂层外壳、汽车黑框饰件与中低表面能塑料打造的极服帖黑色改性丙烯酸 VHB（590 kg/m³），覆盖 0.4 / 0.6 / 1.1 / 1.6 mm 全厚度，免底涂牢牢润湿多数喷粉漆面。",
+    lead: "专为已喷塑/粉末涂层外壳、汽车黑框饰件与中表面能硬质塑料（ABS/PC/尼龙/硬质 PVC）打造的极服帖黑色改性丙烯酸 VHB（590 kg/m³），覆盖 0.4 / 0.6 / 1.1 / 1.6 mm 全厚度，免底涂牢牢润湿多数喷粉漆面（未处理 PP/PE 仍需底涂或改选 VHB LSE 系列）。",
     badges: [
       "0.4 / 0.6 / 1.1 / 1.6 mm 四厚",
-      "喷粉漆面 & 中低能塑料首选",
-      "长期 93°C / 短期 149°C（2024 版）",
+      "喷粉漆面 & MSE 硬质塑料首选",
+      "长期 93°C / 短期 149°C",
       "UL 746C / UL 879",
     ],
     quickSpecs: [
@@ -809,8 +830,8 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "核心专长",
-        value: "已喷粉件 / 烤漆件 / ABS·PC·尼龙中低能塑料",
-        sub: "不适用于含增塑剂软质 PVC",
+        value: "已喷粉件 / 烤漆件 / ABS·PC·尼龙等 MSE 硬质塑料",
+        sub: "裸 PP/PE 需底涂或改选 VHB LSE 系列；不适用软质 PVC",
       },
       {
         label: "芯层与密度",
@@ -830,13 +851,13 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
       {
         label: "72h 力学（5952 指标）",
         value: "剥离 39 N/cm · 正拉 480 kPa · 动剪 550 kPa",
-        sub: "静剪 23°C 1,000 g / 93°C 250 g · UL 746C · UL 879",
+        sub: "静剪（0.5 in²，10,000 min）：23°C 1,000 g / 66°C 500 g / 93°C 250 g · UL 746C / UL 879 · 卷长 32.9 m（5952/5962）· 保质期 24 个月",
       },
     ],
     comparisonTable: COMPARE_VHB_BLACK,
     surfaceEnergyNotes: VHB_PROCESS_NOTES,
     highlightsHeading:
-      "为什么喷粉钣金、汽车黑框与中低表面能塑料首选 3M VHB 5952 系列（黑）",
+      "为什么喷粉钣金、汽车黑框与中表面能硬质塑料首选 3M VHB 5952 系列（黑）",
     highlights: [
       {
         title: "免底涂攻克哑光/磨砂粉末喷涂漆面",
@@ -918,9 +939,9 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
         value: "丙烯酸 15–30 N/25mm · 软 PU 6–12 N/25mm",
       },
       {
-        label: "连续使用温度",
-        value: "丙烯酸 -10 ~ +80°C · 软 PU -10 ~ +60°C",
-        sub: "高温或户外重载易冷流蠕变",
+        label: "室内建议使用温度",
+        value: "丙烯酸 -10 ~ +60°C（无载短期约 +80°C）· 软 PU -10 ~ +50°C（无载上限约 +60°C）",
+        sub: "高温或垂直静载下易发生冷流蠕变滑移",
       },
       { label: "水洗复贴次数", value: "丙烯酸 3–10+ 次 · 软 PU 10–30+ 次" },
     ],
@@ -936,19 +957,26 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "丙烯酸高粘固定与软质 PU 多次水洗双轨定制",
-        body: "重物展示与贴片固定选实心丙烯酸，手机中控防滑与玻璃光学治具选低粘高复贴软质 PU 凝胶。",
+        body: "室内轻载展示固定选实心丙烯酸，室内桌面防滑垫与可复用光学/玻璃治具选低粘高复贴软质 PU 凝胶（严禁用于暴晒车内中控台）。",
       },
     ],
     pitfallsHeading: "纳米胶选型与模切注意事项",
     pitfalls: [
       {
-        tag: "户外耐候替代",
-        question: "户外招牌或车外饰件能用透明纳米胶吗？",
+        tag: "户外与车内耐候替代",
+        question: "户外招牌或夏季暴晒的车内中控/车外饰件能用透明纳米胶吗？",
         answer:
-          "不能。纳米胶在户外紫外线、淋雨及 >60°C 暴晒下会发生冷流蠕变掉落。户外永久透明结构粘接请升级 3M VHB 透明系列（4905 / 4910）。",
-        keyPoint: "户外透明永久结构 → 升级 3M VHB 透明系列",
+          "不能。户外紫外线、淋雨及 >60°C 暴晒（夏季汽车中控可达 70–90°C）会导致纳米胶冷流滑脱甚至渗油污染。户外与车载永久透明结构粘接请升级 3M VHB 透明系列（4905 / 4910）。",
+        keyPoint: "户外/车载永久结构 → 升级 3M VHB 透明系列",
         relatedProductId: "3m-vhb-clear",
         relatedProductLabel: "查看 3M VHB 4905 / 4910（透明实心）",
+      },
+      {
+        tag: "基材与承重边界",
+        question: "哪些室内表面不适合贴可移纳米胶？",
+        answer:
+          "仅限室内光滑无孔硬质面轻载临时固定。严禁贴于乳胶漆墙面、墙纸、多孔木材、灰尘油污面及含增塑剂软 PVC/TPO——撕除时可能撕掉漆面、染色或丧失可移性。",
+        keyPoint: "仅限室内光滑无孔面（玻璃/亚克力/瓷砖/金属）",
       },
     ],
     dieCutForms: [

@@ -28,17 +28,17 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
       {
         label: "耐温性能",
         value: "短期 150°C / 长期 70°C",
-        sub: "常规长期 70°C（部分工况标准 90°C）",
+        sub: "常规长期 70°C（部分区域 TDS 如欧洲版标 90°C）",
       },
       {
         label: "离型纸",
-        value: "白色 120 g PCK 淋膜纸",
+        value: "白色 120 g/m² PCK 淋膜纸",
         sub: "厚 0.14 mm，印蓝色 3M 9448A 标志",
       },
       {
-        label: "SUS 72h 剥离",
-        value: "140 N/100mm（14.0 N/cm，ASTM D3330）",
-        sub: "室温静剪切 5,000–6,000 min",
+        label: "180° SUS 72h 剥离",
+        value: "140 N/100mm（14.0 N/cm，ASTM D3330，180°）",
+        sub: "室温静剪切 5,000–6,000 min（ASTM D3654，1,000 g，1 in²）",
       },
       {
         label: "出货与模切形态",
@@ -66,7 +66,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "高温持粘",
         question: "长期 70°C 以上并受持续剪切载荷，9448A 会滑移吗？",
         answer:
-          "会。虽然 9448A 短期可耐 150°C，但 70°C 静态剪切仅 1,284 min。在发热电源、空调风道或车载长期承重部位，应直接升级 70°C 静剪达 10,000+ min 的 3M 9080A，或切换耐温更高的 200MP 体系（467MP / 9495MP）。",
+          "会。虽然 9448A 短期可耐 150°C，但 70°C 静态剪切仅 1,284 min（ASTM D3654，1,000 g，1 in²）。在发热电源、空调风道或车载长期承重部位，应直接升级 70°C 静剪达 10,000+ min 的 3M 9080A，或切换耐温更高的 200MP 体系（467MP / 9495MP）。",
         keyPoint: "持续高温受剪 → 升级 3M 9080A 或 3M 9495MP",
         relatedProductId: "3m-9080a",
         relatedProductLabel: "查看 3M 9080A 参数",
@@ -75,7 +75,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "低表面能塑料",
         question: "用来贴 PP/PE 塑壳或 PE 泡棉为什么会翘边？",
         answer:
-          "未处理 PP/PE 表面能仅 29–31 mN/m，9448A 对低表面能材料评分偏低（5/10），短期看着粘牢，放置或冷热循环后极易边缘起翘。遇到 PP/PE、喷粉外壳或 PE 泡棉，应改用 300LSE 胶系的 3M 9495LE 或 9472LE。",
+          "未处理 PP/PE 表面能仅 29–31 mN/m，9448A 对低表面能材料粘附有限，短期看着粘牢，放置或冷热循环后极易边缘起翘。遇到 PP/PE、喷粉外壳或 PE 泡棉，应改用 300LSE 胶系的 3M 9495LE 或 9472LE。",
         keyPoint: "PP/PE/喷粉外壳 → 改配 3M 9495LE / 9472LE",
         relatedProductId: "3m-9495le",
         relatedProductLabel: "查看 3M 9495LE 参数",
@@ -98,7 +98,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     ],
     ctaHeading: "寄样确认 3M 9448A 与您的基材贴合效果",
     ctaSubtitle:
-      "发来图纸、厚度要求或目标被粘材质，我们可同步准备 9448A 及对比候选（9080A / 9495LE）试贴样片。",
+      "发来图纸、厚度要求或目标被粘材质，我们可在 3–5 天内同步准备 9448A 及对比候选（9080A / 9495LE）试贴样片。",
   },
 
   // -------------------------------------------------------------------------
@@ -128,25 +128,25 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         sub: "比 9448A 长期耐温高 10°C",
       },
       {
-        label: "静态剪切",
-        value: "室温 & 70°C 均 10,000+ min",
-        sub: "高温抗滑移远胜 9448A（1,284 min）",
+        label: "静态剪切与 180° SUS 剥离",
+        value: "室温（1,000 g）& 70°C（500 g）均 10,000+ min（ASTM D3654，1 in²）",
+        sub: "180° SUS 剥离（30 min，ASTM D3330）：8.0 N/cm（80 N/100mm / 73 oz/in）· 对比 9448A 70°C 1,284 min（1,000 g）",
       },
       {
         label: "施工温度窗口",
-        value: "理想 16–38°C，最低可至 4°C",
-        sub: "冬季无暖气车间施工更友好",
+        value: "理想 16–38°C；干燥无霜表面可低至 4°C",
+        sub: "对未供暖低温车间更友好（避免冷凝与结霜）",
       },
     ],
     highlightsHeading: "什么时候应该把 9448A 升级为 3M 9080A",
     highlights: [
       {
         title: "70°C 静剪切 10,000+ min，解决发热滑移",
-        body: "同样是 0.15 mm 棉纸胶带，9448A 在 70°C 静剪仅 1,284 min，而 9080A 超过 10,000 min，适合白电发热腔、电源与汽车内饰件。",
+        body: "同样是 0.15 mm 棉纸胶带，9080A 在 70°C（500 g）下静剪达 10,000+ min，对比 9448A（70°C / 1,000 g 仅 1,284 min），适合白电发热腔、电源与汽车内饰件。",
       },
       {
-        title: "最低 4°C 可施工，冬季与冷链产线稳贴",
-        body: "普通丙烯酸双面胶要求 10°C 以上施工，9080A 最低施工温度下探至 4°C，适合冰箱蒸发器、冷链及冬季无暖气车间贴装。",
+        title: "干燥无霜表面可低至 4°C 施工",
+        body: "理想施工温度为 16–38°C；相比普通丙烯酸双面胶要求 ≥10°C，9080A 在干燥无霜表面可下探至 4°C，适合低温未供暖车间贴装。",
       },
       {
         title: "高初粘兼顾部分 LSE，泡棉复胶覆盖更广",
@@ -159,8 +159,8 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "型号混料",
         question: "市场上 9080A 和 9080HL 是一回事吗？",
         answer:
-          "不是。9080A 为 0.15 mm、短期 150°C、24 个月保质期的标准工业款；欧洲接驳版 9080HL 厚度 0.16 mm、短期仅 120°C 且保质期仅 12 个月，采购与来料检验须认准 9080A。",
-        keyPoint: "认准 9080A，勿与短期 120°C 的 9080HL 混料",
+          "不是。3M 9080A 为 0.15 mm 棉纸胶体配 0.14 mm 76# PCK 淋膜牛皮纸离型纸、短期耐温 150°C、24 个月保质期；而 3M 9080HL 厚度 0.16 mm、配 0.16 mm 淋膜纸离型纸、短期仅 120°C 且保质期仅 12 个月。采购与来料检验务必认准 9080A。",
+        keyPoint: "认准 9080A（0.15 mm / 150°C），勿与 9080HL（0.16 mm / 120°C）混料",
       },
       {
         tag: "PE 泡棉贴合",
@@ -205,21 +205,24 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     quickSpecs: [
       {
         label: "总厚度（不含纸）",
-        value: "0.12 mm（120 μm / 4.8 mil）",
+        value: "0.12 mm（120 μm / ~4.7 mil，名义 4.8 mil）",
         sub: "比 9448A / 9080A 薄 30 μm",
       },
       { label: "涂胶结构", value: "对称 0.06 / 0.06 mm（含浸透棉纸芯）" },
       {
         label: "离型纸",
-        value: "白色 120 g PCK 纸（0.14 mm）",
+        value: "白色 120 g/m² PCK 纸（0.14 mm）",
         sub: "印红色 3M 标志（早期版灰标）",
       },
       { label: "短期 / 长期耐温", value: "短期 150°C / 长期 70°C" },
-      { label: "30 min 180° 剥离", value: "SUS 115 / PC 115 / PP 100 N/100mm" },
       {
-        label: "室温静剪切",
-        value: "10,000 min（1000 g, 1 in²）",
-        sub: "注意耐溶剂为 Medium-Low",
+        label: "30 min 180° 剥离（ASTM D3330）",
+        value: "SUS 115 / PC 115 / PP 100 N/100mm（11.5 / 11.5 / 10.0 N/cm）",
+      },
+      {
+        label: "室温静剪切（ASTM D3654）",
+        value: "10,000 min（1,000 g，1 in²）",
+        sub: "未标称 70°C 静剪；耐溶剂为 Medium-Low",
       },
     ],
     highlightsHeading: "为什么紧凑型电子与塑件装配选用 3M 55236",
@@ -252,7 +255,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "防拉伸与耐热",
         question: "0.12 mm 棉纸模切窄边易拉伸，需要 PET 载体和更高耐温怎么选？",
         answer:
-          "如果对窄边框防拉伸、排废挺度或耐温有更高要求，可选用 0.14 mm PET 载体的 3M 9495MP（200MP 胶系，长期 121°C / 短期 149°C），或超薄 48 μm 透明 PET 的 tesa 4972（短期 200°C / 长期 100°C），但需避开 PP/PE 等低表面能塑料。",
+          "如果对窄边框防拉伸、排废挺度或耐温有更高要求，可选用 0.145 mm PET 载体的 3M 9495MP（200MP 胶系，长期 121°C / 短期 149°C），或超薄 48 μm 透明 PET 的 tesa 4972（短期 200°C / 长期 100°C），但需避开 PP/PE 等低表面能塑料。",
         keyPoint: "防拉伸 PET + 更高耐温 → 切换 3M 9495MP 或 tesa 4972",
         relatedProductId: "3m-9495mp",
         relatedProductLabel: "查看 3M 9495MP",
@@ -267,7 +270,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
   "3m-467mp": {
     officialName: "3M™ Adhesive Transfer Tape 467MP",
     title: "3M 467MP 无基材 200MP 转移胶（2 mil）",
-    lead: "行业公认的金属铭牌与薄膜开关黄金标准：0.06 mm 纯 200MP 丙烯酸转移胶膜，长期 149°C / 短期 204°C、击穿电压 1.8 kV、UL 969/746C 双认证、无卤耐溶剂。",
+    lead: "行业公认的金属铭牌与薄膜开关黄金标准：0.058 mm 纯 3M 200MP 丙烯酸转移胶膜，长期 149°C / 短期 204°C、击穿电压 1.8 kV、UL 969/746C 双认证、无卤耐溶剂。",
     badges: [
       "2 mil 无基材 200MP",
       "短期 204°C / 长期 149°C",
@@ -277,27 +280,27 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     quickSpecs: [
       {
         label: "总厚度（不含纸）",
-        value: "0.06 mm（2.3 mil / 名义 2 mil）",
+        value: "0.058 mm（约 0.06 mm / 2.3 mil，名义 2 mil）",
         sub: "无基材纯 200MP 丙烯酸胶膜",
       },
       {
         label: "离型纸",
         value: "棕色 58# PCK 双面硅化防潮纸",
-        sub: "厚 0.11 mm，印绿 3M 467MP 200MP",
+        sub: "厚 4.2 mil（0.107 mm / 约 0.11 mm），印绿 3M 467MP 200MP",
       },
       {
         label: "短期 / 长期耐温",
         value: "短期 204°C / 长期 149°C",
-        sub: "最低使用 -40°C（Tg = -35°C）",
+        sub: "施工 ≥15°C（理想 21–38°C，禁 <10°C）；静态服役低至 -40°C（Tg ≈ -35°C）",
       },
       {
         label: "剥离与持粘",
-        value: "90° SUS 72h 10.0 N/cm",
-        sub: "149°C/500g 静剪仍达 10,000 min",
+        value: "90° SUS 72h 10.0 N/cm（ASTM D3330）",
+        sub: "149°C/500g 静剪 10,000+ min（ASTM D3654，1 in²）",
       },
       {
         label: "电气绝缘",
-        value: "击穿 1.8 kV · 导热 0.18 W/m·K",
+        value: "击穿 1.8 kV（ASTM D149）· 导热 0.18 W/m·K（ASTM C518）",
         sub: "绝缘电阻 >1.72×10¹³ Ω",
       },
       {
@@ -309,7 +312,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     highlights: [
       {
         title: "长期 149°C / 短期 204°C，高温持粘无短板",
-        body: "在 149°C 下承载 500 g 仍能保持 10,000 min 不滑移，且耐 UV 10/10、耐湿 10/10、耐化学 9/10，适应户外与工业严苛环境。",
+        body: "在 149°C 下承载 500 g 仍能保持 10,000+ min 不滑移，且耐 UV 10/10、耐湿 10/10、耐化学 9/10，适应户外与工业严苛环境。",
       },
       {
         title: "塑料表面具短期可重定位性，降低贴偏报废",
@@ -326,8 +329,8 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "表面粗糙度",
         question: "贴拉丝铝、喷砂金属或轻度纹理面板时 467MP 贴不牢？",
         answer:
-          "0.06 mm（2 mil）纯胶膜仅适合光滑平整表面；遇到拉丝、喷砂、压铸铝或磨砂麦拉时胶层填不满微纹，应直接升级 5 mil 加厚版的 3M 468MP。",
-        keyPoint: "微纹/拉丝高能面 → 升级 3M 468MP（0.13 mm）",
+          "0.058 mm（2.3 mil）纯胶膜仅适合光滑平整表面；遇到拉丝、喷砂、压铸铝或磨砂麦拉时胶层填不满微纹，应直接升级 5 mil 加厚版的 3M 468MP。",
+        keyPoint: "微纹/拉丝高能面 → 升级 3M 468MP（0.132 mm）",
         relatedProductId: "3m-468mp",
         relatedProductLabel: "查看 3M 468MP",
       },
@@ -364,50 +367,50 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
   "3m-468mp": {
     officialName: "3M™ Adhesive Transfer Tape 468MP",
     title: "3M 468MP 加厚无基材 200MP 转移胶（5 mil）",
-    lead: "0.13 mm（5 mil）加厚纯 200MP 转移胶膜，180° 不锈钢 72h 剥离高达 15.1 N/cm、击穿电压 3.0 kV，专为磨砂铝、压铸金属、纹理面板及高压电气绝缘件打造。",
+    lead: "0.132 mm（5 mil）加厚纯 3M 200MP 转移胶膜，180° 不锈钢 72h 剥离高达 15.1 N/cm、击穿电压 3.0 kV，专为磨砂铝、压铸金属、纹理面板及高压电气绝缘件打造。",
     badges: [
       "5 mil 加厚 200MP",
       "击穿 3.0 kV",
       "短期 204°C / 长期 149°C",
-      "保质期 18 个月",
+      "保质期 24 个月",
     ],
     quickSpecs: [
       {
         label: "总厚度（不含纸）",
-        value: "0.13 mm（5.2 mil / 名义 5 mil）",
+        value: "0.132 mm（约 0.13 mm / 5.2 mil，名义 5 mil）",
         sub: "无基材纯 200MP 加厚胶膜",
       },
       {
         label: "离型纸",
         value: "棕色 58# PCK 淋膜牛皮纸",
-        sub: "厚 0.11 mm，印绿 3M 468MP 200MP",
+        sub: "厚 4.2 mil（0.107 mm / 约 0.11 mm），印绿 3M 468MP 200MP",
       },
       {
         label: "短期 / 长期耐温",
         value: "短期 204°C / 长期 149°C",
-        sub: "最低使用 -40°C（Tg = -35°C）",
+        sub: "施工 ≥15°C（理想 21–38°C，禁 <10°C）；静态服役低至 -40°C（Tg ≈ -35°C）",
       },
       {
-        label: "72h 剥离强度",
-        value: "180° SUS 15.1 N/cm · 90° 11.8 N/cm",
-        sub: "70°C 90° SUS 达 20.0 N/cm",
+        label: "72h 剥离与静剪",
+        value: "180° SUS 15.1 N/cm · 90° 11.8 N/cm（ASTM D3330）",
+        sub: "70°C 72h 90° SUS 达 20.0 N/cm · 149°C/500g 静剪 10,000+ min（1 in²，ASTM D3654）",
       },
       {
         label: "电学与导热",
-        value: "击穿 3.0 kV · 导热 0.19 W/m·K",
+        value: "击穿 3.0 kV（ASTM D149）· 导热 0.19 W/m·K（ASTM C518）",
         sub: "绝缘电阻 >1.3×10¹⁵ Ω",
       },
       {
         label: "认证与保质期",
-        value: "UL 969 / 746C / 无卤 · 保质期 18 个月",
-        sub: "原厂标准仓储条件 21°C / 50% RH",
+        value: "UL 969（MH26206）/ 746C / 无卤 · 保质期 24 个月",
+        sub: "原装未拆封 FIFO：16–27°C / 40–60% RH（旧版区域 TDS 曾标 18 个月，以批次标签为准）",
       },
     ],
     highlightsHeading: "为什么粗糙金属、高压绝缘与重型铭牌选用 3M 468MP",
     highlights: [
       {
         title: "5 mil 厚胶层填补拉丝与压铸微纹",
-        body: "0.13 mm 厚度轻松润湿磨砂铝、压铸壳体、拉丝不锈钢与青稞纸纤维表层，180° 剥离达 15.1 N/cm，彻底避免薄胶虚贴。",
+        body: "0.132 mm 厚度轻松润湿磨砂铝、压铸壳体、拉丝不锈钢与青稞纸纤维表层，180° 剥离达 15.1 N/cm，彻底避免薄胶虚贴。",
       },
       {
         title: "3.0 kV 击穿耐压 + 204°C 短期耐热",
@@ -424,8 +427,8 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "库存与溢胶",
         question: "5 mil 纯胶模切件仓储与发运需要注意什么？",
         answer:
-          "5 mil 无基材胶膜软且厚，刀压过重或成品堆叠重压、高温存放极易从边缘挤出残胶粘连。模切须控刀压并采用防粘隔纸平放包装，且严格按 18 个月保质期先进先出。",
-        keyPoint: "控刀压 + 隔纸包装 + 18 个月先进先出",
+          "5 mil 无基材胶膜软且厚，刀压过重或成品堆叠重压、高温存放极易从边缘挤出残胶粘连。模切须控刀压并采用防粘隔纸平放包装，且严格按 24 个月保质期先进先出（16–27°C / 40–60% RH，旧版标签若标 18 个月以批次为准）。",
+        keyPoint: "控刀压 + 隔纸包装 + 24 个月先进先出",
       },
       {
         tag: "低表面能厚胶",
@@ -452,7 +455,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName:
       "3M™ Adhesive Transfer Tape 9471LE（注意区分非 LE 的 300 胶 9471）",
     title: "3M 9471LE 超薄无基材 300LSE 转移胶（2 mil）",
-    lead: "0.058 mm 纯 300LSE 低表面能改性丙烯酸胶膜，对光滑 PP、PE、喷粉外壳与轻度油污金属 15 分钟即显高粘，零增厚超薄贴合之选。",
+    lead: "0.058 mm 纯 3M 300LSE 低表面能改性丙烯酸胶膜，对光滑 PP、PE、喷粉外壳与轻度油污金属 15 分钟即显高粘，零增厚超薄贴合之选。",
     badges: [
       "2 mil 无基材 300LSE",
       "LSE 评分 10/10",
@@ -467,7 +470,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "离型纸",
-        value: "棕色 58# PCK 纸（0.102 mm）",
+        value: "棕色 58# PCK 纸（4.2 mil / 0.107 mm）",
         sub: "印绿色 3M 300LSE（与 9472LE/9495LE 同印字）",
       },
       {
@@ -476,14 +479,17 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         sub: "最低使用 -40°C；施工 ≥10°C",
       },
       {
-        label: "90° 剥离（72h）",
+        label: "90° 剥离（72h，ASTM D3330）",
         value: "ABS 8.6 / PP 8.1 / SUS 8.2 N/cm",
         sub: "15 min 即达 PP 7.5 N/cm",
       },
-      { label: "静态剪切", value: "室温 9,258 min（1,000 g）/ 70°C 10,000+ min（500 g）" },
+      {
+        label: "静态剪切（ASTM D3654，1 in²）",
+        value: "室温 9,258 min（1,000 g；原厂 TDS 亦标 >10,000 min）/ 70°C 10,000+ min（500 g）",
+      },
       {
         label: "合规与耐环境",
-        value: "UL 969 · RoHS · REACH · FDA 175.105",
+        value: "UL 969 · RoHS · REACH · 无卤 IEC 61249-2-21 · FDA 21 CFR 175.105",
         sub: "耐轻度机加工油污与 100 h 浸水",
       },
     ],
@@ -534,7 +540,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
   "3m-9495le": {
     officialName: "3M™ Double Coated Tape 9495LE",
     title: "3M 9495LE PET 基材 300LSE 双面胶",
-    lead: "模切厂覆盖面最广的全能高强度双面胶：0.17 mm 厚双面非对称 300LSE + 0.5 mil PET 芯层，兼备防拉伸、7.1 kV 高耐压与无卤认证，针对 PP/PE、喷粉外壳、强磁铁贴合及泡棉复胶。",
+    lead: "模切厂覆盖面最广的全能高强度双面胶：0.17 mm 厚双面非对称 3M 300LSE + 0.5 mil PET 芯层，兼备防拉伸、7.1 kV 高耐压与无卤认证，针对 PP/PE、喷粉外壳、强磁铁贴合及泡棉复胶。",
     badges: [
       "170 μm PET + 300LSE",
       "PP 72h 13.7 N/cm",
@@ -549,7 +555,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "离型纸",
-        value: "棕色 58# PCK 纸（0.11 mm）",
+        value: "棕色 58# PCK 纸（4.2 mil / 0.107 mm）",
         sub: "印绿色 3M 300LSE",
       },
       {
@@ -558,14 +564,17 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         sub: "最低使用 -40°C；施工 ≥10°C",
       },
       {
-        label: "180° 剥离（72h）",
+        label: "180° 剥离（72h，ASTM D3330）",
         value: "PC 14.2 / PP 13.7 / ABS 12.0 N/cm",
         sub: "玻璃 10.4 / SUS 9.9 N/cm",
       },
-      { label: "静剪与耐压", value: "23°C & 70°C >10,000 min · 击穿 7.1 kV" },
+      {
+        label: "静剪与耐压",
+        value: "23°C（1,000 g）& 70°C（500 g）>10,000 min（0.5 in²，ASTM D3654）· 7.1 kV（ASTM D149）",
+      },
       {
         label: "合规认证",
-        value: "UL Recognized / UL 969 · RoHS · 无卤 IEC 61249-2-21",
+        value: "UL 969（MH26206）· RoHS · 无卤 IEC 61249-2-21",
       },
     ],
     highlightsHeading: "为什么泡棉复胶、强磁铁与低表面能塑壳首选 3M 9495LE",
@@ -603,6 +612,14 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         relatedProductId: "tesa-4965",
         relatedProductLabel: "对比 tesa 4965",
       },
+      {
+        tag: "9495LE vs 9496LE",
+        question: "3M 9495LE 和 3M 9496LE 有什么区别？",
+        answer:
+          "3M 9495LE（0.17 mm）双面均涂布 3M 300LSE 胶水、配单张 58# PCK 淋膜牛皮纸离型纸，适合常规 PP/PE、泡棉与强磁铁复胶；3M 9496LE（0.17 mm / 6.7 mil）采用双张 58# PCK 淋膜牛皮纸（分别印 '3M 300LSE' 与 '3M 467MP'）与 300LSE / 200MP 异面差异化涂胶，主要用于双面选择性模切或高低表面能异材粘接。我们仓库常备 3M 9495LE 大卷，可按需做双离型转贴工艺，9496LE 也可按项目排单采购加工。",
+        keyPoint:
+          "9495LE = 双面 300LSE 单离型（常备）；9496LE = 双离型 300LSE/200MP（项目定制）",
+      },
     ],
     dieCutForms: [
       "强磁铁圆片/方片背胶",
@@ -619,9 +636,9 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName:
       "3M™ Double Coated Tape 9495MP（黑膜 9495B / PET 衬 9495MPF）",
     title: "3M 9495MP PET 基材 200MP 双面胶",
-    lead: "0.14 mm 高尺寸稳定性 200MP 薄膜双面胶，长期耐温 121°C、击穿电压高达 7.8 kV、耐 UV 与耐湿热满分，专为金属、视窗、LED 透镜与高压电气绝缘件打造。",
+    lead: "0.145 mm（5.7 mil）高尺寸稳定性 200MP 薄膜双面胶，长期耐温 121°C、击穿电压高达 7.8 kV、耐 UV 与耐湿热满分，专为金属、视窗、LED 透镜与高压电气绝缘件打造。",
     badges: [
-      "140 μm PET + 200MP",
+      "145 μm PET + 200MP",
       "击穿 7.8 kV（3M 薄胶最高）",
       "长期 121°C / 短期 149°C",
       "UL / 无卤",
@@ -629,32 +646,32 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     quickSpecs: [
       {
         label: "总厚度（不含纸）",
-        value: "0.14 mm（5.7 mil / 140–145 μm）",
-        sub: "0.5 mil PET + 非对称 2.9 / 2.3 mil 胶",
+        value: "0.145 mm（5.7 mil / 145 μm）",
+        sub: "0.5 mil PET + 非对称 2.9 mil（非离型面）/ 2.3 mil（离型面）胶层",
       },
       {
         label: "离型纸",
-        value: "棕色 58# PCK 防潮纸（0.10–0.11 mm）",
+        value: "棕色 58# PCK 防潮纸（4.2 mil / 0.107 mm）",
         sub: "印绿色 3M 200MP",
       },
       {
         label: "短期 / 长期耐温",
         value: "短期 149°C / 长期 121°C",
-        sub: "最低 -40°C；长期比 9495LE 高 28°C",
+        sub: "施工 ≥15°C（理想 21–38°C，禁 <10°C）；服役低至 -40°C（长期比 9495LE 高 28°C）",
       },
       {
         label: "剥离与静剪",
-        value: "180° SUS 72h 10.9 N/cm",
-        sub: "22°C & 70°C 静剪 >10,000 min",
+        value: "180° SUS 72h 10.9 N/cm（ASTM D3330）",
+        sub: "22°C（1,000 g）& 70°C（500 g）静剪 >10,000 min（ASTM D3654，0.5 in²）",
       },
       {
         label: "电气绝缘",
-        value: "击穿 7.8 kV · 介电 1,373 V/mil",
+        value: "击穿 7.8 kV（ASTM D149）· 介电 1,373 V/mil",
         sub: "在 3M 薄双面胶系列中耐压最高",
       },
       {
         label: "合规与耐候",
-        value: "UL Recognized · RoHS · 无卤 · 耐 UV/湿热 10/10",
+        value: "UL 969（MH26206）· RoHS · 无卤 · 耐 UV/湿热 10/10 · 耐化学 9/10",
       },
     ],
     highlightsHeading: "为什么高压绝缘、面板视窗与金属结构选 3M 9495MP",
@@ -669,7 +686,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "耐 UV 与耐湿热双满分，户外长期不发黄脱胶",
-        body: "耐 UV 10/10、耐湿 10/10、耐化学 9/10，70°C 90° 不锈钢剥离升至 9.9 N/cm，越烤越牢。",
+        body: "耐 UV 10/10、耐湿 10/10、耐化学 9/10，90° 不锈钢 72h 剥离从室温 8.8 N/cm 升至 70°C 9.9 N/cm，越烤越牢。",
       },
     ],
     pitfallsHeading: "3M 9495MP 选型注意事项与对照",
@@ -687,7 +704,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "误粘 PP/PE",
         question: "贴合对象是 PP 塑壳或泡棉能用 9495MP 吗？",
         answer:
-          "不能。9495MP 对低表面能评分仅 1/10、泡棉仅 2/10，请直接切换同厚级别的 3M 9495LE。",
+          "不能。9495MP 对低表面能评分仅 1/10、泡棉仅 2/10，请直接切换同厚级别的 PET 基材 300LSE 胶带 3M 9495LE。",
         keyPoint: "PP/PE/泡棉 → 必须换 3M 9495LE",
         relatedProductId: "3m-9495le",
         relatedProductLabel: "查看 3M 9495LE",
@@ -707,7 +724,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName:
       "3M™ Adhesive Transfer Tape 9472LE（注意区分非 LE 的 300 胶 9472）",
     title: "3M 9472LE 加厚无基材 300LSE 转移胶（5 mil）",
-    lead: "0.132 mm（5 mil）加厚纯 300LSE 转移胶膜，72h 对 PP 剥离高达 14.9 N/cm、对钢达 15.3 N/cm，针对咬花 PP/PE 塑壳、粗糙喷粉件、轻油机加工金属与强磁铁高缓冲背胶。",
+    lead: "0.132 mm（5 mil）加厚纯 3M 300LSE 转移胶膜，72h 对 PP 剥离高达 14.9 N/cm、对钢达 15.3 N/cm，针对咬花 PP/PE 塑壳、粗糙喷粉件、轻油机加工金属与强磁铁高缓冲背胶。",
     badges: [
       "5 mil 加厚 300LSE",
       "PP 72h 14.9 N/cm",
@@ -722,7 +739,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "离型纸",
-        value: "棕色 58# PCK 纸（0.107 mm）",
+        value: "棕色 58# PCK 纸（4.2 mil / 0.107 mm）",
         sub: "印绿色 3M 300LSE（与 9471LE/9495LE 同印字）",
       },
       {
@@ -731,18 +748,18 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         sub: "最低使用 -40°C；施工 ≥10°C",
       },
       {
-        label: "90° 剥离（72h）",
+        label: "90° 剥离（72h，ASTM D3330）",
         value: "PP 14.9 / SUS 15.3 / ABS 14.0 N/cm",
         sub: "剥离力近乎 9471LE 的两倍",
       },
       {
-        label: "车规 GMW14892",
-        value: "180° PP 15.11 N/cm · 搭接剪 340 kPa",
-        sub: "144h 湿雾老化后 PP 仍达 14.17 N/cm",
+        label: "车规 GMW14892 与静剪",
+        value: "180° PP 15.11 N/cm · 搭接剪 340 kPa · >10,000 min（ASTM D3654，1 in²）",
+        sub: "144h GMW14729 Option A 湿雾老化后仍达 14.17 N/cm · 静剪：RT 1,000 g / 70°C 500 g",
       },
       {
         label: "合规认证",
-        value: "UL 969（MH26206）· 无卤 IEC 61249-2-21 · FDA 175.105 · IMDS",
+        value: "UL 969（MH26206）· RoHS · REACH · 无卤 IEC 61249-2-21 · FDA 21 CFR 175.105 · IMDS 1546909",
       },
     ],
     highlightsHeading: "为什么咬花 PP、喷粉外壳与强磁铁选用 3M 9472LE",

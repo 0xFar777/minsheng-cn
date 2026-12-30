@@ -32,7 +32,7 @@ const SWATCH_KITS: Record<SwatchKitId, SwatchKit> = {
   "200mp-transfer": {
     title: "3M 200MP 转移胶与 PET 薄膜样卡",
     itemsSummary:
-      "3M 467MP（0.06 mm）· 3M 468MP（0.13 mm）· 3M 9495MP（0.14 mm PET 芯）",
+      "3M 467MP（0.06 mm）· 3M 468MP（0.13 mm）· 3M 9495MP（0.145 mm PET 芯）",
   },
   "vhb-foam-bonding": {
     title: "VHB 结构胶与泡棉双面胶样卡",

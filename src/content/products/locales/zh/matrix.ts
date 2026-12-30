@@ -42,7 +42,7 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
     "low-oil-short": "低油短件实测",
     "5mil-strong-lse": "5 mil 强粘 LSE",
     "textured-housing": "咬花壳体优选",
-    "low-voc-100c": "低 VOC / 100°C",
+    "low-voc-100c": "低 VOC / 胶带 100°C",
     "strong-anti-stretch": "高强防拉伸",
     "rail-auto-fr": "轨交/车载阻燃",
     "oem-epdm-pick": "EPDM 推荐主力",
@@ -50,12 +50,12 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
     "red-liner-all-round": "红膜全能",
     "ultra-thin-ul969": "48 μm 超薄 · UL 969",
     "lcd-ultra-thin-pet": "48 μm LCD 反射膜主力",
-    "50um-260c": "50 μm / 260°C",
-    "fpc-high-temp": "FPC 高温主力",
+    "50um-260c": "50 μm（非回流）",
+    "fpc-high-temp": "50 μm 超薄贴麦拉",
     "fine-thin-pad": "细孔薄垫",
     "oem-foam-pick": "泡棉推荐主力",
-    "260c-reflow": "260°C 耐回流",
-    "high-temp-fpc": "耐高温 FPC",
+    "260c-reflow": "100 μm（非回流）",
+    "high-temp-fpc": "100 μm 超薄贴麦拉",
     "clean-rework": "可返工无残胶",
     "removable-light-load": "可拆轻中载",
     "reworkable-foam": "可返工海绵",
@@ -65,10 +65,10 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
     "cost-effective": "高性价比",
     "ambient-economy": "常温经济款",
     "domestic-cost-save": "国产降本",
-    "120c-domestic": "120°C 国产主力",
+    "120c-domestic": "标称 120°C 国产主力",
     "lse-economy": "LSE 经济款",
-    "120c-anti-bleed": "120°C 防渗胶",
-    "120c-covers-105c": "120°C 覆盖 105°C",
+    "120c-anti-bleed": "标称 120°C 防渗胶",
+    "120c-covers-105c": "标称 120°C（须实测 105°C）",
     "mid-high-temp-domestic": "中高温国产主力",
   },
   placements: {
@@ -89,7 +89,7 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
       },
       "pe-foam": {
         detail:
-          "PE 表面能仅 ~31 mN/m，9448A 对低表面能塑料评分仅 5/10，未处理 PE 易边缘翘起。",
+          "PE 表面能仅 ~31 mN/m，9448A 对低表面能塑料粘附有限，未处理 PE 易边缘翘起。",
       },
       "pu-foam": {
         detail:
@@ -132,13 +132,14 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
         detail: "EPDM 含析出操作油，9080A 无 PET 阻隔膜且耐油弱。",
       },
       "silicone-pad": {
-        detail: "硫化硅胶不可直贴，须先用硅胶处理剂预处理后再配专用背胶。",
+        detail:
+          "硫化硅胶不可直贴，即使用处理剂亦不推荐 9080A——请改用经验证的预处理配套型号（如 3M 9495LE、tesa 4965 或 3M 467MP/468MP）。",
       },
       "fish-paper": {
         detail: "70°C 持续耐温环境下贴合稳固，适合发热电源与电池包绝缘青稞纸。",
       },
       "mylar-pet-film": {
-        detail: "透明外观、高初粘，适合透明麦拉视窗与高温电子绝缘麦拉片。",
+        detail: "透明外观、高初粘，适合透明麦拉视窗与中温电子绝缘麦拉片。",
       },
     },
     "3m-55236": {
@@ -153,7 +154,8 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
       },
       "epdm-foam": { detail: "EPDM 橡胶操作油易迁移导致常规棉纸胶软化脱胶。" },
       "silicone-pad": {
-        detail: "未处理硅橡胶无法用丙烯酸胶直贴，须硅胶处理剂预处理。",
+        detail:
+          "未处理硅橡胶不可直贴，且不推荐 55236 用于硅胶预处理背胶；请改选经验证的 3M 9495LE、3M 9448A 或 tesa 4965。",
       },
       "fish-paper": {
         detail: "较薄棉纸结构排废整齐，适合小型电芯与电子模块青稞纸绝缘片。",
@@ -173,11 +175,11 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
       "epdm-foam": { detail: "200MP 不适用低表面能及含油 EPDM 泡棉。" },
       "silicone-pad": {
         detail:
-          "不可直贴；经硅胶处理剂预处理后，467MP 可用于超薄耐高温（至 149–204°C）精密硅胶垫背胶。",
+          "不可直贴；经硅胶处理剂预处理后，467MP 可用于超薄耐高温（长期 149°C / 短期 204°C）精密硅胶垫背胶。",
       },
       "fish-paper": {
         detail:
-          "长期 149°C / 短期 204°C 耐温 + UL 969/746C，适合高温电池/电源绝缘青稞纸贴金属壳。",
+          "胶带长期 149°C / 短期 204°C + UL 969/746C（注：青稞纸基材上限为 UL Class A 105°C 长期），适合金属壳绝缘背胶。",
       },
       "mylar-pet-film": {
         detail: "薄膜开关、铭牌与高温 PET 麦拉绝缘片粘金属/PC 壳体的行业金标。",
@@ -194,11 +196,11 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
       "epdm-foam": { detail: "200MP 不适用低表面能及含油 EPDM 泡棉。" },
       "silicone-pad": {
         detail:
-          "不可直贴；经硅胶处理剂预处理后，5 mil 加厚 468MP 兼顾 204°C 高温耐受与粗糙硅胶底面强润湿。",
+          "不可直贴；经硅胶处理剂预处理后，5 mil 加厚 468MP 兼顾长期 149°C / 短期 204°C 耐温与粗糙硅胶底面强润湿。",
       },
       "fish-paper": {
         detail:
-          "5 mil 厚胶强浸润青稞纸纤维且耐温 149–204°C，高绝缘耐压场景优选。",
+          "5 mil 厚胶强浸润青稞纸纤维（胶带长期 149°C / 短期 204°C；青稞纸基材上限为 UL Class A 105°C 长期），高绝缘耐压场景优选。",
       },
       "mylar-pet-film": {
         detail: "适合磨砂/微纹金属壳体与高温厚麦拉绝缘件、重型铭牌高强粘接。",
@@ -310,7 +312,7 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
     "tesa-4965": {
       "eva-foam": {
         detail:
-          "205 μm 红膜 PET + 增粘丙烯酸，兼具 VDA 278 低 VOC、轨交 EN 45545 与 100°C 长期耐温，高端车载 EVA 主力。",
+          "205 μm 红膜 PET + 增粘丙烯酸，兼具 VDA 278 低 VOC、轨交 EN 45545-2 与胶带 100°C 长期耐温（整件受 EVA 约 70°C 长期 / 80°C 短期限制，超 80°C 请换 EPDM）。",
       },
       "pe-foam": {
         detail: "增粘丙烯酸对 PE 泡棉抓力优异，PET 载体防拉伸且耐湿热老化。",
@@ -371,17 +373,17 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
       "silicone-pad": { detail: "不可直贴硅胶，FPC 回流焊定位专款。" },
       "fish-paper": {
         detail:
-          "50 μm 超薄且耐 260°C 短期回流焊，适合超薄高耐热电子绝缘青稞纸定位。",
+          "50 μm 超薄平整面青稞纸定位——不可过回流焊（青稞纸上限为 UL Class A 105°C 长期 / 约 120°C 短期；胶带 260°C 峰值仅限 PI/FPC）。",
       },
       "mylar-pet-film": {
         detail:
-          "50 μm 超薄无纺布 + 耐 260°C 回流焊，FPC 补强麦拉与超薄高温电子贴片主力。",
+          "50 μm 超薄无纺布，用于非回流焊超薄麦拉粘接（BOPET 长期上限 130°C、熔点约 250–254°C；260°C 回流焊请改用 PI 基材）。",
       },
     },
     "tesa-8854": {
       "eva-foam": {
         detail:
-          "100 μm 无纺布耐 260°C 短期耐热，适合消费电子细孔薄型 EVA 垫片。",
+          "100 μm 无纺布适合消费电子细孔薄型 EVA 垫片（整件受 EVA 约 70°C 长期 / 80°C 短期限制，不可过高温回流焊）。",
       },
       "pe-foam": {
         detail: "非低表面能 PE 专用增粘胶系，未处理 PE 泡棉长期易翘边。",
@@ -393,17 +395,17 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
       "silicone-pad": { detail: "不可直贴未处理硅橡胶。" },
       "fish-paper": {
         detail:
-          "100 μm 适中胶厚 + 耐 260°C 短期回流焊，适合需过高温制程的电子绝缘青稞纸。",
+          "100 μm 适中胶厚用于平整面青稞纸——不可过回流焊（青稞纸上限为 UL Class A 105°C 长期 / 约 120°C 短期；260°C 仅限 PI 基材）。",
       },
       "mylar-pet-film": {
         detail:
-          "兼顾粗糙面服帖度与 260°C 短期耐温，FPC 与电子麦拉绝缘固定优选。",
+          "100 μm 服帖无纺布，用于非回流焊麦拉绝缘粘接（BOPET 长期上限 130°C、熔点约 250–254°C；260°C 回流焊请改用 PI 基材）。",
       },
     },
     "dic-8800ch": {
       "eva-foam": {
         detail:
-          "145 μm 纵横高强无纺布，60°C 湿热老化后仍可整条无残胶拆解，适合 OA/家电环保回收 EVA 垫。",
+          "145 μm 纵横高强无纺布，60°C/90%RH 湿热老化后仍可整条无残胶拆解，适合 OA/家电环保回收 EVA 垫。",
       },
       "pe-foam": {
         detail:
@@ -430,7 +432,7 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
       },
       "pe-foam": {
         detail:
-          "常规 80°C 油性丙烯酸胶系对未处理 PE 泡棉润湿不足，易边缘翘起。",
+          "常规 80°C 溶剂型丙烯酸胶系对未处理 PE 泡棉润湿不足，易边缘翘起。",
       },
       "pu-foam": {
         detail:
@@ -438,7 +440,8 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
       },
       "epdm-foam": { detail: "无薄膜阻隔且耐候/耐油等级不满足 EPDM 工况。" },
       "silicone-pad": {
-        detail: "不可直贴硅胶；配硅胶处理剂或耐温 >80°C 建议升级皇冠 DS613。",
+        detail:
+          "即使用硅胶处理剂亦不推荐 DS511；请改用经验证的预处理配套型号（如皇冠 DS613、3M 9448A 或 3M 9495LE）。",
       },
       "fish-paper": {
         detail:
@@ -451,14 +454,15 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
     "crown-ds613": {
       "eva-foam": {
         detail:
-          "160 μm 国产 120°C 耐高温 LSE 棉纸，兼顾耐热与低表面能塑壳粘贴的国产中高端替代主力。",
+          "160 μm 国产 LSE 棉纸（厂家标称 120°C，须实测热老化；整件受 EVA 约 70°C 长期 / 80°C 短期限制），兼顾低表面能塑壳粘贴与国产降本。",
       },
       "pe-foam": {
         detail:
           "皇冠 DS613 针对低表面能材料强化初粘，是 PE 泡棉高性价比国产方案。",
       },
       "pu-foam": {
-        detail: "160 μm 棉纸防渗胶 + 120°C 耐温，中高温防尘/吸音棉国产优选。",
+        detail:
+          "160 μm 棉纸防渗胶（厂家标称 120°C，须实测热老化；整件受 PU 约 90–100°C 上限限制），防尘/吸音棉国产优选。",
       },
       "epdm-foam": {
         detail:
@@ -466,11 +470,11 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
       },
       "silicone-pad": {
         detail:
-          "不可直贴；经硅胶处理剂预处理后，皇冠 DS613 是 120°C 中高温硅胶脚垫的国产高性价比主力。",
+          "不可直贴；经硅胶处理剂预处理后，皇冠 DS613 是硅胶脚垫的国产高性价比方案（厂家标称 120°C，长期工况须实测老化）。",
       },
       "fish-paper": {
         detail:
-          "120°C 耐温覆盖青稞纸 105°C 绝缘等级，且可粘 PP/PE 电池塑壳，国产降本首选。",
+          "厂家标称 120°C（用于 Class A 105°C 长期电气绝缘前须实测老化），可粘 PP/PE 电池塑壳，国产降本首选。",
       },
       "mylar-pet-film": {
         detail: "120°C 耐温 + 低表面能塑壳适配，高要求麦拉绝缘片国产主力替代。",

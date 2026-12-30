@@ -113,32 +113,32 @@ export const CATALOG_LOCALE_ZH: ProductCatalogLocale = {
     "crown-ds613": {
       name: "皇冠 DS613",
       shortDesc:
-        "160 μm 国产耐高温棉纸双面胶（120°C），适用低表面能材料与高要求冲型",
-      keySpec: "0.16 mm · 120°C 耐温 LSE",
+        "160 μm 国产耐高温棉纸双面胶（厂家标称 120°C，长期工况须实测），适用低表面能材料与高要求冲型",
+      keySpec: "0.16 mm · 标称 120°C 耐温 LSE",
     },
     "3m-467mp": {
       name: "3M 467MP",
       shortDesc:
-        "0.06 mm (2 mil) 无基材 200MP 转移胶，UL 969/746C，光滑金属与薄膜开关标杆",
-      keySpec: "0.06 mm (2 mil) · 200MP · 204°C/149°C",
+        "0.058 mm (2.3 mil) 无基材 200MP 转移胶，UL 969/746C，光滑金属与薄膜开关标杆",
+      keySpec: "0.058 mm (2.3 mil) · 200MP · 204°C/149°C",
     },
     "3m-468mp": {
       name: "3M 468MP",
       shortDesc:
-        "0.13 mm (5 mil) 加厚无基材 200MP 转移胶，适合微纹金属、粗糙高能面与高耐压",
-      keySpec: "0.13 mm (5 mil) · 200MP · 204°C/149°C",
+        "0.132 mm (5.2 mil) 加厚无基材 200MP 转移胶，适合微纹金属、粗糙高能面与高耐压",
+      keySpec: "0.132 mm (5.2 mil) · 200MP · 204°C/149°C",
     },
     "3m-9471le": {
       name: "3M 9471LE",
       shortDesc:
-        "0.058 mm (2 mil) 无基材 300LSE 转移胶，光滑 PP/PE 及轻油金属超薄粘接",
-      keySpec: "0.058 mm (2 mil) · 300LSE · 149°C/93°C",
+        "0.058 mm (2.3 mil) 无基材 300LSE 转移胶，光滑 PP/PE 及轻油金属超薄粘接",
+      keySpec: "0.058 mm (2.3 mil) · 300LSE · 149°C/93°C",
     },
     "3m-9472le": {
       name: "3M 9472LE",
       shortDesc:
-        "0.132 mm (5 mil) 加厚无基材 300LSE 转移胶，咬花 PP/PE、粗糙喷粉件与强磁铁粘接",
-      keySpec: "0.132 mm (5 mil) · 300LSE · 149°C/93°C",
+        "0.132 mm (5.2 mil) 加厚无基材 300LSE 转移胶，咬花 PP/PE、粗糙喷粉件与强磁铁粘接",
+      keySpec: "0.132 mm (5.2 mil) · 300LSE · 149°C/93°C",
     },
     "3m-9495le": {
       name: "3M 9495LE",
@@ -149,13 +149,13 @@ export const CATALOG_LOCALE_ZH: ProductCatalogLocale = {
     "3m-9495mp": {
       name: "3M 9495MP",
       shortDesc:
-        "0.14 mm PET 基材 200MP 双面胶，高尺寸稳定性、7.8 kV 高耐压、长期耐温 121°C",
-      keySpec: "0.14 mm · 200MP 带 PET · 7.8 kV / 121°C",
+        "0.145 mm (5.7 mil) PET 基材 200MP 双面胶，高尺寸稳定性、7.8 kV 高耐压、长期耐温 121°C",
+      keySpec: "0.145 mm (5.7 mil) · 200MP 带 PET · 7.8 kV / 121°C",
     },
     "tesa-4965": {
       name: "tesa 4965",
       shortDesc:
-        "205 μm 透明 PET 增粘丙烯酸（红膜），UL 969/低 VOC/EN 45545，EPDM 与难粘面主力",
+        "205 μm 透明 PET 增粘丙烯酸（红膜），UL 969/低 VOC/EN 45545-2，EPDM 与难粘面主力",
       keySpec: "0.205 mm · 红膜 PET · 200°C/100°C",
     },
     "tesa-4972": {
@@ -167,7 +167,7 @@ export const CATALOG_LOCALE_ZH: ProductCatalogLocale = {
     "tesa-4952": {
       name: "tesa 4952",
       shortDesc:
-        "1.15 mm 白色闭孔 PE 泡棉双面胶，户外耐候、镜面安装与建筑饰条固定",
+        "1.15 mm 白色闭孔 PE 泡棉双面胶，LGA 镜面安装认证，户外耐候与建筑饰条固定",
       keySpec: "1.15 mm · 闭孔 PE 泡棉 · 80°C",
     },
     "3m-1600t": {
@@ -179,7 +179,7 @@ export const CATALOG_LOCALE_ZH: ProductCatalogLocale = {
     "3m-4026": {
       name: "3M 4026",
       shortDesc:
-        "1.6 mm 开孔聚氨酯泡棉高温双面胶（短期 193°C），限室内或遮蔽环境重荷挂装",
+        "1.6 mm 开孔聚氨酯泡棉高温高剪切双面胶（短期 193°C；100 h 实验室静剪 750 g @ 93°C），限室内或遮蔽环境",
       keySpec: "1.6 mm · 开孔 PU · 193°C/104°C",
     },
     "3m-vhb-clear": {
@@ -203,7 +203,7 @@ export const CATALOG_LOCALE_ZH: ProductCatalogLocale = {
     "3m-vhb-black": {
       name: "3M VHB 5952 系列（黑粉体涂装）",
       shortDesc:
-        "0.4 / 0.6 / 1.1 / 1.6 mm 黑色极服帖改性丙烯酸胶带（5915 / 5925 / 5952 / 5962），针对喷粉件与中低表面能塑料",
+        "0.4 / 0.6 / 1.1 / 1.6 mm 黑色极服帖改性丙烯酸胶带（5915 / 5925 / 5952 / 5962），针对喷粉件与中表面能（MSE）塑料（PP/PE 需底涂）",
       keySpec: "0.4–1.6 mm · 5915–5962 黑色喷粉专用",
     },
     "nano-gel-tape": {
@@ -221,14 +221,14 @@ export const CATALOG_LOCALE_ZH: ProductCatalogLocale = {
     "pet-amber-high-temp-tape": {
       name: "PET 茶色高温胶带",
       shortDesc:
-        "0.05–0.08 mm 茶色聚酯硅胶高温胶带（短期 200–220°C），烤漆、电芯固定与高温遮蔽",
-      keySpec: "0.05–0.08 mm · 茶色 PET 硅胶 · 200–220°C",
+        "0.05–0.08 mm 茶色聚酯硅胶高温胶带（200°C × 30 min 工艺遮蔽；130°C 长期，IEC Class B 薄膜，UL 510A 可选；非 260°C PI）",
+      keySpec: "0.05–0.08 mm · 茶色 PET 硅胶 · 200°C (30 min)",
     },
     "pet-green-high-temp-tape": {
       name: "PET 绿色高温胶带",
       shortDesc:
-        "0.06–0.10 mm 绿色聚酯硅胶高温胶带（200–220°C），喷粉、电镀与阳极氧化遮蔽主力",
-      keySpec: "0.06–0.10 mm · 绿 PET 硅胶 · 200–220°C",
+        "0.06–0.10 mm 绿色聚酯硅胶高温胶带（200°C × 30 min 烘烤遮蔽），喷粉、电镀与阳极氧化主力",
+      keySpec: "0.06–0.10 mm · 绿 PET 硅胶 · 200°C (30 min)",
     },
     "3m-8992": {
       name: "3M 8992",
@@ -245,8 +245,8 @@ export const CATALOG_LOCALE_ZH: ProductCatalogLocale = {
     "pet-protective-film": {
       name: "PET 保护膜",
       shortDesc:
-        "单/双/三层 PET 表面保护膜（硅胶/丙烯酸/PU 胶系，1–150 g 粘性谱，可选双抗防静电）",
-      keySpec: "0.05–0.125 mm · 1–150 g · 可选双面防静电 ESD",
+        "单/双/三层 PET 表面保护膜（硅胶/丙烯酸/PU 胶系，1–150 g/25mm 粘性谱，可选双抗防静电）",
+      keySpec: "0.05–0.125 mm · 1–150 g/25mm · 可选双面防静电 ESD",
     },
     "eva-foam": {
       name: "EVA 泡棉",
@@ -275,7 +275,7 @@ export const CATALOG_LOCALE_ZH: ProductCatalogLocale = {
     "silicone-pad": {
       name: "硅胶垫",
       shortDesc:
-        "固态硫化硅橡胶片材与脚垫，Shore A 30°–70°、-60~200°C、食品级与 UL 94 V-0",
+        "固态硫化硅橡胶片材与脚垫，Shore A 30°–70°、-60~200°C、食品级与可选 UL 94 V-0",
       keySpec: "0.3–10 mm · -60~200°C · 需硅胶处理剂",
     },
     "fish-paper": {
