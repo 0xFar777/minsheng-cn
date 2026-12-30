@@ -65,7 +65,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     surfaceEnergyNotes: [
       {
         title: "表面能（~34–38 mN/m）与剖片面优先复胶",
-        body: "模压表皮因 PE 链段富集与脱模剂残留，实际润湿性偏低（~32–35 mN/m）；去皮剖片面比光滑模压皮更容易粘牢。建议搭配带棉纸或 PET 载体的 ≥0.10 mm（典型 0.10–0.16 mm） 改性丙烯酸双面胶。",
+        body: "模压表皮因 PE 链段富集与脱模剂残留，实际润湿性偏低（~32–35 mN/m）；去皮剖片面比光滑模压皮更容易粘牢。建议搭配带棉纸或 PET 载体的 ≥0.10 mm（典型 0.10–0.16 mm）改性丙烯酸双面胶。",
       },
       {
         title: "防静电 EVA 背胶迁移预警",
@@ -257,7 +257,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
       {
         label: "吸音与耐温",
         value: "NRC 0.40–0.85（25–50 mm；1–10 mm 约 0.15–0.30）· 连续 -40 ~ +90°C（聚酯/网状款可达 +100°C）",
-        sub: "开孔结构绝对不防水（防水请选闭孔 EVA/PE/EPDM）",
+        sub: "开孔结构不具备防水能力（防水请选闭孔 EVA/PE/EPDM）",
       },
       { label: "阻燃等级", value: "指定阻燃牌号可选 UL 94 HF-1 / UL 900 / FMVSS 302" },
       {
@@ -365,7 +365,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     highlights: [
       {
         title: "真正户外耐候主力，耐 UV 臭氧超 10 年不龟裂",
-        body: "饱和三元乙丙主链无惧暴晒、酸雨、臭氧与 -40~120°C 严苛冷热循环，完美替代在户外易老化的 EVA 与普通海绵。",
+        body: "饱和三元乙丙主链无惧暴晒、酸雨、臭氧与 -40~120°C 严苛冷热循环，可靠替代在户外易老化的 EVA 与普通海绵。",
       },
       {
         title: "闭孔 2A1–2A5 与半闭孔低闭合力全档可选",
@@ -517,9 +517,9 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
   // -------------------------------------------------------------------------
   "fish-paper": {
     officialName:
-      "电气级硫化纤维纸 / 绝缘钢纸（青稞纸 / Fishpaper · IEC 60667 / ASTM D710）",
-    title: "青稞纸绝缘垫片（锂电正极面垫与电池包绝缘隔片）",
-    lead: "供应无背胶、单面背胶、双面背胶全形态，0.13–0.50 mm 多厚现货，UL Class A 105°C、0.25 mm 击穿 1.5–2.5 kV（ASTM D710），可选 UL 94 V-0 阻燃与低氯电池级，抗刺穿耐焊点毛刺。",
+      "电气级硫化纤维纸 / 绝缘钢纸（青稞纸 / 快巴纸 / Fishpaper · IEC 60667 / ASTM D710）",
+    title: "青稞纸（快巴纸 / Fishpaper）绝缘垫片与锂电正极面垫",
+    lead: "来图模切定制青稞纸（快巴纸 / 硫化纤维 / Fishpaper）绝缘垫片与电池隔片，供应无背胶、单面背胶、双面背胶全形态，0.13–0.50 mm 多厚现货，UL Class A 105°C、0.25 mm 击穿 1.5–2.5 kV（ASTM D710），可选 UL 94 V-0 阻燃与低氯电池级，抗刺穿耐焊点毛刺。",
     badges: [
       "0.13–0.50 mm 现货多厚",
       "0.25 mm 击穿 1.5–2.5 kV",
@@ -728,7 +728,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     surfaceEnergyNotes: [
       {
         title: "极佳粘接基底（42–44 mN/m），16 款薄胶全适用",
-        body: "选胶完全取决于另一侧机壳材质与工况：贴金属高温选 3M 467MP / 9495MP；贴 PP/喷粉壳选 3M 9495LE / 9472LE；48 μm 超薄透明 PET 选 tesa 4972；折弯防翘边选 3M 9495LE / tesa 4965。BOPET 熔点约 250–254°C 且 >150–180°C 翘曲，需过 260°C 回流焊时须换用 PI 聚酰亚胺基材 + tesa 8853。磨砂哑面侧建议胶厚 ≥50 μm。",
+        body: "选胶完全取决于另一侧机壳材质与工况：贴金属高温选 3M 467MP / 9495MP；贴 PP/喷粉壳选 3M 9495LE / 9472LE；48 μm 超薄透明 PET 选 tesa 4972；折弯防翘边选 3M 9495LE / tesa 4965。BOPET 熔点约 250–260°C 且 >150–180°C 翘曲，需过 260°C 回流焊时须换用 PI 聚酰亚胺基材 + tesa 8853。磨砂哑面侧建议胶厚 ≥50 μm。",
       },
       {
         title: "3D 折弯防击穿压痕工艺",
@@ -755,7 +755,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
         question:
           "手机/适配器内部需要防拉伸、高剥离的透明 PET 双面胶贴麦拉怎么选？",
         answer:
-          "不需要过 260°C 回流焊时可选 48 μm 超薄透明 PET 的 tesa 4972（短期 200°C / 长期 100°C，UL 969 认证），防拉伸排废挺括；严禁将 BOPET 麦拉片直接过 260°C 回流焊（约 250–254°C 熔融、>150–180°C 翘曲），过回流焊请将基材换为 PI 聚酰亚胺并搭配 tesa 8853（50 μm）。",
+          "不需要过 260°C 回流焊时可选 48 μm 超薄透明 PET 的 tesa 4972（短期 200°C / 长期 100°C，UL 969 认证），防拉伸排废挺括；严禁将 BOPET 麦拉片直接过 260°C 回流焊（约 250–260°C 熔融、>150–180°C 翘曲），过回流焊请将基材换为 PI 聚酰亚胺并搭配 tesa 8853（50 μm）。",
         keyPoint: "48 μm 非回流焊 PET 选 tesa 4972；260°C 回流焊须换 PI 基材 + tesa 8853",
         relatedProductId: "tesa-4972",
         relatedProductLabel: "查看 tesa 4972",

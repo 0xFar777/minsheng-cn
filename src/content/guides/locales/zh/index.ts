@@ -19,11 +19,11 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
       seoDescription:
         "对比 3M 467MP（0.058 mm）与 468MP（0.132 mm）：90°/180° 钢板剥离、耐压、高温静剪及双底纸模切要点。",
       title: "3M 467MP vs 468MP：2 mil 与 5 mil 200MP 转移胶怎么选？",
-      lead: "3M 467MP 与 3M 468MP 采用完全相同的 200MP 高性能纯丙烯酸胶系（短期耐温 204°C / 长期 149°C），核心差异在于 0.06 mm 与 0.13 mm 的纯胶厚度，这直接决定了粗糙金属润湿、击穿耐压与模切防溢胶控制。",
+      lead: "3M 467MP 与 3M 468MP 采用完全相同的 200MP 高性能纯丙烯酸胶系（短期耐温 204°C / 长期 149°C），核心差异在于 0.058 mm 与 0.132 mm 的纯胶厚度，这直接决定了粗糙金属润湿、击穿耐压与模切防溢胶控制。",
       readingMinutes: 5,
       badges: [
         "200MP 丙烯酸",
-        "0.06 mm vs 0.13 mm",
+        "0.058 mm vs 0.132 mm",
         "1.8 kV vs 3.0 kV",
         "金属与高能面",
       ],
@@ -251,7 +251,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
               "PP 塑料剥离力",
               "13.7 N/cm（180° 72h）",
               "7.9 N/cm（14 天）",
-              "3M 9495LE 聚烯烃标称剥离力更高（注：ASTM 72h 与 AFERA 14 天测试方法不同）",
+              "3M 9495LE 聚烯烃标称剥离力更高（注：ASTM 72h 与 ISO 29862 / AFERA 14 天测试方法不同）",
             ],
           },
           {
@@ -277,7 +277,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           id: "lse-vs-epdm",
           heading: "1. 纯 PP/PE vs EPDM 橡胶抗油与非对称涂胶方向",
           paragraphs: [
-            "在未处理的 PP、PE 塑胶壳上，3M 300LSE 体系优势明显，9495LE 的官方标称 PP 剥离力高于 tesa 4965（13.7 vs 7.9 N/cm；注：ASTM 72h 与 AFERA 14 天测试标准与静置时间不同）。同时 9495LE 采用非对称涂布（离型纸侧 3.4 mil、表层面 2.8 mil）：常规单次复胶时，外露的 2.8 mil 面先贴泡棉，较厚的 3.4 mil 离型纸侧留给终端粗糙塑胶外壳；若需将 3.4 mil 面贴泡棉，则需经转贴离型纸工序。",
+            "在未处理的 PP、PE 塑胶壳上，3M 300LSE 体系优势明显，9495LE 的官方标称 PP 剥离力高于 tesa 4965（13.7 vs 7.9 N/cm；注：ASTM 72h 与 ISO 29862 / AFERA 14 天测试标准与静置时间不同）。同时 9495LE 采用非对称涂布（离型纸侧 3.4 mil、表层面 2.8 mil）：常规单次复胶时，外露的 2.8 mil 面先贴泡棉，较厚的 3.4 mil 离型纸侧留给终端粗糙塑胶外壳；若需将 3.4 mil 面贴泡棉，则需经转贴离型纸工序。",
             "到了三元乙丙（EPDM）发泡或软质 PVC 领域，难点不仅是表面能，更是 60–85°C 下橡胶内的石蜡油和增塑剂持续外迁。tesa 4965 凭借 205 μm 总厚带 PET 基材结构与耐增塑剂改性丙烯酸胶，在 EPDM 门窗/储能柜密封条上稳定性更可靠。",
           ],
         },
@@ -335,7 +335,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
     "how-to-bond-silicone-rubber": {
       seoTitle: "硅胶垫背胶附着力差怎么办：底涂与AB胶方案 - 闽盛科技",
       seoDescription:
-        "解析硅胶（20–24 mN/m）粘不住、刷3M 94底涂无效的根本原因，对比硅胶专用底涂预处理、硅胶/丙烯酸 AB 胶与全硅胶 S/S 方案。",
+        "解析硅胶（20–24 mN/m）粘不住、刷 3M 94 底涂无效的根本原因，对比硅胶专用底涂预处理、硅胶/丙烯酸 AB 胶与全硅胶 S/S 方案。",
       title: "硅胶垫怎么背胶才不脱胶？硅胶底涂处理 vs 硅胶 AB 双面胶选型指南",
       lead: "固态硫化硅胶表面能极低（仅 20–24 mN/m）且会持续析出低分子硅氧烷，导致包括 3M VHB、9448A、9495LE 在内的所有常规丙烯酸双面胶直接贴合都会“一撕就掉”。量产必须走硅胶专用处理剂或特种硅胶双面胶方案。",
       readingMinutes: 6,
@@ -636,7 +636,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           id: "where-tissue-tapes-stop",
           heading: "4. 通用棉纸胶的能力边界：260°C 回流焊、PP/PE 与 EPDM 边界",
           paragraphs: [
-            "提前认清通用型无纺棉纸胶带（9448A / 9080A / 55236）的边界能避开绝大多数客诉。常规棉纸没有隔油薄膜屏障，且其离型纸与胶体扛不住 150°C 以上高温过炉：",
+            "提前认清通用型无纺棉纸胶带（9448A / 9080A / 55236）的边界能避开绝大多数售后脱胶与返工风险。常规棉纸没有隔油薄膜屏障，且其离型纸与胶体扛不住 150°C 以上高温过炉：",
           ],
           bullets: [
             "260°C 无铅 SMT/FPC 回流焊 → 必须切换为耐温回流焊专用无纺布胶带 tesa 8853（50 μm）或 tesa 8854（100 μm），配原装耐温格拉辛底纸。",
@@ -982,7 +982,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
         {
           question: "EPDM 泡棉可以用来密封机油、柴油或润滑脂吗？",
           answer:
-            "绝对不行。EPDM 耐水、水蒸气与稀酸碱，但接触矿物油、柴油和芳香烃溶剂会迅速溶胀失效。涉油与燃油密封请改用丁腈橡胶（NBR）、HNBR、氟橡胶（FKM）或氟硅胶（FVMQ）；普通甲基乙烯基硅胶（VMQ）遇柴油同样会溶胀。",
+            "不可使用。EPDM 耐水、水蒸气与稀酸碱，但接触矿物油、柴油和芳香烃溶剂会迅速溶胀失效。涉油与燃油密封请改用丁腈橡胶（NBR）、HNBR、氟橡胶（FKM）或氟硅胶（FVMQ）；普通甲基乙烯基硅胶（VMQ）遇柴油同样会溶胀。",
         },
         {
           question: "闭孔泡棉做 IP67 防水密封时，建议预留多少压缩率？",

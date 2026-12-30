@@ -189,7 +189,7 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "silicone-pad": {
     seoTitle: "耐高温硅胶防滑垫脚模切背胶定制 - 闽盛科技",
     seoDescription:
-      "0.3–10 mm 固态硅胶垫与脚垫（可选 UL 94 V-0）（-60~200°C）模切定制，提供裸片、硅胶处理剂预涂背胶（3M/tesa）及硅胶 AB 胶方案，3–5 天打样。",
+      "0.3–10 mm 固态硅胶垫与脚垫（-60~200°C，可选 UL 94 V-0）模切定制，提供裸片、硅胶处理剂预涂背胶（3M/tesa）及硅胶 AB 胶方案，3–5 天打样。",
   },
   "fish-paper": {
     seoTitle: "青稞纸绝缘垫片与电池隔片模切 - 闽盛科技",

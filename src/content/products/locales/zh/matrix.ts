@@ -377,7 +377,7 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
       },
       "mylar-pet-film": {
         detail:
-          "50 μm 超薄无纺布，用于非回流焊超薄麦拉粘接（BOPET 长期上限 130°C、熔点约 250–254°C；260°C 回流焊请改用 PI 基材）。",
+          "50 μm 超薄无纺布，用于非回流焊超薄麦拉粘接（BOPET 长期上限 130°C、熔点约 250–260°C；260°C 回流焊请改用 PI 基材）。",
       },
     },
     "tesa-8854": {
@@ -399,7 +399,7 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
       },
       "mylar-pet-film": {
         detail:
-          "100 μm 服帖无纺布，用于非回流焊麦拉绝缘粘接（BOPET 长期上限 130°C、熔点约 250–254°C；260°C 回流焊请改用 PI 基材）。",
+          "100 μm 服帖无纺布，用于非回流焊麦拉绝缘粘接（BOPET 长期上限 130°C、熔点约 250–260°C；260°C 回流焊请改用 PI 基材）。",
       },
     },
     "dic-8800ch": {

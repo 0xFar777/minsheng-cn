@@ -6,8 +6,8 @@ const COMPARE_VHB_CLEAR: MultiColumnTable = {
   columns: [
     "型号",
     "厚度",
-    "芯层与离型膜",
     "90° 剥离 / 正拉 / 动剪",
+    "芯层与离型膜",
     "短期 / 长期耐温",
     "适用间隙与定位",
   ],
@@ -16,8 +16,8 @@ const COMPARE_VHB_CLEAR: MultiColumnTable = {
       cells: [
         "3M VHB 4905",
         "0.5 mm (20 mil)",
-        "透明实心丙烯酸 · 0.13 mm 红 PE 膜",
         "21 N/cm / 690 kPa / 480 kPa",
+        "透明实心丙烯酸 · 0.13 mm 红 PE 膜",
         "149°C / 93°C · UL 746C",
         "超薄紧凑间隙，精密导光条与窄边框隐形粘接",
       ],
@@ -27,8 +27,8 @@ const COMPARE_VHB_CLEAR: MultiColumnTable = {
       cells: [
         "3M VHB 4910（主力）",
         "1.0 mm (40 mil)",
-        "透明实心丙烯酸 · 0.13 mm 红 PE 膜",
         "26 N/cm / 690 kPa / 480 kPa",
+        "透明实心丙烯酸 · 0.13 mm 红 PE 膜",
         "149°C / 93°C · UL 746C",
         "标准间隙通用主力，玻璃/亚克力结构承载与防尘密封",
       ],
@@ -42,8 +42,8 @@ const COMPARE_VHB_WHITE: MultiColumnTable = {
   columns: [
     "型号",
     "厚度",
-    "芯层与离型层",
     "90° 剥离 / 正拉 / 动剪",
+    "芯层与离型层",
     "短期 / 长期耐温 / 认证",
     "适用间隙与定位",
   ],
@@ -52,9 +52,9 @@ const COMPARE_VHB_WHITE: MultiColumnTable = {
       cells: [
         "3M VHB 4920",
         "0.4 mm (15 mil)",
-        "白色硬质泡棉 · 0.08 mm 白 DK 纸（F 款红膜）",
         "26 N/cm / 1,100 kPa / 690 kPa",
-        "149°C / 93°C · UL 746C",
+        "白色硬质泡棉 · 0.08 mm 白 DK 纸（F 款红膜）",
+        "149°C / 93°C · UL 746C/879",
         "极限超薄 0.4 mm 间隙，平整精密电子/仪表粘接",
       ],
     },
@@ -62,9 +62,9 @@ const COMPARE_VHB_WHITE: MultiColumnTable = {
       cells: [
         "3M VHB 4930",
         "0.6 mm (25 mil)",
-        "白色硬质泡棉 · 0.08 mm 白 DK 纸（4930F 红膜）",
         "35 N/cm / 1,100 kPa / 690 kPa",
-        "149°C / 93°C · UL 746C · NASA 低释气",
+        "白色硬质泡棉 · 0.08 mm 白 DK 纸（4930F 红膜）",
+        "149°C / 93°C · UL 746C/879 · NASA 低释气",
         "薄间隙刚性主力 + NASA 航天低释气",
       ],
     },
@@ -73,9 +73,9 @@ const COMPARE_VHB_WHITE: MultiColumnTable = {
       cells: [
         "3M VHB 4950（主力）",
         "1.1 mm (45 mil)",
-        "白色硬质泡棉 · 0.08 mm 白 DK 纸（4950F 红膜）",
         "44 N/cm / 970 kPa / 550 kPa",
-        "149°C / 93°C · UL 746C · WVTR 14 g/m²·24h",
+        "白色硬质泡棉 · 0.08 mm 白 DK 纸（4950F 红膜）",
+        "149°C / 93°C · UL 746C/879 · WVTR 14 g/m²·24h",
         "通用旗舰，补偿装配间隙起伏，高剥离 + 低 WVTR 替代铆焊",
       ],
     },
@@ -89,8 +89,8 @@ const COMPARE_VHB_GRAY: MultiColumnTable = {
   columns: [
     "型号",
     "厚度",
-    "离型层可选",
     "90° 剥离 / 正拉 / 动剪",
+    "离型层可选",
     "短期 / 长期耐温 / 认证",
     "适用间隙与定位",
   ],
@@ -99,8 +99,8 @@ const COMPARE_VHB_GRAY: MultiColumnTable = {
       cells: [
         "3M VHB 4926",
         "0.4 mm (15 mil)",
-        "白 DK 纸 / 红 PE 膜",
         "25 N/cm / 660 kPa / 620 kPa",
+        "白 DK 纸 / 红 PE 膜",
         "149°C / 93°C（施工≥15°C）",
         "极薄间隙软质 PVC 密封条、小间隙塑料装饰条",
       ],
@@ -109,8 +109,8 @@ const COMPARE_VHB_GRAY: MultiColumnTable = {
       cells: [
         "3M VHB 4936",
         "0.6 mm (25 mil)",
-        "白 DK 纸 / 4936F 红膜",
         "30 N/cm / 620 kPa / 550 kPa",
+        "白 DK 纸 / 4936F 红膜",
         "149°C / 93°C（施工≥15°C）",
         "薄间隙异质材料混粘、紧凑金属/软质 PVC 接缝",
       ],
@@ -120,8 +120,8 @@ const COMPARE_VHB_GRAY: MultiColumnTable = {
       cells: [
         "3M VHB 4941（主力）",
         "1.1 mm (45 mil)",
-        "0.08 mm 白 DK 纸 / 4941F 红膜",
         "39 N/cm / 590 kPa / 480 kPa",
+        "0.08 mm 白 DK 纸 / 4941F 红膜",
         "149°C / 93°C（施工≥15°C）· UL 746C/879 · EN 45545-2 · GREENGUARD",
         "经典主力厚度，抗软质 PVC 增塑剂",
       ],
@@ -130,8 +130,8 @@ const COMPARE_VHB_GRAY: MultiColumnTable = {
       cells: [
         "3M VHB 4956",
         "1.6 mm (62 mil)",
-        "白 DK 纸 / 4956F 红膜",
         "39 N/cm / 550 kPa / 480 kPa",
+        "白 DK 纸 / 4956F 红膜",
         "149°C / 93°C（施工≥15°C）",
         "加厚 1.6 mm 大缝隙填补、门窗型材与大间隙缓冲",
       ],
@@ -145,8 +145,8 @@ const COMPARE_VHB_BLACK: MultiColumnTable = {
   columns: [
     "型号",
     "厚度",
-    "离型膜 / 纸衬版",
     "90° 剥离 / 正拉 / 动剪",
+    "离型膜 / 纸衬版",
     "短期 / 长期耐温 / 认证",
     "适用间隙与定位",
   ],
@@ -155,8 +155,8 @@ const COMPARE_VHB_BLACK: MultiColumnTable = {
       cells: [
         "3M VHB 5915",
         "0.4 mm (16 mil)",
-        "红 PE 膜 / 5915P 白纸",
         "25 N/cm / 620 kPa / 620 kPa",
+        "红 PE 膜 / 5915P 白纸",
         "149°C / 93°C（施工≥10°C）",
         "超薄 0.4 mm 窄缝，消费电子黑框、摄像头与传感器固定",
       ],
@@ -165,8 +165,8 @@ const COMPARE_VHB_BLACK: MultiColumnTable = {
       cells: [
         "3M VHB 5925",
         "0.6 mm (25 mil)",
-        "红 PE 膜 / 5925P 白纸",
         "30 N/cm / 515 kPa / 620 kPa",
+        "红 PE 膜 / 5925P 白纸",
         "149°C / 93°C（施工≥10°C）",
         "薄间隙喷粉钣金与 ABS/PC 中框，平衡减薄与服帖润湿",
       ],
@@ -176,8 +176,8 @@ const COMPARE_VHB_BLACK: MultiColumnTable = {
       cells: [
         "3M VHB 5952（主力）",
         "1.1 mm (45 mil)",
-        "0.13 mm 红 PE 膜 / 5952P 白纸",
         "39 N/cm / 480 kPa / 550 kPa",
+        "0.13 mm 红 PE 膜 / 5952P 白纸",
         "149°C / 93°C（施工≥10°C）· UL 746C / UL 879",
         "喷粉件通用主力，填充细纹磨砂",
       ],
@@ -186,8 +186,8 @@ const COMPARE_VHB_BLACK: MultiColumnTable = {
       cells: [
         "3M VHB 5962",
         "1.6 mm (62 mil)",
-        "红 PE 膜 / 5962P 白纸",
         "39 N/cm / 480 kPa / 550 kPa",
+        "红 PE 膜 / 5962P 白纸",
         "149°C / 93°C（施工≥10°C）",
         "1.6 mm 大间隙与粗纹喷粉铸件、大型户外黑框填缝",
       ],
@@ -626,7 +626,7 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
       "0.4 / 0.6 / 1.1 mm 三厚可选",
       "800 kg/m³ 白色硬质泡棉",
       "剥离 44 N/cm / 正拉 1,100 kPa",
-      "UL 746C / NASA 低释气（4930）",
+      "UL 746C / UL 879 · NASA 低释气（4930）",
     ],
     quickSpecs: [
       {
@@ -932,7 +932,7 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
       { label: "常规厚度", value: "0.5 / 1.0 / 2.0 / 3.0 mm" },
       {
         label: "透光与雾度",
-        value: "透光率 ≥90%（典型 90–92%） · 雾度 ≤3.5%（典型 ≤2.0%）（1.0 mm）",
+        value: "透光率 ≥90%（典型 90–92%） · 1.0 mm 雾度 ≤3.5%（典型 ≤2.0%）",
       },
       {
         label: "180° 剥离力",

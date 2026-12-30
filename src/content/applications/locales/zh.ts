@@ -6,12 +6,12 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
   "battery-pack-insulation": {
     seoTitle: "锂电池模组与电源绝缘模切方案 - 闽盛科技",
     seoDescription:
-      "提供青稞纸电芯垫片、13 kV 麦拉绝缘片、琥珀色 PET 高温胶带、EVA/PE 泡棉缓冲垫及 PP 支架 300LSE 背胶方案，支持卷装自动贴片与 3–5 天打样。",
+      "提供青稞纸电芯垫片、13 kV（0.125 mm）麦拉绝缘片、琥珀 PET 高温胶带、EVA/PE 泡棉缓冲垫及 PP 支架 300LSE 背胶方案，支持卷装自动贴片与 3–5 天打样。",
     shortLabel: "电池与电源",
     title: "锂电池 Pack 与开关电源绝缘隔离模切方案",
-    lead: "围绕 18650/21700 圆柱电芯、软包/方壳模组及开关电源，自主模切耐电焊飞溅青稞纸面垫、13 kV 3D 折弯麦拉绝缘片、PP 塑胶支架专用 300LSE 背胶及电芯缓冲隔垫。",
+    lead: "围绕 18650/21700 圆柱电芯、软包/方壳模组及开关电源，自主模切耐电焊飞溅青稞纸面垫（含适配 18650/21700 镍片排布的一体式多孔连片）、0.125 mm 级 ~13 kV 3D 折弯麦拉绝缘片、PP 塑胶支架专用 300LSE 背胶及电芯缓冲隔垫。",
     badges: [
-      "青稞纸 1.5–2.5 kV · 麦拉 ~13 kV",
+      "青稞纸干态 1.5–2.5 kV · 0.125 mm 麦拉 ~13 kV",
       "可选原材 UL 94 V-0 / VTM-0",
       "PP 支架专用 300LSE 背胶",
       "18650/21700 卷装自动贴片",
@@ -20,7 +20,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
     boundaries: [
       {
         label: "击穿耐压边界",
-        value: "1.5–2.5 kV / ~13 kV",
+        value: "干态 1.5–2.5 kV / ~13 kV（0.125 mm）",
         note: "0.25 mm 青稞纸干态击穿 1.5–2.5 kV（ASTM D710）；0.125 mm 麦拉（BOPET）击穿约 13 kV。",
       },
       {
@@ -54,7 +54,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         requirement: "抗点焊毛刺刺穿，耐电弧 75–125 s，高速自动贴片",
         recommendedModel: "青稞纸绝缘垫片",
         productId: "fish-paper",
-        backingOrForm: "0.20–0.25 mm 单面背胶，≥80 gsm 格拉辛底纸卷装自动供料",
+        backingOrForm: "0.20–0.25 mm 单面背胶，≥80 gsm 格拉辛底纸卷装自动供料，或按镍片排布冲切一体式多孔连片",
       },
       {
         position: "青稞纸 / 绝缘片贴 PP 塑胶支架",
@@ -66,7 +66,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       },
       {
         position: "开关电源 / 适配器 3D 隔离罩",
-        requirement: "~13 kV 高压绝缘、吸水率 <0.6%、B 级 130°C 耐温",
+        requirement: "~13 kV（0.125 mm）高压绝缘、吸水率 <0.6%、B 级 130°C 耐温",
         recommendedModel: "麦拉片（BOPET 绝缘膜）",
         productId: "mylar-pet-film",
         backingOrForm:
@@ -92,7 +92,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         requirement: "长期 149°C（短时 204°C）纯丙烯酸稳固粘接，耐压 1.8 kV",
         recommendedModel: "3M 467MP",
         productId: "3m-467mp",
-        backingOrForm: "0.06 mm 200MP 纯胶膜复合麦拉或金属标识板冲型",
+        backingOrForm: "0.058 mm 200MP 纯胶膜复合麦拉或金属标识板冲型",
       },
     ],
     pitfallsHeading: "电池与电源绝缘选型常见 3 个误区",
@@ -122,7 +122,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       challenge:
         "华南、华东高湿地区及沿海动力与储能电池 Pack 产线，使用普通卷料上高速自动贴垫机时，常出现底纸拉断、步距漂移卡机和切边毛刺等问题；梅雨季及车间环境湿度长期高于 70% RH，常规青稞纸容易吸湿翘边、绝缘电阻下降，带来正极边缘短路或自动贴片卡机隐患。",
       stackSolution:
-        "选用深圳常备的青稞纸（≥0.20 mm，原材可选 UL 94 V-0）或无卤阻燃 FR-PET 麦拉（13 kV 级，原材 VTM-0 / V-0），厂内复贴 3M 9495LE（0.17 mm PET 夹芯 300LSE 双面胶），确保在低表面能 PP 电芯支架上不易翘边。",
+        "选用深圳常备的青稞纸（≥0.20 mm，原材可选 UL 94 V-0）或无卤阻燃 FR-PET 麦拉（0.125 mm 击穿约 13 kV，原材 VTM-0 / V-0），厂内复贴 3M 9495LE（0.17 mm PET 夹芯 300LSE 双面胶），确保在低表面能 PP 电芯支架上不易翘边。",
       convertingDelivery:
         "采用硬质精磨刀模冲切并控制切边毛刺，复 ≥80 gsm 抗撕裂格拉辛底纸交付 3 英寸机贴半断卷装（麦拉片可加做压痕折弯片装），常规 3–5 天出样。",
       qcAndBoundary:
@@ -540,7 +540,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       },
       {
         position: "LED 驱动电源板绝缘隔离片",
-        requirement: "~13 kV 高压隔离、吸水率 <0.6%、IEC B 级 130°C",
+        requirement: "~13 kV（0.125 mm）高压隔离、吸水率 <0.6%、IEC B 级 130°C",
         recommendedModel: "麦拉片（BOPET 绝缘膜）",
         productId: "mylar-pet-film",
         backingOrForm:
@@ -566,7 +566,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         requirement: "光面铝材长期 149°C / 短时 204°C 纯丙烯酸转移固定",
         recommendedModel: "3M 467MP",
         productId: "3m-467mp",
-        backingOrForm: "0.06 mm 200MP 纯胶膜预贴金属片后冲型",
+        backingOrForm: "0.058 mm 200MP 纯胶膜预贴金属片后冲型",
       },
     ],
     pitfallsHeading: "LED 导热与散热贴装 3 个常见选型误区",
@@ -606,19 +606,19 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
     faqsHeading: "LED 导热与散热模切常见问答",
     faqs: [
       {
-        question: "LED 导热双面胶能否按灯条铝基板宽度分切或加做易撕拉耳？",
+        question: "阳极氧化或挤出铝散热器贴导热双面胶前需要做哪些表面处理？",
         answer:
-          "可以。厂内可精密分切 5–25 mm 窄幅卷装直供灯条贴装，也可冲切双层 PET 离型膜散热方块并预留 3–5 mm 无胶易撕拉耳。",
+          "装配前使用 50:50 异丙醇/水擦除机加工油污与浮尘并彻底晾干，贴合时施加均匀滚压力以排出微观气泡，建议常温静置 24–72 h 让丙烯酸胶充分润湿后再进行冷热循环测试。",
       },
       {
-        question: "不看虚标 W/m·K，该如何客观评估两款导热胶的散热表现？",
+        question: "玻纤导热双面胶能否满足 LED 电源的电气绝缘与阻燃要求？",
         answer:
-          "应综合对比 ASTM D5470 热阻实测值、基材结构、初粘润湿力与击穿电压，并在装配前做好铝材去油清洁与充分滚压贴合。",
+          "0.25 mm 常规玻纤增强导热双面胶击穿电压 ≥3 kV（典型 3–4 kV），可选上游 UL 94 V-0 阻燃级原材。若驱动电源需要更高隔离耐压（>10 kV）或 3D 折弯爬电屏障，建议配合 0.125–0.25 mm FR-PET 麦拉片（0.125 mm 约 13 kV，原材 VTM-0/V-0）。",
       },
       {
-        question: "多大重量的散热器必须增加螺丝或卡扣机械固定？",
+        question: "售后返修拆解时，玻纤导热胶与无基材纯胶膜有什么区别？",
         answer:
-          "50–100 g 以内的轻型灯条与平面散热片可由导热背胶承载；超过 50–100 g 的垂直、悬吊或伴随振动的散热件必须同步使用机械紧固。",
+          "无基材导热胶膜返修时极易拉断粉碎、残留难清；编织玻纤骨架可整片揭起不易撕裂，配合适度预热散热器（约 50–70°C）软化丙烯酸胶层后可更干净地剥离，再用异丙醇擦净即可重新贴装。",
       },
     ],
     ctaHeading: "发来 LED 灯条宽度或散热片图纸，申请寄样",
@@ -643,7 +643,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
     boundaries: [
       {
         label: "200MP 金属胶膜厚度",
-        value: "0.06 vs 0.13 mm",
+        value: "0.058 vs 0.132 mm",
         note: "3M 467MP 适用于光滑阳极铝/不锈钢；拉丝、喷砂及压花凹凸金属面须升级至 3M 468MP（耐压 3.0 kV，长期 149°C）。",
       },
       {
@@ -677,14 +677,14 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         requirement: "长期 149°C / 短时 204°C 200MP 粘接，冲切边缘利落少溢胶",
         recommendedModel: "3M 467MP",
         productId: "3m-467mp",
-        backingOrForm: "0.06 mm 200MP 纯胶膜配 58# 淋膜牛皮底纸",
+        backingOrForm: "0.058 mm 200MP 纯胶膜配 58# 淋膜牛皮底纸",
       },
       {
         position: "拉丝、喷砂及压花凹凸金属铭牌",
         requirement: "2.5× 标称厚度（5 mil / 0.132 mm）填平微纹理空隙，耐击穿电压达 3.0 kV",
         recommendedModel: "3M 468MP",
         productId: "3m-468mp",
-        backingOrForm: "0.13 mm 200MP 纯胶膜预贴金属板后整体冲型",
+        backingOrForm: "0.132 mm 200MP 纯胶膜预贴金属板后整体冲型",
       },
       {
         position: "常规面板、薄膜开关与工业标牌",

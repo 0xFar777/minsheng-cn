@@ -255,7 +255,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "防拉伸与耐热",
         question: "0.12 mm 棉纸模切窄边易拉伸，需要 PET 载体和更高耐温怎么选？",
         answer:
-          "如果对窄边框防拉伸、排废挺度或耐温有更高要求，可选用 0.145 mm PET 载体的 3M 9495MP（200MP 胶系，长期 121°C / 短期 149°C），或超薄 48 μm 透明 PET 的 tesa 4972（短期 200°C / 长期 100°C），但需避开 PP/PE 等低表面能塑料。",
+          "如果对窄边框防拉伸、排废挺度或耐温有更高要求，可选用 0.145 mm PET 载体的 3M 9495MP（200MP 胶系，短期 149°C / 长期 121°C），或超薄 48 μm 透明 PET 的 tesa 4972（短期 200°C / 长期 100°C），但需避开 PP/PE 等低表面能塑料。",
         keyPoint: "防拉伸 PET + 更高耐温 → 切换 3M 9495MP 或 tesa 4972",
         relatedProductId: "3m-9495mp",
         relatedProductLabel: "查看 3M 9495MP",

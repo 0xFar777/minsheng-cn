@@ -166,7 +166,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
     readingMinutes: 5,
     badges: [
       "青稞纸 vs BOPET / FR-PET",
-      "1.5–2.5 kV vs ~13 kV 耐压",
+      "干态 1.5–2.5 kV（0.25 mm）vs ~13 kV（0.125 mm）",
       "湿度边界 >70% RH",
       "自动贴片卷 · 多孔阵列 · 3D 折弯",
     ],
@@ -458,7 +458,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
           "即使图纸和模具都没问题，用错工位照样批量返工。试产前建议和产线主管核对这三点：",
         ],
         bullets: [
-          "区分 220°C 与 260°C 焊锡线：绿/琥珀 BOPET 在 250–260°C 会软化熔融，仅适合 ENIG 沉金、三防漆遮蔽与 ≤220°C 烘烤；直接过无铅波峰焊或回流焊请改用聚酰亚胺 PI 圆点。",
+          "区分 220°C 与 260°C 焊锡线：绿/琥珀 BOPET 在 >150–180°C 即翘曲软化、约 250–260°C 熔融，仅适合 ENIG 沉金、三防漆遮蔽与 ≤220°C 烘烤；直接过无铅波峰焊或回流焊请改用聚酰亚胺 PI 圆点。",
           "液体喷漆房严禁带硅：≤180°C 湿漆烤房应使用带纹理的无硅油美纹纸，既不掉干漆碎屑污染工件，又能避免微量硅油挥发引发鱼眼缩孔。",
           "入槽先压边，出炉温热撕：阳极氧化或电镀入槽前要用胶辊把四周压实防药水渗入；烤后建议降温到 50–80°C 温热时揭除硅胶 PET，过热易残软胶，彻底冷透后硬拉易崩边。",
         ],
@@ -497,7 +497,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
       {
         question: "PET 遮蔽圆点能不能直接过 260°C 波峰焊或无铅回流焊？",
         answer:
-          "不能。BOPET 薄膜在约 250–260°C 会软化熔融，仅适用 ≤200°C × 30 min（峰值 220°C） 的沉金、三防漆与烤漆工序。直接过 260°C 焊锡炉或回流焊请提前说明，改用聚酰亚胺 PI 硅胶圆点。",
+          "不能。BOPET 薄膜在 >150–180°C 即翘曲软化、约 250–260°C 熔融，仅适用 ≤200°C × 30 min（峰值 220°C）的沉金、三防漆与烤漆工序。直接过 260°C 焊锡炉或回流焊请提前说明，改用聚酰亚胺 PI 硅胶圆点。",
       },
       {
         question: "什么时候该选“中空遮蔽圆环”或“<12.7 mm 背划底纸小圆点”？",
@@ -511,7 +511,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
   },
 
   "3m-tesa-tape-equivalents-cost-down-guide": {
-    seoTitle: "3M VHB/9448A与tesa 4965国产平替-闽盛",
+    seoTitle: "3M VHB/9448A 与 tesa 4965 国产平替 - 闽盛",
     seoDescription:
       "3M 9448A、tesa 4965、VHB 与 8992L 国产平替指南：省 35%–80% 成本、5 条红线、模切细节与 4 步签样。",
     title: "3M / tesa 怎么换国产平替？4 组同品类对照与 5 条红线",

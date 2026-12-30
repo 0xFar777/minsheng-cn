@@ -28,7 +28,7 @@ const buildHighTempCompareTable = (currentId: string): MultiColumnTable => ({
         "绿色 PET + 有机硅胶",
         "0.06–0.10 mm",
         "180°C 遮蔽 / 200°C (30 min) 峰值（≤130°C 连续 BOPET 膜上限；瞬峰 220°C ≤10–15 min）",
-        "喷粉、阳极氧化与 PCB 电镀走量主力（0.10 mm 防粗糙面渗液）",
+        "喷粉、阳极氧化与 PCB 电镀大宗常用主力（0.10 mm 防粗糙面渗液）",
       ],
     },
     {
@@ -218,7 +218,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName:
       "绿色 BOPET 有机硅高温遮蔽胶带（喷粉 / 阳极氧化 / PCB 电镀主力）",
     title: "PET 绿色高温遮蔽胶带（喷粉 / 电镀 / 阳极氧化）",
-    lead: "0.06–0.10 mm 高视觉对比度绿色聚酯硅胶带，耐 200°C（30 min；瞬峰 220°C ≤10–15 min）烘烤与强酸碱电镀/阳极氧化槽液，撕除不裂边不留残胶，是五金喷粉螺孔圆点与异形遮蔽的走量主力。",
+    lead: "0.06–0.10 mm 高视觉对比度绿色聚酯硅胶带，耐 200°C（30 min；瞬峰 220°C ≤10–15 min）烘烤与强酸碱电镀/阳极氧化槽液，撕除不裂边不留残胶，是五金喷粉螺孔圆点与异形遮蔽的大宗常用主力。",
     badges: [
       "0.06 / 0.08 / 0.10 mm",
       "180°C 遮蔽 / 200°C (30 min) 峰值",
