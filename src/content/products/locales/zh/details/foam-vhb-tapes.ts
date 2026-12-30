@@ -122,7 +122,7 @@ const COMPARE_VHB_GRAY: MultiColumnTable = {
         "1.1 mm (45 mil)",
         "0.08 mm 白 DK 纸 / 4941F 红膜",
         "39 N/cm / 590 kPa / 480 kPa",
-        "149°C / 93°C（施工≥15°C）· UL 746C/879 · EN 45545 · GREENGUARD",
+        "149°C / 93°C（施工≥15°C）· UL 746C/879 · EN 45545-2 · GREENGUARD",
         "经典主力厚度，抗软质 PVC 增塑剂（施工≥15°C）",
       ],
     },
@@ -721,12 +721,12 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName:
       "3M™ VHB™ Tape 4941 系列（灰色抗增塑剂：4926 0.4 / 4936 0.6 / 4941 1.1 / 4956 1.6 mm）",
     title: "3M VHB 4941 系列（灰色抗增塑剂结构胶带 · 0.4–1.6 mm）",
-    lead: "四大常备 VHB 胶系中唯一明确具备抗软质 PVC 增塑剂迁移能力的灰色服帖闭孔丙烯酸泡棉系列（720 kg/m³），涵盖 0.4 / 0.6 / 1.1 / 1.6 mm 四档全厚度，带 UL 746C、UL 879、GREENGUARD Gold 与轨交 EN 45545 测试背书。",
+    lead: "四大常备 VHB 胶系中唯一明确具备抗软质 PVC 增塑剂迁移能力的灰色服帖闭孔丙烯酸泡棉系列（720 kg/m³），涵盖 0.4 / 0.6 / 1.1 / 1.6 mm 四档全厚度，带 UL 746C、UL 879、GREENGUARD Gold 与轨交 EN 45545-2 测试背书。",
     badges: [
       "0.4 / 0.6 / 1.1 / 1.6 mm 四厚",
       "专抗软质 PVC 增塑剂",
       "最低施工温 15°C",
-      "GREENGUARD Gold / EN 45545",
+      "GREENGUARD Gold / EN 45545-2",
     ],
     quickSpecs: [
       {
@@ -757,7 +757,7 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
       {
         label: "72h 力学与认证",
         value: "4941 剥离 39 N/cm · 正拉 590 kPa · 动剪 480 kPa",
-        sub: "静剪（0.5 in²，10,000 min）：23°C 1,000 g / 66°C & 93°C 500 g · UL 746C/879 · GREENGUARD Gold · EN 45545",
+        sub: "静剪（0.5 in²，10,000 min）：23°C 1,000 g / 66°C & 93°C 500 g · UL 746C/879 · GREENGUARD Gold · EN 45545-2",
       },
     ],
     comparisonTable: COMPARE_VHB_GRAY,
@@ -774,7 +774,7 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "720 kg/m³ 密度比硬质白系更柔顺，从 0.4 mm（4926）精密饰条到 1.6 mm（4956）大缝隙门窗型材全覆盖。",
       },
       {
-        title: "持有 UL GREENGUARD Gold 低释放与轨交 EN 45545 报告",
+        title: "持有 UL GREENGUARD Gold 低释放与轨交 EN 45545-2 报告",
         body: "灰色视觉百搭金属与浅灰型材，满足室内绿色建筑、医疗设备与轨道交通内饰环保及阻燃烟毒规范。",
       },
     ],

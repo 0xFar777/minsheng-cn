@@ -283,7 +283,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
           "18650 / 21700 高速自动贴环机 → 青稞纸推荐搭配 ≥80 gsm 格拉辛或 PET 防断离型纸卷料。",
           "一体多孔阵列青稞纸 → 按 18650/21700 镍片排布同一套 1:1 CAD 图纸模切并配整张背胶大底纸，省去逐颗手贴圆环、降低短路错位风险。",
           "3D 折弯麦拉片绝缘盾 → 必须用 0.7–1.0 mm 圆弧压痕刀并执行折线首件耐压抽检。",
-          "≤200°C 短期浸漆烘烤 / ≤180°C 工艺遮蔽（长期电气绝缘按 UL Class B 130°C）→ 可搭配茶色（琥珀）PET 高温胶带（4.5–8.0 kV 击穿耐压）。",
+          "≤200°C 短期浸漆烘烤 / ≤180°C 工艺遮蔽（长期电气绝缘按 IEC B 级 130°C 膜材，可选 UL 510A）→ 可搭配茶色（琥珀）PET 高温胶带（4.5–8.0 kV 击穿耐压）。",
         ],
       },
       {
@@ -339,7 +339,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
     verdictHeading: "按产线工位直接定遮蔽件做法",
     verdictItems: [
       {
-        scenario: "螺纹孔、螺柱与接地台面（200–220°C 喷粉 / 阳极）",
+        scenario: "螺纹孔、螺柱与接地台面（200°C 30 min / 峰值 220°C 喷粉 / 阳极）",
         recommendation: "选绿色 PET 圆点，直径比台面大 1–2 mm",
         reason:
           "光面钣金用 0.06–0.08 mm 即可；喷砂压铸铝粗糙面改用 0.10 mm 厚胶款，防止粉尘钻进表面凹谷。",
@@ -497,7 +497,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
       {
         question: "PET 遮蔽圆点能不能直接过 260°C 波峰焊或无铅回流焊？",
         answer:
-          "不能。BOPET 薄膜在约 250–260°C 会软化熔融，仅适用 ≤200–220°C × 30 min 的沉金、三防漆与烤漆工序。直接过 260°C 焊锡炉或回流焊请提前说明，改用聚酰亚胺 PI 硅胶圆点。",
+          "不能。BOPET 薄膜在约 250–260°C 会软化熔融，仅适用 ≤200°C × 30 min（峰值 220°C） 的沉金、三防漆与烤漆工序。直接过 260°C 焊锡炉或回流焊请提前说明，改用聚酰亚胺 PI 硅胶圆点。",
       },
       {
         question: "什么时候该选“中空遮蔽圆环”或“<12.7 mm 背划底纸小圆点”？",
@@ -529,7 +529,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
         scenario: "无 UL 要求的铭牌、薄泡棉与青稞纸（≤80–120°C）",
         recommendation: "3M 9448A / 55236 → 皇冠 DS511 / DS613",
         reason:
-          "无 UL 969 强制要求时通常省 35%–55%：DS511（0.12 mm）覆盖 ≤80°C，DS613（0.16 mm）覆盖 ≤120°C 与普通 PP/PE。",
+          "无 UL 969 强制要求时通常省 35%–55%：DS511（0.12 mm）覆盖 ≤80°C，DS613（0.16 mm）厂商标称 ≤120°C 与普通 PP/PE。",
         productId: "crown-ds613",
       },
       {
@@ -547,7 +547,7 @@ export const GUIDES_BATCH3_ZH: Record<string, GuideDetail> = {
         productId: "3m-vhb-white",
       },
       {
-        scenario: "商业 200–220°C 喷粉遮蔽与 ≤200°C 线圈绝缘",
+        scenario: "商业 200°C（峰值 220°C）喷粉遮蔽与 ≤200°C 线圈绝缘",
         recommendation: "3M 8992L → 工业绿 PET（PI → 茶色 PET）",
         reason:
           "绿 PET 成本仅 3M 8992L 的 20%–35%（省 65%–80%）；≤200°C 茶色 PET（4.5–8.0 kV）仅 PI 成本的 25%–35%。",

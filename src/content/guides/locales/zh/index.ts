@@ -17,7 +17,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
     "3m-467mp-vs-468mp": {
       seoTitle: "3M 467MP 与 468MP 区别选型 - 闽盛科技",
       seoDescription:
-        "对比 3M 467MP（0.06 mm）与 468MP（0.13 mm）：90°/180° 钢板剥离、耐压、高温静剪及双底纸模切要点。",
+        "对比 3M 467MP（0.058 mm）与 468MP（0.132 mm）：90°/180° 钢板剥离、耐压、高温静剪及双底纸模切要点。",
       title: "3M 467MP vs 468MP：2 mil 与 5 mil 200MP 转移胶怎么选？",
       lead: "3M 467MP 与 3M 468MP 采用完全相同的 200MP 高性能纯丙烯酸胶系（短期耐温 204°C / 长期 149°C），核心差异在于 0.06 mm 与 0.13 mm 的纯胶厚度，这直接决定了粗糙金属润湿、击穿耐压与模切防溢胶控制。",
       readingMinutes: 5,
@@ -31,14 +31,14 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
       verdictItems: [
         {
           scenario: "光滑金属铭牌、薄膜开关与超薄间隙",
-          recommendation: "选 3M 467MP（2 mil / 0.06 mm）",
+          recommendation: "选 3M 467MP（2 mil / 0.058 mm）",
           reason:
             "几乎不增加结构厚度，细窄线路与薄膜开关排废更利落，适合镜面/光面不锈钢、阳极铝、PC 与 PET 面板。",
           productId: "3m-467mp",
         },
         {
           scenario: "拉丝/喷砂/压铸金属、哑光面与高压绝缘",
-          recommendation: "选 3M 468MP（5 mil / 0.13 mm）",
+          recommendation: "选 3M 468MP（5 mil / 0.132 mm）",
           reason:
             "胶层厚度翻倍以上，填平表面微纹凹谷（72h 不锈钢剥离：90° 11.8 N/cm / 180° 15.1 N/cm），击穿电压同步提升至 3.0 kV。",
           productId: "3m-468mp",
@@ -112,7 +112,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           heading: "1. 表面粗糙度与同角度剥离对比（90° vs 180°）",
           paragraphs: [
             "467MP 与 468MP 同属 200MP 纯丙烯酸体系，耐溶剂与耐候表现一致，比较剥离力必须在相同测试角度下进行。光滑不锈钢同为 90° 测试时，468MP 为 11.8 N/cm，467MP 为 10.0 N/cm，差距约 +18%。如果拿 468MP 的 180° 数据（15.1 N/cm）直接对比 467MP 的 90° 数据（10.0 N/cm），就会误以为高了 51%。",
-            "0.13 mm（5 mil）3M 468MP 真正的实战优势在微纹表面：喷砂铝壳、拉丝金属标牌、压铸镁合金或磨砂聚酯面板上存在微观凹谷，0.06 mm（2 mil）薄胶容易接触不足，而 5 mil 厚胶层可充分填平润湿。",
+            "0.132 mm（5 mil）3M 468MP 真正的实战优势在微纹表面：喷砂铝壳、拉丝金属标牌、压铸镁合金或磨砂聚酯面板上存在微观凹谷，0.058 mm（2 mil）薄胶容易接触不足，而 5 mil 厚胶层可充分填平润湿。",
           ],
           bullets: [
             "平顺光滑的高表面能基材且间隙受限（薄膜开关隔片、光滑铭牌）：首选 467MP。",
@@ -355,10 +355,10 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           productId: "silicone-pad",
         },
         {
-          scenario: "免液态底涂产线（≤125°C）vs 持续 >150°C 高温工况",
-          recommendation: "硅胶/丙烯酸 AB（≤125°C）或全硅胶 S/S（>150°C）",
+          scenario: "免液态底涂产线（≤125°C）vs 持续 >149°C 高温工况",
+          recommendation: "硅胶/丙烯酸 AB（≤125°C）或全硅胶 S/S（>149°C）",
           reason:
-            "硅胶/丙烯酸 AB 免涂底涂但受丙烯酸面限制仅约 100–125°C 长期；免底涂超 ~125°C 或任何持续 >150°C 工况均须选用双面全硅胶（S/S）配 PI/高温基材或机械卡槽固定。",
+            "硅胶/丙烯酸 AB 免涂底涂但受丙烯酸面限制仅约 100–125°C 长期；免底涂超 ~125°C 或任何持续 >149°C 工况均须选用双面全硅胶（S/S）配 PI/高温基材或机械卡槽固定。",
           productId: "silicone-pad",
         },
         {
@@ -432,7 +432,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
               "二次硫化清洁硅胶（免液态底涂）",
               "双面全硅胶压敏胶（PI/高温基材、氟素离型膜）或机械卡槽",
               "长期 150–200°C+",
-              "免底涂 >~125°C 及 >150°C 持续高温密封",
+              "免底涂 >~125°C 及 >149°C 持续高温密封",
             ],
           },
         ],
@@ -465,7 +465,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           paragraphs: [
             "硅胶基材本身耐温 -60~200°C，但背胶成品的连续耐温上限由胶层决定。我们按终端壳体表面能与温度边界配套 7 款验证丙烯酸胶带：",
             "常温室内脚垫（≤70°C）优先选 3M 9448A 平衡剥离与成本；控制成本并需评估 120°C 厂商标称耐温时可测皇冠 DS613（须按实际工况做连续热老化验证）。终端为未处理 PP/PE 塑壳或喷粉烤漆外壳时，改配 3M 9495LE 或无基材 5 mil 3M 9472LE（长期 93°C）；若贴合对象为含增塑剂软质 PVC 或含油 EPDM 橡胶型材、或要求汽车低 VOC，须明确指定带 PET 阻油层的 tesa 4965（长期 100°C，无基材 3M 9472LE 严禁用于高含油 EPDM）。面对发热电器与工业电源（长期 149°C / 短期 204°C），须搭配 200MP 体系的 3M 467MP 或 468MP。",
-            "如果产线禁用液态底涂且工作温度不超过 100–125°C，可选配氟素膜底的硅胶/丙烯酸 AB 双面胶；免底涂一旦高于 ~125°C（以及任何持续高于 150°C 的工况），则必须改用双面全硅胶（S/S）配 PI 高温基材，或直接增加机械卡槽固定。",
+            "如果产线禁用液态底涂且工作温度不超过 100–125°C，可选配氟素膜底的硅胶/丙烯酸 AB 双面胶；免底涂一旦高于 ~125°C（以及任何持续高于 149°C 的工况），则必须改用双面全硅胶（S/S）配 PI 高温基材，或直接增加机械卡槽固定。",
           ],
         },
         {
@@ -496,7 +496,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
         {
           question: "背胶会不会拉低硅胶原本 200°C 的耐温等级？",
           answer:
-            "会。成品连续耐温上限由双面胶决定：3M 9448A 长期 70°C、3M 9495LE 与 tesa 4965 长期 93–100°C、硅胶/丙烯酸 AB 胶约 100–125°C（受丙烯酸面限制）、3M 468MP 长期 149°C。免底涂高于 ~125°C 及任何持续 >150°C 工况均须改用双面全硅胶（S/S）配高温基材或机械固定。",
+            "会。成品连续耐温上限由双面胶决定：3M 9448A 长期 70°C、3M 9495LE 与 tesa 4965 长期 93–100°C、硅胶/丙烯酸 AB 胶约 100–125°C（受丙烯酸面限制）、3M 468MP 长期 149°C。免底涂高于 ~125°C 及任何持续 >149°C 工况均须改用双面全硅胶（S/S）配高温基材或机械固定。",
         },
       ],
       ctaHeading: "申请底涂硅胶垫与 AB 胶实测样片",
@@ -542,7 +542,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
         },
         {
           scenario: "成本敏感大批量泡棉背胶或 120°C 耐温",
-          recommendation: "评估皇冠 DS511（80°C）或 DS613（120°C）",
+          recommendation: "评估皇冠 DS511（80°C）或 DS613（厂商标称 120°C）",
           reason:
             "无 UL 强制要求时性价比更高：DS511（0.12 mm，长期 80°C / 短期 100°C）适配薄泡棉/薄膜开关，DS613（0.16 mm / 120°C 单点厂商标称）适配轻度 LSE（须实测）。",
           productId: "crown-ds613",
@@ -707,7 +707,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           recommendation:
             "3M VHB 4941 系列（4926 / 4936 / 4941 / 4956 · 0.4–1.6 mm）",
           reason:
-            "四个系列中唯一明确抗软质 PVC 增塑剂迁移的配方（常规库存外观：灰色），通过 UL GREENGUARD Gold 与 EN 45545。",
+            "四个系列中唯一明确抗软质 PVC 增塑剂迁移的配方（常规库存外观：灰色），通过 UL GREENGUARD Gold 与 EN 45545-2。",
           productId: "3m-vhb-gray",
         },
         {
@@ -756,7 +756,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
               "0.4 / 0.6 / 1.1 / 1.6",
               "服帖泡棉 · 720 kg/m³（灰色）",
               "39 N/cm · 590 kPa (4941) · 93°C / 149°C（贴合 ≥15°C）",
-              "唯一抗软质 PVC 增塑剂；过 EN 45545 与 GREENGUARD Gold",
+              "唯一抗软质 PVC 增塑剂；过 EN 45545-2 与 GREENGUARD Gold",
             ],
           },
           {
@@ -787,7 +787,7 @@ export const GUIDES_LOCALE_ZH: GuideLocaleBundle = {
           paragraphs: [
             "工程选型中常见一种省事做法，觉得 5952 什么涂层都能粘，于是在所有图纸上一律填 5952——结果悄悄把垂直抗拉强度砍掉了一半。其中 1.1 mm 5952 与 1.6 mm 5962 的 590 kg/m³ 软芯材垂直抗拉只有 480 kPa（动态剪切 550 kPa；更薄的 5915/5925 仍保持 620 kPa 抗拉），它牺牲内聚刚性，换来的是对哑光喷粉凹凸面和轻微波浪钣金的充分润湿。",
             "相反，在平整刚性的裸金属、玻璃与光学边框上，4950 系列 800 kg/m³ 的硬质闭孔芯材垂直抗拉可达 970–1,100 kPa，剥离最高 44 N/cm、静态剪切 1,500 g（23°C，0.5 in²，10,000 分钟；66–93°C 为 500 g）。其中 4930 具 NASA 0.01% %VCM 低释气，4950 具 14 g/m²·24h 低透湿屏障。",
-            "如果工况需要抗软质 PVC 增塑剂，或要求 EN 45545、GREENGUARD Gold 认证，取居中模量的 4941 系列（720 kg/m³，垂直抗拉 590 kPa）；若要求透明无泡棉纹路，则选 4910 系列（960 kg/m³ 实心，垂直抗拉 690 kPa，介电强度 25 V/μm）。",
+            "如果工况需要抗软质 PVC 增塑剂，或要求 EN 45545-2、GREENGUARD Gold 认证，取居中模量的 4941 系列（720 kg/m³，垂直抗拉 590 kPa）；若要求透明无泡棉纹路，则选 4910 系列（960 kg/m³ 实心，垂直抗拉 690 kPa，介电强度 25 V/μm）。",
           ],
         },
         {

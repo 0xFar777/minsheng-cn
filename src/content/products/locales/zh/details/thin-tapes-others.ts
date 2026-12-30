@@ -498,11 +498,11 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
   "crown-ds613": {
     officialName:
       "皇冠高强度棉纸双面胶带 DS613（6 系列 / Series 6 — 适配 LSE 低表面能）",
-    title: "皇冠 DS613 耐温 120°C 低表面能棉纸双面胶（6 系列）",
-    lead: "160 μm 国产高端棉纸双面胶主力，耐温升至 120°C 且适配 LSE 低表面能表面，兼顾强粘、耐热与国产替代成本优势。",
+    title: "皇冠 DS613 低表面能棉纸双面胶（6 系列，厂商标称 120°C）",
+    lead: "160 μm 国产高端棉纸双面胶主力，厂商标称耐温 120°C 且适配 LSE 低表面能表面，兼顾强粘、耐热与国产替代成本优势。",
     badges: [
       "160 μm 棉纸",
-      "耐温 120°C",
+      "标称 120°C",
       "适配 LSE 低表面能",
       "国产中高端替代主力",
     ],

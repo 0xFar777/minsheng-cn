@@ -36,7 +36,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         label: "PP 支架防翘边",
         value: "300LSE 低能胶系",
-        note: "PP 塑胶电芯支架表面能低，常规首选 3M 9495LE（耐压 7.1 kV，不含底纸总厚 0.17 mm）；无 UL 要求的降本项目，经实测目标 PP 剥离力后可选皇冠 DS613（120°C）。",
+        note: "PP 塑胶电芯支架表面能低，常规首选 3M 9495LE（耐压 7.1 kV，不含底纸总厚 0.17 mm）；无 UL 要求的降本项目，经实测目标 PP 剥离力后可选皇冠 DS613（厂商标称 120°C）。",
       },
     ],
     matrixHeading: "各部位绝缘、固定与缓冲选型矩阵",
@@ -100,7 +100,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         title: "青稞纸好贴，但另一面贴在 PP 支架上会翘边",
         detail:
-          "青稞纸表面能高（>45 mN/m）几乎能配所有薄胶，但 PP 电池支架属低表面能难粘材质，若仍用普通棉纸胶极易脱胶。贴 PP/PE 支架常规首选 3M 9495LE；无 UL 要求的降本项目，经目标 PP 来样实测剥离力后可选皇冠 DS613（120°C）。",
+          "青稞纸表面能高（>45 mN/m）几乎能配所有薄胶，但 PP 电池支架属低表面能难粘材质，若仍用普通棉纸胶极易脱胶。贴 PP/PE 支架常规首选 3M 9495LE；无 UL 要求的降本项目，经目标 PP 来样实测剥离力后可选皇冠 DS613（厂商标称 120°C）。",
       },
       {
         title: "忽略青稞纸温湿度储存、折弯丝向与耐水限制",
@@ -180,7 +180,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         label: "硫化硅胶表面能",
         value: "20–24 mN/m",
-        note: "普通丙烯酸胶直贴未处理硅胶易脱落；AB 硅胶/丙烯酸胶连续耐温约 100–125°C，超过 150°C 须选双面硅胶 S/S 或机械限位。",
+        note: "普通丙烯酸胶直贴未处理硅胶易脱落；AB 硅胶/丙烯酸胶连续耐温约 100–125°C，超过 149°C 须选双面硅胶 S/S 或机械限位。",
       },
       {
         label: "保护膜精密粘力",
@@ -236,7 +236,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         recommendedModel: "硅胶脚垫 / 垫片",
         productId: "silicone-pad",
         backingOrForm:
-          "处理剂 + 丙烯酸胶（9448A 70°C / 9495LE 93°C / 468MP 149°C），或 AB 胶（约 100–125°C），>150°C 须用双面硅胶 S/S",
+          "处理剂 + 丙烯酸胶（9448A 70°C / 9495LE 93°C / 468MP 149°C），或 AB 胶（约 100–125°C），>149°C 须用双面硅胶 S/S",
       },
       {
         position: "LCD 背光反射片与窄边框固定",
@@ -266,7 +266,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         title: "用 3M Primer 94 或 K520 当硅胶底涂，或忽略背胶耐温上限",
         detail:
-          "Primer 94 与 K520 对硫化硅胶无效。即使经硅胶专用处理剂预处理，丙烯酸背胶仍受限于 70–149°C，AB 硅胶/丙烯酸胶连续上限约 100–125°C；长期 >150°C 须改用双面硅胶 S/S 或机械卡扣限位。",
+          "Primer 94 与 K520 对硫化硅胶无效。即使经硅胶专用处理剂预处理，丙烯酸背胶仍受限于 70–149°C，AB 硅胶/丙烯酸胶连续上限约 100–125°C；长期 >149°C 须改用双面硅胶 S/S 或机械卡扣限位。",
       },
       {
         title: "把 48 μm tesa 4972 贴在粗糙泡棉上或送进 260°C 回流焊",
@@ -629,7 +629,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
   "nameplate-bonding-coating-masking": {
     seoTitle: "金属铭牌背胶与喷粉遮蔽圆点方案 - 闽盛科技",
     seoDescription:
-      "定制 3M 467MP/468MP 金属铭牌背胶、3M 9472LE 塑壳标牌胶、200–220°C 绿色 PET 与 3M 8992L 烤漆遮蔽圆点及无硅美纹纸卷装，3–5 天打样。",
+      "定制 3M 467MP/468MP 金属铭牌背胶、3M 9472LE 塑壳标牌胶、200°C（峰值 220°C）绿色 PET 与 3M 8992L 烤漆遮蔽圆点及无硅美纹纸卷装，3–5 天打样。",
     shortLabel: "铭牌与涂装遮蔽",
     title: "金属铭牌背胶与高温烤漆/阳极遮蔽方案",
     lead: "面向光滑或拉丝金属铭牌，提供 200MP 转移背胶；面向咬花 PP/PE 塑壳标牌，匹配 300LSE 胶系；并供应静电喷粉与阳极氧化用的氟素膜绿色 PET / 3M 8992L 遮蔽圆点，以及无硅液态喷漆美纹纸。",
@@ -653,7 +653,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       },
       {
         label: "喷粉与阳极周期上限",
-        value: "200–220°C / 204°C",
+        value: "200°C (峰值 220°C) / 204°C",
         note: "均为短期烘烤周期上限（非长期连续耐温）：绿色 PET（0.06–0.10 mm）与 3M 8992L（抗拉 99.8 N/cm）耐烤炉及酸碱槽液。",
       },
       {
@@ -702,7 +702,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       },
       {
         position: "五金静电喷粉与阳极氧化遮蔽圆点",
-        requirement: "200–220°C 短期烤炉 + 抗酸碱槽液 + 绿色高对比防漏撕",
+        requirement: "200°C（30 min，峰值 220°C）短期烤炉 + 抗酸碱槽液 + 绿色高对比防漏撕",
         recommendedModel: "绿色 PET 高温遮蔽胶带",
         productId: "pet-green-high-temp-tape",
         backingOrForm:
@@ -754,7 +754,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       convertingDelivery:
         "有机硅遮蔽胶带强制复合 50–75 μm 氟素离型膜防锁死，模切为多排卷装并做折边无胶拉耳便于戴手套撕取；金属铭牌板材平贴复胶后再做外形冲切。",
       qcAndBoundary:
-        "开冲前逐卷核验氟素离型膜剥离力，防止批次锁死；工件出炉降至 50–80°C 时温撕。BOPET 遮蔽仅适用于短期 200–220°C 烘烤周期，严禁浸入 260°C 波峰焊锡槽。",
+        "开冲前逐卷核验氟素离型膜剥离力，防止批次锁死；工件出炉降至 50–80°C 时温撕。BOPET 遮蔽仅适用于短期 200°C（30 min，峰值 220°C）烘烤周期，严禁浸入 260°C 波峰焊锡槽。",
       primaryProductId: "pet-green-high-temp-tape",
     },
     faqsHeading: "金属铭牌与涂装遮蔽常见问答",
@@ -767,7 +767,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         question: "铭牌背胶怎么在 3M 467MP、468MP、9472LE 与 9495LE 间选？",
         answer:
-          "光滑金属选 467MP（0.06 mm），拉丝凹凸金属选 468MP（0.13 mm），咬花 PP/PE 或喷粉壳选无基材 9472LE（0.132 mm 300LSE），需 PET 防拉伸支撑时选总厚 0.17 mm 的 9495LE。",
+          "光滑金属选 467MP（0.058 mm），拉丝凹凸金属选 468MP（0.132 mm），咬花 PP/PE 或喷粉壳选无基材 9472LE（0.132 mm 300LSE），需 PET 防拉伸支撑时选总厚 0.17 mm 的 9495LE。",
       },
       {
         question: "能否提供整版预复胶铭牌板材及带无胶拉耳的遮蔽圆点卷？",

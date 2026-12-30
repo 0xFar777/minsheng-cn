@@ -178,7 +178,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
         scenario: "喷粉烤漆（180–220°C × 30 min）与酸碱电镀遮蔽",
         recommendation: "选绿色 PET 高温胶带（0.06–0.10 mm）",
         reason:
-          "高对比绿色 BOPET 硅胶体系耐 10% H₂SO₄ / NaOH 槽液与 200–220°C 烘烤；粗糙压铸铝建议用 0.10 mm 防止粉体渗边。",
+          "高对比绿色 BOPET 硅胶体系耐 10% H₂SO₄ / NaOH 槽液与 200°C（30 min，峰值 220°C）烘烤；粗糙压铸铝建议用 0.10 mm 防止粉体渗边。",
         productId: "pet-green-high-temp-tape",
       },
       {
@@ -192,7 +192,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
         scenario: "≤200°C 电机线圈、电芯包覆与经济型电气绝缘",
         recommendation: "选茶色（琥珀）PET 高温胶带（4.5–8.0 kV）",
         reason:
-          "剥离 5.0–8.5 N/25mm、击穿 4.5–8.0 kV，成本仅约 PI 聚酰亚胺的 25–35%（适配 ≤200°C 浸漆烘烤 / 150–180°C 烘烤，UL Class B 130°C 长期电气绝缘，禁过 260°C 回流焊）。",
+          "剥离 5.0–8.5 N/25mm、击穿 4.5–8.0 kV，成本仅约 PI 聚酰亚胺的 25–35%（适配 ≤200°C 浸漆烘烤 / 150–180°C 烘烤，IEC B 级 130°C 膜材（可选 UL 510A）长期电气绝缘，禁过 260°C 回流焊）。",
         productId: "pet-amber-high-temp-tape",
       },
       {
@@ -221,7 +221,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
             "绿色 PET 高温胶带",
             "绿色 BOPET + 硅胶压敏胶",
             "0.06 / 0.08 / 0.10 mm",
-            "180°C 烘烤 / 200–220°C（30 min）",
+            "180°C 烘烤 / 200°C（30 min，峰值 220°C）",
             "耐 10% H₂SO₄ / NaOH；60–80 N/cm（150–200 N/25mm，0.08 mm）",
             "喷粉圆点、中空遮蔽圆环、阳极氧化、沉金槽液",
           ],
@@ -243,7 +243,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
             "茶色（琥珀）PET 高温胶带",
             "琥珀 BOPET + 硅胶压敏胶",
             "0.05 / 0.06 / 0.08 mm",
-            "150–180°C 烘烤 / 200–220°C 30 min",
+            "150–180°C 烘烤 / 200°C（30 min，峰值 220°C）",
             "击穿电压 4.5–8.0 kV",
             "线圈/电芯绝缘（Class B 130°C）与 ≤200°C 烘烤",
           ],
@@ -267,7 +267,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
         heading:
           "1. 关键耐温边界：BOPET（≤220°C）不能替代 PI 聚酰亚胺（260°C）",
         paragraphs: [
-          "茶色（琥珀）PET 高温胶带外观与半透明聚酰亚胺（PI）高温胶带高度相似，采购与工程常在 PCB 波峰焊或 260°C SMT 回流焊前混用。虽然茶色与绿色 BOPET 胶带能在 200–220°C × 30 分钟喷粉烤漆后干净撕除，并以约 PI 25–35% 的成本提供 4.5–8.0 kV 绝缘，但 BOPET 薄膜在 250–260°C 附近即会软化熔融（作为长期电气绝缘通常按 UL Class B 130°C 考量，150–180°C / 200–220°C 仅指短时烘烤工艺遮蔽）。",
+          "茶色（琥珀）PET 高温胶带外观与半透明聚酰亚胺（PI）高温胶带高度相似，采购与工程常在 PCB 波峰焊或 260°C SMT 回流焊前混用。虽然茶色与绿色 BOPET 胶带能在 200°C × 30 min（峰值 220°C）喷粉烤漆后干净撕除，并以约 PI 25–35% 的成本提供 4.5–8.0 kV 绝缘，但 BOPET 薄膜在 250–260°C 附近即会软化熔融（作为长期电气绝缘通常按 IEC B 级 130°C 膜材考量（可选 UL 510A），150–180°C / 200°C（峰值 220°C）仅指短时烘烤工艺遮蔽）。",
           "在厚环氧粉末固化后易拉断薄膜的工况、严苛阳极氧化槽与最高 204°C（400°F，3M 相对通用 220°C 短期标称更保守的原厂规范）烘烤/热压罐周期中，3M 8992 / 8992L 凭借 99.8 N/cm（249.5 N/25mm）抗拉强度与 148% 延伸率可整片拉除。注意聚酯遮蔽胶带定位为临时工艺遮蔽，并非永久 204°C 持续绝缘材料。",
         ],
       },
@@ -300,7 +300,7 @@ export const GUIDES_BATCH2_ZH: Record<string, GuideDetail> = {
       {
         question: "茶色（琥珀）PET 高温胶带能过 260°C 无铅回流焊吗？",
         answer:
-          "不能。BOPET 薄膜熔点约 250–260°C，茶色 PET 仅适用于 150–180°C 烘烤 / 200–220°C 短期（30 min）工艺遮蔽（长期电气绝缘按 UL Class B 130°C）。需过 260°C 回流焊或波峰焊请咨询聚酰亚胺（PI）胶带方案。",
+          "不能。BOPET 薄膜熔点约 250–260°C，茶色 PET 仅适用于 150–180°C 烘烤 / 200°C（30 min，峰值 220°C）短期工艺遮蔽（长期电气绝缘按 IEC B 级 130°C 膜材，可选 UL 510A）。需过 260°C 回流焊或波峰焊请咨询聚酰亚胺（PI）胶带方案。",
       },
       {
         question: "多次复烤返修会增加 PET 硅胶胶带的残胶风险吗？",
