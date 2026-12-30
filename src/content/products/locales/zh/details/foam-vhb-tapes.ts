@@ -123,7 +123,7 @@ const COMPARE_VHB_GRAY: MultiColumnTable = {
         "0.08 mm 白 DK 纸 / 4941F 红膜",
         "39 N/cm / 590 kPa / 480 kPa",
         "149°C / 93°C（施工≥15°C）· UL 746C/879 · EN 45545-2 · GREENGUARD",
-        "经典主力厚度，抗软质 PVC 增塑剂（施工≥15°C）",
+        "经典主力厚度，抗软质 PVC 增塑剂",
       ],
     },
     {
@@ -367,7 +367,7 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName:
       "3M™ Double Coated Polyethylene Foam Tape 1600T / 1600TG（灰）/ 1600T-08",
     title: "3M 1600T 闭孔 PE 泡棉双面胶带（白 1600T / 灰 1600TG）",
-    lead: "工厂走量最广的室内外通用闭孔 PE 泡棉双面胶，标称 1.1 mm（另有薄款 0.8 mm 1600T-08），闭孔防水减震、高性价比应对铭牌、挂钩、家具装饰条与家电防震粘贴。",
+    lead: "高频应用的室内外通用闭孔 PE 泡棉双面胶，标称 1.1 mm（另有薄款 0.8 mm 1600T-08），闭孔防水减震、高性价比应对铭牌、挂钩、家具装饰条与家电防震粘贴。",
     badges: [
       "1.1 mm / 0.8 mm 闭孔 PE",
       "白 1600T / 灰 1600TG",
@@ -919,7 +919,7 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
     lead: "0.5–3.0 mm 高透可移凝胶双面胶，透光率 ≥90%，清水冲洗晾干可恢复 75–95% 粘力重复使用，光滑室内玻璃、亚克力、金属与瓷砖面移除不留残胶。",
     badges: [
       "0.5 / 1.0 / 2.0 / 3.0 mm",
-      "透光率 ≥90–92%",
+      "透光率 ≥90%（典型 90–92%）",
       "可水洗复贴无残胶",
       "可选 PET 抗拉芯防变形",
     ],
@@ -932,7 +932,7 @@ export const FOAM_VHB_TAPES_DETAILS_ZH: Record<string, ProductDetail> = {
       { label: "常规厚度", value: "0.5 / 1.0 / 2.0 / 3.0 mm" },
       {
         label: "透光与雾度",
-        value: "透光率 ≥90–92% · 雾度 ≤2.0–3.5%（1.0 mm）",
+        value: "透光率 ≥90%（典型 90–92%） · 雾度 ≤3.5%（典型 ≤2.0%）（1.0 mm）",
       },
       {
         label: "180° 剥离力",

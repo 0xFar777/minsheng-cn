@@ -14,7 +14,7 @@ export const CONTACT_ZH: ContactPageContent = {
     {
       title: "01 · 图纸或长宽厚尺寸",
       detail:
-        "CAD（DWG/DXF）/ PDF 图纸，或告知外形长宽厚、关键装配尺寸及来样实物。",
+        "CAD（DWG/DXF/STEP）/ PDF 图纸，或告知外形长宽厚、关键装配尺寸及来样实物。",
     },
     {
       title: "02 · 材料要求与贴合基材",

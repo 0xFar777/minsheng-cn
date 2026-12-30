@@ -85,7 +85,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         recommendedModel: "EVA 泡棉 / PE 泡棉",
         productId: "eva-foam",
         backingOrForm:
-          "全断散片（EVA 配 3M 9448A；闭孔 PE 泡棉配低表面能专用 3M 9495LE）",
+          "全断散片（EVA 配 3M 9448A 仅限金属/ABS，PP 支架改配 9495LE；闭孔 PE 配 3M 9495LE）",
       },
       {
         position: "金属散热板 / 电源外壳高温固定",
@@ -110,7 +110,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         title: "把 200°C 琥珀色 PET 高温胶带当成 260°C 聚酰亚胺（PI）使用",
         detail:
-          "琥珀色 PET 高温胶带成本比 PI 低 65–75%，非常适合电芯固定与 ≤200°C 烘烤线圈绝缘，但 BOPET 基材在 250–260°C 会熔融缩边，严禁直接进 260°C 波峰焊或回流焊炉。",
+          "琥珀色 PET 高温胶带成本比 PI 低 65–75%，适合电芯固定、≤130°C B 级长期线圈绝缘及 ≤200°C（30 min）浸漆烘烤遮蔽，但 BOPET 基材在 250–260°C 会熔融缩边，严禁直接进 260°C 波峰焊或回流焊炉。",
       },
     ],
     caseStudy: {
@@ -180,7 +180,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         label: "硫化硅胶表面能",
         value: "20–24 mN/m",
-        note: "普通丙烯酸胶直贴未处理硅胶易脱落；AB 硅胶/丙烯酸胶连续耐温约 100–125°C，超过 149°C 须选双面硅胶 S/S 或机械限位。",
+        note: "普通丙烯酸胶直贴未处理硅胶易脱落；硅胶/丙烯酸 AB 双面胶连续约 100–125°C，底涂 + 467MP/468MP 可覆盖至 149°C，超过 149°C 须选双面硅胶 S/S 或机械限位。",
       },
       {
         label: "保护膜精密粘力",
@@ -236,7 +236,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
         recommendedModel: "硅胶脚垫 / 垫片",
         productId: "silicone-pad",
         backingOrForm:
-          "处理剂 + 丙烯酸胶（9448A 70°C / 9495LE 93°C / 468MP 149°C），或 AB 胶（约 100–125°C），>149°C 须用双面硅胶 S/S",
+          "处理剂 + 丙烯酸胶（9448A 70°C / 9495LE 93°C / 468MP 149°C），或硅胶/丙烯酸 AB 双面胶（约 100–125°C），>149°C 须用双面硅胶 S/S",
       },
       {
         position: "LCD 背光反射片与窄边框固定",
@@ -436,7 +436,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         title: "未处理 PP 塑件与磨砂喷粉金属直接贴常规高粘丙烯酸胶",
         detail:
-          "常规 200MP 纯丙烯酸或普通胶系在表面能极低的 PP 上极易撬起。薄粘请选用 3M 9495LE，存在装配间隙或需抗震结构粘接请选用 3M VHB 系列。",
+          "常规 200MP 纯丙烯酸或普通胶系在表面能极低的 PP 上极易撬起。未处理 PP/PE 薄粘选 3M 9495LE；固化喷粉件结构填缝选 3M VHB 5952；未处理 PP/PE 结构填缝须加底涂或选用 VHB LSE。",
       },
     ],
     caseStudy: {
@@ -487,7 +487,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
     lead: "面向 LED 灯条、铝基板与电源驱动散热，我们提供 5–25 mm 精密分条导热胶卷、双层 PET 带拉耳 IC 散热垫，以及透镜透明 VHB 粘接和窄边遮光条模切方案。",
     badges: [
       "0.8–1.5 W/m·K（可选 V-0 原材）",
-      "≥3 kV（典型 3–4 kV） 耐压 · 无硅防起雾",
+      "≥3 kV（典型 3–4 kV）耐压 · 无硅防起雾",
       "5–25 mm LED 窄幅分切卷",
       "VHB 4905/4910 透明透镜胶",
     ],
@@ -501,7 +501,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       {
         label: "电气绝缘与无硅",
         value: "≥3 kV（典型 3–4 kV） / 防起雾",
-        note: "0.25 mm 玻纤增强结构耐压 ≥3 kV（典型 3–4 kV）（原材可选 UL 94 V-0），无环状硅氧烷挥发，避免灯珠透镜起雾。",
+        note: "0.25 mm 玻纤增强结构耐压 ≥3 kV（典型 3–4 kV；原材可选 UL 94 V-0），无环状硅氧烷挥发，避免灯珠透镜起雾。",
       },
       {
         label: "垂直载荷与温区",
@@ -526,7 +526,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
     matrixRows: [
       {
         position: "LED 灯条与铝基板/散热片",
-        requirement: "低热阻导热 + ≥3 kV（典型 3–4 kV） 绝缘 + 无硅挥发防灯珠起雾",
+        requirement: "低热阻导热 + ≥3 kV（典型 3–4 kV）绝缘 + 无硅挥发防灯珠起雾",
         recommendedModel: "导热双面胶带",
         productId: "thermal-tape",
         backingOrForm: "5–25 mm 精密分条卷装，或双层 PET 离型膜片装附拉耳",
@@ -596,7 +596,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       challenge:
         "线性 LED 灯具与电源模块产线若依赖锁螺丝、涂导热硅脂或手工剪胶，节拍慢且接触压力不均；部分低价高标导热胶在冷热循环后易干裂脱胶，影响整灯散热可靠性。",
       stackSolution:
-        "选用无硅 0.8–1.5 W/m·K 玻纤增强导热双面胶（0.25 mm 耐压 ≥3 kV（典型 3–4 kV），原材可选 UL 94 V-0），既防返工拉断，又避免密闭灯罩内硅氧烷起雾。",
+        "选用无硅 0.8–1.5 W/m·K 玻纤增强导热双面胶（0.25 mm 耐压 ≥3 kV，典型 3–4 kV；原材可选 UL 94 V-0），既防返工拉断，又避免密闭灯罩内硅氧烷起雾。",
       convertingDelivery:
         "厂内按铝基板宽度精密分切 5–25 mm 窄幅卷装，同时用硬质刀模冲切双层 PET 离型膜散热方块并预留 3–5 mm 无胶易撕拉耳，方便一线戴手套快速贴装。",
       qcAndBoundary:
@@ -653,7 +653,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       },
       {
         label: "喷粉与阳极周期上限",
-        value: "200°C (峰值 220°C) / 204°C",
+        value: "200°C（30 min）/ 204°C",
         note: "均为短期烘烤周期上限（非长期连续耐温）：绿色 PET（0.06–0.10 mm）与 3M 8992L（抗拉 99.8 N/cm）耐烤炉及酸碱槽液。",
       },
       {
@@ -681,7 +681,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       },
       {
         position: "拉丝、喷砂及压花凹凸金属铭牌",
-        requirement: "加厚一倍胶层填平微纹理空隙，耐击穿电压达 3.0 kV",
+        requirement: "2.5× 标称厚度（5 mil / 0.132 mm）填平微纹理空隙，耐击穿电压达 3.0 kV",
         recommendedModel: "3M 468MP",
         productId: "3m-468mp",
         backingOrForm: "0.13 mm 200MP 纯胶膜预贴金属板后整体冲型",
@@ -702,7 +702,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       },
       {
         position: "五金静电喷粉与阳极氧化遮蔽圆点",
-        requirement: "200°C（30 min，峰值 220°C）短期烤炉 + 抗酸碱槽液 + 绿色高对比防漏撕",
+        requirement: "200°C（30 min，峰值 220°C）烘烤、抗酸碱槽液及 PCB 化金/三防漆遮蔽（含中空圆环与 <12.7 mm 背划易撕）",
         recommendedModel: "绿色 PET 高温遮蔽胶带",
         productId: "pet-green-high-temp-tape",
         backingOrForm:
@@ -752,7 +752,7 @@ export const APPLICATIONS_LOCALE_ZH: ApplicationLocaleBundle = {
       stackSolution:
         "常规喷粉与阳极遮蔽选用 0.08/0.10 mm 工业绿色 PET 高温胶带（遇超厚固化环氧粉层或 OEM 指定时升级 3M 8992L，抗拉 99.8 N/cm）；配套金属铭牌板材预先复贴 3M 467MP/468MP（低表面能纹理塑壳改配 3M 9472LE）。",
       convertingDelivery:
-        "有机硅遮蔽胶带强制复合 50–75 μm 氟素离型膜防锁死，模切为多排卷装并做折边无胶拉耳便于戴手套撕取；金属铭牌板材平贴复胶后再做外形冲切。",
+        "无底纸自卷有机硅遮蔽胶带（工业绿 PET 或 8992）复合 50–75 μm 氟素离型膜防锁死（3M 8992L 原厂自带 3.0 mil PET 离型膜），模切为多排卷装并做折边无胶拉耳便于戴手套撕取；金属铭牌板材平贴复胶后再做外形冲切。",
       qcAndBoundary:
         "开冲前逐卷核验氟素离型膜剥离力，防止批次锁死；工件出炉降至 50–80°C 时温撕。BOPET 遮蔽仅适用于短期 200°C（30 min，峰值 220°C）烘烤周期，严禁浸入 260°C 波峰焊锡槽。",
       primaryProductId: "pet-green-high-temp-tape",

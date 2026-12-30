@@ -42,7 +42,7 @@ export const footerPopularProductsByLocale: Record<
     { id: "3m-9495le", label: "3M 9495LE" },
     { id: "tesa-4965", label: "tesa 4965" },
     { id: "dic-8800ch", label: "DIC 8800CH" },
-    { id: "3m-vhb-black", label: "3M VHB 5952 系列（粉体涂装）" },
+    { id: "3m-vhb-black", label: "3M VHB 5952 系列（喷粉）" },
     { id: "eva-foam", label: "EVA 泡棉" },
     { id: "silicone-pad", label: "硅胶垫" },
     { id: "tesa-8853", label: "tesa 8853（260°C 回流焊）" },
@@ -84,6 +84,14 @@ export const footerGuidesByLocale: Record<Locale, readonly FooterGuideLink[]> =
       {
         slug: "fish-paper-vs-mylar-pet-insulation",
         label: "青稞纸 vs 阻燃麦拉片选型",
+      },
+      {
+        slug: "die-cut-masking-dots-powder-coating-pcb-guide",
+        label: "高温遮蔽模切圆点指南",
+      },
+      {
+        slug: "3m-tesa-tape-equivalents-cost-down-guide",
+        label: "3M / tesa 同级替代与降本选型",
       },
     ],
   };

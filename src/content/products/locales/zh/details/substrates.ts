@@ -65,7 +65,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     surfaceEnergyNotes: [
       {
         title: "表面能（~34–38 mN/m）与剖片面优先复胶",
-        body: "模压表皮因 PE 链段富集与脱模剂残留，实际润湿性偏低（~32–35 mN/m）；去皮剖片面比光滑模压皮更容易粘牢。建议搭配带棉纸或 PET 载体的 ≥0.10–0.16 mm 改性丙烯酸双面胶。",
+        body: "模压表皮因 PE 链段富集与脱模剂残留，实际润湿性偏低（~32–35 mN/m）；去皮剖片面比光滑模压皮更容易粘牢。建议搭配带棉纸或 PET 载体的 ≥0.10 mm（典型 0.10–0.16 mm） 改性丙烯酸双面胶。",
       },
       {
         title: "防静电 EVA 背胶迁移预警",
@@ -130,7 +130,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     badges: [
       "IXPE 0.15–10 mm / XPE 2–10 mm",
       "5–30 倍发泡（约 30–200 kg/m³）",
-      "吸水率 <0.002–0.01 g/cm²",
+      "吸水率 <0.01 g/cm²（5× <0.002）",
       "可选 UL 94 HF-1 / ESD",
     ],
     supplyModes: ["无背胶裸片", "单面背胶", "双面背胶"],
@@ -234,7 +234,7 @@ export const SUBSTRATES_DETAILS_ZH: Record<string, ProductDetail> = {
     badges: [
       "1–10 mm · 密度 18–80 kg/m³",
       "网状滤棉 10–80 PPI",
-      "吸音 NRC 0.40–0.85（25–50 mm）",
+      "1–10 mm 吸音 NRC ~0.15–0.30",
       "专配载体胶 · 严禁用于防水",
     ],
     supplyModes: ["无背胶裸片", "单面背胶", "双面背胶"],

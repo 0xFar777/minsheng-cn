@@ -10,7 +10,7 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "3m-9080a": {
     seoTitle: "3M 9080A 高初粘双面胶模切 - 闽盛科技",
     seoDescription:
-      "3M 9080A 0.15 mm 透明棉纸双面胶模切定制，70°C 静剪切 10,000+ min 抗高温滑移，适发热量塑壳与泡棉背胶。支持来图打样。",
+      "3M 9080A 0.15 mm 透明棉纸双面胶模切（70°C 静剪 10,000+ min，对比 120°C 9080HL），适发热塑壳与泡棉背胶，3–5 天打样。",
   },
   "3m-55236": {
     seoTitle: "3M 55236 120μm 棉纸双面胶模切 - 闽盛科技",
@@ -47,12 +47,12 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "3m-467mp": {
     seoTitle: "3M 467MP 2mil 200MP 转移胶模切 - 闽盛科技",
     seoDescription:
-      "3M 467MP 0.058 mm (2 mil) 200MP 无基材转移胶精密模切（204°C/149°C，UL 969），金属铭牌与薄膜开关行业标杆，来图打样。",
+      "3M 467MP 0.058 mm (2 mil) 200MP 无基材转移胶模切（204°C/149°C，1.8 kV，UL 969），铭牌开关优选，3–5 天打样。",
   },
   "3m-468mp": {
     seoTitle: "3M 468MP 5mil 200MP 转移胶模切 - 闽盛科技",
     seoDescription:
-      "3M 468MP 0.132 mm (5 mil) 加厚 200MP 转移胶来图模切（204°C/149°C），针对拉丝咬花金属、哑光面与高击穿耐压。支持 3–5 天打样。",
+      "3M 468MP 0.132 mm (5 mil) 加厚 200MP 转移胶模切（204°C/149°C，3.0 kV），适拉丝咬花金属与高耐压，3–5 天打样。",
   },
   "3m-9471le": {
     seoTitle: "3M 9471LE 300LSE 转移胶模切 - 闽盛科技",
@@ -62,14 +62,14 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "3m-9472le": {
     seoTitle: "3M 9472LE 300LSE 转移胶模切 - 闽盛科技",
     seoDescription:
-      "3M 9472LE 0.132 mm (5 mil) 加厚 300LSE 转移胶模切冲型，强润湿咬花 PP/PE 塑壳、粗糙喷粉件与强磁铁粘接。支持来图打样。",
+      "3M 9472LE 0.132 mm (5 mil) 300LSE 转移胶模切（PP 剥离 14.9 N/cm），适咬花 PP/PE、喷粉件与强磁铁，3–5 天打样。",
   },
 
   // 3. PET 薄膜双面胶 (4)
   "3m-9495le": {
     seoTitle: "3M 9495LE 300LSE 双面胶模切 - 闽盛科技",
     seoDescription:
-      "3M 9495LE 0.17 mm 带 PET 载体 300LSE 旗舰双面胶（UL 969）精密模切，防拉伸排废利落，适 PP/PE/EPDM 复胶。来图打样。",
+      "3M 9495LE 0.17 mm PET 载体 300LSE 双面胶模切（UL 969，7.1 kV），对比双离型 9496LE，适 PP/PE/EPDM。",
   },
   "3m-9495mp": {
     seoTitle: "3M 9495MP 200MP PET 双面胶模切 - 闽盛科技",
@@ -113,7 +113,7 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "3m-vhb-white": {
     seoTitle: "3M VHB 4950 系列（4920–4950）模切 - 闽盛科技",
     seoDescription:
-      "3M VHB 4950 系列硬质泡棉结构胶（4920/4930/4950，0.4–1.1 mm）精密模切，44 N/cm 剥离与 1,100 kPa 正拉替代铆焊，3–5 天打样。",
+      "3M VHB 4950 系列硬质泡棉结构胶（4920/4930/4950，0.4–1.1 mm）精密模切，最高 44 N/cm 剥离与 1,100 kPa 正拉替代铆焊，3–5 天打样。",
   },
   "3m-vhb-gray": {
     seoTitle: "3M VHB 4941 系列（4926–4956）模切 - 闽盛科技",
@@ -189,7 +189,7 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "silicone-pad": {
     seoTitle: "耐高温硅胶防滑垫脚模切背胶定制 - 闽盛科技",
     seoDescription:
-      "0.3–10 mm UL 94 V-0 固态硅胶垫与脚垫（-60~200°C）模切定制，提供裸片、硅胶处理剂预涂背胶（3M/tesa）及硅胶 AB 胶方案，3–5 天打样。",
+      "0.3–10 mm 固态硅胶垫与脚垫（可选 UL 94 V-0）（-60~200°C）模切定制，提供裸片、硅胶处理剂预涂背胶（3M/tesa）及硅胶 AB 胶方案，3–5 天打样。",
   },
   "fish-paper": {
     seoTitle: "青稞纸绝缘垫片与电池隔片模切 - 闽盛科技",
@@ -199,7 +199,7 @@ export const PRODUCT_SEO_ZH: Record<string, ProductSeoCopy> = {
   "mylar-pet-film": {
     seoTitle: "麦拉片 BOPET 绝缘折弯件模切 - 闽盛科技",
     seoDescription:
-      "0.05–0.35 mm BOPET 麦拉片精密模切与 3D 压痕折弯（透明/乳白/哑黑，130°C B 级，可选 VTM-0），高击穿电压电源绝缘，来图打样。",
+      "0.05–0.35 mm BOPET 麦拉片精密模切与 3D 压痕折弯（透明/乳白/哑黑，130°C B 级，0.125 mm 达 13 kV，可选 UL 94 VTM-0/V-0），高耐压绝缘，来图打样。",
   },
   "oil-absorbing-felt": {
     seoTitle: "工业吸油棉与电机储油环模切定制 - 闽盛科技",

@@ -21,7 +21,7 @@ export const shortBrandByLocale: Record<Locale, string> = {
 
 export const homeSeoByLocale: Record<Locale, PageSeo> = {
   zh: {
-    title: "深圳模切厂_电子辅料EVA泡棉双面胶定制 - 深圳市闽盛科技有限公司",
+    title: "精密模切与工业胶带定制加工 - 闽盛科技",
     description:
       "深圳市闽盛科技有限公司，深圳宝安源头模切厂，10台设备5条产线日产80万件，直供EVA泡棉、3M 1600T、3M VHB/9448A双面胶、导热胶、硅胶脚垫、PET保护膜与青稞纸垫片，3–5天打样、7天内交货。",
     keywords:
@@ -50,7 +50,7 @@ export const productsSeoByLocale: Record<Locale, PageSeo> = {
 export const guidesSeoByLocale: Record<Locale, PageSeo> = {
   zh: {
     title: "电子辅料模切选型与对比指南 - 闽盛科技",
-    description: `汇总 ${TOTAL_GUIDES} 篇模切选型：467MP/468MP、9495LE/4965、VHB、8853/8854 回流焊、青稞纸/麦拉片绝缘、泡棉与 CAD。`,
+    description: `汇总 ${TOTAL_GUIDES} 篇模切选型指南：467MP/468MP、9495LE/4965、VHB、8853/8854 回流焊、青稞纸/麦拉片绝缘、泡棉与 CAD。`,
     keywords:
       "双面胶选型指南,3M 467MP与468MP区别,3M 9495LE与tesa 4965对比,VHB胶带选型,硅胶背胶底涂,模切CAD图纸",
   },

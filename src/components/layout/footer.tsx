@@ -323,6 +323,10 @@ export function Footer() {
             ) : null}
           </div>
         </div>
+
+        <p className="mt-4 border-t border-border/60 pt-3.5 text-center text-[11px] leading-5 text-secondary/85 md:text-left">
+          {t("footer.trademarkDisclaimer")}
+        </p>
       </Container>
     </footer>
   );

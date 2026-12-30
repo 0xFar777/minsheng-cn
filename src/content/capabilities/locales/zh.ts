@@ -61,7 +61,7 @@ export const CAPABILITIES_ZH: CapabilitiesPageContent = {
     },
     {
       step: "04 · 自动化模切冲型",
-      detail: "10 台精密模切设备及 5 条自动化产线按半断、全断或压痕工艺加工。",
+      detail: "厂内精密模切设备及 5 条自动化产线按半断、全断或压痕工艺加工。",
     },
     {
       step: "05 · 排废与 3–5 天打样",
@@ -84,7 +84,7 @@ export const CAPABILITIES_ZH: CapabilitiesPageContent = {
     {
       question: "模切定制需要提供什么格式的文件？没有 CAD 图纸怎么办？",
       answer:
-        "支持 CAD（DWG/DXF）或 PDF 工程图纸；若暂无图纸，也可以直接寄送旧件实物样板，或告知长宽厚尺寸与孔位要求，由我们协助梳理后打样确认。",
+        "支持 CAD（DWG/DXF/STEP）或 PDF 工程图纸；若暂无图纸，也可以直接寄送旧件实物样板，或告知长宽厚尺寸与孔位要求，由我们协助梳理后打样确认。",
     },
     {
       question: "复胶、分切和模切是否全部在自己厂里完成，会不会外发？",

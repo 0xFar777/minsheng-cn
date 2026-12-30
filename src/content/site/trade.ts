@@ -43,7 +43,7 @@ export const tradeTermsByLocale: Record<Locale, TradeTermsContent> = {
       {
         id: "documents",
         label: "品质与资料",
-        value: "常用原厂材料可按需提供上游 TDS 规格书、RoHS / REACH / UL 报告",
+        value: "常用原厂材料可按需提供上游 TDS 规格书、RoHS / REACH 报告及指定认证型号的 UL 资料",
       },
     ],
   },

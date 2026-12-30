@@ -37,7 +37,7 @@ const buildHighTempCompareTable = (currentId: string): MultiColumnTable => ({
       cells: [
         currentId === "3m-8992" ? "3M 8992（当前）" : "3M 8992",
         "暗绿 PET + 有机硅胶",
-        "0.082 mm（8992L 带 3.0 mil PET 膜）",
+        "0.082 mm（8992L 带 3.0 mil PET 离型膜）",
         "-50 ~ 204°C（制程遮蔽）",
         "拉伸 99.8 N/cm 拉穿厚粉不断条；航空/OEM 阳极氧化标杆",
       ],
@@ -64,7 +64,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName:
       "工业玻纤增强陶瓷导热双面胶（0.8–1.5 W/m·K / 可选 UL 94 V-0）",
     title: "工业玻纤导热双面胶（0.8–1.5 W/m·K）",
-    lead: "0.15–0.50 mm 编织玻纤网格增强陶瓷导热双面胶，兼具机械固定与电气绝缘导热，替代螺丝与导热硅脂，成本仅进口无基材导热胶约 25–45%，LED 灯条、散热器与 M.2 SSD 模切走量主力。",
+    lead: "0.15–0.50 mm 编织玻纤网格增强陶瓷导热双面胶，兼具机械固定与电气绝缘导热，替代螺丝与导热硅脂，成本仅进口无基材导热胶约 25–45%，LED 灯条、散热器与 M.2 SSD 模切大宗主力。",
     badges: [
       "0.15–0.50 mm 玻纤网格",
       "0.8–1.5 W/m·K（ASTM D5470）",
@@ -109,7 +109,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "平衡陶瓷填料比例与丙烯酸压敏胶浸润力，贴装保压 ≥10–15 psi×5–10 s 即排出微气泡降低界面热阻。",
       },
     ],
-    pitfallsHeading: "导热双面胶选型注意事项与对照",
+    pitfallsHeading: "导热双面胶选型注意事项",
     pitfalls: [
       {
         tag: "警惕虚标高导热",
@@ -188,7 +188,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "标配氟素 PET 离型膜模切，配折边拉耳 1 秒快撕",
-        body: "严格采用 50–75 μm 氟素离型膜冲切圆点、条片与异形遮蔽件，绝不出现离型纸永久粘连撕不开的客诉。",
+        body: "严格采用 50–75 μm 氟素离型膜冲切圆点、条片与异形遮蔽件，避免普通硅离型膜永久粘连导致撕不开的问题。",
       },
     ],
     pitfallsHeading: "PET 茶色高温胶带选型与模切注意事项",
@@ -197,14 +197,14 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "模切永久粘连雷区",
         question: "为什么有机硅高温胶贴到普通透明 PET 离型膜上就撕不下来了？",
         answer:
-          "普通离型膜表面涂布的是硅油（与有机硅压敏胶同极性互溶），存放几天就会彻底永久粘连。所有有机硅高温胶（茶色 PET / 绿色 PET / 3M 8992）模切必须覆专用氟素离型膜。",
+          "普通硅离型膜表面为交联固化 PDMS 离型层，与有机硅压敏胶同属非极性硅氧烷体系，界面亲和与残余 Si-H/Si-OH 交联易导致存放数日后永久锁死。所有有机硅高温胶（茶色 PET / 绿色 PET / 3M 8992）模切必须覆专用氟素离型膜。",
         keyPoint: "有机硅胶带模切必须搭配氟素 PET 离型膜",
       },
     ],
     dieCutForms: [
       "覆氟素离型膜圆点/异形片",
       "螺柱/针脚中空遮蔽圆环（Masking Donuts）",
-      "<12.7 mm 小圆点背划底纸（易弯折揭取）",
+      "<12.7 mm 小圆点背划离型膜（易弯折揭取）",
       "带非粘性折边易撕拉耳",
       "33 m / 66 m 塑料管芯防掉屑分切卷",
     ],
@@ -292,7 +292,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
     dieCutForms: [
       "Ø3–Ø150 mm 螺孔遮蔽圆点卷装",
       "螺柱/螺纹孔中空遮蔽圆环（Masking Donuts）",
-      "<12.7 mm 小圆点背划底纸（易弯折揭取）",
+      "<12.7 mm 小圆点背划离型膜（易弯折揭取）",
       "异形带非粘性折边拉耳",
       "50–75 μm 氟素 PET 离型膜片装/卷装",
     ],
@@ -321,7 +321,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "8992 vs 8992L",
-        value: "8992 无离型膜自卷 / 8992L 自带 3.0 mil（0.075 mm）PET 膜",
+        value: "8992 无离型膜自卷 / 8992L 自带 3.0 mil（0.075 mm）PET 离型膜",
         sub: "异形精密模切优先选带膜版 8992L",
       },
       {
@@ -376,7 +376,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
     dieCutForms: [
       "基于 8992L 精密模切圆点与异形片",
       "螺柱/螺纹孔中空遮蔽圆环（Masking Donuts）",
-      "<12.7 mm 小圆点背划底纸",
+      "<12.7 mm 小圆点背划离型膜",
       "阳极氧化/喷粉带拉耳切片",
       "66 m 原装分切卷",
     ],
@@ -394,7 +394,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName:
       "工业皱纹纸喷涂遮蔽模切贴片（常温 80°C / 中温 120°C / 高温 180°C 三档）",
     title: "美纹纸模切胶贴（80°C / 120°C / 180°C 喷涂遮蔽）",
-    lead: "三档耐温精准匹配液态喷漆与烤漆制程，皱纹牛皮纸锁漆不掉粉、曲面服帖极佳且完全不含硅油（零喷漆鱼眼缩孔隐患），支持圆点、方片与带拉耳异形孔位模切。",
+    lead: "三档耐温精准匹配液态喷漆与烤漆制程，皱纹牛皮纸锁漆不掉皮、曲面服帖极佳且完全不含硅油（零喷漆鱼眼缩孔隐患），支持圆点、方片与带拉耳异形孔位模切。",
     badges: [
       "80°C / 120°C / 180°C 三档",
       "零硅油防喷漆缩孔",
@@ -463,7 +463,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
     dieCutForms: [
       "Ø3–Ø100 mm 多排卷装圆点（配剥标机）",
       "螺柱/接地台面中空遮蔽圆环（Masking Donuts）",
-      "<12.7 mm 小圆点背划底纸",
+      "<12.7 mm 小圆点背划离型膜",
       "异形喷涂窗口贴片",
       "带折边易撕拉耳",
       "格拉辛/PET 除尘底纸排废",
@@ -502,7 +502,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "光学与基膜厚",
-        value: "基膜 0.05–0.125 mm · 透光 ≥90–92% · 雾度 <1–2%",
+        value: "基膜 0.05–0.125 mm · 透光 ≥90%（典型 90–92%） · 雾度 ≤2%（光学级 <1%）",
       },
       {
         label: "双抗防静电 ESD",
@@ -511,7 +511,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "双 85 老化验证",
-        value: "85°C/85%RH × 72–168h 无残胶、无雾化鬼影",
+        value: "85°C/85%RH × 72–168h 无残胶（限特定光学 PU/低粘牌号，需实测验证）",
       },
     ],
     highlightsHeading:
@@ -519,7 +519,7 @@ export const FUNCTIONAL_AND_FELT_DETAILS_ZH: Record<string, ProductDetail> = {
     highlights: [
       {
         title: "硅胶 / 丙烯酸 / PU 三胶系按面匹配，零鬼影零残胶",
-        body: "需要快速自动排气与短时 180°C 烘烤制程选硅胶，要求绝对无硅零污染选丙烯酸，AF/AR 镀膜屏防哈气印痕选低粘 PU。",
+        body: "需要快速自动排气与短时 180°C 烘烤制程选硅胶，要求无硅体系避免硅油转移污染选丙烯酸，AF/AR 镀膜屏防哈气印痕选低粘 PU。",
       },
       {
         title: "粘性按 1–150 g 精确分档，不拉裂不翘边",

@@ -66,7 +66,7 @@
     "eyebrow": "01 / 产品",
     "kicker": "主推产品",
     "heading": "精选模切产品实拍",
-    "intro": "16 款现货实拍主推模切产品，点击卡片查看参数与详情。",
+    "intro": "16 款工厂实拍主推模切产品，点击卡片查看参数与详情。",
     "viewAll": "查看全部 {{count}} 款产品",
     "cardPhotoAlt": "{{name}}（{{keySpec}}）精密模切件",
     "photo": "第 {{n}} 张",
@@ -203,7 +203,8 @@
     "factory": "工厂实景与产线",
     "allApplications": "行业应用方案",
     "about": "关于闽盛科技",
-    "contact": "打样与联系"
+    "contact": "打样与联系",
+    "trademarkDisclaimer": "3M™、VHB™、tesa®、DIC 及 Mylar® 均为其各自所有者的注册商标。深圳市闽盛科技有限公司为独立精密模切加工厂，非上述品牌授权代理商或经销商；站内原厂参数仅作选型参考。"
   },
   "privacy": {
     "heading": "隐私政策",

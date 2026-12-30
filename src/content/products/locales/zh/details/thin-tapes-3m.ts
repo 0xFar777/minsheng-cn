@@ -9,7 +9,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     title: "3M 9448A 双面棉纸胶带",
     lead: "150 μm 通用型无纺棉纸丙烯酸双面胶，平衡初粘、服帖与模切防拉伸的工厂常备主力（需遮光黑色可选 9448AB）。",
     badges: [
-      "150 μm 棉纸载体",
+      "150 μm 总厚棉纸胶",
       "中硬丙烯酸胶系",
       "短期 150°C",
       "含黑款 9448AB",
@@ -48,7 +48,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     highlightsHeading: "为什么铭牌、电子泡棉与常规复胶产线常备 3M 9448A",
     highlights: [
       {
-        title: "150 μm 棉纸芯防拉伸，模切排废爽利",
+        title: "150 μm 总厚棉纸结构防拉伸，模切排废爽利",
         body: "无纺棉纸载体在泡棉整卷复胶与精密平刀模切时可锁住尺寸、防止回弹变形，同时避免开孔海绵直接渗胶，排废利落不拉丝。",
       },
       {
@@ -66,7 +66,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
         tag: "高温持粘",
         question: "长期 70°C 以上并受持续剪切载荷，9448A 会滑移吗？",
         answer:
-          "会。虽然 9448A 短期可耐 150°C，但 70°C 静态剪切仅 1,284 min（ASTM D3654，1,000 g，1 in²）。在发热电源、空调风道或车载长期承重部位，应直接升级 70°C 静剪达 10,000+ min 的 3M 9080A，或切换耐温更高的 200MP 体系（467MP / 9495MP）。",
+          "会。虽然 9448A 短期可耐 150°C，但 70°C 静态剪切仅 1,284 min（ASTM D3654，1,000 g，1 in²）。在发热电源、空调风道或车载长期承重部位，应直接升级 70°C 静剪达 10,000+ min（500 g）的 3M 9080A，或切换耐温更高的 200MP 体系（467MP / 9495MP）。",
         keyPoint: "持续高温受剪 → 升级 3M 9080A 或 3M 9495MP",
         relatedProductId: "3m-9080a",
         relatedProductLabel: "查看 3M 9080A 参数",
@@ -142,7 +142,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     highlights: [
       {
         title: "70°C 静剪切 10,000+ min，解决发热滑移",
-        body: "同样是 0.15 mm 棉纸胶带，9080A 在 70°C（500 g）下静剪达 10,000+ min，对比 9448A（70°C / 1,000 g 仅 1,284 min），适合白电发热腔、电源与汽车内饰件。",
+        body: "同样是 0.15 mm 棉纸胶带，9080A 在 70°C（500 g）下静剪达 10,000+ min，对比 9448A（70°C / 1,000 g 仅 1,284 min，注意测试载荷不同），适合白电发热腔、电源与汽车内饰件。",
       },
       {
         title: "干燥无霜表面可低至 4°C 施工",
@@ -270,7 +270,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
   "3m-467mp": {
     officialName: "3M™ Adhesive Transfer Tape 467MP",
     title: "3M 467MP 无基材 200MP 转移胶（2 mil）",
-    lead: "行业公认的金属铭牌与薄膜开关黄金标准：0.058 mm 纯 3M 200MP 丙烯酸转移胶膜，长期 149°C / 短期 204°C、击穿电压 1.8 kV、UL 969/746C 双认证、无卤耐溶剂。",
+    lead: "行业公认的金属铭牌与薄膜开关黄金标准：0.058 mm（2.3 mil）纯 3M 200MP 胶系转移胶膜，长期 149°C / 短期 204°C、击穿电压 1.8 kV、UL 969/746C 双认证、无卤耐溶剂。",
     badges: [
       "2 mil 无基材 200MP",
       "短期 204°C / 长期 149°C",
@@ -367,7 +367,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
   "3m-468mp": {
     officialName: "3M™ Adhesive Transfer Tape 468MP",
     title: "3M 468MP 加厚无基材 200MP 转移胶（5 mil）",
-    lead: "0.132 mm（5 mil）加厚纯 3M 200MP 转移胶膜，180° 不锈钢 72h 剥离高达 15.1 N/cm、击穿电压 3.0 kV，专为磨砂铝、压铸金属、纹理面板及高压电气绝缘件打造。",
+    lead: "0.132 mm（5.2 mil）加厚纯 3M 200MP 胶系转移胶膜，180° 不锈钢 72h 剥离高达 15.1 N/cm、击穿电压 3.0 kV，专为磨砂铝、压铸金属、纹理面板及高压电气绝缘件打造。",
     badges: [
       "5 mil 加厚 200MP",
       "击穿 3.0 kV",
@@ -485,7 +485,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         label: "静态剪切（ASTM D3654，1 in²）",
-        value: "室温 9,258 min（1,000 g；原厂 TDS 亦标 >10,000 min）/ 70°C 10,000+ min（500 g）",
+        value: "室温 9,258 min（1,000 g，美版单品 TDS；300LSE 家族表标 >10,000 min）/ 70°C 10,000+ min（500 g）",
       },
       {
         label: "合规与耐环境",
@@ -540,7 +540,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
   "3m-9495le": {
     officialName: "3M™ Double Coated Tape 9495LE",
     title: "3M 9495LE PET 基材 300LSE 双面胶",
-    lead: "模切厂覆盖面最广的全能高强度双面胶：0.17 mm 厚双面非对称 3M 300LSE + 0.5 mil PET 芯层，兼备防拉伸、7.1 kV 高耐压与无卤认证，针对 PP/PE、喷粉外壳、强磁铁贴合及泡棉复胶。",
+    lead: "模切厂通用性强的高强度双面胶：0.17 mm 厚双面非对称 3M 300LSE + 0.5 mil PET 芯层，兼备防拉伸、7.1 kV 高耐压与无卤认证，针对 PP/PE、喷粉外壳、强磁铁贴合及泡棉复胶。",
     badges: [
       "170 μm PET + 300LSE",
       "PP 72h 13.7 N/cm",
@@ -640,7 +640,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     badges: [
       "145 μm PET + 200MP",
       "击穿 7.8 kV（3M 薄胶最高）",
-      "长期 121°C / 短期 149°C",
+      "短期 149°C / 长期 121°C",
       "UL / 无卤",
     ],
     quickSpecs: [
@@ -724,7 +724,7 @@ export const THIN_TAPES_3M_DETAILS_ZH: Record<string, ProductDetail> = {
     officialName:
       "3M™ Adhesive Transfer Tape 9472LE（注意区分非 LE 的 300 胶 9472）",
     title: "3M 9472LE 加厚无基材 300LSE 转移胶（5 mil）",
-    lead: "0.132 mm（5 mil）加厚纯 3M 300LSE 转移胶膜，72h 对 PP 剥离高达 14.9 N/cm、对钢达 15.3 N/cm，针对咬花 PP/PE 塑壳、粗糙喷粉件、轻油机加工金属与强磁铁高缓冲背胶。",
+    lead: "0.132 mm（5.2 mil，标称 5 mil）加厚纯 3M 300LSE 转移胶膜，72h 对 PP 剥离高达 14.9 N/cm、对钢达 15.3 N/cm，针对咬花 PP/PE 塑壳、粗糙喷粉件、轻油机加工金属与强磁铁高缓冲背胶。",
     badges: [
       "5 mil 加厚 300LSE",
       "PP 72h 14.9 N/cm",

@@ -51,7 +51,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
         body: "同时持有 UL 969、VDA 278 低 VOC、轨交阻燃 EN 45545-2（R1 / HL3）、皮肤接触 ISO 10993-5 & 10993-10 与空客认证，大客户审厂几乎无阻碍。",
       },
       {
-        title: "205 μm 厚 PET 阻隔层 + 增粘胶，EPDM 复胶主力",
+        title: "205 μm 总厚（12 μm PET 阻隔层 + 增粘胶），EPDM 复胶主力",
         body: "适用于橡胶/EPDM 密封条自粘复合，耐增塑剂表现良好且长期耐温 100°C，显著延缓析油脱粘。",
       },
       {
@@ -537,7 +537,7 @@ export const THIN_TAPES_OTHERS_DETAILS_ZH: Record<string, ProductDetail> = {
       },
       {
         title: "适配 LSE 表面，用于 PP/PE 与 PE 泡棉降本",
-        body: "预算不便全线使用 3M 9495LE 时，皇冠 DS613 是工厂最成熟的国产 LSE 替代方案（大货前建议寄样实测剥离）。",
+        body: "预算不便全线使用 3M 9495LE 时，皇冠 DS613 是工厂成熟的国产 LSE 替代方案（大货前建议寄样实测剥离）。",
       },
       {
         title: "经硅胶处理剂预处理后亦可做经济型硅胶脚垫背胶",

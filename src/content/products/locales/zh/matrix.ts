@@ -272,7 +272,7 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
       },
       "fish-paper": {
         detail:
-          "长期 121°C + 7.8 kV 击穿耐压 + PET 尺寸稳定，高端电源与电机绝缘青稞纸首选。",
+          "胶带长期 121°C + 7.8 kV 击穿耐压 + PET 尺寸稳定，高端电源与电机绝缘青稞纸优选（青稞纸连续上限为 UL Class A 105°C）。",
       },
       "mylar-pet-film": {
         detail:
@@ -389,7 +389,7 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
         detail: "非低表面能 PE 专用增粘胶系，未处理 PE 泡棉长期易翘边。",
       },
       "pu-foam": {
-        detail: "适用于泡棉与毛毡固定，100 μm 兼顾薄度与高温制程耐受。",
+        detail: "适用于泡棉与毛毡固定，100 μm 兼顾薄度与胶系耐温（PU 泡棉上限仅 ~90–100°C，禁过 260°C 回流焊）。",
       },
       "epdm-foam": { detail: "无薄膜阻隔层，不适用含油 EPDM 泡棉。" },
       "silicone-pad": { detail: "不可直贴未处理硅橡胶。" },
@@ -477,7 +477,7 @@ export const MATRIX_LOCALE_ZH: MatrixLocaleCopy = {
           "厂家标称 120°C（用于 Class A 105°C 长期电气绝缘前须实测老化），可粘 PP/PE 电池塑壳，国产降本首选。",
       },
       "mylar-pet-film": {
-        detail: "120°C 耐温 + 低表面能塑壳适配，高要求麦拉绝缘片国产主力替代。",
+        detail: "厂商标称 120°C（须实测老化）+ 低表面能塑壳适配，高要求麦拉绝缘片国产主力替代。",
       },
     },
   },
