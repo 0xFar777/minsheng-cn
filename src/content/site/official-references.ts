@@ -262,8 +262,8 @@ const GUIDE_REF_KEYS: Readonly<Record<string, readonly OfficialRefKey[]>> = {
   "3m-tesa-tape-equivalents-cost-down-guide": [
     "3m-9448a",
     "tesa-4965",
-    "3m-1600t",
-    "tesa-4952",
+    "3m-vhb-white",
+    "3m-8992",
   ],
 };
 
