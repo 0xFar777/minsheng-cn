@@ -3,6 +3,7 @@ import {
   GUIDES_LOCALE_ZH,
   type GuideLocaleBundle,
 } from "@/content/guides/locales/zh";
+import { resolveGuideVideo } from "@/content/guides/videos";
 import { loadProductSummary } from "@/content/products/loader";
 import {
   getGuideOfficialReferences,
@@ -193,6 +194,7 @@ export function loadGuidePageData(
   );
 
   const officialRefs = getGuideOfficialReferences(base.slug, locale);
+  const video = resolveGuideVideo(base.slug);
 
   return {
     guide: {
@@ -209,6 +211,7 @@ export function loadGuidePageData(
     relatedProducts,
     furtherReading,
     otherGuides,
+    ...(video ? { video } : {}),
     ...(officialRefs.length > 0
       ? {
           officialReferences: officialRefs,

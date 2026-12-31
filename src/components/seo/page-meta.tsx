@@ -69,6 +69,9 @@ function clip(text: string): string {
 }
 
 function absoluteMediaUrl(path: string, origin?: string): string | undefined {
+  if (/^https?:\/\//i.test(path)) {
+    return path;
+  }
   const resolved = mediaUrl(path);
   if (/^https?:\/\//i.test(resolved)) {
     return resolved;
@@ -552,6 +555,7 @@ export function articleJsonLd({
   citations,
   aboutProducts,
   mentionedProducts,
+  videoId,
 }: {
   headline: string;
   description: string;
@@ -563,6 +567,7 @@ export function articleJsonLd({
   citations?: readonly string[];
   aboutProducts?: readonly ArticleProductRef[];
   mentionedProducts?: readonly ArticleProductRef[];
+  videoId?: string;
 }): JsonLdBlock {
   const origin = configuredOrigin();
   const canonicalPath = localizeHref(
@@ -621,6 +626,12 @@ export function articleJsonLd({
     data.mentions = mentionedProducts.map((item) =>
       toProductEntityRef(item, origin, locale),
     );
+  }
+  if (canonicalUrl && videoId) {
+    data.video = {
+      "@type": "VideoObject",
+      "@id": `${canonicalUrl}#video-${videoId}`,
+    };
   }
 
   return data;
@@ -791,6 +802,8 @@ export function videoObjectJsonLd({
   duration,
   inLanguage,
   pagePath,
+  clips,
+  partOf = "webpage",
 }: {
   id: string;
   name: string;
@@ -801,6 +814,8 @@ export function videoObjectJsonLd({
   duration?: string;
   inLanguage: string;
   pagePath: string;
+  clips?: readonly { name: string; startOffset: number; endOffset?: number }[];
+  partOf?: "webpage" | "article";
 }): JsonLdBlock | undefined {
   const origin = configuredOrigin();
   const absContent = absoluteMediaUrl(contentUrl, origin);
@@ -821,10 +836,16 @@ export function videoObjectJsonLd({
     uploadDate: normalizeIsoDateTime(uploadDate),
     inLanguage,
     url: `${canonicalUrl}#${id}`,
-    isPartOf: {
-      "@type": "WebPage",
-      "@id": canonicalUrl,
-    },
+    isPartOf:
+      partOf === "article"
+        ? {
+            "@type": "TechArticle",
+            "@id": `${canonicalUrl}#article`,
+          }
+        : {
+            "@type": "WebPage",
+            "@id": canonicalUrl,
+          },
     creator: {
       "@type": "Organization",
       "@id": `${origin}/#organization`,
@@ -838,6 +859,17 @@ export function videoObjectJsonLd({
   };
   if (duration) {
     data.duration = duration;
+  }
+  if (clips && clips.length > 0) {
+    data.hasPart = clips.map((clip) => ({
+      "@type": "Clip",
+      name: clip.name,
+      startOffset: clip.startOffset,
+      ...(typeof clip.endOffset === "number"
+        ? { endOffset: clip.endOffset }
+        : {}),
+      url: `${canonicalUrl}?t=${clip.startOffset}#${id}`,
+    }));
   }
   return data;
 }

@@ -120,6 +120,25 @@ export type GuideIndexData = {
   guides: readonly LocalizedGuideSummary[];
 };
 
+export type GuideVideoChapter = {
+  startSeconds: number;
+  endSeconds?: number;
+  label: string;
+};
+
+export type ResolvedGuideVideo = {
+  id: string;
+  videoPath: string;
+  posterImage: string;
+  durationIso: string;
+  durationLabel: string;
+  uploadDate: string;
+  inLanguage: "zh-CN";
+  title: string;
+  summary: string;
+  chapters: readonly GuideVideoChapter[];
+};
+
 export type GuidePageData = {
   guide: Pick<
     GuideBase,
@@ -132,6 +151,7 @@ export type GuidePageData = {
   furtherReading: readonly GuideFurtherReadingLink[];
   relatedApplications?: readonly GuideFurtherReadingLink[];
   otherGuides: readonly CompactGuideLink[];
+  video?: ResolvedGuideVideo;
   officialReferences?: readonly OfficialReferenceItem[];
   officialRefPrefix?: string;
 };

@@ -398,7 +398,15 @@
     "methodologyAboutLink": "查看深圳工厂实体资质",
     "methodologyCapabilitiesLink": "查看厂内模切与贴合工艺",
     "furtherReadingLabel": "延伸关联指南：",
-    "relatedApplicationsLabel": "适用行业应用方案："
+    "relatedApplicationsLabel": "适用行业应用方案：",
+    "video": {
+      "heroJump": "{{duration}} 视频速览",
+      "kicker": "视频速览 · {{duration}}",
+      "chaptersLabel": "点击时间点直接跳转播放",
+      "playAria": "播放 {{duration}} 视频速览：{{title}}",
+      "playButton": "播放 {{duration}} 视频",
+      "closeModal": "关闭视频"
+    }
   },
   "applications": {
     "eyebrow": "行业工况选型方案",

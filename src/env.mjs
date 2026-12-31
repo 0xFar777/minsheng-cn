@@ -46,6 +46,7 @@ const VALID_NODE_ENVS = ["development", "test", "production"];
 const rawNodeEnv = process.env.NODE_ENV;
 const siteUrl = emptyAsUndefined(process.env.NEXT_PUBLIC_SITE_URL);
 const mediaCdnBase = emptyAsUndefined(process.env.NEXT_PUBLIC_MEDIA_CDN_BASE);
+const videoCdnBase = emptyAsUndefined(process.env.NEXT_PUBLIC_VIDEO_CDN_BASE);
 const baiduVerification = emptyAsUndefined(
   process.env.NEXT_PUBLIC_BAIDU_VERIFICATION,
 );
@@ -66,6 +67,7 @@ if (!skipValidation && typeof window === "undefined") {
   const isProduction = rawNodeEnv === "production";
   assertHttpUrl("NEXT_PUBLIC_SITE_URL", siteUrl, isProduction);
   assertHttpUrl("NEXT_PUBLIC_MEDIA_CDN_BASE", mediaCdnBase, isProduction);
+  assertHttpUrl("NEXT_PUBLIC_VIDEO_CDN_BASE", videoCdnBase, isProduction);
 }
 
 /**
@@ -73,6 +75,7 @@ if (!skipValidation && typeof window === "undefined") {
  *   NODE_ENV: "development" | "test" | "production";
  *   NEXT_PUBLIC_SITE_URL: string | undefined;
  *   NEXT_PUBLIC_MEDIA_CDN_BASE: string | undefined;
+ *   NEXT_PUBLIC_VIDEO_CDN_BASE: string | undefined;
  *   NEXT_PUBLIC_BAIDU_VERIFICATION: string | undefined;
  *   NEXT_PUBLIC_BING_VERIFICATION: string | undefined;
  * }>}
@@ -83,6 +86,7 @@ export const env = Object.freeze({
   ),
   NEXT_PUBLIC_SITE_URL: siteUrl,
   NEXT_PUBLIC_MEDIA_CDN_BASE: mediaCdnBase,
+  NEXT_PUBLIC_VIDEO_CDN_BASE: videoCdnBase,
   NEXT_PUBLIC_BAIDU_VERIFICATION: baiduVerification,
   NEXT_PUBLIC_BING_VERIFICATION: bingVerification,
 });

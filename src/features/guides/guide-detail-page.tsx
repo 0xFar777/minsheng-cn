@@ -7,6 +7,7 @@ import {
   Clock,
   Layers,
   Phone,
+  Play,
   ShieldCheck,
   UploadCloud,
 } from "lucide-react";
@@ -18,6 +19,7 @@ import {
   breadcrumbJsonLd,
   faqJsonLd,
   PageMeta,
+  videoObjectJsonLd,
 } from "@/components/seo/page-meta";
 import { CompactLinkList } from "@/components/ui/compact-link-list";
 import { CompactProductLinks } from "@/components/ui/compact-product-links";
@@ -28,11 +30,13 @@ import { site } from "@/content/site/company";
 import { getSwatchKitForGuide } from "@/content/site/swatch-kits";
 import { GuideCoverVisual } from "@/features/guides/guide-cover-visual";
 import { createGuideInlineLinker } from "@/features/guides/guide-linked-text";
+import { GuideVideoCard } from "@/features/guides/guide-video-card";
 import { useLocale } from "@/i18n";
 import { localizeHref } from "@/i18n/config";
 import type { GuidePageData } from "@/types/guide";
 import { cn } from "@/utils/cn";
 import { telHref } from "@/utils/contact";
+import { videoMediaUrl } from "@/utils/media-url";
 
 type GuideDetailPageProps = {
   pageData: GuidePageData;
@@ -48,6 +52,7 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
     furtherReading = [],
     relatedApplications = [],
     otherGuides,
+    video,
     officialReferences = [],
     officialRefPrefix = "",
   } = pageData;
@@ -93,6 +98,7 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
             citations: officialReferences.map((ref) => ref.url),
             aboutProducts,
             mentionedProducts,
+            videoId: video?.id,
           }),
           breadcrumbJsonLd([
             { name: t("nav.home"), path: localizeHref(locale, "/") },
@@ -100,6 +106,27 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
             { name: detail.title, path: pagePath },
           ]),
           detail.faqs.length > 0 ? faqJsonLd(detail.faqs) : undefined,
+          video
+            ? videoObjectJsonLd({
+                id: video.id,
+                name: video.title,
+                description: video.summary,
+                contentUrl: videoMediaUrl(video.videoPath),
+                thumbnailUrl: video.posterImage,
+                uploadDate: video.uploadDate,
+                duration: video.durationIso,
+                inLanguage: video.inLanguage,
+                pagePath,
+                partOf: "article",
+                clips: video.chapters.map((ch) => ({
+                  name: ch.label,
+                  startOffset: ch.startSeconds,
+                  ...(typeof ch.endSeconds === "number"
+                    ? { endOffset: ch.endSeconds }
+                    : {}),
+                })),
+              })
+            : undefined,
         ]}
       />
 
@@ -150,6 +177,19 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
                   <span className="font-mono">
                     {t("guides.updatedLabel", { date: guide.updatedAt })}
                   </span>
+                  {video ? (
+                    <a
+                      href={`#${video.id}`}
+                      className="inline-flex items-center gap-1 rounded-full border border-accent/25 bg-accent-soft/75 px-2.5 py-0.5 font-medium text-accent-text transition-colors hover:border-accent hover:bg-accent hover:text-white"
+                    >
+                      <Icon icon={Play} className="h-3 w-3 fill-current" />
+                      <span>
+                        {t("guides.video.heroJump", {
+                          duration: video.durationLabel,
+                        })}
+                      </span>
+                    </a>
+                  ) : null}
                 </div>
 
                 <h1 className="display-balance mt-3 text-2xl font-semibold leading-tight tracking-[-0.03em] text-ink sm:text-3xl">
@@ -255,6 +295,9 @@ export function GuideDetailPage({ pageData }: GuideDetailPageProps) {
                 ))}
               </div>
             </section>
+
+            {/* 视频速览（全部 14 篇已接入 COS 托管 1080p MP4） */}
+            {video ? <GuideVideoCard video={video} /> : null}
 
             {/* 02 / Comparison Table */}
             {detail.comparisonTable ? (

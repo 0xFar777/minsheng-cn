@@ -7,7 +7,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     sort: 1,
     topic: "comparison",
     publishedAt: "2026-12-15",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     coverImage: "/media/products/3m-467mp/1.jpg",
     coverPair: {
       leftProductId: "3m-467mp",
@@ -31,7 +31,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     sort: 2,
     topic: "comparison",
     publishedAt: "2026-12-15",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     coverImage: "/media/products/3m-9495le/1.jpg",
     coverPair: {
       leftProductId: "3m-9495le",
@@ -52,7 +52,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     sort: 3,
     topic: "bonding",
     publishedAt: "2026-12-15",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     coverImage: "/media/products/silicone-pad/1.jpg",
     coverPair: {
       leftProductId: "silicone-pad",
@@ -76,7 +76,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     sort: 4,
     topic: "comparison",
     publishedAt: "2026-12-15",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     coverImage: "/media/products/3m-9448a/1.jpg",
     coverPair: {
       leftProductId: "3m-9448a",
@@ -104,7 +104,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     sort: 5,
     topic: "comparison",
     publishedAt: "2026-12-15",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     coverImage: "/media/products/3m-vhb-white/1.jpg",
     coverQuad: {
       productIds: [
@@ -134,7 +134,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     sort: 6,
     topic: "bonding",
     publishedAt: "2026-12-15",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     coverImage: "/media/products/eva-foam/1.jpg",
     coverQuad: {
       productIds: ["eva-foam", "pe-foam", "pu-foam", "epdm-foam"],
@@ -161,7 +161,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     sort: 7,
     topic: "comparison",
     publishedAt: "2026-12-16",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     coverImage: "/media/products/3m-9471le/1.jpg",
     coverPair: {
       leftProductId: "3m-9471le",
@@ -183,7 +183,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     sort: 8,
     topic: "comparison",
     publishedAt: "2026-12-16",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     coverImage: "/media/products/pet-green-high-temp-tape/1.jpg",
     coverQuad: {
       productIds: [
@@ -213,7 +213,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     sort: 9,
     topic: "comparison",
     publishedAt: "2026-12-16",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     coverImage: "/media/products/3m-1600t/1.jpg",
     coverQuad: {
       productIds: ["3m-1600t", "tesa-4952", "3m-4026", "3m-vhb-white"],
@@ -238,7 +238,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     sort: 10,
     topic: "converting",
     publishedAt: "2026-12-16",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     coverImage: "/media/products/3m-9448a/1.jpg",
     coverQuad: {
       productIds: [
@@ -271,7 +271,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     sort: 11,
     topic: "comparison",
     publishedAt: "2026-12-21",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     coverImage: "/media/products/tesa-8853/1.jpg",
     coverPair: {
       leftProductId: "tesa-8853",
@@ -293,7 +293,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     sort: 12,
     topic: "comparison",
     publishedAt: "2026-12-21",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     coverImage: "/media/products/fish-paper/1.jpg",
     coverPair: {
       leftProductId: "fish-paper",
@@ -320,7 +320,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     sort: 13,
     topic: "converting",
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     coverImage: "/media/products/pet-green-high-temp-tape/1.jpg",
     coverPair: {
       leftProductId: "pet-green-high-temp-tape",
@@ -343,7 +343,7 @@ export const GUIDE_BASES: readonly GuideBase[] = [
     sort: 14,
     topic: "comparison",
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     coverImage: "/media/products/3m-9448a/1.jpg",
     coverQuad: {
       productIds: ["3m-9448a", "crown-ds613", "3m-vhb-white", "pet-green-high-temp-tape"],

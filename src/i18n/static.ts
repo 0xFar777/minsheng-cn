@@ -341,6 +341,7 @@ function pickGuideDetailMessages(m: Messages): GuideDetailMessages {
       updatedLabel: m.guides.updatedLabel,
       verdictLabel: m.guides.verdictLabel,
       verdictProductCta: m.guides.verdictProductCta,
+      video: m.guides.video,
     },
     dualCta: m.dualCta,
     productDetail: {

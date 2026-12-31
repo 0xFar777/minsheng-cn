@@ -100,6 +100,7 @@ export type GuideDetailMessages = Omit<
     | "updatedLabel"
     | "verdictLabel"
     | "verdictProductCta"
+    | "video"
   >;
   dualCta: Messages["dualCta"];
   productDetail: Pick<
