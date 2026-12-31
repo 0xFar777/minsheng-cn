@@ -823,6 +823,7 @@ function resolveLastMod(barePath, locale, jsonLdBlocks, ctx) {
       "src/features/capabilities/delivery-matrix-card.tsx",
       "src/content/site/delivery-matrix.ts",
       `src/content/capabilities/locales/${locale}.ts`,
+      "src/content/capabilities/loader.ts",
       "src/content/site/manufacturing.ts",
       "src/content/site/seo.ts",
     ]);

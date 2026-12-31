@@ -1,6 +1,6 @@
 import { Play, Video, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/ui/icon";
 import { useDialog } from "@/hooks/use-dialog";
@@ -13,13 +13,55 @@ function formatOffset(seconds: number): string {
   return `${mins}:${String(secs).padStart(2, "0")}`;
 }
 
+function isDesktopViewport(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(min-width: 768px)").matches
+  );
+}
+
+function parseDurationSeconds(iso: string): number | undefined {
+  const match = iso.match(/^PT(?:(\d+)M)?(?:(\d+)S)?$/);
+  if (!match) return undefined;
+  const mins = match[1] ? Number.parseInt(match[1], 10) : 0;
+  const secs = match[2] ? Number.parseInt(match[2], 10) : 0;
+  const total = mins * 60 + secs;
+  return total > 0 ? total : undefined;
+}
+
+function clampStartSeconds(seconds: number, durationIso: string): number {
+  const total = parseDurationSeconds(durationIso);
+  const maxStart = total ? Math.max(0, total - 1) : 600;
+  return Math.max(0, Math.min(seconds, maxStart));
+}
+
+function seekAndPlay(el: HTMLVideoElement, seconds: number) {
+  const maxSeek =
+    Number.isFinite(el.duration) && el.duration > 1
+      ? Math.floor(el.duration - 1)
+      : seconds;
+  const target = Math.max(0, Math.min(seconds, maxSeek));
+  if (Math.abs(el.currentTime - target) > 0.5 || target === 0) {
+    try {
+      el.currentTime = target;
+    } catch {
+      // Ignore out-of-range seek on browsers still finalizing metadata.
+    }
+  }
+  void el.play().catch(() => {});
+}
+
 export function GuideVideoCard({ video }: { video: ResolvedGuideVideo }) {
   const { t } = useTranslation("common");
   const [modalOpen, setModalOpen] = useState(false);
+  const [inlinePlaying, setInlinePlaying] = useState(false);
   const [activeStart, setActiveStart] = useState(0);
+  const activeStartRef = useRef(0);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const modalVideoRef = useRef<HTMLVideoElement>(null);
+  const inlineStageRef = useRef<HTMLDivElement>(null);
+  const inlineVideoRef = useRef<HTMLVideoElement>(null);
 
   const videoSrc = videoMediaUrl(video.videoPath);
   const modalVideoSrc =
@@ -46,81 +88,122 @@ export function GuideVideoCard({ video }: { video: ResolvedGuideVideo }) {
     if (sec < 0 || sec > 600) {
       return;
     }
-    setActiveStart(sec);
-    setModalOpen(true);
+    const clamped = clampStartSeconds(sec, video.durationIso);
+    activeStartRef.current = clamped;
+    setActiveStart(clamped);
+    if (isDesktopViewport()) {
+      setInlinePlaying(false);
+      setModalOpen(true);
+    } else {
+      setModalOpen(false);
+      setInlinePlaying(true);
+    }
     document
       .getElementById(video.id)
       ?.scrollIntoView({ behavior: "smooth", block: "center" });
-  }, [video.id]);
+  }, [video.id, video.durationIso]);
 
   function startAt(seconds: number) {
-    setActiveStart(seconds);
-    setModalOpen(true);
-  }
-
-  function handleLoadedMetadata() {
-    const el = videoRef.current;
-    if (!el) return;
-    const maxSeek =
-      Number.isFinite(el.duration) && el.duration > 1
-        ? Math.floor(el.duration - 1)
-        : activeStart;
-    const target = Math.min(activeStart, maxSeek);
-    if (target > 0 && Math.abs(el.currentTime - target) > 0.5) {
-      try {
-        el.currentTime = target;
-      } catch {
-        // Ignore out-of-range seek on browsers still finalizing metadata.
+    const clamped = clampStartSeconds(seconds, video.durationIso);
+    activeStartRef.current = clamped;
+    setActiveStart(clamped);
+    if (isDesktopViewport()) {
+      flushSync(() => {
+        setInlinePlaying(false);
+        setModalOpen(true);
+      });
+      if (modalVideoRef.current) {
+        seekAndPlay(modalVideoRef.current, clamped);
+      }
+      return;
+    }
+    if (
+      inlinePlaying &&
+      inlineVideoRef.current &&
+      inlineVideoRef.current.readyState >= 1
+    ) {
+      seekAndPlay(inlineVideoRef.current, clamped);
+    } else {
+      flushSync(() => {
+        setModalOpen(false);
+        setInlinePlaying(true);
+      });
+      if (inlineVideoRef.current) {
+        seekAndPlay(inlineVideoRef.current, clamped);
       }
     }
-    void el.play().catch(() => {});
+    inlineStageRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+    });
   }
 
   return (
     <section
       id={video.id}
       aria-labelledby="guide-video-heading"
-      className="scroll-mt-24 rounded-lg border border-border bg-bg p-5 sm:p-7"
+      className="scroll-mt-24 rounded-lg border border-border bg-bg p-4 sm:p-7"
     >
       <div className="mx-auto grid max-w-[820px] items-center gap-6 md:grid-cols-[288px_1fr] md:gap-10">
-        {/* Left — Video Poster Protagonist (Light-Framed, Unobstructed) */}
-        <div className="mx-auto w-full max-w-[264px] md:max-w-[288px]">
-          <button
-            type="button"
-            onClick={() => startAt(0)}
-            aria-label={t("guides.video.playAria", {
-              duration: video.durationLabel,
-              title: video.title,
-            })}
-            className="group relative block aspect-[9/16] w-full overflow-hidden rounded-xl border border-border bg-muted shadow-md ring-1 ring-black/5 transition-all duration-300 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={posterSrc}
-              alt={video.title}
-              width={720}
-              height={1280}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 bg-[#0f1419]/5 transition-colors duration-200 group-hover:bg-[#0f1419]/15"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute right-2.5 top-2.5 rounded-sm bg-[#0f1419]/80 px-2 py-0.5 font-mono text-[11px] font-medium text-white backdrop-blur-sm"
+        {/* Left — Video Poster (plays inline on mobile, opens HD Lightbox on md+) */}
+        <div
+          ref={inlineStageRef}
+          className="mx-auto w-full sm:max-w-[420px] md:max-w-[288px]"
+        >
+          {inlinePlaying ? (
+            <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl border border-border bg-black shadow-md ring-1 ring-black/5">
+              <video
+                ref={inlineVideoRef}
+                src={videoSrc}
+                poster={posterSrc}
+                controls
+                playsInline
+                preload="auto"
+                autoPlay
+                onLoadedMetadata={(e) =>
+                  seekAndPlay(e.currentTarget, activeStartRef.current)
+                }
+                className="h-full w-full bg-black object-contain"
+              />
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => startAt(0)}
+              aria-label={t("guides.video.playAria", {
+                duration: video.durationLabel,
+                title: video.title,
+              })}
+              className="group relative block aspect-[9/16] w-full overflow-hidden rounded-xl border border-border bg-muted shadow-md ring-1 ring-black/5 transition-all duration-300 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              {video.durationLabel}
-            </span>
-            <span
-              aria-hidden="true"
-              className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent/95 text-white shadow-lg ring-4 ring-white/85 transition-transform duration-200 motion-safe:group-hover:scale-105"
-            >
-              <Icon icon={Play} className="ml-0.5 h-6 w-6 fill-current" />
-            </span>
-          </button>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={posterSrc}
+                alt={video.title}
+                width={720}
+                height={1280}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-[#0f1419]/5 transition-colors duration-200 group-hover:bg-[#0f1419]/15"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute right-2.5 top-2.5 rounded-sm bg-[#0f1419]/80 px-2 py-0.5 font-mono text-[11px] font-medium text-white backdrop-blur-sm"
+              >
+                {video.durationLabel}
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent/95 text-white shadow-lg ring-4 ring-white/85 transition-transform duration-200 motion-safe:group-hover:scale-105"
+              >
+                <Icon icon={Play} className="ml-0.5 h-6 w-6 fill-current" />
+              </span>
+            </button>
+          )}
         </div>
 
         {/* Right — Quiet Supporting Copy & Hairline Chapters */}
@@ -191,7 +274,7 @@ export function GuideVideoCard({ video }: { video: ResolvedGuideVideo }) {
         </div>
       </div>
 
-      {/* HD Vertical Lightbox Modal (native 1080p COS MP4, width-driven strict 9:16) */}
+      {/* Desktop HD Vertical Lightbox Modal (native 1080p COS MP4, width-driven strict 9:16) */}
       {modalOpen && typeof document !== "undefined"
         ? createPortal(
             <div
@@ -209,14 +292,16 @@ export function GuideVideoCard({ video }: { video: ResolvedGuideVideo }) {
               >
                 <div className="relative aspect-[9/16] w-[min(92vw,calc(86vh*9/16),484px)] overflow-hidden rounded-xl bg-black shadow-2xl ring-1 ring-white/15">
                   <video
-                    ref={videoRef}
+                    ref={modalVideoRef}
                     src={modalVideoSrc}
                     poster={posterSrc}
                     controls
                     playsInline
-                    preload="metadata"
+                    preload="auto"
                     autoPlay
-                    onLoadedMetadata={handleLoadedMetadata}
+                    onLoadedMetadata={(e) =>
+                      seekAndPlay(e.currentTarget, activeStartRef.current)
+                    }
                     className="h-full w-full bg-black object-contain"
                   />
                 </div>

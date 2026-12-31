@@ -34,7 +34,7 @@ import { localeHtmlLang, localizeHref } from "@/i18n/config";
 import type { CapabilitiesCasePreview } from "@/types/application";
 import type { CapabilitiesPageContent } from "@/types/site-pages";
 import { cn } from "@/utils/cn";
-import { mediaUrl, webpMediaUrl } from "@/utils/media-url";
+import { videoMediaUrl, webpMediaUrl } from "@/utils/media-url";
 import { splitStepLabel } from "@/utils/step-label";
 
 export function CapabilitiesPage({
@@ -79,7 +79,7 @@ export function CapabilitiesPage({
                   id: proc.id,
                   name: `${content.processesHeading} · ${proc.title}`,
                   description: proc.description ?? content.processesLead,
-                  contentUrl: proc.video,
+                  contentUrl: videoMediaUrl(proc.video),
                   thumbnailUrl: proc.poster,
                   uploadDate: proc.uploadDate ?? "2026-12-16T09:00:00+08:00",
                   duration: proc.duration,
@@ -228,7 +228,9 @@ export function CapabilitiesPage({
                   >
                     <div className="relative aspect-[9/16] w-full overflow-hidden border-b border-border bg-[#0f1419]">
                       <video
-                        src={proc.video ? mediaUrl(proc.video) : undefined}
+                        src={
+                          proc.video ? videoMediaUrl(proc.video) : undefined
+                        }
                         poster={
                           proc.poster ? webpMediaUrl(proc.poster) : undefined
                         }
